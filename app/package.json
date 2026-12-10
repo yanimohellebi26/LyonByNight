@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "screenshots": "CAPTURE_SCREENSHOTS=1 playwright test screenshots"
   },
   "dependencies": {
     "@ai-sdk/google": "^3.0.43",
