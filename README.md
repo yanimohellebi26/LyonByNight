@@ -93,16 +93,37 @@ bars_lyon/
 
 ## 🧪 Tests
 
+Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'API n'est nécessaire.
+
 ```bash
-# Tests unitaires (Vitest)
+cd app
+npm ci
+
+# Tests unitaires (Vitest) : 7 fichiers, 104 tests
 npm test
 
 # Mode watch
 npm run test:watch
+
+# Tests de bout en bout (Playwright) sur le build de production
+npx playwright install chromium --only-shell   # une seule fois
+npm run build
+npm run test:e2e
 ```
 
-Tests disponibles :
-- `src/lib/utils/geo.test.ts` — fonctions Haversine
+Tests unitaires (`app/src/lib/utils/`) :
+
+| Fichier | Ce qui est vérifié |
+|---------|--------------------|
+| `geo.test.ts` | Distance de Haversine |
+| `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
+| `format.test.ts` | Formatage des notes, prix, adresses et slugs |
+| `api-logic.test.ts` | Intégrité des données, filtres, tri, pagination, distance et recherche (logique de `/api/lieux` et `/api/search`) |
+| `placeholder-images.test.ts` | Choix des images de repli |
+| `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
+| `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
+
+Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 ---
 
