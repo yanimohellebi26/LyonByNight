@@ -189,4 +189,4 @@ Ce projet est personnel. Pour signaler une erreur sur un établissement ou deman
 
 ## 📜 Licence
 
-Usage personnel. Voir [Mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).
+Code sous licence [MIT](LICENSE). Les informations sur les établissements et les événements sont collectées sur des sources publiques tierces et restent soumises à leurs propres conditions. Voir aussi les [mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).
