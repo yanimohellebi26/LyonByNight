@@ -26,7 +26,7 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 | 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
 | 🎉 Événements | Agenda collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
 | 🤖 Assistant IA | `/api/chat` : recherche par mots-clés dans les lieux locaux, puis réponse en streaming de Gemini 2.0 Flash (repli sur GPT-4o-mini) limitée à ces lieux |
-| ⚖️ Comparateur | Comparer plusieurs établissements côte à côte |
+| ⚖️ Comparateur | Comparer jusqu'à 3 établissements côte à côte |
 | 🥂 Soirée Builder | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
 | 🌍 i18n | Français (défaut) et anglais via next-intl |
