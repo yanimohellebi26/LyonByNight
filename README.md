@@ -95,7 +95,8 @@ LyonByNight/
 │   └── messages/                 # Traductions fr / en
 ├── data/
 │   ├── merged-geocoded.json      # 791 établissements géocodés
-│   └── events.json               # Événements, mis à jour chaque semaine
+│   ├── events.json               # Événements, mis à jour chaque semaine
+│   └── raw/                      # Premières listes saisies à la main (non utilisées)
 ├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)
 ├── supabase/migrations/          # Schéma SQL
 └── docs/screenshots/             # Captures du README
