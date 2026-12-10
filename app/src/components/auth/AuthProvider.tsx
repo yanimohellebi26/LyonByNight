@@ -8,7 +8,7 @@ import {
   useMemo,
   useCallback,
 } from "react";
-import { createClient } from "@/lib/supabase/client";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
 import type { User, Session } from "@supabase/supabase-js";
 
 interface AuthContextValue {
@@ -26,13 +26,19 @@ const AuthContext = createContext<AuthContextValue>({
 });
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
+  // Without Supabase credentials (local JSON mode) auth is disabled: no user.
+  const supabase = useMemo(
+    () => (isSupabaseConfigured() ? createClient() : null),
+    []
+  );
+
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
-  const [loading, setLoading] = useState(true);
-
-  const supabase = useMemo(() => createClient(), []);
+  const [loading, setLoading] = useState(supabase !== null);
 
   useEffect(() => {
+    if (!supabase) return;
+
     // Get initial session
     supabase.auth.getSession().then(({ data: { session: s } }) => {
       setSession(s);
@@ -53,7 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [supabase]);
 
   const signOut = useCallback(async () => {
-    await supabase.auth.signOut();
+    await supabase?.auth.signOut();
   }, [supabase]);
 
   const value = useMemo(

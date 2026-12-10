@@ -32,9 +32,16 @@ describe("Vercel configuration", () => {
     expect(config.regions).toContain("cdg1");
   });
 
-  it("vercel.json has build command", () => {
+  it("Vercel build runs the data copy step", () => {
+    // buildCommand was dropped from vercel.json (commit 1b037e5): Vercel then
+    // runs the package.json "build" script, which must copy ../data first.
     const config = JSON.parse(readFileSync(vercelPath, "utf-8"));
-    expect(config.buildCommand).toBe("npm run build");
+    if (config.buildCommand !== undefined) {
+      expect(config.buildCommand).toBe("npm run build");
+    }
+    const pkg = JSON.parse(readFileSync(join(process.cwd(), "package.json"), "utf-8"));
+    expect(pkg.scripts.build).toContain("copy-data");
+    expect(pkg.scripts.build).toContain("next build");
   });
 });
 
