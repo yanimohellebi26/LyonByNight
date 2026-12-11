@@ -112,7 +112,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 7 fichiers, 104 tests
+# Tests unitaires (Vitest) : 7 fichiers, 108 tests
 npm test
 
 # Mode watch

@@ -22,6 +22,21 @@ export function formatAdresseShort(adresse: string): string {
   return adresse.replace(/,?\s*\d{5}\s*Lyon\s*$/i, "").trim();
 }
 
+/**
+ * Localisation courte d'un lieu : "Presqu'île — Lyon 2e", "Lyon 2e",
+ * "Presqu'île", ou l'adresse si ni quartier ni arrondissement ne sont connus.
+ * (Une vingtaine de lieux n'ont pas d'arrondissement : jamais "Lyon null".)
+ */
+export function formatLocation(lieu: {
+  readonly quartier: string | null;
+  readonly arrondissement: string | null;
+  readonly adresse: string;
+}): string {
+  const ville = lieu.arrondissement ? `Lyon ${lieu.arrondissement}` : null;
+  if (lieu.quartier && ville) return `${lieu.quartier} — ${ville}`;
+  return lieu.quartier || ville || lieu.adresse;
+}
+
 /** Générer un slug URL-friendly */
 export function slugify(text: string): string {
   return text

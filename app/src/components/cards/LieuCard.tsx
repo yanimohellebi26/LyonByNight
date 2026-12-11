@@ -10,6 +10,7 @@ import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { MusicTags } from "@/components/shared/MusicTags";
 import { OpenStatusBadge } from "@/components/shared/OpenStatusBadge";
 import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { formatLocation } from "@/lib/utils/format";
 
 interface LieuCardProps {
   readonly lieu: Lieu;
@@ -126,11 +127,7 @@ export function LieuCard({
         <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
           <MapPin className="h-3.5 w-3.5 shrink-0" />
           <span className="truncate">
-            {lieu.quartier
-              ? `${lieu.quartier} — Lyon ${lieu.arrondissement}`
-              : lieu.arrondissement
-                ? `Lyon ${lieu.arrondissement}`
-                : lieu.adresse}
+            {formatLocation(lieu)}
           </span>
         </div>
 
