@@ -159,6 +159,8 @@ npm start
 3. Renseigner les variables d'environnement dans le dashboard Vercel
 4. Vercel détecte automatiquement Next.js — pas de config supplémentaire
 
+La démo en ligne est construite depuis la branche `main` (branche de production du projet Vercel). Le développement se fait sur `master` ; la GitHub Action de collecte hebdomadaire (`.github/workflows/scrape-events.yml`) avance `main` sur `master` chaque lundi (sans push forcé), ce qui redéploie la démo avec l'agenda à jour.
+
 ---
 
 ## 🗃️ Pipeline données

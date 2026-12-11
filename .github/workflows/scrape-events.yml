@@ -41,3 +41,10 @@ jobs:
           git add data/events.json
           git commit -m "chore: weekly event scrape update"
           git push
+
+      # Vercel deploys the `main` branch to production (lyon-inky.vercel.app).
+      # Fast-forward it to master every week so the live demo gets the new
+      # events and any other change merged into master. Not a forced push:
+      # it fails loudly if main ever diverges from master.
+      - name: Fast-forward main (Vercel production branch)
+        run: git push origin HEAD:main
