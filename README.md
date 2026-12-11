@@ -1,23 +1,39 @@
 # 🦁 Lyon Night Guide
 
-Guide interactif de la vie nocturne lyonnaise — bars, clubs, concerts et soirées à Lyon.
+Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirées à Lyon.
 
-> **Stack** : Next.js 16 · TypeScript · Tailwind v4 · shadcn/ui · Mapbox · OpenAI · Supabase
+**Démo en ligne : [lyon-inky.vercel.app](https://lyon-inky.vercel.app)** (aucune installation, aucun compte requis)
+
+> **Stack** : Next.js 16 · React 19 · TypeScript · Tailwind v4 · shadcn/ui · Mapbox GL · Vercel AI SDK (Gemini / OpenAI) · Supabase
+
+![Page d'accueil](docs/screenshots/accueil.jpg)
+
+| Carte des lieux | Explorateur et filtres |
+|---|---|
+| ![Carte Mapbox avec regroupement des lieux](docs/screenshots/carte.jpg) | ![Liste des lieux avec filtres](docs/screenshots/explorer.jpg) |
+| **Fiche d'un lieu** | **Agenda des événements** |
+| ![Fiche d'un établissement](docs/screenshots/fiche-lieu.jpg) | ![Agenda des événements de la semaine](docs/screenshots/evenements.jpg) |
+
+<p align="center"><img src="docs/screenshots/mobile-accueil.jpg" alt="Accueil sur mobile" width="260"></p>
 
 ---
 
 ## ✨ Fonctionnalités
 
-| Feature | Détail |
+| Fonctionnalité | Détail |
 |---------|--------|
-| 🗺️ interactive | Mapbox GL JS avec clustering, dark mode, géolocalisation |
-| 🔍 Filtres avancés | Type, quartier, distance, note, ambiance, prix |
-| 🎉 Événements | Concerts et soirées à venir par établissement |
-| 🤖 Chatbot IA | RAG avec OpenAI GPT-4o — suggestions personnalisées |
-| ⚖️ Comparateur | Comparer jusqu'à 4 établissements côte à côte |
-| 🌍 i18n | Français (défaut) + Anglais via next-intl |
-| 🌙 Thème | Clair / Sombre via ThemeProvider |
-| 📱 PWA-ready | BottomNav mobile, responsive first |
+| 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation |
+| 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
+| 🎉 Événements | Agenda collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
+| 🤖 Assistant IA | `/api/chat` : recherche par mots-clés dans les lieux locaux, puis réponse en streaming de Gemini 2.0 Flash (repli sur GPT-4o-mini) limitée à ces lieux |
+| ⚖️ Comparateur | Comparer jusqu'à 3 établissements côte à côte |
+| 🥂 Soirée Builder | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
+| 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
+| 🌍 i18n | Français (défaut) et anglais via next-intl |
+| 🌙 Thème | Clair / sombre |
+| 📱 PWA | Manifeste, barre de navigation mobile, responsive |
+
+Les données de base (791 lieux géocodés dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes, favoris et groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
 
 ---
 
@@ -28,7 +44,7 @@ Guide interactif de la vie nocturne lyonnaise — bars, clubs, concerts et soir�
 
 cd app
 npm ci
-cp .env.local.example .env.local   # Renseigner les clés API
+cp .env.example .env.local   # Renseigner les clés utiles (voir ci-dessous)
 npm run dev
 ```
 
@@ -38,71 +54,91 @@ Le site est disponible sur [http://localhost:3000](http://localhost:3000).
 
 ## 🔑 Variables d'environnement
 
-Copier `.env.local.example` → `.env.local` et renseigner :
+Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se lance et les pages lieux, explorateur et événements fonctionnent ; seuls la carte, l'assistant IA et les comptes (Supabase) restent inactifs.
 
-| Variable | Requis | Description |
-|----------|--------|-------------|
-| `NEXT_PUBLIC_MAPBOX_TOKEN` | ✅ | Token public Mapbox GL JS |
-| `OPENAI_API_KEY` | ✅ | Clé API OpenAI (GPT-4o) |
-| `YELP_API_KEY` | ⚠️ | Clé Yelp Fusion (enrichissement données) |
-| `NEXT_PUBLIC_SUPABASE_URL` | ⚠️ | URL projet Supabase |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | ⚠️ | Clé anon Supabase |
-| `SUPABASE_SERVICE_ROLE_KEY` | ⚠️ | Clé service Supabase (API routes) |
-
-> ⚠️ = optionnel pour le dev local, requis en production
+| Variable | Rôle |
+|----------|------|
+| `NEXT_PUBLIC_MAPBOX_TOKEN` | Token public Mapbox (affichage de la carte) |
+| `GEMINI_API_KEY` | Assistant IA, modèle essayé en premier (gemini-2.0-flash) |
+| `OPENAI_API_KEY` | Assistant IA, modèle de repli (gpt-4o-mini) |
+| `DATA_SOURCE` | `json` (défaut, lit `data/*.json`) ou `supabase` |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes, favoris, groupes ; requis si `DATA_SOURCE=supabase` |
+| `YELP_API_KEY` | Optionnel : complète les réponses de l'assistant quand peu de lieux locaux correspondent |
+| `SUPABASE_SERVICE_ROLE_KEY` | Scripts `scripts/seed-supabase.ts` et `scripts/run-migrations.ts` uniquement |
 
 ---
 
 ## 📁 Structure du projet
 
 ```
-bars_lyon/
-├── app/                          # Application Next.js
+LyonByNight/
+├── app/                          # Application Next.js (racine du projet Vercel)
 │   ├── src/
 │   │   ├── app/
-│   │   │   ├── [locale]/        # Routes FR/EN
-│   │   │   │   ├── page.tsx     # Accueil
-│   │   │   │   ├── explorer/    # Carte + filtres
-│   │   │   │   ├── lieu/[slug]/ # Fiche établissement
-│   │   │   │   ├── evenements/  # Agenda
-│   │   │   │   ├── comparateur/ # Comparateur
-│   │   │   │   └── mentions-legales/
-│   │   │   └── api/
-│   │   │       ├── lieux/       # REST API établissements
-│   │   │       ├── events/      # REST API événements
-│   │   │       └── chat/        # Chat IA (streaming)
-│   │   ├── components/
-│   │   │   ├── layout/          # Header, Footer, BottomNav
-│   │   │   ├── cards/           # LieuCard, EventCard, LieuEvents
-│   │   │   ├── map/             # MapView, MapMarker, Cluster
-│   │   │   ├── chat/            # ChatPanel, ChatMessage
-│   │   │   ├── filters/         # FilterBar, FilterSheet
-│   │   │   └── shared/          # ThemeProvider, CookieBanner, JsonLd…
+│   │   │   ├── [locale]/         # Routes FR/EN
+│   │   │   │   ├── page.tsx      # Accueil
+│   │   │   │   ├── explorer/     # Liste + filtres
+│   │   │   │   ├── carte/        # Carte Mapbox
+│   │   │   │   ├── lieu/[slug]/  # Fiche établissement
+│   │   │   │   ├── evenements/   # Agenda
+│   │   │   │   ├── comparer/     # Comparateur
+│   │   │   │   ├── soiree/       # Soirée Builder
+│   │   │   │   ├── groupes/      # Groupes et votes
+│   │   │   │   └── login/, register/, profil/, mentions-legales/
+│   │   │   └── api/              # lieux, search, events, chat, groups, user-events
+│   │   ├── components/           # layout, cards, map, chat, filters, soiree, groups…
 │   │   └── lib/
-│   │       ├── utils/geo.ts     # Haversine distance
-│   │       └── hooks/           # useFilters, useGeolocation…
-│   ├── vitest.config.ts
-│   └── vercel.json
+│   │       ├── rag/retriever.ts  # Recherche des lieux pour l'assistant
+│   │       ├── data/             # Accès aux données (JSON ou Supabase)
+│   │       └── utils/            # geo, format, horaires + tests Vitest
+│   ├── e2e/                      # Tests Playwright
+│   └── messages/                 # Traductions fr / en
 ├── data/
-│   ├── merged-geocoded.json     # 183 établissements géocodés
-│   └── events.json              # 20 événements sample
-└── scripts/                     # Pipeline de collecte de données
+│   ├── merged-geocoded.json      # 791 établissements géocodés
+│   ├── events.json               # Événements, mis à jour chaque semaine
+│   └── raw/                      # Premières listes saisies à la main (non utilisées)
+├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)
+├── supabase/migrations/          # Schéma SQL
+└── docs/screenshots/             # Captures du README
 ```
 
 ---
 
 ## 🧪 Tests
 
+Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'API n'est nécessaire.
+
 ```bash
-# Tests unitaires (Vitest)
+cd app
+npm ci
+
+# Tests unitaires (Vitest) : 7 fichiers, 104 tests
 npm test
 
 # Mode watch
 npm run test:watch
+
+# Tests de bout en bout (Playwright) sur le build de production
+npx playwright install chromium --only-shell   # une seule fois
+npm run build
+npm run test:e2e
 ```
 
-Tests disponibles :
-- `src/lib/utils/geo.test.ts` — fonctions Haversine
+Tests unitaires (`app/src/lib/utils/`) :
+
+| Fichier | Ce qui est vérifié |
+|---------|--------------------|
+| `geo.test.ts` | Distance de Haversine |
+| `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
+| `format.test.ts` | Formatage des notes, prix, adresses et slugs |
+| `api-logic.test.ts` | Intégrité des données, filtres, tri, pagination, distance et recherche (logique de `/api/lieux` et `/api/search`) |
+| `placeholder-images.test.ts` | Choix des images de repli |
+| `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
+| `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
+
+Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise. Playwright démarre `next start` lui-même et l'arrête à la fin.
+
+Les captures de ce README (`docs/screenshots/`) se régénèrent avec `npm run build && npm run screenshots` (`app/e2e/screenshots.spec.ts`, ignoré par `npm run test:e2e`). Sans `NEXT_PUBLIC_MAPBOX_TOKEN` au build, la capture de la carte est prise sur la démo en ligne.
 
 ---
 
@@ -123,19 +159,27 @@ npm start
 3. Renseigner les variables d'environnement dans le dashboard Vercel
 4. Vercel détecte automatiquement Next.js — pas de config supplémentaire
 
+La démo en ligne est construite depuis la branche `main` (branche de production du projet Vercel). Le développement se fait sur `master` ; la GitHub Action de collecte hebdomadaire (`.github/workflows/scrape-events.yml`) avance `main` sur `master` chaque lundi (sans push forcé), ce qui redéploie la démo avec l'agenda à jour.
+
 ---
 
 ## 🗃️ Pipeline données
 
-Les données sont dans `data/merged-geocoded.json` (183 établissements lyonnais) :
+Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
+
+| Script | Rôle |
+|--------|------|
+| `scrape-venues.ts`, `merge-data.ts`, `geocode-addresses.ts` | Collecte, fusion et géocodage des établissements |
+| `enrich-*.ts`, `generate-descriptions.ts`, `fetch-photos.ts` | Descriptions, photos et enrichissements |
+| `scrape-events.ts` | Agenda (visiterlyon.com, lyon.fr, Eventbrite, universités…) |
+| `seed-supabase.ts`, `run-migrations.ts` | Chargement dans Supabase |
 
 ```bash
-# (Optionnel) Ré-exécuter le scraping/géocodage
-cd scripts
-python scrape.py      # Collecte depuis sources publiques
-python geocode.py     # Géocodage via Google Maps API
-python merge.py       # Fusion et déduplication
+npm install                 # dépendances de la racine (cheerio, supabase-js)
+npm run scrape-events       # met à jour data/events.json
 ```
+
+La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
 
 ---
 
@@ -147,4 +191,4 @@ Ce projet est personnel. Pour signaler une erreur sur un établissement ou deman
 
 ## 📜 Licence
 
-Usage personnel. Voir [Mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).
+Code sous licence [MIT](LICENSE). Les informations sur les établissements et les événements sont collectées sur des sources publiques tierces et restent soumises à leurs propres conditions. Voir aussi les [mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).
