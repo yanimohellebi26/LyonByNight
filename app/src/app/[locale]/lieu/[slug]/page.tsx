@@ -29,6 +29,7 @@ import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { getPlaceholderImage } from "@/lib/placeholder-images";
 import { PageTransition } from "@/components/shared/PageTransition";
 import { translateLieu } from "@/lib/utils/translations";
+import { formatLocation } from "@/lib/utils/format";
 import type { Lieu } from "@/types";
 import type { Metadata } from "next";
 
@@ -201,9 +202,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
               </h1>
               <p className="mt-1 text-sm text-white/80">
                 <MapPin className="mr-1 inline h-3.5 w-3.5" />
-                {lieu.quartier
-                  ? `${lieu.quartier} — Lyon ${lieu.arrondissement}`
-                  : lieu.adresse}
+                {formatLocation(lieu)}
               </p>
             </div>
             {lieu.note != null && (
@@ -277,7 +276,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
             <div>
               <p className="text-xs text-muted-foreground">{t("neighborhood")}</p>
               <p className="text-sm font-semibold">
-                {lieu.quartier ?? `Lyon ${lieu.arrondissement}`}
+                {lieu.quartier ?? (lieu.arrondissement ? `Lyon ${lieu.arrondissement}` : "Lyon")}
               </p>
               {lieu.quartier && lieu.arrondissement && (
                 <p className="text-xs text-muted-foreground">Lyon {lieu.arrondissement}</p>

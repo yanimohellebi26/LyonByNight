@@ -13,6 +13,7 @@ import { RatingStars } from "@/components/shared/RatingStars";
 import { MusicTags } from "@/components/shared/MusicTags";
 import { Link } from "@/i18n/navigation";
 import { translateLieu } from "@/lib/utils/translations";
+import { formatLocation } from "@/lib/utils/format";
 import type { Lieu } from "@/types";
 
 export default function ComparerPage() {
@@ -129,11 +130,7 @@ export default function ComparerPage() {
       label: tLieu("address"),
       render: (l) => (
         <span className="text-sm">
-          {l.quartier
-            ? `${l.quartier} — Lyon ${l.arrondissement}`
-            : l.arrondissement
-              ? `Lyon ${l.arrondissement}`
-              : l.adresse}
+          {formatLocation(l)}
         </span>
       ),
     },

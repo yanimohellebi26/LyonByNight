@@ -4,8 +4,33 @@ import {
   formatPriceRange,
   formatPrice,
   formatAdresseShort,
+  formatLocation,
   slugify,
 } from "./format";
+
+describe("formatLocation", () => {
+  const adresse = "1 Rue Example, 69002 Lyon";
+
+  it("joins neighbourhood and district", () => {
+    expect(formatLocation({ quartier: "Presqu'île", arrondissement: "2e", adresse })).toBe(
+      "Presqu'île — Lyon 2e"
+    );
+  });
+
+  it("shows the district alone when there is no neighbourhood", () => {
+    expect(formatLocation({ quartier: null, arrondissement: "2e", adresse })).toBe("Lyon 2e");
+  });
+
+  it("never prints 'Lyon null' when the district is unknown", () => {
+    expect(formatLocation({ quartier: "Presqu'île", arrondissement: null, adresse })).toBe(
+      "Presqu'île"
+    );
+  });
+
+  it("falls back to the address", () => {
+    expect(formatLocation({ quartier: null, arrondissement: null, adresse })).toBe(adresse);
+  });
+});
 
 describe("formatNote", () => {
   it("returns 'N/D' for null", () => {

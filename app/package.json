@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "test:live": "E2E_BASE_URL=${E2E_BASE_URL:-https://lyon-inky.vercel.app} playwright test live",
     "screenshots": "CAPTURE_SCREENSHOTS=1 playwright test screenshots"
   },
   "dependencies": {
