@@ -122,6 +122,9 @@ npm run test:watch
 npx playwright install chromium --only-shell   # une seule fois
 npm run build
 npm run test:e2e
+
+# Parcours principal sur la démo en ligne, sans erreur console (aucun build local)
+npm run test:live
 ```
 
 Tests unitaires (`app/src/lib/utils/`) :
@@ -137,6 +140,8 @@ Tests unitaires (`app/src/lib/utils/`) :
 | `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
 
 Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise. Playwright démarre `next start` lui-même et l'arrête à la fin.
+
+`npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, Soirée Builder, événements, mentions légales, version anglaise et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (images d'événements hébergées par les sites sources) sont tolérées : elles sont remplacées par une photo du type d'événement et listées dans le rapport.
 
 Les captures de ce README (`docs/screenshots/`) se régénèrent avec `npm run build && npm run screenshots` (`app/e2e/screenshots.spec.ts`, ignoré par `npm run test:e2e`). Sans `NEXT_PUBLIC_MAPBOX_TOKEN` au build, la capture de la carte est prise sur la démo en ligne.
 

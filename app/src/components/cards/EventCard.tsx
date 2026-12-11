@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Calendar, Clock, ExternalLink, MapPin, Music, Ticket } from "lucide-react";
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -81,7 +81,13 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
   const config = TYPE_CONFIG[event.type] ?? TYPE_CONFIG.autre;
   const dateLabel = formatDate(event.date);
   const isTonightOrTomorrow = dateLabel === t("tonight") || dateLabel === t("tomorrow");
-  const imageUrl = event.image || TYPE_IMAGES[event.type] || TYPE_IMAGES.autre;
+  const typeImage = TYPE_IMAGES[event.type] || TYPE_IMAGES.autre;
+  // Scraped images are hotlinked from the source sites, which may rate-limit
+  // (esnfrance.org answers 429 to bursts) or remove them: fall back to the
+  // type photo instead of showing a broken image.
+  const [imageFailed, setImageFailed] = useState(false);
+  const imageUrl = event.image && !imageFailed ? event.image : typeImage;
+  const onImageError = () => setImageFailed(true);
 
   if (compact) {
     return (
@@ -94,6 +100,7 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
             className="object-cover"
             sizes="40px"
             unoptimized
+            onError={onImageError}
           />
         </div>
         <div className="min-w-0 flex-1">
@@ -124,6 +131,7 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           unoptimized
+          onError={onImageError}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
         <div className="absolute left-3 top-3">
