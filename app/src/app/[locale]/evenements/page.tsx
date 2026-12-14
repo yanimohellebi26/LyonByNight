@@ -172,9 +172,12 @@ export default function EvenementsPage() {
             ))}
           </div>
 
-          <span className="text-sm text-muted-foreground">
-            {t("event_count", { count: events.length })}
-          </span>
+          {/* Hidden while loading: the first paint would otherwise read "0 events". */}
+          {!loading && !error && (
+            <span className="text-sm text-muted-foreground">
+              {t("event_count", { count: events.length })}
+            </span>
+          )}
         </div>
 
         {/* Type filter pills */}
