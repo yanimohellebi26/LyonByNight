@@ -1,80 +1,83 @@
 /**
  * Category-aware fallback images for venues without a photo_cover.
- * Uses local DALL-E generated themed images as primary fallback,
- * with Unsplash URLs as secondary.
+ * Local themed photographs first, Unsplash URLs as secondary.
  * Each venue gets a deterministic image based on its category and ID.
  */
 
-/** Local themed images (DALL-E generated, in /images/themed/) */
+/**
+ * Local themed images in /images/themed/: photorealistic pictures generated with Gemini 2.5
+ * Flash Image (WebP, 1400 px wide), generic scenes with no venue name, sign or text. They
+ * illustrate a kind of place, never a specific venue.
+ */
 const LOCAL_IMAGES: Record<string, string[]> = {
   cocktail: [
-    "/images/themed/bars___cocktails___speakeasy-1.png",
-    "/images/themed/bars___cocktails___speakeasy-2.png",
-    "/images/themed/bars___cocktails___speakeasy-3.png",
-    "/images/themed/bars___cocktails___speakeasy-5.png",
-    "/images/themed/bars___cocktails___speakeasy-6.png",
+    "/images/themed/bars___cocktails___speakeasy-1.webp",
+    "/images/themed/bars___cocktails___speakeasy-2.webp",
+    "/images/themed/bars___cocktails___speakeasy-3.webp",
+    "/images/themed/bars___cocktails___speakeasy-5.webp",
+    "/images/themed/bars___cocktails___speakeasy-6.webp",
   ],
   vin: [
-    "/images/themed/rooftops___bars___vins-1.png",
-    "/images/themed/rooftops___bars___vins-4.png",
-    "/images/themed/rooftops___bars___vins-6.png",
+    "/images/themed/rooftops___bars___vins-1.webp",
+    "/images/themed/rooftops___bars___vins-4.webp",
+    "/images/themed/rooftops___bars___vins-6.webp",
   ],
   biere: [
-    "/images/themed/bars___bi_res__pubs___bars_insolites-1.png",
-    "/images/themed/bars___bi_res__pubs___bars_insolites-2.png",
-    "/images/themed/bars___bi_res__pubs___bars_insolites-3.png",
-    "/images/themed/bars___bi_res__pubs___bars_insolites-4.png",
-    "/images/themed/bars___bi_res__pubs___bars_insolites-5.png",
+    "/images/themed/bars___bi_res__pubs___bars_insolites-1.webp",
+    "/images/themed/bars___bi_res__pubs___bars_insolites-2.webp",
+    "/images/themed/bars___bi_res__pubs___bars_insolites-3.webp",
+    "/images/themed/bars___bi_res__pubs___bars_insolites-4.webp",
+    "/images/themed/bars___bi_res__pubs___bars_insolites-5.webp",
   ],
   peniche: [
-    "/images/themed/p_niche-1.png",
-    "/images/themed/p_niche-2.png",
-    "/images/themed/p_niche-3.png",
+    "/images/themed/p_niche-1.webp",
+    "/images/themed/p_niche-2.webp",
+    "/images/themed/p_niche-3.webp",
   ],
   club: [
-    "/images/themed/clubs___bo_tes_de_nuit-1.png",
-    "/images/themed/clubs___bo_tes_de_nuit-2.png",
-    "/images/themed/clubs___bo_tes_de_nuit-3.png",
-    "/images/themed/clubs___bo_tes_de_nuit-4.png",
-    "/images/themed/clubs___bo_tes_de_nuit-5.png",
-    "/images/themed/clubs___bo_tes_de_nuit-6.png",
-    "/images/themed/clubs___bars_dansants-1.png",
-    "/images/themed/clubs___bars_dansants-2.png",
-    "/images/themed/clubs___bars_dansants-3.png",
-    "/images/themed/clubs___bars_dansants-4.png",
+    "/images/themed/clubs___bo_tes_de_nuit-1.webp",
+    "/images/themed/clubs___bo_tes_de_nuit-2.webp",
+    "/images/themed/clubs___bo_tes_de_nuit-3.webp",
+    "/images/themed/clubs___bo_tes_de_nuit-4.webp",
+    "/images/themed/clubs___bo_tes_de_nuit-5.webp",
+    "/images/themed/clubs___bo_tes_de_nuit-6.webp",
+    "/images/themed/clubs___bars_dansants-1.webp",
+    "/images/themed/clubs___bars_dansants-2.webp",
+    "/images/themed/clubs___bars_dansants-3.webp",
+    "/images/themed/clubs___bars_dansants-4.webp",
   ],
   lgbt: [
-    "/images/themed/bars___clubs_lgbt_friendly-1.png",
-    "/images/themed/bars___clubs_lgbt_friendly-2.png",
-    "/images/themed/bars___clubs_lgbt_friendly-3.png",
+    "/images/themed/bars___clubs_lgbt_friendly-1.webp",
+    "/images/themed/bars___clubs_lgbt_friendly-2.webp",
+    "/images/themed/bars___clubs_lgbt_friendly-3.webp",
   ],
   pub: [
-    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-1.png",
-    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-2.png",
-    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-4.png",
-    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-5.png",
+    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-1.webp",
+    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-2.webp",
+    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-4.webp",
+    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-5.webp",
   ],
   cosy: [
-    "/images/themed/bars_cosy___afterworks-2.png",
-    "/images/themed/bars_cosy___afterworks-3.png",
-    "/images/themed/bars_cosy___afterworks-4.png",
+    "/images/themed/bars_cosy___afterworks-2.webp",
+    "/images/themed/bars_cosy___afterworks-3.webp",
+    "/images/themed/bars_cosy___afterworks-4.webp",
   ],
   latino: [
-    "/images/themed/clubs___bars_dansants-1.png",
-    "/images/themed/clubs___bars_dansants-2.png",
-    "/images/themed/clubs___bars_dansants-3.png",
+    "/images/themed/clubs___bars_dansants-1.webp",
+    "/images/themed/clubs___bars_dansants-2.webp",
+    "/images/themed/clubs___bars_dansants-3.webp",
   ],
   jeux: [
-    "/images/themed/bars_cosy___afterworks-2.png",
-    "/images/themed/bars_cosy___afterworks-3.png",
-    "/images/themed/bars___bi_res__pubs___bars_insolites-3.png",
+    "/images/themed/bars_cosy___afterworks-2.webp",
+    "/images/themed/bars_cosy___afterworks-3.webp",
+    "/images/themed/bars___bi_res__pubs___bars_insolites-3.webp",
   ],
   bar: [
-    "/images/themed/bar-3.png",
-    "/images/themed/bars_cosy___afterworks-2.png",
-    "/images/themed/bars___bi_res__pubs___bars_insolites-1.png",
-    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-1.png",
-    "/images/themed/bars___cocktails___speakeasy-1.png",
+    "/images/themed/bar-3.webp",
+    "/images/themed/bars_cosy___afterworks-2.webp",
+    "/images/themed/bars___bi_res__pubs___bars_insolites-1.webp",
+    "/images/themed/pubs_irlandais__cossais___bars_vieux_lyon-1.webp",
+    "/images/themed/bars___cocktails___speakeasy-1.webp",
   ],
 };
 
