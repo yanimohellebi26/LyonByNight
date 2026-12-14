@@ -1,4 +1,16 @@
 {
   "framework": "nextjs",
-  "regions": ["cdg1"]
+  "regions": [
+    "cdg1"
+  ],
+  "crons": [
+    {
+      "path": "/api/keepalive",
+      "schedule": "0 7 * * *"
+    },
+    {
+      "path": "/api/keepalive",
+      "schedule": "0 19 * * *"
+    }
+  ]
 }
