@@ -216,7 +216,9 @@
     "search_proximity": "Recherche par proximité",
     "radius": "Rayon",
     "venues_on_map": "{count} lieux sur la carte",
-    "my_location": "Ma position"
+    "my_location": "Ma position",
+    "hide_list": "Masquer la liste",
+    "show_list": "Afficher la liste"
   },
   "footer": {
     "disclaimer": "Données à titre indicatif",

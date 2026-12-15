@@ -216,7 +216,9 @@
     "search_proximity": "Search by proximity",
     "radius": "Radius",
     "venues_on_map": "{count} venues on map",
-    "my_location": "My location"
+    "my_location": "My location",
+    "hide_list": "Hide the list",
+    "show_list": "Show the list"
   },
   "footer": {
     "disclaimer": "Data for informational purposes",

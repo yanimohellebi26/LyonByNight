@@ -56,6 +56,28 @@ test("events page renders", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test.describe("map page on a desktop screen", () => {
+  test.use({ locale: "fr-FR", viewport: { width: 1440, height: 900 } });
+
+  test("the list panel folds with a real click", async ({ page }) => {
+    await page.addInitScript(() => {
+      localStorage.setItem("lyon-night-onboarding-done", "true");
+      localStorage.setItem("lng-cookie-consent", "declined");
+      localStorage.setItem("pwa-install-dismissed", "1");
+    });
+    const errors = trackPageErrors(page);
+    await page.goto("/fr/carte");
+
+    // No `force`: the click fails if the filter bar sits on top of the button.
+    await page.getByRole("button", { name: "Masquer la liste" }).click({ timeout: 10_000 });
+    await expect(page.getByRole("button", { name: "Afficher la liste" })).toHaveAttribute(
+      "aria-expanded",
+      "false"
+    );
+    expect(errors).toEqual([]);
+  });
+});
+
 test("English locale is served", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
