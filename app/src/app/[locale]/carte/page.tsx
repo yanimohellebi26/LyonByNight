@@ -335,7 +335,8 @@ export default function CartePage() {
       {/* Desktop sidebar */}
       <div
         className={`absolute left-0 top-0 z-10 hidden h-full transition-transform duration-300 md:flex ${
-          panelOpen ? "translate-x-0" : "-translate-x-full"
+          // Slide by the panel's width (w-80) only, so the fold button stays on screen.
+          panelOpen ? "translate-x-0" : "-translate-x-80"
         }`}
       >
         <div className="flex h-full w-80 flex-col border-r bg-background">
@@ -380,7 +381,7 @@ export default function CartePage() {
           onClick={() => setPanelOpen((v) => !v)}
           aria-label={panelOpen ? tMap("hide_list") : tMap("show_list")}
           aria-expanded={panelOpen}
-          className="mt-4 flex h-10 w-6 items-center justify-center rounded-r-lg border border-l-0 bg-background text-muted-foreground hover:text-foreground"
+          className="mt-14 flex h-10 w-6 items-center justify-center rounded-r-lg border border-l-0 bg-background text-muted-foreground hover:text-foreground"
         >
           {panelOpen ? (
             <ChevronLeft className="h-4 w-4" />
@@ -447,6 +448,7 @@ export default function CartePage() {
         hoveredId={hoveredId}
         onHover={setHoveredId}
         className="h-full w-full"
+        controlsOffsetTop={48} // below the filter bar, which covered the zoom-in button
         radiusCircle={
           geoCenter
             ? { lat: geoCenter.lat, lng: geoCenter.lng, radiusKm }
