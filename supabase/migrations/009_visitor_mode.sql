@@ -136,3 +136,12 @@ insert into public.event_votes (group_event_id, user_id, vote) values
 update public.evenements
 set lieu_nom = btrim(regexp_replace(regexp_replace(lieu_nom, '^\s*(Equipement|Lieu Edito)\s+', ''), '\s+', ' ', 'g'))
 where lieu_nom ~ '\n';
+
+-- ── Demo groups stay closed ───────────────────────────────────
+-- Their invite codes are visible to the visitor; no real account may
+-- use one to join and change the demo.
+
+drop policy if exists "Demo groups are closed" on public.group_members;
+create policy "Demo groups are closed" on public.group_members
+  as restrictive for insert to authenticated
+  with check (group_id not in ('0d3e0000-0000-4000-8000-0000000000b1', '0d3e0000-0000-4000-8000-0000000000b2'));

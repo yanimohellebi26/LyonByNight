@@ -41,12 +41,25 @@ export async function GET(_request: NextRequest, { params }: Params) {
     );
   }
 
-  // Fetch members with profile info
+  // Fetch members, then their profiles: group_members and profiles both
+  // reference auth.users but not each other, so PostgREST cannot embed one
+  // in the other (the embed failed and every group showed 0 members).
   const { data: members } = await supabase
     .from("group_members")
-    .select("*, profiles(display_name, avatar_url)")
+    .select("*")
     .eq("group_id", id)
     .order("joined_at", { ascending: true });
+
+  const memberIds = (members ?? []).map((m: { user_id: string }) => m.user_id);
+  const { data: profiles } = memberIds.length
+    ? await supabase
+        .from("profiles")
+        .select("user_id, display_name, avatar_url")
+        .in("user_id", memberIds)
+    : { data: [] };
+  const profileByUser = new Map(
+    (profiles ?? []).map((p: { user_id: string; display_name: string; avatar_url: string | null }) => [p.user_id, p])
+  );
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const enrichedMembers = (members ?? []).map((m: any) => ({
@@ -55,8 +68,8 @@ export async function GET(_request: NextRequest, { params }: Params) {
     user_id: m.user_id,
     role: m.role,
     joined_at: m.joined_at,
-    display_name: m.profiles?.display_name ?? "Unknown",
-    avatar_url: m.profiles?.avatar_url ?? null,
+    display_name: profileByUser.get(m.user_id)?.display_name ?? "Unknown",
+    avatar_url: profileByUser.get(m.user_id)?.avatar_url ?? null,
   }));
 
   // Fetch group events with votes
