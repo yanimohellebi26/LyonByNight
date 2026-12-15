@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { createClient } from "@/lib/supabase/client";
@@ -10,6 +10,8 @@ import { Input } from "@/components/ui/input";
 
 export default function LoginPage() {
   const t = useTranslations("auth");
+  const tVisitor = useTranslations("visitor");
+  const locale = useLocale();
   const router = useRouter();
   const searchParams = useSearchParams();
   const redirectTo = searchParams.get("redirect") || "/";
@@ -19,7 +21,9 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(
     searchParams.get("error") === "auth_callback_failed"
       ? t("callback_error")
-      : null
+      : searchParams.get("error") === "visitor"
+        ? tVisitor("unavailable")
+        : null
   );
   const [loading, setLoading] = useState(false);
 
@@ -104,6 +108,17 @@ export default function LoginPage() {
             {loading ? t("loading") : t("login_button")}
           </Button>
         </form>
+
+        <div className="space-y-2">
+          {/* A plain link: /auth/visiteur is a route handler that sets the session cookies */}
+          <a
+            href={`/auth/visiteur?locale=${locale}`}
+            className="flex h-10 w-full items-center justify-center rounded-md border border-primary/40 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+          >
+            {tVisitor("button")}
+          </a>
+          <p className="text-center text-xs text-muted-foreground">{tVisitor("button_hint")}</p>
+        </div>
 
         <p className="text-center text-sm text-muted-foreground">
           {t("no_account")}{" "}

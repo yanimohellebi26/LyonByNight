@@ -412,5 +412,14 @@
     "budget_mid_desc": "Cocktail bars & brasseries",
     "budget_high": "Premium",
     "budget_high_desc": "Rooftops & select clubs"
+  },
+  "visitor": {
+    "button": "Explore as a visitor",
+    "button_hint": "A demo account with two groups and their votes. Nothing is saved.",
+    "banner": "Visitor mode: you are browsing a demo account. Nothing is saved.",
+    "create_account": "Create an account",
+    "leave": "Leave",
+    "unavailable": "The demo account is not available right now. Please try again in a minute.",
+    "profile_read_only": "The demo account's profile cannot be changed."
   }
 }

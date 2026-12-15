@@ -352,7 +352,11 @@ async function scrapeLyonFr(): Promise<ScrapedEvent[]> {
         const rawVenue = card.find(".location-text").first().text().trim()
           || card.find(".field--name-field-equipement .field--item").first().text().trim()
           || card.find(".event-places").first().text().trim();
-        const venue = rawVenue.replace(/\s+/g, " ").trim();
+        // lyon.fr puts a label ("Equipement", "Lieu Edito") before the venue name
+        const venue = rawVenue
+          .replace(/\s+/g, " ")
+          .replace(/^(Equipement|Lieu Edito)\s+/i, "")
+          .trim();
 
         // Description from field--name-field-accroche
         const description = card.find(".field--name-field-accroche .field--item").first().text().trim();

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Users, Check, Loader2 } from "lucide-react";
+import { showVisitorRefusal } from "@/lib/visitor-refusal";
 
 interface GroupOption {
   readonly id: string;
@@ -62,6 +63,7 @@ export function ShareToGroupButton({ evenementId, userEventId }: ShareToGroupBut
       body: JSON.stringify(body),
     });
 
+    if (await showVisitorRefusal(res)) return;
     if (res.ok) {
       setShared(groupId);
       setTimeout(() => {

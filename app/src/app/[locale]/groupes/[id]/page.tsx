@@ -21,6 +21,7 @@ import { Link } from "@/i18n/navigation";
 import { FadeIn, StaggerList, StaggerItem } from "@/components/shared/MotionWrapper";
 import { AddEventToGroup } from "@/components/groups/AddEventToGroup";
 import type { VoteValue } from "@/types";
+import { showVisitorRefusal } from "@/lib/visitor-refusal";
 
 interface Member {
   readonly id: string;
@@ -158,14 +159,16 @@ export default function GroupDetailPage() {
   async function handleLeave() {
     if (!confirm(t("leave_confirm"))) return;
 
-    await fetch(`/api/groups/${groupId}/members`, { method: "DELETE" });
+    const res = await fetch(`/api/groups/${groupId}/members`, { method: "DELETE" });
+    if (await showVisitorRefusal(res)) return;
     router.push("/groupes");
   }
 
   async function handleDelete() {
     if (!confirm(t("delete_confirm"))) return;
 
-    await fetch(`/api/groups/${groupId}`, { method: "DELETE" });
+    const res = await fetch(`/api/groups/${groupId}`, { method: "DELETE" });
+    if (await showVisitorRefusal(res)) return;
     router.push("/groupes");
   }
 
@@ -378,9 +381,10 @@ export default function GroupDetailPage() {
                     <button
                       onClick={async () => {
                         if (!confirm(t("remove_member") + "?")) return;
-                        await fetch(`/api/groups/${groupId}/members?user_id=${member.user_id}`, {
+                        const res = await fetch(`/api/groups/${groupId}/members?user_id=${member.user_id}`, {
                           method: "DELETE",
                         });
+                        if (await showVisitorRefusal(res)) return;
                         void loadGroup();
                       }}
                       className="text-muted-foreground hover:text-destructive transition-colors"

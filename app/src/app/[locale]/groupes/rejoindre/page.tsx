@@ -44,7 +44,7 @@ export default function JoinGroupPage() {
       if (json.success) {
         router.push(`/groupes/${json.data.id}`);
       } else {
-        setError(t("invalid_code"));
+        setError(json.visitor ? json.error : t("invalid_code"));
       }
     } catch {
       setError(t("error_join"));

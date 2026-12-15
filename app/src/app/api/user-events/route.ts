@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod/v4";
+import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo";
 
 const CreateEventSchema = z.object({
   titre: z.string().min(2).max(200),
@@ -61,6 +62,10 @@ export async function POST(request: NextRequest) {
       { success: false, error: "Unauthorized" },
       { status: 401 }
     );
+  }
+
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse();
   }
 
   let body: unknown;

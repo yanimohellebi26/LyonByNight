@@ -5,6 +5,7 @@ import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { useAuth } from "@/components/auth/AuthProvider";
+import { isDemoUser } from "@/lib/demo-user";
 import { useFavorites } from "@/hooks/useFavorites";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,8 @@ export default function ProfilPage() {
   const locale = useLocale();
   const router = useRouter();
   const { user, loading: authLoading } = useAuth();
+  const visitor = isDemoUser(user);
+  const tVisitor = useTranslations("visitor");
   const { favoriteIds, isHydrated } = useFavorites();
 
   const [profile, setProfile] = useState<Profile | null>(null);
@@ -94,7 +97,7 @@ export default function ProfilPage() {
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
-    if (!user) return;
+    if (!user || visitor) return;
 
     setSaving(true);
     setSaved(false);
@@ -158,15 +161,19 @@ export default function ProfilPage() {
             minLength={2}
             maxLength={50}
             required
+            readOnly={visitor}
           />
         </div>
 
         <div className="flex items-center gap-3">
-          <Button type="submit" disabled={saving}>
+          <Button type="submit" disabled={saving || visitor}>
             {saving ? t("loading") : t("save")}
           </Button>
           {saved && (
             <span className="text-sm text-green-600">{t("saved")}</span>
+          )}
+          {visitor && (
+            <span className="text-sm text-muted-foreground">{tVisitor("profile_read_only")}</span>
           )}
         </div>
       </form>

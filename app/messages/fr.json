@@ -36,7 +36,7 @@
     "step_go_out": "Sors !",
     "step_go_out_desc": "Consulte les événements du soir et partage ton plan avec tes amis.",
     "ask_ai": "Demande à l'IA",
-    "featured": "Coup de c\u0153ur",
+    "featured": "Coup de cœur",
     "collections": "Collections",
     "discover": "Découvrir",
     "live_counter": "{count} personnes explorent Lyon ce soir",
@@ -412,5 +412,14 @@
     "budget_mid_desc": "Cocktails bars & brasseries",
     "budget_high": "Premium",
     "budget_high_desc": "Rooftops & clubs select"
+  },
+  "visitor": {
+    "button": "Explorer en visiteur",
+    "button_hint": "Un compte de démonstration avec deux groupes et leurs votes. Rien n'est enregistré.",
+    "banner": "Mode visiteur : vous parcourez un compte de démonstration. Rien n'est enregistré.",
+    "create_account": "Créer un compte",
+    "leave": "Quitter",
+    "unavailable": "Le compte de démonstration n'est pas disponible pour le moment. Réessayez dans une minute.",
+    "profile_read_only": "Le profil du compte de démonstration ne se modifie pas."
   }
 }
