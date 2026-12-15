@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo";
 
 interface Params {
   params: Promise<{ id: string }>;
@@ -16,6 +17,10 @@ export async function DELETE(request: NextRequest, { params }: Params) {
       { success: false, error: "Unauthorized" },
       { status: 401 }
     );
+  }
+
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse();
   }
 
   const targetUserId = request.nextUrl.searchParams.get("user_id") ?? user.id;

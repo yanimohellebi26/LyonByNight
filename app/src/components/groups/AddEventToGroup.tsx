@@ -6,6 +6,7 @@ import { Search, Plus, Loader2, X, Calendar } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import type { Evenement } from "@/types";
+import { showVisitorRefusal } from "@/lib/visitor-refusal";
 
 interface AddEventToGroupProps {
   readonly groupId: string;
@@ -81,6 +82,7 @@ export function AddEventToGroup({ groupId, onAdded }: AddEventToGroupProps) {
         body: JSON.stringify(body),
       });
 
+      if (await showVisitorRefusal(res)) return;
       if (res.ok) {
         onAdded();
         setOpen(false);

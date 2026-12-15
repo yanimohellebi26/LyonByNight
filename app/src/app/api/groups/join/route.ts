@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod/v4";
+import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo";
 
 const JoinSchema = z.object({
   invite_code: z.string().min(1).max(20),
@@ -16,6 +17,10 @@ export async function POST(request: NextRequest) {
       { success: false, error: "Unauthorized" },
       { status: 401 }
     );
+  }
+
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse();
   }
 
   let body: unknown;

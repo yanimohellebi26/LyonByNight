@@ -11,6 +11,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { ChatPanel } from "@/components/chat/ChatPanel";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { AuthProvider } from "@/components/auth/AuthProvider";
+import { VisitorBanner } from "@/components/auth/VisitorBanner";
 import { CookieBanner } from "@/components/shared/CookieBanner";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
@@ -78,6 +79,7 @@ export default async function LocaleLayout({
               {t("skip_to_content")}
             </a>
             <Header />
+            <VisitorBanner />
             <main id="main-content" className="min-h-screen pb-16 md:pb-0">{children}</main>
             <Footer />
             <BottomNav />

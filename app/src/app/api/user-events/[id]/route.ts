@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod/v4";
+import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo";
 
 const UpdateEventSchema = z.object({
   titre: z.string().min(2).max(200).optional(),
@@ -70,6 +71,10 @@ export async function PUT(
     );
   }
 
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse();
+  }
+
   let body: unknown;
   try {
     body = await request.json();
@@ -120,6 +125,10 @@ export async function DELETE(
       { success: false, error: "Unauthorized" },
       { status: 401 }
     );
+  }
+
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse();
   }
 
   const { error } = await supabase

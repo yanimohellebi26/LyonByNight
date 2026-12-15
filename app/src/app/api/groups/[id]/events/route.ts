@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { z } from "zod/v4";
+import { demoReadOnlyResponse, isDemoUser } from "@/lib/demo";
 
 const AddEventSchema = z.object({
   evenement_id: z.string().uuid().optional(),
@@ -26,6 +27,10 @@ export async function POST(request: NextRequest, { params }: Params) {
       { success: false, error: "Unauthorized" },
       { status: 401 }
     );
+  }
+
+  if (isDemoUser(user)) {
+    return demoReadOnlyResponse();
   }
 
   // Verify membership
