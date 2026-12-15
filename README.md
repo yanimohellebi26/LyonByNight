@@ -112,7 +112,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 7 fichiers, 108 tests
+# Tests unitaires (Vitest) : 9 fichiers, 116 tests
 npm test
 
 # Mode watch
@@ -127,10 +127,12 @@ npm run test:e2e
 npm run test:live
 ```
 
-Tests unitaires (`app/src/lib/utils/`) :
+Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 
 | Fichier | Ce qui est vérifié |
 |---------|--------------------|
+| `app/src/lib/demo.test.ts` | Mode visiteur : seul le compte de démonstration est reconnu, les écritures répondent 403 avec un message lisible |
+| `scripts/lib/univ-lyon1-badge.test.ts` | Collecte : retrait du badge de date (« 15 déc. Événement ») des titres de l'agenda Lyon 1, date de début et passage à l'année suivante |
 | `geo.test.ts` | Distance de Haversine |
 | `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
 | `format.test.ts` | Formatage des notes, prix, adresses et slugs |
@@ -139,7 +141,7 @@ Tests unitaires (`app/src/lib/utils/`) :
 | `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
 | `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
 
-Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, Soirée Builder, événements, mentions légales, version anglaise et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (images d'événements hébergées par les sites sources) sont tolérées : elles sont remplacées par une photo du type d'événement et listées dans le rapport.
 
