@@ -105,8 +105,9 @@ export async function GET(_request: NextRequest, { params }: Params) {
             titre: evt.titre ?? "",
             description: evt.description ?? "",
             date: evt.date ?? "",
-            heure_debut: evt.heure_debut ?? "",
-            heure_fin: evt.heure_fin ?? undefined,
+            // Postgres time columns come back as HH:MM:SS
+            heure_debut: (evt.heure_debut ?? "").slice(0, 5),
+            heure_fin: evt.heure_fin ? String(evt.heure_fin).slice(0, 5) : undefined,
             type: evt.type ?? "autre",
             prix_entree: evt.prix_entree ?? undefined,
             image: evt.image ?? undefined,
