@@ -123,8 +123,10 @@ export default function CartePage() {
     <div className="relative h-[calc(100vh-4rem)]">
       <h1 className="sr-only">{t("map")}</h1>
 
-      {/* ── Filter bar (top overlay) ── */}
-      <div className="absolute left-0 right-0 top-0 z-20 flex items-center gap-2 px-3 py-2">
+      {/* ── Filter bar (top overlay) ──
+          Spans the full width but lets clicks through its empty space,
+          so the side panel's fold button underneath stays clickable. */}
+      <div className="pointer-events-none absolute left-0 right-0 top-0 z-20 flex items-center gap-2 px-3 py-2 [&>*]:pointer-events-auto">
         <Button
           variant={filtersOpen ? "default" : "outline"}
           size="sm"
@@ -376,6 +378,8 @@ export default function CartePage() {
         {/* Toggle button */}
         <button
           onClick={() => setPanelOpen((v) => !v)}
+          aria-label={panelOpen ? tMap("hide_list") : tMap("show_list")}
+          aria-expanded={panelOpen}
           className="mt-4 flex h-10 w-6 items-center justify-center rounded-r-lg border border-l-0 bg-background text-muted-foreground hover:text-foreground"
         >
           {panelOpen ? (

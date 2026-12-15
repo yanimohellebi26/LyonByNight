@@ -13,6 +13,7 @@
 import { readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import * as cheerio from "cheerio";
+import { splitLyon1Badge } from "./lib/univ-lyon1-badge";
 
 const DATA_DIR = join(
   new URL(".", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1"),
@@ -910,10 +911,14 @@ async function scrapeUnivLyon1(): Promise<ScrapedEvent[]> {
       if (/\/agenda\/?$/.test(href)) return;
       if (href.includes("DTSTART")) return; // Calendar nav links
 
-      const title = anchor.text().trim();
+      const linkText = anchor.text().trim();
+      if (/^\d+ autres?$/.test(linkText)) return; // "3 autres" links
+
+      // The event cards put "15 déc. Événement" in front of the title.
+      const badge = splitLyon1Badge(linkText);
+      const title = badge.title;
       if (!title || title.length < 5 || title.length > 200) return;
       if (/agenda|accueil|calendrier|home|mois (précédent|suivant)/i.test(title)) return;
-      if (/^\d+ autres?$/.test(title)) return; // "3 autres" links
 
       // Try to find date from surrounding td cell
       const td = anchor.closest("td");
@@ -921,9 +926,9 @@ async function scrapeUnivLyon1(): Promise<ScrapedEvent[]> {
 
       // Extract day number from td text (first number that's 1-31)
       const dayMatch = tdText.match(/\b(\d{1,2})\b/);
-      let parsedDate: string | null = null;
+      let parsedDate: string | null = badge.date;
 
-      if (dayMatch && calMonth && calYear) {
+      if (!parsedDate && dayMatch && calMonth && calYear) {
         const day = dayMatch[1].padStart(2, "0");
         const dayNum = parseInt(day, 10);
         if (dayNum >= 1 && dayNum <= 31) {
