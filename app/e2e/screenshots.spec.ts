@@ -64,12 +64,11 @@ test.describe("desktop", () => {
     const canvas = page.locator(".mapboxgl-canvas").first();
     await canvas.waitFor({ timeout: 20_000 });
     // Fold the side list so the picture shows the map only.
-    const fold = page.locator("button:has(svg.lucide-chevron-left)").first();
+    const fold = page.getByRole("button", { name: "Masquer la liste" });
     if (await fold.isVisible()) await fold.click();
     await page.waitForTimeout(4000); // panel transition, tiles and clusters
     const box = (await canvas.boundingBox())!;
-    const edge = 32; // the fold button stays on the left edge
-    await shot(page, "carte", { x: box.x + edge, y: box.y, width: box.width - edge, height: box.height });
+    await shot(page, "carte", box);
   });
 });
 

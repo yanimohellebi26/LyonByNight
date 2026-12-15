@@ -59,7 +59,7 @@ test("events page renders", async ({ page }) => {
 test.describe("map page on a desktop screen", () => {
   test.use({ locale: "fr-FR", viewport: { width: 1440, height: 900 } });
 
-  test("the list panel folds with a real click", async ({ page }) => {
+  test("the list panel folds and unfolds with real clicks", async ({ page }) => {
     await page.addInitScript(() => {
       localStorage.setItem("lyon-night-onboarding-done", "true");
       localStorage.setItem("lng-cookie-consent", "declined");
@@ -70,9 +70,15 @@ test.describe("map page on a desktop screen", () => {
 
     // No `force`: the click fails if the filter bar sits on top of the button.
     await page.getByRole("button", { name: "Masquer la liste" }).click({ timeout: 10_000 });
-    await expect(page.getByRole("button", { name: "Afficher la liste" })).toHaveAttribute(
+    const unfold = page.getByRole("button", { name: "Afficher la liste" });
+    await expect(unfold).toHaveAttribute("aria-expanded", "false");
+
+    // Folded, the button sits on the left edge: the "Filtres" button must not cover it.
+    await page.waitForTimeout(400); // slide-out transition
+    await unfold.click({ timeout: 10_000 });
+    await expect(page.getByRole("button", { name: "Masquer la liste" })).toHaveAttribute(
       "aria-expanded",
-      "false"
+      "true"
     );
     expect(errors).toEqual([]);
   });

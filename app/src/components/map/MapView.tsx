@@ -63,6 +63,8 @@ interface MapViewProps {
   readonly onHover?: (id: string | null) => void;
   readonly className?: string;
   readonly radiusCircle?: RadiusCircle | null;
+  /** Pushes the zoom and locate buttons down, below an overlay drawn over the map's top edge. */
+  readonly controlsOffsetTop?: number;
 }
 
 type LieuPointProperties = {
@@ -79,6 +81,7 @@ export function MapView({
   onHover,
   className,
   radiusCircle,
+  controlsOffsetTop = 0,
 }: MapViewProps) {
   const mapRef = useRef<MapRef>(null);
   const [selectedLieu, setSelectedLieu] = useState<Lieu | null>(null);
@@ -193,7 +196,10 @@ export function MapView({
         onLoad={handleMoveEnd}
         onMoveEnd={handleMoveEnd}
       >
-        <NavigationControl position="top-right" />
+        <NavigationControl
+          position="top-right"
+          style={controlsOffsetTop ? { marginTop: controlsOffsetTop } : undefined}
+        />
         <GeolocateControl position="top-right" />
 
         {clusters.map((feature) => {
