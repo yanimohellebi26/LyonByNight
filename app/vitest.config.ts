@@ -5,7 +5,8 @@ export default defineConfig({
   test: {
     environment: "node",
     globals: true,
-    include: ["src/**/*.test.ts", "src/**/*.test.tsx"],
+    // ../scripts holds the data pipeline (scraper helpers) run from the repo root.
+    include: ["src/**/*.test.ts", "src/**/*.test.tsx", "../scripts/**/*.test.ts"],
   },
   resolve: {
     alias: {
