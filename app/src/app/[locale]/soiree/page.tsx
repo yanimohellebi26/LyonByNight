@@ -8,9 +8,8 @@ import { StepDateVibe } from "@/components/soiree/StepDateVibe";
 import { StepSuggestions } from "@/components/soiree/StepSuggestions";
 import { StepSharePlan } from "@/components/soiree/StepSharePlan";
 import { StepIndicator } from "@/components/soiree/StepIndicator";
+import type { VibeKey } from "@/lib/soiree/vibes";
 import type { Lieu, Evenement } from "@/types";
-
-export type VibeKey = "chill" | "party" | "culture" | "discover";
 
 export interface SoireePlan {
   readonly date: string;
@@ -62,12 +61,19 @@ export default function SoireePage() {
     setDate(new Date().toISOString().split("T")[0]);
   }
 
+  function changeDate(next: string) {
+    setDate(next);
+    setSelectedEvents([]); // picked for the previous date
+  }
+
   function toggleVibe(vibe: VibeKey) {
     setVibes((prev) =>
       prev.includes(vibe)
         ? prev.filter((v) => v !== vibe)
         : [...prev, vibe]
     );
+    // The next step suggests other venues: drop picks it would no longer show.
+    setSelectedVenues([]);
   }
 
   return (
@@ -104,7 +110,7 @@ export default function SoireePage() {
               >
                 <StepDateVibe
                   date={date}
-                  onDateChange={setDate}
+                  onDateChange={changeDate}
                   vibes={vibes}
                   onToggleVibe={toggleVibe}
                   onNext={goNext}
