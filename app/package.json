@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "eval:rag": "tsx scripts/eval-retriever.ts",
     "test:live": "E2E_BASE_URL=${E2E_BASE_URL:-https://lyon-inky.vercel.app} playwright test live soiree",
     "screenshots": "CAPTURE_SCREENSHOTS=1 playwright test screenshots"
   },
@@ -52,6 +53,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^4.0.18"
   }
