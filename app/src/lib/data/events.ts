@@ -1,6 +1,7 @@
 import { readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { getDbClient } from "@/lib/supabase/db";
+import { searchEvents } from "@/lib/search/events";
 import type { Evenement, EventType } from "@/types";
 
 const USE_SUPABASE = process.env.DATA_SOURCE === "supabase";
@@ -119,6 +120,8 @@ async function fetchUserEventsFromSupabase(): Promise<Evenement[]> {
 // ── Public API ────────────────────────────────────────────────
 
 export interface EventFilters {
+  /** Free text; only returns events from today on */
+  readonly q?: string;
   readonly date?: string;
   readonly type?: string;
   readonly lieu_id?: string;
@@ -187,5 +190,6 @@ export async function getEvents(
     }));
   }
 
-  return events;
+  // After the venue names are filled in, so a search can find them
+  return filters.q === undefined ? events : searchEvents(events, filters.q, today);
 }

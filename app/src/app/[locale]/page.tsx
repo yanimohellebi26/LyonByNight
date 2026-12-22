@@ -16,7 +16,6 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { ContextualBanner } from "@/components/shared/ContextualBanner";
 import { CollectionGrid } from "@/components/shared/CollectionCard";
 import { FeaturedVenueCard } from "@/components/shared/FeaturedVenueCard";
-import { LiveCounter } from "@/components/shared/LiveCounter";
 import { NeighborhoodGrid } from "@/components/shared/NeighborhoodCard";
 import { TonightStories } from "@/components/shared/TonightStories";
 import { isOpenTonight } from "@/lib/utils/horaires";
@@ -44,7 +43,7 @@ function loadTodayEvents(): EnrichedEvent[] {
     return events
       .filter((e) => e.date === today)
       .sort((a, b) => a.heure_debut.localeCompare(b.heure_debut))
-      .map((e) => ({ ...e, lieu_nom: lieuxMap.get(e.lieu_id) ?? "Lieu inconnu" }));
+      .map((e) => ({ ...e, lieu_nom: lieuxMap.get(e.lieu_id) ?? e.lieu_nom ?? "Lyon" }));
   } catch {
     return [];
   }
@@ -117,9 +116,6 @@ export default async function HomePage() {
           <p className="max-w-md text-base text-muted-foreground md:text-lg">
             {t("hero_subtitle")}
           </p>
-        </FadeIn>
-        <FadeIn delay={0.22}>
-          <LiveCounter />
         </FadeIn>
         <FadeIn delay={0.25}>
           <div className="mx-auto max-w-md">

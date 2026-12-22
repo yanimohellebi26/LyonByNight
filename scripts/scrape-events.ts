@@ -1564,11 +1564,10 @@ async function main() {
     console.log("No existing events.json found, starting fresh.");
   }
 
-  // Separate manual events (no source field) from scraped events
-  const manualEvents = existingEvents.filter((e) => !e.source);
+  // An event without a source cannot be checked: it never goes back in the file.
   const previouslyScraped = existingEvents.filter((e) => !!e.source);
 
-  console.log(`Existing: ${manualEvents.length} manual + ${previouslyScraped.length} scraped\n`);
+  console.log(`Existing: ${previouslyScraped.length} events\n`);
 
   // Run all scrapers sequentially with delays between them
   const allScraped: ScrapedEvent[] = [];
@@ -1612,8 +1611,8 @@ async function main() {
   const futureScraped = allScraped.filter((e) => e.date >= today);
   console.log(`Future events: ${futureScraped.length}`);
 
-  // Deduplicate against manual + previously scraped events
-  const newEvents = deduplicateEvents(futureScraped, [...manualEvents, ...previouslyScraped]);
+  // Deduplicate against previously scraped events
+  const newEvents = deduplicateEvents(futureScraped, previouslyScraped);
   console.log(`New unique events: ${newEvents.length}`);
 
   // Find max ID
@@ -1637,7 +1636,6 @@ async function main() {
 
   // Merge all
   const finalEvents = [
-    ...manualEvents,
     ...freshPreviouslyScraped,
     ...storedNewEvents,
   ];
@@ -1647,7 +1645,6 @@ async function main() {
 
   writeFileSync(EVENTS_PATH, JSON.stringify(finalEvents, null, 2), "utf-8");
   console.log(`\nDone! Total events in events.json: ${finalEvents.length}`);
-  console.log(`  Manual: ${manualEvents.length}`);
   console.log(`  Scraped (kept): ${freshPreviouslyScraped.length}`);
   console.log(`  Scraped (new): ${storedNewEvents.length}`);
 }
