@@ -146,7 +146,10 @@
     "close": "Close",
     "useful": "Helpful",
     "not_useful": "Not helpful",
-    "welcome": "Ask me anything about Lyon's bars and clubs!"
+    "welcome": "Ask me anything about Lyon's bars and clubs!",
+    "error_rate": "Too many questions in a row. Try again in a few minutes.",
+    "error_too_long": "This conversation is too long. Reload the page to start another one.",
+    "error_generic": "The assistant could not answer. Try again in a moment."
   },
   "events": {
     "title": "Events",

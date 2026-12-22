@@ -50,18 +50,36 @@ export default function MentionsLegalesPage() {
         <section>
           <h2 className="mb-3 text-base font-semibold text-foreground">4. Données personnelles (RGPD)</h2>
           <p className="mb-2">
-            Ce site ne collecte aucune donnée personnelle identifiable. Aucun compte
-            utilisateur n&apos;est requis.
+            Le guide se consulte sans compte. Un compte n&apos;est nécessaire que pour les
+            groupes, les votes et la création d&apos;événements. Dans ce cas, sont enregistrés :
+          </p>
+          <ul className="mb-2 ml-4 list-disc space-y-1">
+            <li>votre adresse e-mail et votre mot de passe (sous forme chiffrée) ;</li>
+            <li>votre nom affiché, visible par les membres de vos groupes ;</li>
+            <li>les groupes que vous créez ou rejoignez, vos sorties partagées et vos votes ;</li>
+            <li>les événements que vous créez, qui sont publics.</li>
+          </ul>
+          <p className="mb-2">
+            Ces données servent uniquement à faire fonctionner ces fonctions. Pour les
+            consulter, les corriger ou les faire supprimer, voir la section Contact.
+          </p>
+          <p className="mb-2">
+            Les messages envoyés à l&apos;assistant sont transmis à un fournisseur d&apos;IA
+            (section 6) pour produire la réponse. Le site ne les enregistre pas. N&apos;y
+            indiquez pas d&apos;informations personnelles. Votre adresse IP est gardée en
+            mémoire vive, un jour au plus, pour limiter le nombre de questions.
           </p>
           <p>
-            La géolocalisation est utilisée uniquement en mémoire locale pour calculer les
-            distances. Elle n&apos;est ni stockée ni transmise à un serveur.
+            La géolocalisation est utilisée uniquement dans votre navigateur pour calculer
+            les distances.
           </p>
         </section>
 
         <section>
-          <h2 className="mb-3 text-base font-semibold text-foreground">5. Cookies</h2>
-          <p className="mb-2">Ce site utilise uniquement des cookies techniques :</p>
+          <h2 className="mb-3 text-base font-semibold text-foreground">5. Cookies et stockage local</h2>
+          <p className="mb-2">
+            Ce site utilise uniquement un stockage technique, dans votre navigateur :
+          </p>
           <ul className="ml-4 list-disc space-y-1">
             <li>
               <strong className="text-foreground">lng-theme</strong> : mémorisation de votre
@@ -70,6 +88,14 @@ export default function MentionsLegalesPage() {
             <li>
               <strong className="text-foreground">lng-cookie-consent</strong> : mémorisation
               de votre choix de consentement cookies. Durée : illimitée.
+            </li>
+            <li>
+              Favoris, recherches récentes et préférences d&apos;accueil : ils restent dans
+              votre navigateur jusqu&apos;à ce que vous les effaciez.
+            </li>
+            <li>
+              Cookies de session Supabase : déposés seulement si vous vous connectez, ou en
+              mode visiteur.
             </li>
           </ul>
           <p className="mt-2">
@@ -94,10 +120,37 @@ export default function MentionsLegalesPage() {
               .
             </li>
             <li>
-              <strong className="text-foreground">OpenAI</strong> — Chatbot IA. Les messages
-              envoyés au chatbot sont traités par OpenAI selon leur{" "}
+              <strong className="text-foreground">Google</strong> (Gemini, par Google Cloud
+              Vertex AI) — Assistant IA. Les messages envoyés à l&apos;assistant sont traités
+              par Google selon sa{" "}
+              <a
+                href="https://cloud.google.com/terms/cloud-privacy-notice"
+                className="text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                politique de confidentialité
+              </a>
+              .
+            </li>
+            <li>
+              <strong className="text-foreground">OpenAI</strong> — Assistant IA de secours,
+              utilisé quand Gemini ne répond pas. Les messages sont alors traités selon sa{" "}
               <a
                 href="https://openai.com/policies/privacy-policy"
+                className="text-primary hover:underline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                politique de confidentialité
+              </a>
+              .
+            </li>
+            <li>
+              <strong className="text-foreground">Supabase</strong> — Base de données et
+              connexion : comptes, profils, groupes, votes et événements créés. Voir sa{" "}
+              <a
+                href="https://supabase.com/privacy"
                 className="text-primary hover:underline"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -118,7 +171,7 @@ export default function MentionsLegalesPage() {
         </section>
 
         <p className="border-t pt-4 text-xs">
-          Dernière mise à jour : mars 2026
+          Dernière mise à jour : décembre 2026
         </p>
       </div>
     </div>

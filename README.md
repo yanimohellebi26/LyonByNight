@@ -25,7 +25,7 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 | 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation |
 | 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
 | 🎉 Événements | Agenda collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
-| 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 2.0 Flash (repli sur GPT-4o-mini) limitée à ces lieux |
+| 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
 | ⚖️ Comparateur | Comparer jusqu'à 3 établissements côte à côte |
 | 🥂 Soirée Builder | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
@@ -33,7 +33,7 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 | 🌙 Thème | Clair / sombre |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
-Les données de base (791 lieux géocodés dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes, favoris et groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
+Les données de base (791 lieux, dont 776 avec coordonnées, dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes et aux groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
 
 ---
 
@@ -84,10 +84,11 @@ Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se la
 | Variable | Rôle |
 |----------|------|
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Token public Mapbox (affichage de la carte) |
-| `GEMINI_API_KEY` | Assistant IA, modèle essayé en premier (gemini-2.0-flash) |
+| `VERTEX_API_KEY` | Assistant IA, modèle essayé en premier : Gemini par Vertex AI (clé « express » ; une clé AI Studio ne convient pas) |
+| `GEMINI_MODEL` | Optionnel : modèle Gemini (défaut `gemini-3.5-flash`) |
 | `OPENAI_API_KEY` | Assistant IA, modèle de repli (gpt-4o-mini) |
 | `DATA_SOURCE` | `json` (défaut, lit `data/*.json`) ou `supabase` |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes, favoris, groupes ; requis si `DATA_SOURCE=supabase` |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes et groupes ; requis si `DATA_SOURCE=supabase` |
 | `YELP_API_KEY` | Optionnel : complète les réponses de l'assistant quand peu de lieux locaux correspondent |
 | `SUPABASE_SERVICE_ROLE_KEY` | Scripts `scripts/seed-supabase.ts` et `scripts/run-migrations.ts` uniquement |
 
@@ -113,13 +114,14 @@ LyonByNight/
 │   │   │   └── api/              # lieux, search, events, chat, groups, user-events
 │   │   ├── components/           # layout, cards, map, chat, filters, soiree, groups…
 │   │   └── lib/
+│   │       ├── chat/             # Modèles de l'assistant, repli, limite par IP
 │   │       ├── rag/              # Recherche des lieux pour l'assistant, et son évaluation
 │   │       ├── data/             # Accès aux données (JSON ou Supabase)
 │   │       └── utils/            # geo, format, horaires + tests Vitest
 │   ├── e2e/                      # Tests Playwright
 │   └── messages/                 # Traductions fr / en
 ├── data/
-│   ├── merged-geocoded.json      # 791 établissements géocodés
+│   ├── merged-geocoded.json      # 791 établissements, dont 776 géocodés
 │   ├── events.json               # Événements, mis à jour chaque semaine
 │   └── raw/                      # Premières listes saisies à la main (non utilisées)
 ├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)

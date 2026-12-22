@@ -1,13 +1,19 @@
-import { openai } from "@ai-sdk/openai";
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
-import { streamText, generateText, convertToModelMessages, type UIMessage } from "ai";
+import { createUIMessageStreamResponse, type ModelMessage, type UIMessage } from "ai";
 import { retrieveLieux, formatRetrievalForContext } from "@/lib/rag/retriever";
-import {
-  searchYelpLyon,
-  formatYelpForContext,
-} from "@/lib/api/yelp";
+import { searchYelpLyon, formatYelpForContext } from "@/lib/api/yelp";
+import { streamAnswer } from "@/lib/chat/answer";
+import { getChatModels } from "@/lib/chat/models";
+import { clientIp, createRateLimiter } from "@/lib/chat/rate-limit";
 
 export const maxDuration = 30;
+
+/** Input caps: with the output cap in lib/chat/answer.ts, they bound the cost of a request */
+const MAX_MESSAGES = 40;
+const HISTORY_SENT = 10;
+const MAX_USER_CHARS = 500;
+const MAX_ASSISTANT_CHARS = 2000;
+
+const limiter = createRateLimiter();
 
 const SYSTEM_PROMPT = `Tu es "Lyon Night Guide", l'assistant expert de la vie nocturne lyonnaise.
 Tu connais tous les bars, clubs, speakeasies, péniches et lieux de sortie de Lyon sur le bout des doigts.
@@ -34,132 +40,88 @@ Description courte et enthousiaste (1-2 phrases max), basée sur les spécificit
 - Pour les demandes vagues (« je veux sortir ce soir »), demande des préférences ou propose un mix varié (1 bar chill + 1 bar dansant + 1 club).
 - Mentionne les spécificités uniques de chaque lieu (terrasse, vue, déco, événements, happy hour…).`;
 
-/** Extract text content from UIMessage parts */
-function extractTextFromMessage(msg: UIMessage): string {
+/** Text of a message, cut to a maximum length; empty for anything malformed */
+function textOf(msg: UIMessage, maxChars: number): string {
+  if (!Array.isArray(msg?.parts)) return "";
   return msg.parts
-    .filter((p): p is { type: "text"; text: string } => p.type === "text")
+    .filter((p): p is { type: "text"; text: string } => p?.type === "text" && typeof p.text === "string")
     .map((p) => p.text)
-    .join(" ");
+    .join(" ")
+    .slice(0, maxChars);
 }
 
-/** Build ordered list of available models for fallback */
-function getModels() {
-  const models: Array<{ provider: string; model: ReturnType<typeof openai> }> = [];
+/** Only user and assistant text goes to the model: a client cannot slip in a system message */
+function toModelMessages(messages: readonly UIMessage[]): ModelMessage[] {
+  return messages
+    .slice(-HISTORY_SENT)
+    .flatMap((m): ModelMessage[] => {
+      if (m?.role !== "user" && m?.role !== "assistant") return [];
+      const content = textOf(m, m.role === "user" ? MAX_USER_CHARS : MAX_ASSISTANT_CHARS);
+      return content ? [{ role: m.role, content }] : [];
+    });
+}
 
-  const geminiKey = process.env.GEMINI_API_KEY ?? process.env.GOOGLE_GENERATIVE_AI_API_KEY;
-  if (geminiKey) {
-    const google = createGoogleGenerativeAI({ apiKey: geminiKey });
-    models.push({ provider: "gemini", model: google("gemini-2.0-flash") as ReturnType<typeof openai> });
-  }
-
-  if (process.env.OPENAI_API_KEY) {
-    models.push({ provider: "openai", model: openai("gpt-4o-mini") });
-  }
-
-  if (models.length === 0) {
-    throw new Error(
-      "No AI API key configured. Set GEMINI_API_KEY or OPENAI_API_KEY in environment variables."
-    );
-  }
-
-  return models;
+/** `error` is a code: the chat panel turns it into a sentence in the visitor's language */
+function fail(error: string, status: number, headers?: Record<string, string>) {
+  return Response.json({ error }, { status, headers });
 }
 
 export async function POST(req: Request) {
+  let messages: UIMessage[];
   try {
-    const body = await req.json();
-    const { messages } = body as { messages: UIMessage[] };
+    ({ messages } = (await req.json()) as { messages: UIMessage[] });
+  } catch {
+    return fail("invalid_request", 400);
+  }
+  if (!Array.isArray(messages) || messages.length === 0) return fail("invalid_request", 400);
+  if (messages.length > MAX_MESSAGES) return fail("conversation_too_long", 400);
 
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
-      return new Response(
-        JSON.stringify({ error: "Messages array is required" }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
+  const userMessages = messages
+    .filter((m) => m?.role === "user")
+    .map((m) => textOf(m, MAX_USER_CHARS))
+    .filter(Boolean);
+  if (userMessages.length === 0) return fail("invalid_request", 400);
 
-    const models = getModels();
+  const models = getChatModels();
+  if (models.length === 0) return fail("not_configured", 503);
 
-    // Extract text from the last user message
-    // Cap conversation length and message size to prevent abuse
-    if (messages.length > 40) {
-      return new Response(
-        JSON.stringify({ error: "Conversation too long. Please start a new chat." }),
-        { status: 400, headers: { "Content-Type": "application/json" } }
-      );
-    }
+  const wait = limiter.hit(clientIp(req.headers));
+  if (wait > 0) return fail("rate_limited", 429, { "Retry-After": String(wait) });
 
-    const lastUserMsg = [...messages].reverse().find((m) => m.role === "user");
-    const lastUserMessage = lastUserMsg
-      ? extractTextFromMessage(lastUserMsg).slice(0, 500)
-      : "";
-
+  try {
     // All the user's messages: "et moins cher ?" only makes sense with the previous ones
-    const userMessages = messages
-      .filter((m) => m.role === "user")
-      .map((m) => extractTextFromMessage(m).slice(0, 500));
     const retrieval = await retrieveLieux(userMessages, { limit: 10 });
     const exactMatches = retrieval.results.filter((r) => r.misses.length === 0).length;
 
-    // Always try Yelp enrichment if local results are thin
+    // Try Yelp when local results are thin
     let yelpContext = "";
     if (exactMatches < 4 && process.env.YELP_API_KEY) {
       try {
-        const yelpResults = await searchYelpLyon(lastUserMessage, { limit: 5 });
-        yelpContext = formatYelpForContext(yelpResults);
+        yelpContext = formatYelpForContext(
+          await searchYelpLyon(userMessages[userMessages.length - 1], { limit: 5 })
+        );
       } catch (error) {
         console.error("Yelp API error:", error);
       }
     }
 
-    const localContext = retrieval.results.length > 0 ? formatRetrievalForContext(retrieval) : "";
-
     const contextBlock = [
       "=== DONNÉES LOCALES (prioritaires — utilise les [id:xxx] de cette section) ===",
-      localContext || "(Aucun résultat local pertinent pour cette requête)",
+      retrieval.results.length > 0
+        ? formatRetrievalForContext(retrieval)
+        : "(Aucun résultat local pertinent pour cette requête)",
       yelpContext ? `\n=== DONNÉES YELP (complémentaires — pas d'id disponible) ===\n${yelpContext}` : "",
     ]
       .filter(Boolean)
       .join("\n");
 
-    const systemPrompt = `${SYSTEM_PROMPT}\n\n--- CONTEXTE ---\n${contextBlock}`;
-    const modelMessages = await convertToModelMessages(messages);
-
-    // Try each model in order, fall back on failure
-    // streamText errors are asynchronous, so we pre-test each model
-    let lastError: unknown;
-    for (const { provider, model } of models) {
-      try {
-        // Quick check: generate a minimal response to verify the model works
-        await generateText({
-          model,
-          prompt: "ok",
-          maxOutputTokens: 16,
-          maxRetries: 0,
-        });
-
-        // Model is reachable — stream the real response
-        const result = streamText({
-          model,
-          system: systemPrompt,
-          messages: modelMessages,
-          temperature: 0.7,
-        });
-
-        return result.toUIMessageStreamResponse();
-      } catch (err) {
-        console.warn(`[chat] ${provider} failed, trying next model...`, err);
-        lastError = err;
-      }
-    }
-
-    throw lastError ?? new Error("All AI models failed");
+    const stream = await streamAnswer(models, {
+      system: `${SYSTEM_PROMPT}\n\n--- CONTEXTE ---\n${contextBlock}`,
+      messages: toModelMessages(messages),
+    });
+    return createUIMessageStreamResponse({ stream });
   } catch (error) {
     console.error("Chat API error:", error);
-    const isKnownSafe = error instanceof Error && error.message === "Messages array is required";
-    const clientMessage = isKnownSafe ? error.message : "Something went wrong. Please try again.";
-    return new Response(
-      JSON.stringify({ error: clientMessage }),
-      { status: 500, headers: { "Content-Type": "application/json" } }
-    );
+    return fail("unavailable", 503);
   }
 }
