@@ -7,6 +7,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
 import { ShareToGroupButton } from "@/components/groups/ShareToGroupButton";
+import { isEvening } from "@/lib/utils/event-time";
 import type { Evenement } from "@/types";
 
 interface EventCardProps {
@@ -68,7 +69,7 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
     const tomorrow = new Date(today);
     tomorrow.setDate(tomorrow.getDate() + 1);
 
-    if (eventDate.getTime() === today.getTime()) return t("tonight");
+    if (eventDate.getTime() === today.getTime()) return isEvening(event) ? t("tonight") : t("today");
     if (eventDate.getTime() === tomorrow.getTime()) return t("tomorrow");
 
     return eventDate.toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
@@ -80,7 +81,7 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
 
   const config = TYPE_CONFIG[event.type] ?? TYPE_CONFIG.autre;
   const dateLabel = formatDate(event.date);
-  const isTonightOrTomorrow = dateLabel === t("tonight") || dateLabel === t("tomorrow");
+  const isTonightOrTomorrow = dateLabel === t("tonight") || dateLabel === t("today") || dateLabel === t("tomorrow");
   const typeImage = TYPE_IMAGES[event.type] || TYPE_IMAGES.autre;
   // Scraped images are hotlinked from the source sites, which may rate-limit
   // (esnfrance.org answers 429 to bursts) or remove them: fall back to the
@@ -108,7 +109,7 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
           <div className="flex items-center gap-2 text-xs text-muted-foreground">
             <span>{dateLabel}</span>
             <span>·</span>
-            <span>{event.heure_debut}</span>
+            <span>{event.heure_debut || t("time_unknown")}</span>
           </div>
         </div>
         {event.prix_entree && (
@@ -170,8 +171,8 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
           <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
             <Clock className="h-3.5 w-3.5 shrink-0" />
             <span>
-              {event.heure_debut}
-              {event.heure_fin && ` — ${event.heure_fin}`}
+              {event.heure_debut || t("time_unknown")}
+              {event.heure_debut && event.heure_fin && ` — ${event.heure_fin}`}
             </span>
           </div>
           {event.lieu_nom && (

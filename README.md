@@ -25,7 +25,7 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 | 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation |
 | 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
 | 🎉 Événements | Agenda collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
-| 🤖 Assistant IA | `/api/chat` : recherche par mots-clés dans les lieux locaux, puis réponse en streaming de Gemini 2.0 Flash (repli sur GPT-4o-mini) limitée à ces lieux |
+| 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
 | ⚖️ Comparateur | Comparer jusqu'à 3 établissements côte à côte |
 | 🥂 Soirée Builder | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
@@ -33,7 +33,32 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 | 🌙 Thème | Clair / sombre |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
-Les données de base (791 lieux géocodés dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes, favoris et groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
+Les données de base (791 lieux, dont 776 avec coordonnées, dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes et aux groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
+
+---
+
+## 🎯 Recherche de l'assistant : évaluation
+
+Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, arrondissement ou quartier, prix, thème) et s'en sert comme filtres. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
+
+La recherche est mesurée sur 50 questions annotées (`app/src/lib/rag/eval/questions.json`), écrites avant le correctif : 28 ont servi à la mise au point, 22 ont été gardées de côté pour un passage final unique.
+
+| Recherche | Mise au point : contraintes respectées | Mise au point : rappel à 10 | Test : contraintes respectées | Test : rappel à 10 |
+|---|---|---|---|---|
+| Tri par note (référence) | 8 % | 8 % | 5 % | 5 % |
+| Avant correctif | 46 % | 51 % | 17 % | 22 % |
+| **Après correctif** | **99 %** | **99 %** | **98 %** | **98 %** |
+
+- *Contraintes respectées* : part des lieux renvoyés (10 au plus) qui respectent tous les critères annotés de la question.
+- *Rappel à 10* : lieux pertinents renvoyés, rapportés au nombre qu'il était possible de renvoyer.
+
+```bash
+cd app
+npm run eval:rag              # questions de mise au point, sans clé d'API
+npm run eval:rag -- --all     # avec les questions de test
+```
+
+Limites : les questions ont été écrites par l'auteur du correctif, pas par de vrais utilisateurs, et portent sur des critères présents dans les données ; un score proche de 100 % ne dit donc rien des demandes plus vagues (« un bar romantique »). La pertinence est déduite des champs des fiches (type, arrondissement, prix, mots du thème), pas d'un avis humain sur chaque lieu. Seule la recherche est évaluée, pas le texte rédigé par le modèle. Les horaires ne servent pas de filtre (116 fiches sur 791 en ont), et 20 lieux sans arrondissement ne sortent pas quand un secteur est demandé.
 
 ---
 
@@ -59,10 +84,11 @@ Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se la
 | Variable | Rôle |
 |----------|------|
 | `NEXT_PUBLIC_MAPBOX_TOKEN` | Token public Mapbox (affichage de la carte) |
-| `GEMINI_API_KEY` | Assistant IA, modèle essayé en premier (gemini-2.0-flash) |
+| `VERTEX_API_KEY` | Assistant IA, modèle essayé en premier : Gemini par Vertex AI (clé « express » ; une clé AI Studio ne convient pas) |
+| `GEMINI_MODEL` | Optionnel : modèle Gemini (défaut `gemini-3.5-flash`) |
 | `OPENAI_API_KEY` | Assistant IA, modèle de repli (gpt-4o-mini) |
 | `DATA_SOURCE` | `json` (défaut, lit `data/*.json`) ou `supabase` |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes, favoris, groupes ; requis si `DATA_SOURCE=supabase` |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes et groupes ; requis si `DATA_SOURCE=supabase` |
 | `YELP_API_KEY` | Optionnel : complète les réponses de l'assistant quand peu de lieux locaux correspondent |
 | `SUPABASE_SERVICE_ROLE_KEY` | Scripts `scripts/seed-supabase.ts` et `scripts/run-migrations.ts` uniquement |
 
@@ -88,13 +114,14 @@ LyonByNight/
 │   │   │   └── api/              # lieux, search, events, chat, groups, user-events
 │   │   ├── components/           # layout, cards, map, chat, filters, soiree, groups…
 │   │   └── lib/
-│   │       ├── rag/retriever.ts  # Recherche des lieux pour l'assistant
+│   │       ├── chat/             # Modèles de l'assistant, repli, limite par IP
+│   │       ├── rag/              # Recherche des lieux pour l'assistant, et son évaluation
 │   │       ├── data/             # Accès aux données (JSON ou Supabase)
 │   │       └── utils/            # geo, format, horaires + tests Vitest
 │   ├── e2e/                      # Tests Playwright
 │   └── messages/                 # Traductions fr / en
 ├── data/
-│   ├── merged-geocoded.json      # 791 établissements géocodés
+│   ├── merged-geocoded.json      # 791 établissements, dont 776 géocodés
 │   ├── events.json               # Événements, mis à jour chaque semaine
 │   └── raw/                      # Premières listes saisies à la main (non utilisées)
 ├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)
@@ -112,7 +139,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 9 fichiers, 116 tests
+# Tests unitaires (Vitest) : 16 fichiers, 206 tests
 npm test
 
 # Mode watch
@@ -133,6 +160,13 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 |---------|--------------------|
 | `app/src/lib/demo.test.ts` | Mode visiteur : seul le compte de démonstration est reconnu, les écritures répondent 403 avec un message lisible |
 | `scripts/lib/univ-lyon1-badge.test.ts` | Collecte : retrait du badge de date (« 15 déc. Événement ») des titres de l'agenda Lyon 1, date de début et passage à l'année suivante |
+| `scripts/scrape-events.test.ts` | Collecte, sur des extraits HTML enregistrés (`scripts/fixtures/`) : une carte sans date est ignorée, une heure absente reste vide, un événement recollecté remplace l'ancien |
+| `app/src/lib/search/events.test.ts` | Recherche d'événements à venir ; chaque événement stocké a une source, une date lisible et n'apparaît qu'une fois |
+| `app/src/lib/soiree/vibes.test.ts` | Soirée Builder : chaque ambiance propose des lieux qui lui correspondent |
+| `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
+| `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation et cohérence des questions annotées |
+| `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
+| `event-time.test.ts` | Événements sans heure : tri, « Aujourd'hui » plutôt que « Ce soir », date seule dans les données structurées |
 | `geo.test.ts` | Distance de Haversine |
 | `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
 | `format.test.ts` | Formatage des notes, prix, adresses et slugs |
@@ -141,7 +175,7 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 | `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
 | `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
 
-Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. `app/e2e/soiree.spec.ts` parcourt le Soirée Builder. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, Soirée Builder, événements, mentions légales, version anglaise et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (images d'événements hébergées par les sites sources) sont tolérées : elles sont remplacées par une photo du type d'événement et listées dans le rapport.
 
@@ -186,7 +220,7 @@ npm install                 # dépendances de la racine (cheerio, supabase-js)
 npm run scrape-events       # met à jour data/events.json
 ```
 
-La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
+La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Un événement sans date lisible sur la page source est ignoré ; sans heure lisible, il est gardé avec une heure vide, affichée « horaire non précisé ». Ce qui est ouvert toute l'année (marchés, expositions permanentes) n'entre pas dans l'agenda. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
 
 ---
 

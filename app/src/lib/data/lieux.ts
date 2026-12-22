@@ -1,6 +1,7 @@
 import { readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { getDbClient } from "@/lib/supabase/db";
+import { searchVenues } from "@/lib/search/keywords";
 import type { Lieu, PriceRange, LieuType, Horaires } from "@/types";
 
 const USE_SUPABASE = process.env.DATA_SOURCE === "supabase";
@@ -134,16 +135,5 @@ export async function searchLieux(
   query: string,
   limit = 10
 ): Promise<Lieu[]> {
-  const lieux = await getAllLieux();
-  const lower = query.toLowerCase();
-
-  return lieux
-    .filter(
-      (l) =>
-        l.nom.toLowerCase().includes(lower) ||
-        l.categorie?.toLowerCase().includes(lower) ||
-        l.musique?.some((m) => m.toLowerCase().includes(lower)) ||
-        l.specificites?.some((s) => s.toLowerCase().includes(lower))
-    )
-    .slice(0, limit);
+  return searchVenues(await getAllLieux(), query, limit);
 }

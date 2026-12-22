@@ -54,7 +54,8 @@ export function JsonLd({ type, lieu, event }: JsonLdProps) {
       "@type": "Event",
       name: event.titre,
       description: event.description || undefined,
-      startDate: `${event.date}T${event.heure_debut}:00`,
+      // Without a known time, the day alone is a valid schema.org date
+      startDate: event.heure_debut ? `${event.date}T${event.heure_debut}:00` : event.date,
       ...(event.heure_fin && {
         endDate: `${event.date}T${event.heure_fin}:00`,
       }),

@@ -6,16 +6,8 @@ import Image from "next/image";
 import { ArrowLeft, ArrowRight, MapPin, Star } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { Lieu, Evenement } from "@/types";
-import type { VibeKey } from "@/app/[locale]/soiree/page";
+import type { VibeKey } from "@/lib/soiree/vibes";
 import { getPlaceholderImage } from "@/lib/placeholder-images";
-
-/** Map vibes to search keywords */
-const VIBE_KEYWORDS: Record<VibeKey, readonly string[]> = {
-  chill: ["bar calme", "jazz", "terrasse", "vin", "cosy"],
-  party: ["club", "dj", "dancefloor", "techno", "festif"],
-  culture: ["concert", "théâtre", "expo", "culturel"],
-  discover: ["insolite", "nouveau", "quartier", "péniche"],
-};
 
 interface StepSuggestionsProps {
   readonly date: string;
@@ -39,6 +31,7 @@ export function StepSuggestions({
   onBack,
 }: StepSuggestionsProps) {
   const t = useTranslations("soiree");
+  const tEvents = useTranslations("events");
 
   const [loading, setLoading] = useState(true);
   const [suggestedVenues, setSuggestedVenues] = useState<Lieu[]>([]);
@@ -48,13 +41,9 @@ export function StepSuggestions({
     setLoading(true);
 
     try {
-      // Build search queries from selected vibes
-      const keywords = vibes.flatMap((v) => VIBE_KEYWORDS[v]);
-      const searchQuery = keywords.slice(0, 3).join(" ");
-
       // Fetch venues and events in parallel
       const [venuesRes, eventsRes] = await Promise.all([
-        fetch(`/api/search?q=${encodeURIComponent(searchQuery)}`),
+        fetch(`/api/search?vibes=${vibes.join(",")}`),
         fetch(`/api/events?date=${date}`),
       ]);
 
@@ -160,6 +149,7 @@ export function StepSuggestions({
               <button
                 key={venue.id}
                 type="button"
+                data-testid="venue-suggestion"
                 onClick={() => toggleVenue(venue)}
                 className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-all ${
                   isSelected
@@ -242,7 +232,7 @@ export function StepSuggestions({
                       {event.type}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {event.heure_debut}
+                      {event.heure_debut || tEvents("time_unknown")}
                     </span>
                   </div>
                   <p className="mt-0.5 truncate text-sm font-semibold">

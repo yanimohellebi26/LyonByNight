@@ -2,7 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Wine, PartyPopper, Palette, Compass, ArrowRight } from "lucide-react";
-import type { VibeKey } from "@/app/[locale]/soiree/page";
+import type { VibeKey } from "@/lib/soiree/vibes";
 
 interface VibeOption {
   readonly key: VibeKey;
@@ -84,6 +84,7 @@ export function StepDateVibe({
             <button
               key={vibe.key}
               type="button"
+              aria-pressed={isActive}
               onClick={() => onToggleVibe(vibe.key)}
               className={`flex flex-col items-start gap-2 rounded-xl border p-4 text-left transition-all ${
                 isActive

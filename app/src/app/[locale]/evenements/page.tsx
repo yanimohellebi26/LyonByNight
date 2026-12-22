@@ -110,7 +110,7 @@ export default function EvenementsPage() {
     const tomorrow = new Date(today);
     tomorrow.setDate(tomorrow.getDate() + 1);
 
-    if (date.getTime() === today.getTime()) return t("tonight");
+    if (date.getTime() === today.getTime()) return t("today");
     if (date.getTime() === tomorrow.getTime()) return t("tomorrow");
 
     return date.toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {

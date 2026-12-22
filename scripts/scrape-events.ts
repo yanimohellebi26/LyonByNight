@@ -13,7 +13,17 @@
 import { readFileSync, writeFileSync } from "fs";
 import { join } from "path";
 import * as cheerio from "cheerio";
+import { pathToFileURL } from "url";
 import { splitLyon1Badge } from "./lib/univ-lyon1-badge";
+import {
+  cleanVenueName,
+  lyonDateTime,
+  mergeEvents,
+  parseFrDate,
+  parseFrPeriod,
+  parseSchemaDate,
+  parseTime,
+} from "./lib/event-data";
 
 const DATA_DIR = join(
   new URL(".", import.meta.url).pathname.replace(/^\/([A-Z]:)/, "$1"),
@@ -31,11 +41,11 @@ type EventType =
   | "cultural" | "student" | "erasmus" | "scientific"
   | "theater" | "festival" | "expo" | "workshop" | "sport" | "autre";
 
-interface ScrapedEvent {
+export interface ScrapedEvent {
   titre: string;
   description: string;
   date: string;          // YYYY-MM-DD
-  heure_debut: string;   // HH:MM
+  heure_debut: string;   // HH:MM, "" when the source gives no time
   heure_fin?: string;
   type: EventType;
   prix_entree?: string;
@@ -133,52 +143,6 @@ function mapVisiterLyonCategory(cat: string, title: string): EventType {
   return classifyEvent(title, cat);
 }
 
-/** Parse date like "DD/MM/YYYY" or date range "DD/MM/YYYY-DD/MM/YYYY" → returns first date as YYYY-MM-DD */
-function parseFrDate(text: string): string | null {
-  // Try DD/MM/YYYY
-  const slashMatch = text.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-  if (slashMatch) {
-    const day = slashMatch[1].padStart(2, "0");
-    const month = slashMatch[2].padStart(2, "0");
-    const year = slashMatch[3];
-    return `${year}-${month}-${day}`;
-  }
-
-  // Try French month name: "15 mars 2026"
-  const months: Record<string, string> = {
-    janvier: "01", février: "02", fevrier: "02", mars: "03", avril: "04", mai: "05", juin: "06",
-    juillet: "07", août: "08", aout: "08", septembre: "09", octobre: "10", novembre: "11", décembre: "12", decembre: "12",
-    jan: "01", fév: "02", fev: "02", mar: "03", avr: "04", jun: "06", jui: "07",
-    jul: "07", aoû: "08", aou: "08", sep: "09", oct: "10", nov: "11", déc: "12", dec: "12",
-  };
-
-  const frMatch = text.match(/(\d{1,2})\s+([\wéûô]+)\.?\s*(\d{4})?/i);
-  if (frMatch) {
-    const day = frMatch[1].padStart(2, "0");
-    const monthStr = frMatch[2].toLowerCase().replace(/\.$/, "");
-    const monthNum = months[monthStr];
-    if (monthNum) {
-      const year = frMatch[3] ?? String(new Date().getFullYear());
-      return `${year}-${monthNum}-${day}`;
-    }
-  }
-
-  // Try ISO: "2026-03-10"
-  const isoMatch = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-  if (isoMatch) return isoMatch[0];
-
-  return null;
-}
-
-/** Extract time from "20h30", "20:30", etc. */
-function parseTime(text: string): string | null {
-  const hMatch = text.match(/(\d{1,2})h(\d{2})?/i);
-  if (hMatch) return `${hMatch[1].padStart(2, "0")}:${hMatch[2] ?? "00"}`;
-  const colonMatch = text.match(/(\d{1,2}):(\d{2})/);
-  if (colonMatch) return `${colonMatch[1].padStart(2, "0")}:${colonMatch[2]}`;
-  return null;
-}
-
 // ---------------------------------------------------------------------------
 // Scrapers
 // ---------------------------------------------------------------------------
@@ -188,7 +152,7 @@ function parseTime(text: string): string | null {
  * Server-rendered HTML with 600+ events, paginated (20/page).
  * Fetches pages 1-8 (up to 160 events) to keep scraping fast.
  */
-async function scrapeVisiterLyon(): Promise<ScrapedEvent[]> {
+export async function scrapeVisiterLyon(): Promise<ScrapedEvent[]> {
   console.log("  [Visiter Lyon] Scraping...");
   const events: ScrapedEvent[] = [];
   const maxPages = 8;
@@ -225,14 +189,8 @@ async function scrapeVisiterLyon(): Promise<ScrapedEvent[]> {
         const categoryEl = card.find("[class*='category'], [class*='tag'], span").first();
         const category = categoryEl.text().trim();
 
-        // Extract date from card text (look for DD/MM/YYYY pattern)
-        const dateMatch = allText.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})/);
-        let eventDate = dateMatch ? `${dateMatch[3]}-${dateMatch[2].padStart(2, "0")}-${dateMatch[1].padStart(2, "0")}` : null;
-
-        // Also try French date format
-        if (!eventDate) {
-          eventDate = parseFrDate(allText);
-        }
+        // "15/01/2027", or a period: "Du 19/06/2026 au 21/06/2026"
+        const eventDate = parseFrPeriod(allText, todayIso());
 
         // Skip events with no parseable date or past events
         if (!eventDate) return;
@@ -250,7 +208,7 @@ async function scrapeVisiterLyon(): Promise<ScrapedEvent[]> {
           titre: title.slice(0, 200),
           description: "",
           date: eventDate,
-          heure_debut: parseTime(allText) ?? "19:00",
+          heure_debut: parseTime(allText) ?? "",
           type: category ? mapVisiterLyonCategory(category, title) : classifyEvent(title, ""),
           source: "visiter_lyon",
           url: fullUrl,
@@ -261,7 +219,8 @@ async function scrapeVisiterLyon(): Promise<ScrapedEvent[]> {
       });
 
       console.log(`    Page ${page}: ${pageCount} events`);
-      if (pageCount === 0 && page > 1) break; // No more events
+      // Past the last page. A page of year-round markets gives no event but does have dates.
+      if (!/\d{2}\/\d{2}\/\d{4}/.test($("body").text())) break;
 
       await sleep(1500); // Rate limit
     } catch (err) {
@@ -294,7 +253,7 @@ function mapLyonFrCategory(cat: string, title: string): EventType {
  * Structure: div.visuel-paysage-large > img + h3 > a[href*="/evenement/"] + p tags
  * P tags order: date, category, "Equipement", venue name, description
  */
-async function scrapeLyonFr(): Promise<ScrapedEvent[]> {
+export async function scrapeLyonFr(): Promise<ScrapedEvent[]> {
   console.log("  [lyon.fr] Scraping...");
   const events: ScrapedEvent[] = [];
   const maxPages = 8;
@@ -340,7 +299,7 @@ async function scrapeLyonFr(): Promise<ScrapedEvent[]> {
           if (isoMatch) parsedDate = isoMatch[1];
         }
         // Fallback to text parsing
-        if (!parsedDate) parsedDate = parseFrDate(dateText);
+        if (!parsedDate) parsedDate = parseFrPeriod(dateText, today);
 
         if (!parsedDate) return;
         // For range events, keep if end date is today or later
@@ -354,10 +313,7 @@ async function scrapeLyonFr(): Promise<ScrapedEvent[]> {
           || card.find(".field--name-field-equipement .field--item").first().text().trim()
           || card.find(".event-places").first().text().trim();
         // lyon.fr puts a label ("Equipement", "Lieu Edito") before the venue name
-        const venue = rawVenue
-          .replace(/\s+/g, " ")
-          .replace(/^(Equipement|Lieu Edito)\s+/i, "")
-          .trim();
+        const venue = cleanVenueName(rawVenue);
 
         // Description from field--name-field-accroche
         const description = card.find(".field--name-field-accroche .field--item").first().text().trim();
@@ -375,7 +331,7 @@ async function scrapeLyonFr(): Promise<ScrapedEvent[]> {
           titre: sanitizeText(title).slice(0, 200),
           description: sanitizeText(description).slice(0, 500),
           date: parsedDate,
-          heure_debut: parseTime(dateText) ?? "19:00",
+          heure_debut: parseTime(dateText) ?? "",
           type: category ? mapLyonFrCategory(category, title) : classifyEvent(title, description),
           source: "lyon_fr",
           url: fullUrl,
@@ -402,7 +358,7 @@ async function scrapeLyonFr(): Promise<ScrapedEvent[]> {
 /**
  * Eventbrite: scrape JSON-LD structured data from event search page
  */
-async function scrapeEventbrite(): Promise<ScrapedEvent[]> {
+export async function scrapeEventbrite(): Promise<ScrapedEvent[]> {
   console.log("  [Eventbrite] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -423,23 +379,27 @@ async function scrapeEventbrite(): Promise<ScrapedEvent[]> {
         $('script[type="application/ld+json"]').each((_, el) => {
           try {
             const data = JSON.parse($(el).text());
-            const items = Array.isArray(data) ? data : [data];
+            // The search page wraps its events in an ItemList
+            const items = (Array.isArray(data) ? data : [data]).flatMap((d) =>
+              d["@type"] === "ItemList" ? (d.itemListElement ?? []).map((x: { item?: unknown }) => x.item ?? {}) : [d]
+            );
             for (const item of items) {
               if (item["@type"] !== "Event") continue;
+              // The search also returns online events and other towns
+              if (!/lyon|villeurbanne/i.test(item.location?.address?.addressLocality ?? "")) continue;
 
-              const startDate = item.startDate ? new Date(item.startDate) : null;
-              if (!startDate || isNaN(startDate.getTime())) continue;
+              const start = parseSchemaDate(item.startDate);
+              if (!start) continue;
 
-              const endDate = item.endDate ? new Date(item.endDate) : null;
               const title = item.name ?? "";
               const desc = item.description ?? "";
 
               events.push({
                 titre: title.slice(0, 200),
                 description: desc.slice(0, 500),
-                date: `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, "0")}-${String(startDate.getDate()).padStart(2, "0")}`,
-                heure_debut: `${String(startDate.getHours()).padStart(2, "0")}:${String(startDate.getMinutes()).padStart(2, "0")}`,
-                heure_fin: endDate ? `${String(endDate.getHours()).padStart(2, "0")}:${String(endDate.getMinutes()).padStart(2, "0")}` : undefined,
+                date: start.date,
+                heure_debut: start.time,
+                heure_fin: parseSchemaDate(item.endDate)?.time || undefined,
                 type: classifyEvent(title, desc),
                 prix_entree: item.offers?.price ? `${item.offers.price}€` : item.isAccessibleForFree ? "Gratuit" : undefined,
                 image: item.image ?? undefined,
@@ -459,13 +419,14 @@ async function scrapeEventbrite(): Promise<ScrapedEvent[]> {
           const dateText = card.find("p, [data-testid*='date']").first().text().trim();
           const venue = card.find('[data-testid*="location"], [data-testid*="venue"]').first().text().trim();
 
-          if (!title || title.length < 3) return;
+          const eventDate = parseFrDate(dateText);
+          if (!title || title.length < 3 || !eventDate) return;
 
           events.push({
             titre: title.slice(0, 200),
             description: "",
-            date: parseFrDate(dateText) ?? todayIso(),
-            heure_debut: parseTime(dateText) ?? "19:00",
+            date: eventDate,
+            heure_debut: parseTime(dateText) ?? "",
             type: classifyEvent(title, ""),
             source: "eventbrite",
             url: link.startsWith("http") ? link : `https://www.eventbrite.fr${link}`,
@@ -489,7 +450,7 @@ async function scrapeEventbrite(): Promise<ScrapedEvent[]> {
 /**
  * Petit Bulletin Lyon: cultural events (concerts, theater, expos)
  */
-async function scrapePetitBulletin(): Promise<ScrapedEvent[]> {
+export async function scrapePetitBulletin(): Promise<ScrapedEvent[]> {
   console.log("  [Petit Bulletin] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -509,20 +470,21 @@ async function scrapePetitBulletin(): Promise<ScrapedEvent[]> {
         const title = card.find("h2, h3, h4, .event-title, .title").first().text().trim()
           || card.text().trim().split("\n")[0]?.trim();
         const link = card.is("a") ? (card.attr("href") ?? "") : (card.find("a").first().attr("href") ?? "");
-        const venue = card.find(".location, .venue, .event-location, .lieu").first().text().trim();
+        const venue = card.find(".location, .venue, .event-location, .lieu, .trending-meta > span").first().text().trim();
         const dateText = card.find(".date, time, .event-date").first().text().trim();
         const allText = card.text();
 
         if (!title || title.length < 3 || title.length > 200) return;
 
         const parsedDate = parseFrDate(dateText) ?? parseFrDate(allText);
+        if (!parsedDate) return;
         const fullUrl = link.startsWith("http") ? link : `https://www.petit-bulletin.fr${link}`;
 
         events.push({
           titre: title.slice(0, 200),
           description: "",
-          date: parsedDate ?? todayIso(),
-          heure_debut: parseTime(dateText) ?? parseTime(allText) ?? "20:00",
+          date: parsedDate,
+          heure_debut: parseTime(dateText) ?? parseTime(allText) ?? "",
           type: section.defaultType,
           source: "petit_bulletin",
           url: fullUrl,
@@ -545,7 +507,7 @@ async function scrapePetitBulletin(): Promise<ScrapedEvent[]> {
  * The page embeds event data in JavaScript: var events = {}; events[id] = {...}
  * Each event has: id, title, start (unix), end (unix), description, dealUrl, address
  */
-async function scrapeEsnLyon(): Promise<ScrapedEvent[]> {
+export async function scrapeEsnLyon(): Promise<ScrapedEvent[]> {
   console.log("  [ESN CosmoLyon] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -596,6 +558,8 @@ async function scrapeEsnLyon(): Promise<ScrapedEvent[]> {
         const startDate = new Date(startTs * 1000);
         if (isNaN(startDate.getTime())) continue;
 
+        const start = lyonDateTime(startDate);
+
         const endTs = data.end ? Number(data.end) : null;
         const endDate = endTs ? new Date(endTs * 1000) : null;
 
@@ -615,9 +579,9 @@ async function scrapeEsnLyon(): Promise<ScrapedEvent[]> {
         events.push({
           titre: sanitizeText(title).slice(0, 200),
           description: desc.slice(0, 500),
-          date: `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, "0")}-${String(startDate.getDate()).padStart(2, "0")}`,
-          heure_debut: `${String(startDate.getHours()).padStart(2, "0")}:${String(startDate.getMinutes()).padStart(2, "0")}`,
-          heure_fin: endDate ? `${String(endDate.getHours()).padStart(2, "0")}:${String(endDate.getMinutes()).padStart(2, "0")}` : undefined,
+          date: start.date,
+          heure_debut: start.time,
+          heure_fin: endDate ? lyonDateTime(endDate).time : undefined,
           type: "erasmus", // All ESN CosmoLyon events are Erasmus by definition
           prix_entree: price,
           source: "esn_cosmolyon",
@@ -640,7 +604,7 @@ async function scrapeEsnLyon(): Promise<ScrapedEvent[]> {
  * Musée des Confluences: exhibitions, performances, workshops.
  * Server-rendered HTML with event cards across paginated pages.
  */
-async function scrapeMuseeConfluences(): Promise<ScrapedEvent[]> {
+export async function scrapeMuseeConfluences(): Promise<ScrapedEvent[]> {
   console.log("  [Musée des Confluences] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -667,7 +631,8 @@ async function scrapeMuseeConfluences(): Promise<ScrapedEvent[]> {
         if (/en savoir plus|voir plus/i.test(title)) return;
 
         // Parse date: "Du 14 juin 2025 au 28 juin 2026" or "21 mars 2026"
-        const dateStr = parseFrDate(allText);
+        const dateStr = parseFrPeriod(allText, todayIso());
+        if (!dateStr) return;
         const img = card.find("img").first().attr("src") ?? card.find("img").first().attr("data-src");
 
         // Determine type from text
@@ -684,8 +649,8 @@ async function scrapeMuseeConfluences(): Promise<ScrapedEvent[]> {
         events.push({
           titre: title.slice(0, 200),
           description: "",
-          date: dateStr ?? todayIso(),
-          heure_debut: parseTime(allText) ?? "10:00",
+          date: dateStr,
+          heure_debut: parseTime(allText) ?? "",
           type,
           source: "musee_confluences",
           url: fullUrl,
@@ -709,7 +674,7 @@ async function scrapeMuseeConfluences(): Promise<ScrapedEvent[]> {
  * MAC Lyon (Musée d'Art Contemporain): exhibitions, concerts, workshops.
  * Server-rendered HTML with event cards under /fr/programmation/ or /fr/agenda
  */
-async function scrapeMacLyon(): Promise<ScrapedEvent[]> {
+export async function scrapeMacLyon(): Promise<ScrapedEvent[]> {
   console.log("  [MAC Lyon] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -732,7 +697,8 @@ async function scrapeMacLyon(): Promise<ScrapedEvent[]> {
       if (/en savoir|voir plus/i.test(title)) return;
 
       // Parse date from card text: "Vendredi 6 mars 2026 - Dimanche 12 juillet 2026"
-      const dateStr = parseFrDate(allText);
+      const dateStr = parseFrPeriod(allText, todayIso());
+      if (!dateStr) return;
 
       // Extract type
       let type: EventType = "expo";
@@ -749,8 +715,8 @@ async function scrapeMacLyon(): Promise<ScrapedEvent[]> {
       events.push({
         titre: title.slice(0, 200),
         description: "",
-        date: dateStr ?? todayIso(),
-        heure_debut: parseTime(allText) ?? "10:00",
+        date: dateStr,
+        heure_debut: parseTime(allText) ?? "",
         type,
         source: "mac_lyon",
         url: fullUrl,
@@ -769,7 +735,7 @@ async function scrapeMacLyon(): Promise<ScrapedEvent[]> {
 /**
  * ErasmusPlace Lyon: international student events (SPA — limited results)
  */
-async function scrapeErasmusPlace(): Promise<ScrapedEvent[]> {
+export async function scrapeErasmusPlace(): Promise<ScrapedEvent[]> {
   console.log("  [ErasmusPlace] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -784,14 +750,14 @@ async function scrapeErasmusPlace(): Promise<ScrapedEvent[]> {
         const items = Array.isArray(data) ? data : [data];
         for (const item of items) {
           if (item["@type"] !== "Event") continue;
-          const startDate = item.startDate ? new Date(item.startDate) : null;
-          if (!startDate || isNaN(startDate.getTime())) continue;
+          const start = parseSchemaDate(item.startDate);
+          if (!start) continue;
 
           events.push({
             titre: (item.name ?? "").slice(0, 200),
             description: (item.description ?? "").slice(0, 500),
-            date: `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, "0")}-${String(startDate.getDate()).padStart(2, "0")}`,
-            heure_debut: `${String(startDate.getHours()).padStart(2, "0")}:${String(startDate.getMinutes()).padStart(2, "0")}`,
+            date: start.date,
+            heure_debut: start.time,
             type: "erasmus",
             source: "erasmus_place",
             url: item.url ?? url,
@@ -811,13 +777,14 @@ async function scrapeErasmusPlace(): Promise<ScrapedEvent[]> {
         const dateText = card.find(".date, time, .event-date").first().text().trim();
         const img = card.find("img").first().attr("src");
 
-        if (!title || title.length < 3) return;
+        const eventDate = parseFrDate(dateText);
+        if (!title || title.length < 3 || !eventDate) return;
 
         events.push({
           titre: title.slice(0, 200),
           description: "",
-          date: parseFrDate(dateText) ?? todayIso(),
-          heure_debut: parseTime(dateText) ?? "19:00",
+          date: eventDate,
+          heure_debut: parseTime(dateText) ?? "",
           type: "erasmus",
           source: "erasmus_place",
           url: link.startsWith("http") ? link : `https://erasmusplace.com${link}`,
@@ -837,7 +804,7 @@ async function scrapeErasmusPlace(): Promise<ScrapedEvent[]> {
 /**
  * GL Lyon Events: professional/cultural events
  */
-async function scrapeGlLyonEvents(): Promise<ScrapedEvent[]> {
+export async function scrapeGlLyonEvents(): Promise<ScrapedEvent[]> {
   console.log("  [GL Lyon Events] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -852,14 +819,14 @@ async function scrapeGlLyonEvents(): Promise<ScrapedEvent[]> {
         const items = Array.isArray(data) ? data : [data];
         for (const item of items) {
           if (item["@type"] !== "Event") continue;
-          const startDate = item.startDate ? new Date(item.startDate) : null;
-          if (!startDate || isNaN(startDate.getTime())) continue;
+          const start = parseSchemaDate(item.startDate);
+          if (!start) continue;
 
           events.push({
             titre: (item.name ?? "").slice(0, 200),
             description: (item.description ?? "").slice(0, 500),
-            date: `${startDate.getFullYear()}-${String(startDate.getMonth() + 1).padStart(2, "0")}-${String(startDate.getDate()).padStart(2, "0")}`,
-            heure_debut: `${String(startDate.getHours()).padStart(2, "0")}:${String(startDate.getMinutes()).padStart(2, "0")}`,
+            date: start.date,
+            heure_debut: start.time,
             type: classifyEvent(item.name ?? "", item.description ?? ""),
             source: "gl_lyon",
             url: item.url ?? url,
@@ -885,7 +852,7 @@ async function scrapeGlLyonEvents(): Promise<ScrapedEvent[]> {
  * Calendar month header shows "Mars 2026", day numbers are in td cells.
  * We extract the month/year from the page, then combine with day from each cell.
  */
-async function scrapeUnivLyon1(): Promise<ScrapedEvent[]> {
+export async function scrapeUnivLyon1(): Promise<ScrapedEvent[]> {
   console.log("  [Univ Lyon 1] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -951,7 +918,7 @@ async function scrapeUnivLyon1(): Promise<ScrapedEvent[]> {
         titre: sanitizeText(title).slice(0, 200),
         description: "",
         date: parsedDate,
-        heure_debut: parseTime(title) ?? parseTime(tdText) ?? "12:00",
+        heure_debut: parseTime(title) ?? parseTime(tdText) ?? "",
         type: classifyEvent(title, tdText) === "autre" ? "student" : classifyEvent(title, tdText),
         source: "univ_lyon1",
         url: fullUrl,
@@ -971,7 +938,7 @@ async function scrapeUnivLyon1(): Promise<ScrapedEvent[]> {
  * Links point to subdomains: seg.univ-lyon2.fr, icom.univ-lyon2.fr, etc.
  * Calendar header shows "mars 2026". Day numbers are in td cells.
  */
-async function scrapeUnivLyon2(): Promise<ScrapedEvent[]> {
+export async function scrapeUnivLyon2(): Promise<ScrapedEvent[]> {
   console.log("  [Univ Lyon 2] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -1021,7 +988,7 @@ async function scrapeUnivLyon2(): Promise<ScrapedEvent[]> {
         titre: sanitizeText(title).slice(0, 200),
         description: "",
         date: parsedDate,
-        heure_debut: "12:00",
+        heure_debut: "", // the calendar grid gives the day only
         type: classifyEvent(title, "") === "autre" ? "student" : classifyEvent(title, ""),
         source: "univ_lyon2",
         url: href.startsWith("http") ? href : `https://www.univ-lyon2.fr${href}`,
@@ -1041,7 +1008,7 @@ async function scrapeUnivLyon2(): Promise<ScrapedEvent[]> {
  * Event URLs: /projections-cine-kozmos-2025-2026, /seminaire-materialites-poetiques-2e-edition-1
  * Dates: "24 septembre 2025 - 4 avril 2026" as text near/after the link
  */
-async function scrapeUnivLyon3(): Promise<ScrapedEvent[]> {
+export async function scrapeUnivLyon3(): Promise<ScrapedEvent[]> {
   console.log("  [Univ Lyon 3] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -1102,7 +1069,7 @@ async function scrapeUnivLyon3(): Promise<ScrapedEvent[]> {
         titre: sanitizeText(title).slice(0, 200),
         description: "",
         date: parsedDate,
-        heure_debut: parseTime(contextText) ?? "12:00",
+        heure_debut: parseTime(contextText) ?? "",
         type: classifyEvent(title, contextText) === "autre" ? "student" : classifyEvent(title, contextText),
         source: "univ_lyon3",
         url: fullUrl,
@@ -1123,7 +1090,7 @@ async function scrapeUnivLyon3(): Promise<ScrapedEvent[]> {
  * Structure: .event-item > .event-date (date) + .event-content > a[href*="/evenement/"]
  * Need to traverse up to .event-item to access the date in a sibling div.
  */
-async function scrapeEnsLyon(): Promise<ScrapedEvent[]> {
+export async function scrapeEnsLyon(): Promise<ScrapedEvent[]> {
   console.log("  [ENS Lyon] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -1176,7 +1143,7 @@ async function scrapeEnsLyon(): Promise<ScrapedEvent[]> {
         titre: sanitizeText(title).slice(0, 200),
         description: "",
         date: parsedDate,
-        heure_debut: parseTime(allText) ?? "14:00",
+        heure_debut: parseTime(allText) ?? "",
         type,
         source: "ens_lyon",
         url: fullUrl,
@@ -1195,7 +1162,7 @@ async function scrapeEnsLyon(): Promise<ScrapedEvent[]> {
  * INSA Lyon: /fr/agenda — card-based events with .event-item structure
  * Each card: img.event-thumb, .date, .category, h4 > a[href*="/evenement/"]
  */
-async function scrapeInsaLyon(): Promise<ScrapedEvent[]> {
+export async function scrapeInsaLyon(): Promise<ScrapedEvent[]> {
   console.log("  [INSA Lyon] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -1226,7 +1193,7 @@ async function scrapeInsaLyon(): Promise<ScrapedEvent[]> {
         titre: sanitizeText(title).slice(0, 200),
         description: "",
         date: parsedDate,
-        heure_debut: parseTime(allText) ?? "12:00",
+        heure_debut: parseTime(allText) ?? "",
         type: classifyEvent(title, `${category} ${allText}`) === "autre" ? "student" : classifyEvent(title, `${category} ${allText}`),
         source: "insa_lyon",
         url: fullUrl,
@@ -1255,7 +1222,7 @@ async function scrapeInsaLyon(): Promise<ScrapedEvent[]> {
           titre: sanitizeText(title).slice(0, 200),
           description: "",
           date: parsedDate,
-          heure_debut: parseTime(allText) ?? "12:00",
+          heure_debut: parseTime(allText) ?? "",
           type: "student",
           source: "insa_lyon",
           url: fullUrl,
@@ -1276,7 +1243,7 @@ async function scrapeInsaLyon(): Promise<ScrapedEvent[]> {
  * Links: /fr/agenda/[slug] or /fr/executive/agenda/[slug]
  * Dates: "Mar 16" or "16 mar" format with English/French month abbreviations
  */
-async function scrapeEmLyon(): Promise<ScrapedEvent[]> {
+export async function scrapeEmLyon(): Promise<ScrapedEvent[]> {
   console.log("  [emlyon] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -1356,11 +1323,13 @@ async function scrapeEmLyon(): Promise<ScrapedEvent[]> {
         const locationMatch = contextText.match(/Campus\s+(?:de\s+)?(\w+)/i);
         const venue = locationMatch ? `emlyon ${locationMatch[0]}` : "emlyon Business School, Lyon";
 
+        if (/campus\s+(de\s+)?(paris|shanghai|mumbai|casablanca|bhubaneswar)/i.test(`${venue} ${title}`)) return;
+
         events.push({
           titre: sanitizeText(title).slice(0, 200),
           description: "",
           date: parsedDate,
-          heure_debut: parseTime(contextText) ?? "18:00",
+          heure_debut: parseTime(contextText) ?? "",
           type: classifyEvent(title, contextText) === "autre" ? "student" : classifyEvent(title, contextText),
           source: "emlyon",
           url: fullUrl,
@@ -1383,7 +1352,7 @@ async function scrapeEmLyon(): Promise<ScrapedEvent[]> {
  * IAE Lyon (School of Management, Lyon 3): agenda — list items with strong > a
  * Structure: ul.objets li with img, strong > a title, date text
  */
-async function scrapeIaeLyon(): Promise<ScrapedEvent[]> {
+export async function scrapeIaeLyon(): Promise<ScrapedEvent[]> {
   console.log("  [IAE Lyon] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -1412,7 +1381,7 @@ async function scrapeIaeLyon(): Promise<ScrapedEvent[]> {
         titre: sanitizeText(title).slice(0, 200),
         description: "",
         date: parsedDate,
-        heure_debut: parseTime(allText) ?? "18:00",
+        heure_debut: parseTime(allText) ?? "",
         type: classifyEvent(title, allText) === "autre" ? "student" : classifyEvent(title, allText),
         source: "iae_lyon",
         url: fullUrl,
@@ -1445,7 +1414,7 @@ async function scrapeIaeLyon(): Promise<ScrapedEvent[]> {
           titre: sanitizeText(title).slice(0, 200),
           description: "",
           date: parsedDate,
-          heure_debut: parseTime(allText) ?? "18:00",
+          heure_debut: parseTime(allText) ?? "",
           type: "student",
           source: "iae_lyon",
           url: fullUrl,
@@ -1465,7 +1434,7 @@ async function scrapeIaeLyon(): Promise<ScrapedEvent[]> {
  * ESN France: /toutes-les-actus/ — national Erasmus news/events
  * Cards: .filtr-item .post-box with .portfolio_thumbnail, .bf_title_1-38
  */
-async function scrapeEsnFrance(): Promise<ScrapedEvent[]> {
+export async function scrapeEsnFrance(): Promise<ScrapedEvent[]> {
   console.log("  [ESN France] Scraping...");
   const events: ScrapedEvent[] = [];
 
@@ -1483,18 +1452,13 @@ async function scrapeEsnFrance(): Promise<ScrapedEvent[]> {
       if (!title || title.length < 5 || title.length > 200) return;
       if (/lire la suite|read more|voir plus/i.test(title)) return;
 
+      // These are news items: the date shown is the day of publication, not of the event.
+      card.find(".elementor-post-date, .elementor-post__meta-data, time, .entry-date").remove();
       const allText = card.text();
       const description = card.find(".bf_desc_1-38, .entry-content, p").first().text().trim();
 
-      // ESN articles often have dates in the text
-      const parsedDate = parseFrDate(allText);
-      // Accept events even without a clear date (use today + 7 as fallback for "upcoming" articles)
-      const eventDate = parsedDate ?? (() => {
-        const d = new Date();
-        d.setDate(d.getDate() + 7);
-        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-      })();
-      if (eventDate < todayIso()) return;
+      const eventDate = parseFrPeriod(allText, todayIso());
+      if (!eventDate || eventDate < todayIso()) return;
 
       const img = card.find(".portfolio_thumbnail img, img").first().attr("src");
       const fullUrl = href.startsWith("http") ? href : `https://esnfrance.org${href}`;
@@ -1503,7 +1467,7 @@ async function scrapeEsnFrance(): Promise<ScrapedEvent[]> {
         titre: sanitizeText(title).slice(0, 200),
         description: sanitizeText(description).slice(0, 500),
         date: eventDate,
-        heure_debut: parseTime(allText) ?? "19:00",
+        heure_debut: parseTime(allText) ?? "",
         type: "erasmus",
         source: "esn_france",
         url: fullUrl,
@@ -1517,36 +1481,6 @@ async function scrapeEsnFrance(): Promise<ScrapedEvent[]> {
 
   console.log(`  -> ${events.length} events from ESN France`);
   return events;
-}
-
-// ---------------------------------------------------------------------------
-// Merge & Deduplicate
-// ---------------------------------------------------------------------------
-
-function normalizeTitle(t: string): string {
-  return t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "");
-}
-
-function deduplicateEvents(scraped: ScrapedEvent[], existing: StoredEvent[]): ScrapedEvent[] {
-  const existingKeys = new Set(
-    existing.map((e) => `${normalizeTitle(e.titre)}_${e.date}`)
-  );
-
-  const seen = new Set<string>();
-  const unique: ScrapedEvent[] = [];
-
-  for (const evt of scraped) {
-    // Skip events with placeholder/generic titles
-    if (evt.titre.length < 5) continue;
-    if (/^(lyon|accueil|home|menu|contact|recherche|en savoir plus|voir plus|learn more|see more|lire la suite|read more)$/i.test(evt.titre)) continue;
-
-    const key = `${normalizeTitle(evt.titre)}_${evt.date}`;
-    if (existingKeys.has(key) || seen.has(key)) continue;
-    seen.add(key);
-    unique.push(evt);
-  }
-
-  return unique;
 }
 
 // ---------------------------------------------------------------------------
@@ -1564,14 +1498,7 @@ async function main() {
     console.log("No existing events.json found, starting fresh.");
   }
 
-  // Separate manual events (no source field) from scraped events
-  const manualEvents = existingEvents.filter((e) => !e.source);
-  const previouslyScraped = existingEvents.filter((e) => !!e.source);
-
-  console.log(`Existing: ${manualEvents.length} manual + ${previouslyScraped.length} scraped\n`);
-
-  // Run all scrapers sequentially with delays between them
-  const allScraped: ScrapedEvent[] = [];
+  console.log(`Existing: ${existingEvents.length} events\n`);
 
   const scrapers = [
     scrapeLyonFr,            // Official Lyon city: cultural, theater, expos, with images
@@ -1594,65 +1521,31 @@ async function main() {
     scrapeEsnFrance,         // ESN France: national Erasmus events/news
   ];
 
-  for (const scraper of scrapers) {
-    try {
-      const results = await scraper();
-      allScraped.push(...results);
-    } catch (err) {
-      console.error(`  Scraper failed:`, err instanceof Error ? err.message : err);
-    }
-    console.log(""); // spacing
-    await sleep(1000);
-  }
+  // One site each, so they run together; every scraper paces its own requests.
+  const results = await Promise.allSettled(scrapers.map((scraper) => scraper()));
+  const allScraped = results.flatMap((result) => {
+    if (result.status === "fulfilled") return result.value;
+    console.error("  Scraper failed:", result.reason instanceof Error ? result.reason.message : result.reason);
+    return [];
+  });
 
   console.log(`Total raw scraped: ${allScraped.length}`);
 
-  // Filter future events only
-  const today = todayIso();
-  const futureScraped = allScraped.filter((e) => e.date >= today);
-  console.log(`Future events: ${futureScraped.length}`);
-
-  // Deduplicate against manual + previously scraped events
-  const newEvents = deduplicateEvents(futureScraped, [...manualEvents, ...previouslyScraped]);
-  console.log(`New unique events: ${newEvents.length}`);
-
-  // Find max ID
-  let maxId = 0;
-  for (const e of existingEvents) {
-    const match = e.id.match(/\d+/);
-    if (match) maxId = Math.max(maxId, parseInt(match[0], 10));
-  }
-
-  // Convert to stored format
-  const storedNewEvents: StoredEvent[] = newEvents.map((evt, i) => ({
-    ...evt,
-    id: `scraped-${maxId + i + 1}`,
+  const finalEvents = mergeEvents(existingEvents, allScraped, todayIso(), (event, id): StoredEvent => ({
+    ...event,
+    id,
     lieu_id: "", // External events
   }));
 
-  // Clean old scraped events in the past
-  const freshPreviouslyScraped = previouslyScraped.filter((e) => e.date >= today);
-  const removedOld = previouslyScraped.length - freshPreviouslyScraped.length;
-  if (removedOld > 0) console.log(`Removed ${removedOld} past scraped events`);
-
-  // Merge all
-  const finalEvents = [
-    ...manualEvents,
-    ...freshPreviouslyScraped,
-    ...storedNewEvents,
-  ];
-
-  // Sort by date
-  finalEvents.sort((a, b) => a.date.localeCompare(b.date));
-
   writeFileSync(EVENTS_PATH, JSON.stringify(finalEvents, null, 2), "utf-8");
-  console.log(`\nDone! Total events in events.json: ${finalEvents.length}`);
-  console.log(`  Manual: ${manualEvents.length}`);
-  console.log(`  Scraped (kept): ${freshPreviouslyScraped.length}`);
-  console.log(`  Scraped (new): ${storedNewEvents.length}`);
+  const withoutTime = finalEvents.filter((e) => !e.heure_debut).length;
+  console.log(`\nDone! Total events in events.json: ${finalEvents.length} (${withoutTime} without a start time)`);
 }
 
-main().catch((err) => {
-  console.error("Fatal error:", err);
-  process.exit(1);
-});
+// Only when run as a script: the tests import the scrapers.
+if (import.meta.url === pathToFileURL(process.argv[1] ?? "").href) {
+  main().catch((err) => {
+    console.error("Fatal error:", err);
+    process.exit(1);
+  });
+}

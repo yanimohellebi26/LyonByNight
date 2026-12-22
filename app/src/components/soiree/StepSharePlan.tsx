@@ -21,7 +21,7 @@ interface StepSharePlanProps {
   readonly onBack: () => void;
 }
 
-function buildPlanText(plan: SoireePlan): string {
+function buildPlanText(plan: SoireePlan, timeUnknown: string): string {
   const lines: string[] = [];
   lines.push(`Night plan - ${plan.date}`);
   lines.push("");
@@ -40,7 +40,7 @@ function buildPlanText(plan: SoireePlan): string {
     lines.push("Events:");
     plan.events.forEach((e) => {
       const venue = e.lieu_nom ? ` @ ${e.lieu_nom}` : "";
-      lines.push(`- ${e.titre} (${e.heure_debut})${venue}`);
+      lines.push(`- ${e.titre} (${e.heure_debut || timeUnknown})${venue}`);
     });
     lines.push("");
   }
@@ -51,11 +51,12 @@ function buildPlanText(plan: SoireePlan): string {
 
 export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
   const t = useTranslations("soiree");
+  const tEvents = useTranslations("events");
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
     try {
-      await navigator.clipboard.writeText(buildPlanText(plan));
+      await navigator.clipboard.writeText(buildPlanText(plan, tEvents("time_unknown")));
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -64,7 +65,7 @@ export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
   }
 
   async function handleShare() {
-    const text = buildPlanText(plan);
+    const text = buildPlanText(plan, tEvents("time_unknown"));
 
     if (typeof navigator !== "undefined" && navigator.share) {
       try {
@@ -157,7 +158,7 @@ export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
                   {event.type}
                 </span>
                 <span className="text-xs text-muted-foreground">
-                  {event.heure_debut}
+                  {event.heure_debut || tEvents("time_unknown")}
                 </span>
               </div>
               <p className="mt-1 text-sm font-semibold">{event.titre}</p>

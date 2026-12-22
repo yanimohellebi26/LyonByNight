@@ -10,7 +10,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
-    "test:live": "E2E_BASE_URL=${E2E_BASE_URL:-https://lyon-inky.vercel.app} playwright test live",
+    "eval:rag": "tsx scripts/eval-retriever.ts",
+    "test:live": "E2E_BASE_URL=${E2E_BASE_URL:-https://lyon-inky.vercel.app} playwright test live soiree",
     "screenshots": "CAPTURE_SCREENSHOTS=1 playwright test screenshots"
   },
   "dependencies": {
@@ -49,9 +50,11 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@types/supercluster": "^7.1.3",
+    "cheerio": "^1.2.0",
     "eslint": "^9",
     "eslint-config-next": "16.1.6",
     "tailwindcss": "^4",
+    "tsx": "^4.23.16",
     "typescript": "^5",
     "vitest": "^4.0.18"
   }

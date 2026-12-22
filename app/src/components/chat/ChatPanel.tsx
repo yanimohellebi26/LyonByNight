@@ -18,6 +18,13 @@ function getMessageText(message: { parts: Array<{ type: string; text?: string }>
     .join("");
 }
 
+/** Translation key for an error of /api/chat, whose body holds a short code */
+function errorKey(error: Error) {
+  if (error.message.includes("rate_limited")) return "error_rate" as const;
+  if (error.message.includes("conversation_too_long")) return "error_too_long" as const;
+  return "error_generic" as const;
+}
+
 export function ChatPanel() {
   const t = useTranslations("chat");
   const [isOpen, setIsOpen] = useState(false);
@@ -134,7 +141,7 @@ export function ChatPanel() {
 
             {error && !isLoading && (
               <div className="mx-2 rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-xs text-destructive">
-                {error.message || "An error occurred. Please try again."}
+                {t(errorKey(error))}
               </div>
             )}
 

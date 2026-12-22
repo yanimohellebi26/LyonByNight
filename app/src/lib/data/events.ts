@@ -1,6 +1,8 @@
 import { readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { getDbClient } from "@/lib/supabase/db";
+import { searchEvents } from "@/lib/search/events";
+import { compareEvents } from "@/lib/utils/event-time";
 import type { Evenement, EventType } from "@/types";
 
 const USE_SUPABASE = process.env.DATA_SOURCE === "supabase";
@@ -119,6 +121,8 @@ async function fetchUserEventsFromSupabase(): Promise<Evenement[]> {
 // ── Public API ────────────────────────────────────────────────
 
 export interface EventFilters {
+  /** Free text; only returns events from today on */
+  readonly q?: string;
   readonly date?: string;
   readonly type?: string;
   readonly lieu_id?: string;
@@ -170,11 +174,7 @@ export async function getEvents(
   }
 
   // Sort by date then time (spread to avoid mutating)
-  events = [...events].sort((a, b) => {
-    const dateComp = a.date.localeCompare(b.date);
-    if (dateComp !== 0) return dateComp;
-    return a.heure_debut.localeCompare(b.heure_debut);
-  });
+  events = [...events].sort(compareEvents);
 
   // Enrich JSON events with venue names
   if (!USE_SUPABASE) {
@@ -187,5 +187,6 @@ export async function getEvents(
     }));
   }
 
-  return events;
+  // After the venue names are filled in, so a search can find them
+  return filters.q && filters.q.trim().length >= 2 ? searchEvents(events, filters.q, today) : events;
 }

@@ -4,6 +4,7 @@ import { getEvents } from "@/lib/data/events";
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
 
+  const q = searchParams.get("q") ?? undefined;
   const date = searchParams.get("date") ?? undefined;
   const type = searchParams.get("type") ?? undefined;
   const lieuId = searchParams.get("lieu_id") ?? undefined;
@@ -15,6 +16,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const events = await getEvents({
+      q,
       date,
       type,
       lieu_id: lieuId,

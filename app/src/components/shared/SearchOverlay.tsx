@@ -178,21 +178,11 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
             ? (venueRes.data as Lieu[]).slice(0, MAX_RESULTS_PER_CATEGORY)
             : []
         );
-        // Client-side filter for events since API may not support q param
-        const allEvents: Evenement[] = eventRes.success
-          ? (eventRes.data as Evenement[])
-          : [];
-        const lower = debouncedQuery.toLowerCase();
-        const filtered = allEvents
-          .filter(
-            (e) =>
-              e.titre.toLowerCase().includes(lower) ||
-              (e.lieu_nom && e.lieu_nom.toLowerCase().includes(lower)) ||
-              (e.description && e.description.toLowerCase().includes(lower)) ||
-              e.type.toLowerCase().includes(lower)
-          )
-          .slice(0, MAX_RESULTS_PER_CATEGORY);
-        setEvents(filtered);
+        setEvents(
+          eventRes.success
+            ? (eventRes.data as Evenement[]).slice(0, MAX_RESULTS_PER_CATEGORY)
+            : []
+        );
       })
       .catch(() => {
         if (!cancelled) {
