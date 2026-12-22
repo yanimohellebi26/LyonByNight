@@ -7,12 +7,14 @@
  *   npm run eval:rag -- --detail   one line per question for the current search
  */
 import { evaluate, questions, topRated, type Search } from "@/lib/rag/eval/evaluate";
+import { retrieveLieux } from "@/lib/rag/retriever";
 import { retrieveLieux as retrieveV1 } from "@/lib/rag/eval/retriever-v1";
 
 const searches: Record<string, Search> = {
   "Tri par note (référence)": topRated,
   // The route used to pass the last message only.
   "Avant correctif": (turns) => retrieveV1(turns[turns.length - 1], { limit: 10, minScore: 2 }),
+  "Après correctif": async (turns) => (await retrieveLieux(turns)).results.map((r) => r.lieu),
 };
 
 const pct = (x: number) => `${(100 * x).toFixed(0)} %`.padStart(6);

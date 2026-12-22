@@ -62,7 +62,7 @@ export function isRelevant(l: Lieu, q: Question): boolean {
 }
 
 export async function evaluate(search: Search, set: readonly Question[]): Promise<Scores> {
-  const perQuestion = [];
+  const perQuestion: { id: string; respect: number; recall: number; relevant: number }[] = [];
   for (const q of set) {
     const relevant = venues.filter((l) => isRelevant(l, q)).length;
     const returned = (await search(q.turns)).slice(0, K);

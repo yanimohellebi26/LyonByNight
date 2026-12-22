@@ -1,7 +1,7 @@
 import { openai } from "@ai-sdk/openai";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { streamText, generateText, convertToModelMessages, type UIMessage } from "ai";
-import { retrieveLieux, formatLieuxForContext } from "@/lib/rag/retriever";
+import { retrieveLieux, formatRetrievalForContext } from "@/lib/rag/retriever";
 import {
   searchYelpLyon,
   formatYelpForContext,
@@ -18,7 +18,8 @@ Tu connais tous les bars, clubs, speakeasies, péniches et lieux de sortie de Ly
 3. Chaque lieu recommandé DOIT inclure son identifiant [id:xxx] tel qu'il apparaît dans le contexte. Le frontend affiche des fiches interactives grâce à ces identifiants. N'invente JAMAIS un id.
 4. Limite-toi à 3-5 recommandations par réponse.
 5. Ne donne PAS de numéro de téléphone ni d'adresse exacte.
-6. Si aucun lieu ne correspond, dis-le honnêtement et propose les plus proches.
+6. Le contexte sépare les lieux qui respectent tous les critères de ceux qui en manquent un (« NE RESPECTE PAS »). Recommande les premiers d'abord. Si tu cites un lieu du second groupe, dis quel critère il ne respecte pas.
+7. Si aucun lieu ne correspond, dis-le honnêtement et propose les plus proches.
 
 ═══ FORMAT OBLIGATOIRE ═══
 Pour chaque recommandation :
@@ -92,12 +93,16 @@ export async function POST(req: Request) {
       ? extractTextFromMessage(lastUserMsg).slice(0, 500)
       : "";
 
-    // Retrieve relevant local lieux — generous limit for better coverage
-    const localLieux = await retrieveLieux(lastUserMessage, { limit: 10, minScore: 2 });
+    // All the user's messages: "et moins cher ?" only makes sense with the previous ones
+    const userMessages = messages
+      .filter((m) => m.role === "user")
+      .map((m) => extractTextFromMessage(m).slice(0, 500));
+    const retrieval = await retrieveLieux(userMessages, { limit: 10 });
+    const exactMatches = retrieval.results.filter((r) => r.misses.length === 0).length;
 
     // Always try Yelp enrichment if local results are thin
     let yelpContext = "";
-    if (localLieux.length < 4 && process.env.YELP_API_KEY) {
+    if (exactMatches < 4 && process.env.YELP_API_KEY) {
       try {
         const yelpResults = await searchYelpLyon(lastUserMessage, { limit: 5 });
         yelpContext = formatYelpForContext(yelpResults);
@@ -106,7 +111,7 @@ export async function POST(req: Request) {
       }
     }
 
-    const localContext = formatLieuxForContext(localLieux);
+    const localContext = retrieval.results.length > 0 ? formatRetrievalForContext(retrieval) : "";
 
     const contextBlock = [
       "=== DONNÉES LOCALES (prioritaires — utilise les [id:xxx] de cette section) ===",

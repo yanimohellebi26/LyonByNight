@@ -25,7 +25,7 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 | 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation |
 | 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
 | 🎉 Événements | Agenda collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
-| 🤖 Assistant IA | `/api/chat` : recherche par mots-clés dans les lieux locaux, puis réponse en streaming de Gemini 2.0 Flash (repli sur GPT-4o-mini) limitée à ces lieux |
+| 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 2.0 Flash (repli sur GPT-4o-mini) limitée à ces lieux |
 | ⚖️ Comparateur | Comparer jusqu'à 3 établissements côte à côte |
 | 🥂 Soirée Builder | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
@@ -34,6 +34,31 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
 Les données de base (791 lieux géocodés dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes, favoris et groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
+
+---
+
+## 🎯 Recherche de l'assistant : évaluation
+
+Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, arrondissement ou quartier, prix, thème) et s'en sert comme filtres. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
+
+La recherche est mesurée sur 50 questions annotées (`app/src/lib/rag/eval/questions.json`), écrites avant le correctif : 28 ont servi à la mise au point, 22 ont été gardées de côté pour un passage final unique.
+
+| Recherche | Mise au point : contraintes respectées | Mise au point : rappel à 10 | Test : contraintes respectées | Test : rappel à 10 |
+|---|---|---|---|---|
+| Tri par note (référence) | 8 % | 8 % | 5 % | 5 % |
+| Avant correctif | 46 % | 51 % | 17 % | 22 % |
+| **Après correctif** | **99 %** | **99 %** | **98 %** | **98 %** |
+
+- *Contraintes respectées* : part des lieux renvoyés (10 au plus) qui respectent tous les critères annotés de la question.
+- *Rappel à 10* : lieux pertinents renvoyés, rapportés au nombre qu'il était possible de renvoyer.
+
+```bash
+cd app
+npm run eval:rag              # questions de mise au point, sans clé d'API
+npm run eval:rag -- --all     # avec les questions de test
+```
+
+Limites : les questions ont été écrites par l'auteur du correctif, pas par de vrais utilisateurs, et portent sur des critères présents dans les données ; un score proche de 100 % ne dit donc rien des demandes plus vagues (« un bar romantique »). La pertinence est déduite des champs des fiches (type, arrondissement, prix, mots du thème), pas d'un avis humain sur chaque lieu. Seule la recherche est évaluée, pas le texte rédigé par le modèle. Les horaires ne servent pas de filtre (116 fiches sur 791 en ont), et 20 lieux sans arrondissement ne sortent pas quand un secteur est demandé.
 
 ---
 
@@ -88,7 +113,7 @@ LyonByNight/
 │   │   │   └── api/              # lieux, search, events, chat, groups, user-events
 │   │   ├── components/           # layout, cards, map, chat, filters, soiree, groups…
 │   │   └── lib/
-│   │       ├── rag/retriever.ts  # Recherche des lieux pour l'assistant
+│   │       ├── rag/              # Recherche des lieux pour l'assistant, et son évaluation
 │   │       ├── data/             # Accès aux données (JSON ou Supabase)
 │   │       └── utils/            # geo, format, horaires + tests Vitest
 │   ├── e2e/                      # Tests Playwright
