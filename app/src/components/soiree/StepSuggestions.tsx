@@ -31,6 +31,7 @@ export function StepSuggestions({
   onBack,
 }: StepSuggestionsProps) {
   const t = useTranslations("soiree");
+  const tEvents = useTranslations("events");
 
   const [loading, setLoading] = useState(true);
   const [suggestedVenues, setSuggestedVenues] = useState<Lieu[]>([]);
@@ -231,7 +232,7 @@ export function StepSuggestions({
                       {event.type}
                     </span>
                     <span className="text-xs text-muted-foreground">
-                      {event.heure_debut}
+                      {event.heure_debut || tEvents("time_unknown")}
                     </span>
                   </div>
                   <p className="mt-0.5 truncate text-sm font-semibold">

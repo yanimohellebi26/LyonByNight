@@ -18,6 +18,7 @@ import { CollectionGrid } from "@/components/shared/CollectionCard";
 import { FeaturedVenueCard } from "@/components/shared/FeaturedVenueCard";
 import { NeighborhoodGrid } from "@/components/shared/NeighborhoodCard";
 import { TonightStories } from "@/components/shared/TonightStories";
+import { compareEvents } from "@/lib/utils/event-time";
 import { isOpenTonight } from "@/lib/utils/horaires";
 import { translateLieu, translateEvent } from "@/lib/utils/translations";
 
@@ -42,7 +43,7 @@ function loadTodayEvents(): EnrichedEvent[] {
 
     return events
       .filter((e) => e.date === today)
-      .sort((a, b) => a.heure_debut.localeCompare(b.heure_debut))
+      .sort(compareEvents)
       .map((e) => ({ ...e, lieu_nom: lieuxMap.get(e.lieu_id) ?? e.lieu_nom ?? "Lyon" }));
   } catch {
     return [];

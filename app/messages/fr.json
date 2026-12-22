@@ -152,6 +152,8 @@
     "error_generic": "L'assistant n'a pas pu répondre. Réessaie dans un instant."
   },
   "events": {
+    "today": "Aujourd'hui",
+    "time_unknown": "horaire non précisé",
     "title": "Événements",
     "tonight": "Ce soir",
     "this_week": "Cette semaine",

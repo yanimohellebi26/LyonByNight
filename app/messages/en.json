@@ -152,6 +152,8 @@
     "error_generic": "The assistant could not answer. Try again in a moment."
   },
   "events": {
+    "today": "Today",
+    "time_unknown": "time not given",
     "title": "Events",
     "tonight": "Tonight",
     "this_week": "This week",

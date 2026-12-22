@@ -51,4 +51,18 @@ describe("data/events.json", () => {
     const unsourced = events.filter((e) => !e.source || !/^https?:\/\//.test(e.url ?? ""));
     expect(unsourced.map((e) => e.id)).toEqual([]);
   });
+
+  it("has a real title, a readable date, a time or none, and no duplicate", () => {
+    const wrong = events.filter(
+      (e) =>
+        !/^\d{4}-\d{2}-\d{2}$/.test(e.date) ||
+        !/^(\d{2}:\d{2})?$/.test(e.heure_debut) ||
+        /^voir (la fiche|plus)/i.test(e.titre) ||
+        /^[ée]quipement\s/i.test(e.lieu_nom ?? "")
+    );
+    expect(wrong.map((e) => e.id)).toEqual([]);
+
+    const keys = events.map((e) => `${e.titre}|${e.lieu_nom ?? ""}`.toLowerCase());
+    expect(keys.filter((key, i) => keys.indexOf(key) !== i)).toEqual([]);
+  });
 });

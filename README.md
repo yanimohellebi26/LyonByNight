@@ -139,7 +139,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 9 fichiers, 116 tests
+# Tests unitaires (Vitest) : 16 fichiers, 206 tests
 npm test
 
 # Mode watch
@@ -160,6 +160,13 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 |---------|--------------------|
 | `app/src/lib/demo.test.ts` | Mode visiteur : seul le compte de démonstration est reconnu, les écritures répondent 403 avec un message lisible |
 | `scripts/lib/univ-lyon1-badge.test.ts` | Collecte : retrait du badge de date (« 15 déc. Événement ») des titres de l'agenda Lyon 1, date de début et passage à l'année suivante |
+| `scripts/scrape-events.test.ts` | Collecte, sur des extraits HTML enregistrés (`scripts/fixtures/`) : une carte sans date est ignorée, une heure absente reste vide, un événement recollecté remplace l'ancien |
+| `app/src/lib/search/events.test.ts` | Recherche d'événements à venir ; chaque événement stocké a une source, une date lisible et n'apparaît qu'une fois |
+| `app/src/lib/soiree/vibes.test.ts` | Soirée Builder : chaque ambiance propose des lieux qui lui correspondent |
+| `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
+| `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation et cohérence des questions annotées |
+| `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
+| `event-time.test.ts` | Événements sans heure : tri, « Aujourd'hui » plutôt que « Ce soir », date seule dans les données structurées |
 | `geo.test.ts` | Distance de Haversine |
 | `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
 | `format.test.ts` | Formatage des notes, prix, adresses et slugs |
@@ -168,7 +175,7 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 | `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
 | `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
 
-Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. `app/e2e/soiree.spec.ts` parcourt le Soirée Builder. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, Soirée Builder, événements, mentions légales, version anglaise et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (images d'événements hébergées par les sites sources) sont tolérées : elles sont remplacées par une photo du type d'événement et listées dans le rapport.
 
@@ -213,7 +220,7 @@ npm install                 # dépendances de la racine (cheerio, supabase-js)
 npm run scrape-events       # met à jour data/events.json
 ```
 
-La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
+La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Un événement sans date lisible sur la page source est ignoré ; sans heure lisible, il est gardé avec une heure vide, affichée « horaire non précisé ». Ce qui est ouvert toute l'année (marchés, expositions permanentes) n'entre pas dans l'agenda. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
 
 ---
 
