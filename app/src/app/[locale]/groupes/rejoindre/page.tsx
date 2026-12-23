@@ -68,7 +68,7 @@ export default function JoinGroupPage() {
           <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
             <KeyRound className="h-8 w-8 text-primary" />
           </div>
-          <h1 className="text-2xl font-bold">{t("join_title")}</h1>
+          <h1 className="text-5xl md:text-6xl">{t("join_title")}</h1>
           <p className="text-muted-foreground">{t("join_subtitle")}</p>
         </div>
 
@@ -89,7 +89,7 @@ export default function JoinGroupPage() {
           </div>
 
           {error && (
-            <p className="text-sm text-red-500 text-center">{error}</p>
+            <p className="text-sm text-destructive text-center">{error}</p>
           )}
 
           <Button type="submit" className="w-full" disabled={submitting || !code.trim()}>

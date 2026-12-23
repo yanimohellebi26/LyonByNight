@@ -129,7 +129,7 @@ export function LieuSelector({
 
         {/* Dropdown results */}
         {open && results.length > 0 && (
-          <div className="absolute z-50 mt-1 w-full rounded-lg border bg-background shadow-lg max-h-60 overflow-y-auto">
+          <div className="absolute z-50 mt-1 w-full rounded-sm border bg-background max-h-60 overflow-y-auto">
             {results.map((lieu) => (
               <button
                 key={lieu.id}
@@ -140,7 +140,7 @@ export function LieuSelector({
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 <div>
                   <p className="font-medium">{lieu.nom}</p>
-                  <p className="text-xs text-muted-foreground">{lieu.adresse}</p>
+                  <p className="text-sm text-muted-foreground">{lieu.adresse}</p>
                 </div>
               </button>
             ))}
@@ -158,7 +158,7 @@ export function LieuSelector({
 
         {/* When no results found */}
         {open && query.length >= 2 && results.length === 0 && (
-          <div className="absolute z-50 mt-1 w-full rounded-lg border bg-background p-3 shadow-lg">
+          <div className="absolute z-50 mt-1 w-full rounded-sm border bg-background p-3">
             <button
               type="button"
               onClick={handleUseCustom}
@@ -174,7 +174,7 @@ export function LieuSelector({
       {/* Custom address field */}
       {isCustom && (
         <div className="space-y-1">
-          <label className="text-xs text-muted-foreground">
+          <label className="text-sm text-muted-foreground">
             {t("lieu_adresse")}
           </label>
           <Input
@@ -190,7 +190,7 @@ export function LieuSelector({
 
       {/* Selected venue indicator */}
       {selectedId && (
-        <p className="flex items-center gap-1 text-xs text-green-600">
+        <p className="flex items-center gap-1 text-sm text-primary">
           <MapPin className="h-3 w-3" />
           {t("lieu_selected")}
         </p>

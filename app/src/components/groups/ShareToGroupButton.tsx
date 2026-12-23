@@ -79,15 +79,15 @@ export function ShareToGroupButton({ evenementId, userEventId }: ShareToGroupBut
     <div className="relative" ref={menuRef}>
       <button
         onClick={() => setOpen(!open)}
-        className="flex items-center gap-1 text-xs text-muted-foreground hover:text-primary transition-colors"
+        className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
         title={t("share_event_to_group")}
       >
         <Users className="h-3.5 w-3.5" />
       </button>
 
       {open && (
-        <div className="absolute right-0 bottom-full mb-1 z-50 w-52 rounded-lg border bg-background p-1 shadow-lg">
-          <p className="px-2 py-1 text-xs font-medium text-muted-foreground">
+        <div className="absolute right-0 bottom-full mb-1 z-50 w-52 rounded-sm border bg-background p-1">
+          <p className="px-2 py-1 text-sm font-medium text-muted-foreground">
             {t("share_event_to_group")}
           </p>
           {loading ? (
@@ -95,18 +95,18 @@ export function ShareToGroupButton({ evenementId, userEventId }: ShareToGroupBut
               <Loader2 className="h-4 w-4 animate-spin text-muted-foreground" />
             </div>
           ) : groups.length === 0 ? (
-            <p className="px-2 py-2 text-xs text-muted-foreground">{t("no_groups")}</p>
+            <p className="px-2 py-2 text-sm text-muted-foreground">{t("no_groups")}</p>
           ) : (
             groups.map((g) => (
               <button
                 key={g.id}
                 onClick={() => handleShare(g.id)}
                 disabled={shared === g.id}
-                className="flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-sm hover:bg-accent transition-colors disabled:opacity-50"
+                className="flex w-full items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-accent transition-colors disabled:opacity-50"
               >
                 <span>{g.emoji}</span>
                 <span className="flex-1 truncate text-left">{g.nom}</span>
-                {shared === g.id && <Check className="h-3.5 w-3.5 text-green-500" />}
+                {shared === g.id && <Check className="h-3.5 w-3.5 text-primary" />}
               </button>
             ))
           )}

@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
- * Soirée Builder: each vibe, then two together, must suggest venues.
+ * Evening planner: each vibe, then two together, must suggest venues.
  * Runs on the local build (`npm run test:e2e`) and on the deployed site
  * (`npm run test:live`).
  */
@@ -36,9 +36,9 @@ test("two vibes together lead to a plan with the chosen venues", async ({ page }
   const venues = await suggestionsFor(page, ["Chill", "Culture"]);
   const count = await venues.count();
   expect(count).toBeGreaterThanOrEqual(3);
-  const firstName = await venues.first().locator("p").first().innerText();
+  const firstName = await venues.first().getByTestId("name").innerText();
 
   await page.getByRole("button", { name: "Suivant" }).click();
-  await expect(page.getByRole("heading", { name: "Ton plan" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /^Votre plan/ })).toBeVisible();
   await expect(page.getByText(firstName, { exact: true })).toBeVisible();
 });

@@ -1,12 +1,15 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
-import { useTranslations } from "next-intl";
-import { ArrowLeft, ArrowRight, MapPin, Star } from "lucide-react";
-import { Checkbox } from "@/components/ui/checkbox";
-import type { Lieu, Evenement } from "@/types";
+import { useEffect, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { Check } from "lucide-react";
+import { LieuRowSkeletons } from "@/components/cards/LieuRow";
+import { Button } from "@/components/ui/button";
 import type { VibeKey } from "@/lib/soiree/vibes";
-import { LieuPhoto } from "@/components/shared/LieuPhoto";
+import { formatHour } from "@/lib/utils/event-time";
+import { cityOf, drinkPrice, rating, streetOf } from "@/lib/utils/lieu-line";
+import { translateEvent, translateLieu } from "@/lib/utils/translations";
+import type { Evenement, Lieu } from "@/types";
 
 interface StepSuggestionsProps {
   readonly date: string;
@@ -18,6 +21,49 @@ interface StepSuggestionsProps {
   readonly onNext: () => void;
   readonly onBack: () => void;
 }
+
+interface PickProps {
+  readonly name: string;
+  readonly detail: string;
+  readonly picked: boolean;
+  readonly onToggle: () => void;
+  readonly testId: string;
+}
+
+function Pick({ name, detail, picked, onToggle, testId }: PickProps) {
+  return (
+    <button
+      type="button"
+      data-testid={testId}
+      aria-pressed={picked}
+      onClick={onToggle}
+      className="flex w-full items-center gap-4 border-b py-3 text-left hover:bg-secondary"
+    >
+      <span
+        aria-hidden="true"
+        className={`ml-1 grid size-6 shrink-0 place-items-center rounded-sm border-2 ${
+          picked ? "border-signal bg-signal text-signal-foreground" : "border-input"
+        }`}
+      >
+        {picked && <Check className="size-4" strokeWidth={3} />}
+      </span>
+      <span className="min-w-0">
+        <span data-testid="name" className="block font-display text-2xl font-extrabold leading-none">
+          {name}
+        </span>
+        <span className="mt-1 block text-[0.95rem] text-muted-foreground">{detail}</span>
+      </span>
+    </button>
+  );
+}
+
+const toggled = <T extends { id: string }>(list: readonly T[], item: T): T[] =>
+  list.some((x) => x.id === item.id) ? list.filter((x) => x.id !== item.id) : [...list, item];
+
+const load = <T,>(url: string): Promise<T[]> =>
+  fetch(url)
+    .then((r) => r.json())
+    .then((json) => (json.success ? json.data.slice(0, 5) : []));
 
 export function StepSuggestions({
   date,
@@ -31,240 +77,104 @@ export function StepSuggestions({
 }: StepSuggestionsProps) {
   const t = useTranslations("soiree");
   const tEvents = useTranslations("events");
-
-  const [loading, setLoading] = useState(true);
-  const [suggestedVenues, setSuggestedVenues] = useState<Lieu[]>([]);
-  const [suggestedEvents, setSuggestedEvents] = useState<Evenement[]>([]);
-
-  const fetchSuggestions = useCallback(async () => {
-    setLoading(true);
-
-    try {
-      // Fetch venues and events in parallel
-      const [venuesRes, eventsRes] = await Promise.all([
-        fetch(`/api/search?vibes=${vibes.join(",")}`),
-        fetch(`/api/events?date=${date}`),
-      ]);
-
-      const venuesJson = await venuesRes.json();
-      const eventsJson = await eventsRes.json();
-
-      const venues: Lieu[] = venuesJson.success
-        ? (venuesJson.data as Lieu[]).slice(0, 5)
-        : [];
-      const events: Evenement[] = eventsJson.success
-        ? (eventsJson.data as Evenement[]).slice(0, 5)
-        : [];
-
-      setSuggestedVenues(venues);
-      setSuggestedEvents(events);
-
-      // Pre-select all venues if user hasn't selected any yet
-      if (selectedVenues.length === 0 && venues.length > 0) {
-        onSelectedVenuesChange(venues);
-      }
-    } catch (err) {
-      console.error("Failed to fetch suggestions:", err);
-      setSuggestedVenues([]);
-      setSuggestedEvents([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [date, vibes, selectedVenues.length, onSelectedVenuesChange]);
+  const locale = useLocale();
+  const [found, setFound] = useState<{ venues: Lieu[]; events: Evenement[] } | null>(null);
 
   useEffect(() => {
-    fetchSuggestions();
+    let cancelled = false;
+    Promise.all([load<Lieu>(`/api/search?vibes=${vibes.join(",")}`), load<Evenement>(`/api/events?date=${date}`)])
+      .catch((err): [Lieu[], Evenement[]] => {
+        console.error("Failed to fetch suggestions:", err);
+        return [[], []];
+      })
+      .then(([rawVenues, rawEvents]) => {
+        if (cancelled) return;
+        const venues = rawVenues.map((l) => translateLieu(l, locale));
+        setFound({ venues, events: rawEvents.map((e) => translateEvent(e, locale)) });
+        // Start from the whole list: the visitor removes what they do not want.
+        if (selectedVenues.length === 0) onSelectedVenuesChange(venues);
+      });
+    return () => {
+      cancelled = true;
+    };
     // Only fetch on mount / when vibes or date change
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date, vibes]);
 
-  function toggleVenue(venue: Lieu) {
-    const exists = selectedVenues.some((v) => v.id === venue.id);
-    if (exists) {
-      onSelectedVenuesChange(
-        selectedVenues.filter((v) => v.id !== venue.id)
-      );
-    } else {
-      onSelectedVenuesChange([...selectedVenues, venue]);
-    }
-  }
-
-  function toggleEvent(event: Evenement) {
-    const exists = selectedEvents.some((e) => e.id === event.id);
-    if (exists) {
-      onSelectedEventsChange(
-        selectedEvents.filter((e) => e.id !== event.id)
-      );
-    } else {
-      onSelectedEventsChange([...selectedEvents, event]);
-    }
-  }
-
-  const hasSelection = selectedVenues.length > 0 || selectedEvents.length > 0;
-
-  if (loading) {
+  if (!found) {
     return (
-      <div className="flex flex-col items-center justify-center gap-4 py-20">
-        <div className="relative flex h-16 w-16 items-center justify-center">
-          <div className="absolute inset-0 animate-ping rounded-full bg-primary/20" />
-          <div className="absolute inset-2 animate-pulse rounded-full bg-primary/30" />
-          <div className="relative h-8 w-8 rounded-full bg-primary/60" />
-        </div>
-        <p className="text-sm font-medium text-muted-foreground animate-pulse">
-          {t("ai_loading")}
-        </p>
+      <div role="status">
+        <p className="mb-4">{t("searching")}</p>
+        <LieuRowSkeletons count={5} />
       </div>
     );
   }
 
-  if (suggestedVenues.length === 0 && suggestedEvents.length === 0) {
+  if (found.venues.length === 0 && found.events.length === 0) {
     return (
-      <div className="space-y-6 py-8 text-center">
-        <p className="text-sm text-muted-foreground">{t("no_results")}</p>
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {t("restart")}
-        </button>
+      <div>
+        <p className="mb-4">{t("no_results")}</p>
+        <Button variant="outline" size="lg" onClick={onBack}>
+          {t("back")}
+        </Button>
       </div>
     );
   }
 
   return (
-    <div className="space-y-6 py-4">
-      {/* Venue suggestions */}
-      {suggestedVenues.length > 0 && (
-        <div className="space-y-3">
-          {suggestedVenues.map((venue) => {
-            const isSelected = selectedVenues.some((v) => v.id === venue.id);
-
-            return (
-              <button
-                key={venue.id}
-                type="button"
-                data-testid="venue-suggestion"
-                onClick={() => toggleVenue(venue)}
-                className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-all ${
-                  isSelected
-                    ? "border-primary bg-primary/5"
-                    : "border-border bg-card hover:border-primary/30"
-                }`}
-              >
-                {/* Thumbnail */}
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-muted">
-                  <LieuPhoto lieu={venue} sizes="64px" />
-                </div>
-
-                {/* Info */}
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider">
-                      {venue.type}
-                    </span>
-                    {venue.note != null && (
-                      <span className="flex items-center gap-0.5 text-xs text-muted-foreground">
-                        <Star className="h-3 w-3 fill-primary text-primary" />
-                        {venue.note.toFixed(1)}
-                      </span>
-                    )}
-                  </div>
-                  <p className="mt-0.5 truncate text-sm font-semibold">
-                    {venue.nom}
-                  </p>
-                  {venue.quartier && (
-                    <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <MapPin className="h-3 w-3 shrink-0" />
-                      <span className="truncate">{venue.quartier}</span>
-                    </p>
-                  )}
-                </div>
-
-                {/* Checkbox */}
-                <div className="shrink-0 pointer-events-none">
-                  <Checkbox
-                    checked={isSelected}
-                    aria-label={`${t("include")} ${venue.nom}`}
-                  />
-                </div>
-              </button>
-            );
-          })}
-        </div>
+    <div className="space-y-8">
+      {found.venues.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-3xl">{t("venues")}</h2>
+          <div className="border-t-2 border-primary">
+            {found.venues.map((l) => (
+              <Pick
+                key={l.id}
+                testId="venue-suggestion"
+                name={l.nom}
+                detail={[
+                  [streetOf(l.adresse), cityOf(l.arrondissement)].filter(Boolean).join(", "),
+                  l.prix.fourchette,
+                  drinkPrice(l.prix, locale),
+                  l.note !== null && `${rating(l.note, locale)}/5`,
+                ]
+                  .filter(Boolean)
+                  .join(", ")}
+                picked={selectedVenues.some((v) => v.id === l.id)}
+                onToggle={() => onSelectedVenuesChange(toggled(selectedVenues, l))}
+              />
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* Event suggestions */}
-      {suggestedEvents.length > 0 && (
-        <div className="space-y-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-            {t("step_suggestions")}
-          </h3>
-          {suggestedEvents.map((event) => {
-            const isSelected = selectedEvents.some((e) => e.id === event.id);
-
-            return (
-              <button
-                key={event.id}
-                type="button"
-                onClick={() => toggleEvent(event)}
-                className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left transition-all ${
-                  isSelected
-                    ? "border-primary bg-primary/5"
-                    : "border-border bg-card hover:border-primary/30"
-                }`}
-              >
-                <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <span className="rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-primary">
-                      {event.type}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {event.heure_debut || tEvents("time_unknown")}
-                    </span>
-                  </div>
-                  <p className="mt-0.5 truncate text-sm font-semibold">
-                    {event.titre}
-                  </p>
-                  {event.lieu_nom && (
-                    <p className="flex items-center gap-1 text-xs text-muted-foreground">
-                      <MapPin className="h-3 w-3 shrink-0" />
-                      <span className="truncate">{event.lieu_nom}</span>
-                    </p>
-                  )}
-                </div>
-
-                <div className="shrink-0 pointer-events-none">
-                  <Checkbox
-                    checked={isSelected}
-                    aria-label={`${t("include")} ${event.titre}`}
-                  />
-                </div>
-              </button>
-            );
-          })}
-        </div>
+      {found.events.length > 0 && (
+        <section>
+          <h2 className="mb-3 text-3xl">{t("events")}</h2>
+          <div className="border-t-2 border-primary">
+            {found.events.map((e) => (
+              <Pick
+                key={e.id}
+                testId="event-suggestion"
+                name={e.titre}
+                detail={[e.heure_debut ? formatHour(e.heure_debut, locale) : tEvents("time_unknown"), e.lieu_nom]
+                  .filter(Boolean)
+                  .join(", ")}
+                picked={selectedEvents.some((x) => x.id === e.id)}
+                onToggle={() => onSelectedEventsChange(toggled(selectedEvents, e))}
+              />
+            ))}
+          </div>
+        </section>
       )}
 
-      {/* Navigation buttons */}
       <div className="flex gap-3">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 rounded-full border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-secondary"
-        >
-          <ArrowLeft className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          disabled={!hasSelection}
-          onClick={onNext}
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:shadow-primary/30 hover:brightness-110 disabled:opacity-40 disabled:shadow-none disabled:hover:brightness-100"
-        >
+        <Button size="lg" disabled={selectedVenues.length === 0 && selectedEvents.length === 0} onClick={onNext}>
           {t("next")}
-          <ArrowRight className="h-4 w-4" />
-        </button>
+        </Button>
+        <Button variant="outline" size="lg" onClick={onBack}>
+          {t("back")}
+        </Button>
       </div>
     </div>
   );

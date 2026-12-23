@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 interface ErrorPageProps {
@@ -18,13 +17,10 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6 px-4 text-center">
-      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-destructive/10">
-        <AlertTriangle className="h-8 w-8 text-destructive" />
-      </div>
+    <div className="flex mx-auto min-h-[60vh] max-w-[84rem] flex-col items-start justify-center gap-6 px-4 md:px-8">
       <div className="space-y-2">
-        <h1 className="text-2xl font-bold">{t("title")}</h1>
-        <p className="text-muted-foreground">
+        <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
+        <p className="text-lg">
           {t("description")}
         </p>
       </div>

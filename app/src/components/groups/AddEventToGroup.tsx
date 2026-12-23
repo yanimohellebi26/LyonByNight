@@ -103,7 +103,7 @@ export function AddEventToGroup({ groupId, onAdded }: AddEventToGroupProps) {
   }
 
   return (
-    <div className="rounded-lg border bg-card p-4 space-y-3">
+    <div className="rounded-sm border bg-card p-4 space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold">{t("add_event")}</h3>
         <button
@@ -138,12 +138,12 @@ export function AddEventToGroup({ groupId, onAdded }: AddEventToGroupProps) {
               key={event.id}
               onClick={() => handleAdd(event)}
               disabled={adding === event.id}
-              className="flex w-full items-center gap-3 rounded-md p-2 text-left hover:bg-accent transition-colors disabled:opacity-50"
+              className="flex w-full items-center gap-3 rounded-sm p-2 text-left hover:bg-accent transition-colors disabled:opacity-50"
             >
               <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium truncate">{event.titre}</p>
-                <p className="text-xs text-muted-foreground">
+                <p className="text-sm text-muted-foreground">
                   {new Date(event.date + "T00:00:00").toLocaleDateString("fr-FR", {
                     weekday: "short",
                     day: "numeric",

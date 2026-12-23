@@ -1,257 +1,178 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useTranslations, useLocale } from "next-intl";
-import { AlertTriangle, Calendar, Plus, Search } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { Plus, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Agenda } from "@/components/events/Agenda";
+import { LieuRowSkeletons } from "@/components/cards/LieuRow";
 import { useDebounce } from "@/hooks/useDebounce";
-import { EventCard } from "@/components/cards/EventCard";
-import { EventCardSkeletonGrid } from "@/components/cards/EventCardSkeleton";
-import {
-  FadeIn,
-  StaggerList,
-  StaggerItem,
-} from "@/components/shared/MotionWrapper";
-import { PageTransition } from "@/components/shared/PageTransition";
 import { translateEvent } from "@/lib/utils/translations";
 import type { Evenement } from "@/types";
 
-type EnrichedEvent = Evenement & { lieu_nom: string };
-
 const EVENT_TYPES = [
-  { value: "all", labelKey: "type_all" },
-  { value: "concert", labelKey: "type_concert" },
-  { value: "dj_set", labelKey: "type_dj_set" },
-  { value: "soiree_theme", labelKey: "type_soiree" },
-  { value: "quiz", labelKey: "type_quiz" },
-  { value: "cultural", labelKey: "type_cultural" },
-  { value: "student", labelKey: "type_student" },
-  { value: "erasmus", labelKey: "type_erasmus" },
-  { value: "scientific", labelKey: "type_scientific" },
-  { value: "theater", labelKey: "type_theater" },
-  { value: "festival", labelKey: "type_festival" },
-  { value: "expo", labelKey: "type_expo" },
-  { value: "workshop", labelKey: "type_workshop" },
-  { value: "sport", labelKey: "type_sport" },
-  { value: "autre", labelKey: "type_other" },
+  ["all", "type_all"],
+  ["concert", "type_concert"],
+  ["dj_set", "type_dj_set"],
+  ["soiree_theme", "type_soiree"],
+  ["quiz", "type_quiz"],
+  ["cultural", "type_cultural"],
+  ["student", "type_student"],
+  ["erasmus", "type_erasmus"],
+  ["scientific", "type_scientific"],
+  ["theater", "type_theater"],
+  ["festival", "type_festival"],
+  ["expo", "type_expo"],
+  ["workshop", "type_workshop"],
+  ["sport", "type_sport"],
+  ["autre", "type_other"],
 ] as const;
 
-const PERIOD_OPTIONS = [
-  { value: "tonight", labelKey: "tonight" },
-  { value: "week", labelKey: "this_week" },
-  { value: "month", labelKey: "this_month" },
+const PERIODS = [
+  ["tonight", "today"],
+  ["week", "this_week"],
+  ["month", "this_month"],
 ] as const;
+
+const FIELD = "h-11 rounded-sm border border-input bg-card px-3 text-base";
 
 export default function EvenementsPage() {
   const t = useTranslations("events");
   const tCreate = useTranslations("create_event");
+  const tCommon = useTranslations("common");
   const locale = useLocale();
   const { user } = useAuth();
 
-  const [events, setEvents] = useState<EnrichedEvent[]>([]);
+  const [events, setEvents] = useState<Evenement[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState(false);
   const [period, setPeriod] = useState("week");
   const [typeFilter, setTypeFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const debouncedSearch = useDebounce(searchQuery, 300);
-
   const [fetchKey, setFetchKey] = useState(0);
+  const debouncedSearch = useDebounce(searchQuery, 300);
+  const [today] = useState(() => new Date().toISOString().slice(0, 10));
 
   useEffect(() => {
-    let cancelled = false;
     const controller = new AbortController();
 
     async function load() {
       setLoading(true);
-      setError(null);
+      setError(false);
       const params = new URLSearchParams({ period });
       if (typeFilter !== "all") params.set("type", typeFilter);
       if (debouncedSearch) params.set("q", debouncedSearch);
-
       try {
         const res = await fetch(`/api/events?${params}`, { signal: controller.signal });
         const json = await res.json();
-        if (!cancelled && json.success) {
-          setEvents((json.data as EnrichedEvent[]).map((e) => ({
-            ...translateEvent(e, locale),
-            lieu_nom: e.lieu_nom,
-          })));
-        }
-      } catch (err) {
-        if (err instanceof DOMException && err.name === "AbortError") return;
-        if (!cancelled) setError(t("error_loading"));
-      } finally {
-        if (!cancelled) setLoading(false);
+        if (!json.success) throw new Error("api");
+        setEvents((json.data as Evenement[]).map((e) => translateEvent(e, locale)));
+        setLoading(false);
+      } catch {
+        if (controller.signal.aborted) return;
+        setError(true);
+        setLoading(false);
       }
     }
 
     void load();
-    return () => { cancelled = true; controller.abort(); };
-  }, [period, typeFilter, locale, debouncedSearch, fetchKey, t]);
-
-  // Group events by date
-  const grouped = events.reduce<Record<string, EnrichedEvent[]>>((acc, evt) => {
-    const key = evt.date;
-    if (!acc[key]) acc[key] = [];
-    acc[key].push(evt);
-    return acc;
-  }, {});
-
-  const sortedDates = Object.keys(grouped).sort();
-
-  function formatDateHeader(iso: string): string {
-    const date = new Date(iso + "T00:00:00");
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-    const tomorrow = new Date(today);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-
-    if (date.getTime() === today.getTime()) return t("today");
-    if (date.getTime() === tomorrow.getTime()) return t("tomorrow");
-
-    return date.toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
-      weekday: "long",
-      day: "numeric",
-      month: "long",
-    });
-  }
+    return () => controller.abort();
+  }, [period, typeFilter, locale, debouncedSearch, fetchKey]);
 
   return (
-    <PageTransition>
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      {/* Header */}
-      <FadeIn>
-        <div className="mb-8 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <Calendar className="h-7 w-7 text-primary" />
-            <h1 className="text-3xl font-bold">{t("title")}</h1>
-          </div>
-          {user && (
-            <Link href="/evenements/creer">
-              <Button size="sm">
-                <Plus className="mr-1 h-4 w-4" />
-                {tCreate("cta")}
-              </Button>
-            </Link>
-          )}
-        </div>
-      </FadeIn>
+    <div className="mx-auto max-w-[84rem] px-4 pb-24 pt-8 md:px-8 md:pt-10">
+      <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+        <h1 className="text-5xl md:text-6xl">{t("page_title")}</h1>
+        {user && (
+          <Link
+            href="/evenements/creer"
+            className="flex min-h-11 items-center gap-2 rounded-sm bg-primary px-4 font-semibold text-primary-foreground"
+          >
+            <Plus className="size-4" aria-hidden="true" />
+            {tCreate("cta")}
+          </Link>
+        )}
+      </div>
 
-      {/* Filters */}
-      <FadeIn delay={0.1}>
-        <div className="mb-8 flex flex-wrap items-center gap-3">
-          {/* Search */}
-          <div className="relative w-full sm:w-auto sm:min-w-[250px]">
-            <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-            <Input
-              placeholder={t("search_events")}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="pl-9"
-            />
-          </div>
-
-          {/* Period tabs */}
-          <div className="flex gap-1 rounded-lg border bg-card p-1">
-            {PERIOD_OPTIONS.map((opt) => (
-              <button
-                key={opt.value}
-                onClick={() => setPeriod(opt.value)}
-                className={`rounded-md px-3 py-1.5 text-sm font-medium transition-colors ${
-                  period === opt.value
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                {t(opt.labelKey)}
-              </button>
-            ))}
-          </div>
-
-          {/* Hidden while loading: the first paint would otherwise read "0 events". */}
-          {!loading && !error && (
-            <span className="text-sm text-muted-foreground">
-              {t("event_count", { count: events.length })}
-            </span>
-          )}
-        </div>
-
-        {/* Type filter pills */}
-        <div className="mb-8 flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
-          {EVENT_TYPES.map((et) => (
+      <div className="mb-6 flex flex-wrap gap-2">
+        <div role="group" aria-label={t("period")} className="flex w-full border border-input sm:w-auto">
+          {PERIODS.map(([value, key]) => (
             <button
-              key={et.value}
-              onClick={() => setTypeFilter(et.value)}
-              className={`shrink-0 rounded-full px-4 py-1.5 text-sm font-medium transition-colors ${
-                typeFilter === et.value
-                  ? "bg-primary text-primary-foreground"
-                  : "bg-secondary text-muted-foreground hover:text-foreground"
+              key={value}
+              type="button"
+              aria-pressed={period === value}
+              onClick={() => setPeriod(value)}
+              className={`h-[2.65rem] flex-1 whitespace-nowrap px-3 text-base sm:px-4 ${
+                period === value ? "bg-signal font-semibold text-signal-foreground" : "hover:bg-secondary"
               }`}
             >
-              {t(et.labelKey)}
+              {t(key)}
             </button>
           ))}
         </div>
-      </FadeIn>
-
-      {/* Content */}
-      {loading ? (
-        <EventCardSkeletonGrid count={6} />
-      ) : error ? (
-        <FadeIn>
-          <div className="flex flex-col items-center justify-center gap-4 py-24">
-            <div className="rounded-xl border border-destructive/30 bg-destructive/10 p-6 text-center">
-              <AlertTriangle className="mx-auto mb-3 h-8 w-8 text-destructive" />
-              <p className="mb-4 text-sm text-destructive">{error}</p>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setFetchKey((k) => k + 1)}
-              >
-                {t("retry")}
-              </Button>
-            </div>
-          </div>
-        </FadeIn>
-      ) : events.length === 0 ? (
-        <FadeIn>
-          <div className="flex flex-col items-center justify-center gap-4 py-24 text-center">
-            <Calendar className="h-12 w-12 text-muted-foreground/50" />
-            <p className="text-lg text-muted-foreground">{t("no_events")}</p>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setPeriod("month");
-                setTypeFilter("all");
-              }}
-            >
-              {t("see_all_month")}
-            </Button>
-          </div>
-        </FadeIn>
-      ) : (
-        <div className="space-y-10">
-          {sortedDates.map((date) => (
-            <section key={date}>
-              <h2 className="mb-4 text-lg font-semibold capitalize">
-                {formatDateHeader(date)}
-              </h2>
-              <StaggerList className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {grouped[date].map((evt) => (
-                  <StaggerItem key={evt.id}>
-                    <EventCard event={evt} />
-                  </StaggerItem>
-                ))}
-              </StaggerList>
-            </section>
+        <select
+          aria-label={t("type_label")}
+          value={typeFilter}
+          onChange={(e) => setTypeFilter(e.target.value)}
+          className={`${FIELD} pr-1`}
+        >
+          {EVENT_TYPES.map(([value, key]) => (
+            <option key={value} value={value}>
+              {t(key)}
+            </option>
           ))}
+        </select>
+        <div className="relative min-w-40 flex-1 sm:max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <input
+            type="search"
+            aria-label={t("search_events")}
+            placeholder={t("search_events")}
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className={`${FIELD} w-full pl-9 placeholder:text-muted-foreground`}
+          />
+        </div>
+      </div>
+
+      <p className="mb-4 font-semibold" aria-live="polite">
+        {loading ? tCommon("loading") : !error && t("event_count", { count: events.length })}
+      </p>
+
+      {loading && events.length === 0 ? (
+        <LieuRowSkeletons count={8} />
+      ) : error ? (
+        <div role="alert" className="border-t-2 border-primary py-8">
+          <p className="mb-3">{t("error_loading")}</p>
+          <button
+            type="button"
+            onClick={() => setFetchKey((k) => k + 1)}
+            className="min-h-11 rounded-sm bg-primary px-4 font-semibold text-primary-foreground"
+          >
+            {t("retry")}
+          </button>
+        </div>
+      ) : events.length === 0 ? (
+        <div className="border-t-2 border-primary py-8">
+          <p className="mb-3">{t("no_events")}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setPeriod("month");
+              setTypeFilter("all");
+              setSearchQuery("");
+            }}
+            className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary"
+          >
+            {t("see_all_month")}
+          </button>
+        </div>
+      ) : (
+        <div className={`transition-opacity ${loading ? "opacity-50" : ""}`}>
+          <Agenda events={events} today={today} />
         </div>
       )}
     </div>
-    </PageTransition>
   );
 }

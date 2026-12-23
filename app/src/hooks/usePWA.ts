@@ -69,6 +69,7 @@ export function usePWA() {
 
   const isIOS =
     typeof navigator !== "undefined" &&
+    !isDismissed &&
     /iPad|iPhone|iPod/.test(navigator.userAgent);
 
   return { canInstall, isInstalled, isIOS, promptInstall, dismiss };

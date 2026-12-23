@@ -25,7 +25,7 @@ export function LieuPlan({ lieu, wide = false }: { readonly lieu: PhotoLieu; rea
     >
       <use href="/images/plan-lyon.svg#districts" className="fill-none stroke-plan-line" strokeWidth={half / 90} />
       <use href="/images/plan-lyon.svg#rivers" className="fill-plan-water" />
-      {located && <circle cx={x} cy={y} r={half / 14} className="fill-plan-dot" />}
+      {located && <circle cx={x} cy={y} r={half / 20} className="fill-plan-dot" />}
     </svg>
   );
 }

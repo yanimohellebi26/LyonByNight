@@ -65,8 +65,7 @@ export default function GroupesPage() {
       <FadeIn>
         <div className="mb-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Users className="h-7 w-7 text-primary" />
-            <h1 className="text-3xl font-bold">{t("title")}</h1>
+            <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
           </div>
           <div className="flex gap-2">
             <Link href="/groupes/rejoindre">
@@ -102,7 +101,7 @@ export default function GroupesPage() {
           {groups.map((group) => (
             <StaggerItem key={group.id}>
               <Link href={`/groupes/${group.id}`}>
-                <div className="flex items-center gap-4 rounded-lg border bg-card p-4 transition-colors hover:bg-accent">
+                <div className="flex items-center gap-4 rounded-sm border bg-card p-4 transition-colors hover:bg-accent">
                   <span className="text-3xl">{group.emoji}</span>
                   <div className="flex-1 min-w-0">
                     <h2 className="font-semibold truncate">{group.nom}</h2>

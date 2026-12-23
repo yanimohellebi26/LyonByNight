@@ -1,22 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { Share2, Check } from "lucide-react";
+import { Check, Share2 } from "lucide-react";
 import { useTranslations } from "next-intl";
 
 interface ShareButtonProps {
   readonly title: string;
   readonly text?: string;
+  readonly className?: string;
 }
 
-export function ShareButton({ title, text }: ShareButtonProps) {
+/** Shares the current page, or copies its address when the browser cannot share. */
+export function ShareButton({ title, text, className = "min-h-9" }: ShareButtonProps) {
   const t = useTranslations("lieu");
   const [copied, setCopied] = useState(false);
 
   async function handleShare() {
     const url = window.location.href;
-
-    // Try Web Share API first (mobile)
     if (navigator.share) {
       try {
         await navigator.share({ title, text: text ?? title, url });
@@ -25,8 +25,6 @@ export function ShareButton({ title, text }: ShareButtonProps) {
         // User cancelled or API failed, fall through to clipboard
       }
     }
-
-    // Fallback: copy to clipboard
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -36,23 +34,11 @@ export function ShareButton({ title, text }: ShareButtonProps) {
     }
   }
 
+  const Icon = copied ? Check : Share2;
   return (
-    <button
-      onClick={handleShare}
-      className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-      aria-label={t("share")}
-    >
-      {copied ? (
-        <>
-          <Check className="h-4 w-4 text-green-500" />
-          <span className="text-green-500">{t("link_copied")}</span>
-        </>
-      ) : (
-        <>
-          <Share2 className="h-4 w-4" />
-          {t("share")}
-        </>
-      )}
+    <button type="button" onClick={handleShare} className={`flex items-center gap-2 hover:underline ${className}`}>
+      <Icon className="size-4" aria-hidden="true" />
+      <span aria-live="polite">{copied ? t("link_copied") : t("share")}</span>
     </button>
   );
 }

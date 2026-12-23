@@ -19,14 +19,13 @@ const MAP_BASE_URL = process.env.NEXT_PUBLIC_MAPBOX_TOKEN
 
 test.skip(!process.env.CAPTURE_SCREENSHOTS, "set CAPTURE_SCREENSHOTS=1 to run");
 test.describe.configure({ mode: "serial" });
-test.use({ locale: "fr-FR", colorScheme: "dark" });
+test.use({ locale: "fr-FR", colorScheme: "light" });
 test.setTimeout(120_000);
 
 // Keep the PWA prompt out of the pictures.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
     localStorage.setItem("pwa-install-dismissed", "1");
-    localStorage.setItem("lng-theme", "dark");
   });
 });
 

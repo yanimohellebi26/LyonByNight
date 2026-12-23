@@ -8,7 +8,7 @@ interface LieuSlug {
 }
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://lyon-night-guide.vercel.app";
+  const baseUrl = "https://lyon-inky.vercel.app";
 
   let lieux: LieuSlug[] = [];
   try {

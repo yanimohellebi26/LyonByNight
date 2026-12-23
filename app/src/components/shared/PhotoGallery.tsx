@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 interface PhotoGalleryProps {
@@ -10,6 +11,7 @@ interface PhotoGalleryProps {
 }
 
 export function PhotoGallery({ photos, alt }: PhotoGalleryProps) {
+  const t = useTranslations("common");
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
 
   if (photos.length <= 1) return null;
@@ -22,7 +24,7 @@ export function PhotoGallery({ photos, alt }: PhotoGalleryProps) {
           <button
             key={idx}
             onClick={() => setLightboxIdx(idx)}
-            className="relative h-28 w-40 shrink-0 overflow-hidden rounded-xl transition-opacity hover:opacity-80"
+            className="relative h-28 w-40 shrink-0 overflow-hidden "
           >
             <Image
               src={photo}
@@ -39,14 +41,14 @@ export function PhotoGallery({ photos, alt }: PhotoGalleryProps) {
       {/* Lightbox overlay */}
       {lightboxIdx !== null && (
         <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95"
           onClick={() => setLightboxIdx(null)}
         >
           {/* Close button */}
           <button
             onClick={() => setLightboxIdx(null)}
-            className="absolute right-4 top-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition-colors"
-            aria-label="Close"
+            className="absolute right-4 top-4 rounded-sm bg-primary p-2 text-primary-foreground"
+            aria-label={t("close")}
           >
             <X className="h-6 w-6" />
           </button>
@@ -58,8 +60,8 @@ export function PhotoGallery({ photos, alt }: PhotoGalleryProps) {
                 e.stopPropagation();
                 setLightboxIdx(lightboxIdx - 1);
               }}
-              className="absolute left-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition-colors"
-              aria-label="Previous"
+              className="absolute left-4 rounded-sm bg-primary p-2 text-primary-foreground"
+              aria-label={t("previous")}
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
@@ -88,15 +90,15 @@ export function PhotoGallery({ photos, alt }: PhotoGalleryProps) {
                 e.stopPropagation();
                 setLightboxIdx(lightboxIdx + 1);
               }}
-              className="absolute right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20 transition-colors"
-              aria-label="Next"
+              className="absolute right-4 rounded-sm bg-primary p-2 text-primary-foreground"
+              aria-label={t("next")}
             >
               <ChevronRight className="h-6 w-6" />
             </button>
           )}
 
           {/* Counter */}
-          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm text-white/70">
+          <p className="absolute bottom-4 left-1/2 -translate-x-1/2 text-sm">
             {lightboxIdx + 1} / {photos.length}
           </p>
         </div>

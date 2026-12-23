@@ -152,7 +152,7 @@ export function AddressSearch({
 
       {/* Dropdown results */}
       {open && results.length > 0 && (
-        <div className="absolute left-0 right-0 top-full z-30 mt-1 rounded-xl border bg-card shadow-xl">
+        <div className="absolute left-0 right-0 top-full z-30 mt-1 rounded-sm border bg-card">
           {results.map((r, i) => (
             <button
               key={`${r.lat}-${r.lon}-${i}`}

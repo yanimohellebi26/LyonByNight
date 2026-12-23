@@ -1,51 +1,45 @@
 "use client";
 
-import { MapPin } from "lucide-react";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { cityOf, drinkPrice, rating, streetOf } from "@/lib/utils/lieu-line";
 import type { Lieu } from "@/types";
-import { RatingStars } from "@/components/shared/RatingStars";
 
 interface LieuMiniCardProps {
-  readonly lieu: Lieu;
+  readonly lieu: Lieu & { readonly _distance?: number | null };
   readonly isActive?: boolean;
   readonly onHover?: (id: string | null) => void;
 }
 
+/** A venue in the map's list and in its popup. */
 export function LieuMiniCard({ lieu, isActive, onHover }: LieuMiniCardProps) {
+  const locale = useLocale();
+  const distance = lieu._distance;
+
   return (
     <Link
       href={`/lieu/${lieu.slug}`}
-      className={`block rounded-xl border p-3 transition-all ${
-        isActive
-          ? "border-primary bg-primary/5"
-          : "bg-card hover:border-primary/30"
-      }`}
+      className={`block border-b border-l-4 border-b-border px-3 py-2.5 ${isActive ? "border-l-signal bg-secondary" : "border-l-transparent hover:bg-secondary"}`}
       onMouseEnter={() => onHover?.(lieu.id)}
       onMouseLeave={() => onHover?.(null)}
     >
-      <h3 className="text-sm font-semibold leading-tight">{lieu.nom}</h3>
-      <div className="mt-1 flex items-center gap-2">
-        <RatingStars note={lieu.note} size="sm" />
-        <span className="text-xs font-medium text-amber-400">
-          {lieu.prix.fourchette}
-        </span>
-      </div>
-      <div className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
-        <MapPin className="h-3 w-3 shrink-0" />
-        <span className="truncate">{lieu.arrondissement ? `Lyon ${lieu.arrondissement}` : lieu.adresse}</span>
-        {(lieu as Lieu & { _distance?: number })._distance != null && (
-          <span className="ml-auto shrink-0 text-primary">
-            {(lieu as Lieu & { _distance?: number })._distance! < 1
-              ? `${Math.round((lieu as Lieu & { _distance?: number })._distance! * 1000)}m`
-              : `${(lieu as Lieu & { _distance?: number })._distance} km`}
-          </span>
-        )}
-      </div>
-      {lieu.musique.length > 0 && (
-        <p className="mt-1 truncate text-xs text-muted-foreground">
-          ♫ {lieu.musique.slice(0, 2).join(", ")}
-        </p>
-      )}
+      <span className="flex items-baseline justify-between gap-3">
+        <span className="font-display text-2xl font-extrabold leading-none">{lieu.nom}</span>
+        <span className="shrink-0 text-sm font-semibold">{lieu.prix.fourchette}</span>
+      </span>
+      <span className="mt-1 block text-sm text-muted-foreground">
+        {[streetOf(lieu.adresse), cityOf(lieu.arrondissement)].filter(Boolean).join(", ") || "Lyon"}
+      </span>
+      <span className="block text-sm">
+        {[
+          lieu.note !== null && `${rating(lieu.note, locale)}/5`,
+          drinkPrice(lieu.prix, locale),
+          lieu.musique.slice(0, 2).join(", "),
+          distance != null && (distance < 1 ? `${Math.round(distance * 1000)} m` : `${rating(distance, locale)} km`),
+        ]
+          .filter(Boolean)
+          .join(", ")}
+      </span>
     </Link>
   );
 }

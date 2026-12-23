@@ -54,10 +54,10 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4">
+    <div className="flex min-h-[60vh] items-center justify-center px-4 py-12">
       <div className="w-full max-w-sm space-y-6">
         <div className="text-center">
-          <h1 className="text-2xl font-bold">{t("login_title")}</h1>
+          <h1 className="text-5xl md:text-6xl">{t("login_title")}</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             {t("login_subtitle")}
           </p>
@@ -113,11 +113,11 @@ export default function LoginPage() {
           {/* A plain link: /auth/visiteur is a route handler that sets the session cookies */}
           <a
             href={`/auth/visiteur?locale=${locale}`}
-            className="flex h-10 w-full items-center justify-center rounded-md border border-primary/40 text-sm font-medium text-primary transition-colors hover:bg-primary/10"
+            className="flex h-12 w-full items-center justify-center rounded-sm border border-input font-semibold hover:bg-secondary"
           >
             {tVisitor("button")}
           </a>
-          <p className="text-center text-xs text-muted-foreground">{tVisitor("button_hint")}</p>
+          <p className="text-center text-sm text-muted-foreground">{tVisitor("button_hint")}</p>
         </div>
 
         <p className="text-center text-sm text-muted-foreground">
