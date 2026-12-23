@@ -1,6 +1,6 @@
-# 🦁 Lyon Night Guide
+# Lyon Night Guide
 
-Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirées à Lyon.
+Bars et clubs de Lyon avec leurs prix, leur musique et leur adresse, l'agenda de la ville et un assistant qui répond aux questions. L'interface reprend le programme de quartier imprimé en deux encres : bleu pour lire, rouge pour « ici », « maintenant » et « choisi ».
 
 **Démo en ligne : [lyon-inky.vercel.app](https://lyon-inky.vercel.app)** (aucune installation, aucun compte requis)
 
@@ -22,15 +22,16 @@ Guide interactif de la vie nocturne lyonnaise : bars, clubs, concerts et soirée
 
 | Fonctionnalité | Détail |
 |---------|--------|
-| 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation |
+| 🧭 Plan de Lyon | Accueil : plan dessiné des neuf arrondissements, un point par lieu ; chaque arrondissement ouvre sa liste |
+| 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation ; `/carte?lieu=<slug>` ouvre un lieu |
 | 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
-| 🎉 Événements | Agenda collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
+| 🎉 Événements | Agenda par jour et par heure, collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
 | 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
-| ⚖️ Comparateur | Comparer jusqu'à 3 établissements côte à côte |
-| 🥂 Soirée Builder | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
+| ⚖️ Comparateur | Jusqu'à 4 établissements côte à côte, la sélection est dans l'adresse |
+| 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
 | 🌍 i18n | Français (défaut) et anglais via next-intl |
-| 🌙 Thème | Clair / sombre |
+| 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
 Les données de base (791 lieux, dont 776 avec coordonnées, dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes et aux groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
@@ -108,7 +109,7 @@ LyonByNight/
 │   │   │   │   ├── lieu/[slug]/  # Fiche établissement
 │   │   │   │   ├── evenements/   # Agenda
 │   │   │   │   ├── comparer/     # Comparateur
-│   │   │   │   ├── soiree/       # Soirée Builder
+│   │   │   │   ├── soiree/       # Préparer une soirée
 │   │   │   │   ├── groupes/      # Groupes et votes
 │   │   │   │   └── login/, register/, profil/, mentions-legales/
 │   │   │   └── api/              # lieux, search, events, chat, groups, user-events
@@ -123,6 +124,7 @@ LyonByNight/
 ├── data/
 │   ├── merged-geocoded.json      # 791 établissements, dont 776 géocodés
 │   ├── events.json               # Événements, mis à jour chaque semaine
+│   ├── quartiers/                # Photos de quartiers avant tramage (Wikimedia Commons)
 │   └── raw/                      # Premières listes saisies à la main (non utilisées)
 ├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)
 ├── supabase/migrations/          # Schéma SQL
@@ -139,7 +141,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 17 fichiers, 203 tests
+# Tests unitaires (Vitest) : 19 fichiers, 237 tests
 npm test
 
 # Mode watch
@@ -162,23 +164,25 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 | `scripts/lib/univ-lyon1-badge.test.ts` | Collecte : retrait du badge de date (« 15 déc. Événement ») des titres de l'agenda Lyon 1, date de début et passage à l'année suivante |
 | `scripts/scrape-events.test.ts` | Collecte, sur des extraits HTML enregistrés (`scripts/fixtures/`) : une carte sans date est ignorée, une heure absente reste vide, un événement recollecté remplace l'ancien |
 | `app/src/lib/search/events.test.ts` | Recherche d'événements à venir ; chaque événement stocké a une source, une date lisible et n'apparaît qu'une fois |
-| `app/src/lib/soiree/vibes.test.ts` | Soirée Builder : chaque ambiance propose des lieux qui lui correspondent |
+| `app/src/lib/soiree/vibes.test.ts` | Préparer une soirée : chaque ambiance propose des lieux qui lui correspondent |
 | `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
 | `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation et cohérence des questions annotées |
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
-| `event-time.test.ts` | Événements sans heure : tri, « Aujourd'hui » plutôt que « Ce soir », date seule dans les données structurées |
+| `app/src/app/contrast.test.ts` | Couleurs des deux thèmes : contraste AA de chaque texte, 3:1 pour les éléments graphiques |
+| `lieu-line.test.ts` | Ligne d'un lieu : rue, arrondissement, prix et note selon la langue |
+| `event-time.test.ts` | Agenda par jour et par heure, événements sans heure en fin de journée, date seule dans les données structurées |
 | `geo.test.ts` | Distance de Haversine |
 | `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
 | `format.test.ts` | Formatage des notes, prix, adresses et slugs |
 | `api-logic.test.ts` | Intégrité des données, filtres, tri, pagination, distance et recherche (logique de `/api/lieux` et `/api/search`) |
-| `lyon-plan.test.ts` (`lib/geo/`) | Plan dessiné de Lyon : arrondissements, position des lieux, photos de quartiers créditées |
+| `lyon-plan.test.ts` (`lib/geo/`) | Plan dessiné de Lyon : arrondissements, position des lieux, photos de quartiers créditées, une par thème |
 | `filter-options.test.ts` (`lib/`) | Puces de l'explorateur : chaque choix de musique, prix ou arrondissement correspond à au moins un lieu |
 | `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
 | `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
 
-Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. `app/e2e/soiree.spec.ts` parcourt le Soirée Builder. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. `app/e2e/soiree.spec.ts` parcourt « Préparer une soirée ». `app/e2e/programme.spec.ts` vérifie la mise en page de 390 à 1440 px (quatre sections au plus sur l'accueil, assistant sur le premier écran, aucun prix coupé ni bouton recouvert), le plan cliquable, le comparateur et le thème de nuit. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
-`npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, Soirée Builder, événements, mentions légales, version anglaise et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (images d'événements hébergées par les sites sources) sont tolérées : elles sont remplacées par une photo du type d'événement et listées dans le rapport.
+`npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (photos de lieux hébergées par les sites sources) sont tolérées : elles sont remplacées par la position du lieu sur le plan et listées dans le rapport.
 
 Les captures de ce README (`docs/screenshots/`) se régénèrent avec `npm run build && npm run screenshots` (`app/e2e/screenshots.spec.ts`, ignoré par `npm run test:e2e`). Sans `NEXT_PUBLIC_MAPBOX_TOKEN` au build, la capture de la carte est prise sur la démo en ligne.
 
@@ -214,6 +218,7 @@ Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
 | `scrape-venues.ts`, `merge-data.ts`, `geocode-addresses.ts` | Collecte, fusion et géocodage des établissements |
 | `enrich-*.ts`, `generate-descriptions.ts`, `fetch-photos.ts` | Descriptions, photos et enrichissements |
 | `scrape-events.ts` | Agenda (visiterlyon.com, lyon.fr, Eventbrite, universités…) |
+| `halftone-quartiers.mjs` (à lancer avec `node`) | Trame de points des photos de quartiers, une version par thème |
 | `seed-supabase.ts`, `run-migrations.ts` | Chargement dans Supabase |
 
 ```bash
@@ -221,7 +226,7 @@ npm install                 # dépendances de la racine (cheerio, supabase-js)
 npm run scrape-events       # met à jour data/events.json
 ```
 
-La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Un événement sans date lisible sur la page source est ignoré ; sans heure lisible, il est gardé avec une heure vide, affichée « horaire non précisé ». Ce qui est ouvert toute l'année (marchés, expositions permanentes) n'entre pas dans l'agenda. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
+La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Un événement sans date lisible sur la page source est ignoré ; sans heure lisible, il est gardé avec une heure vide, affichée « horaire à vérifier ». Ce qui est ouvert toute l'année (marchés, expositions permanentes) n'entre pas dans l'agenda. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
 
 ---
 

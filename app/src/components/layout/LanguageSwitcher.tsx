@@ -1,33 +1,25 @@
 "use client";
 
 import { useLocale } from "next-intl";
-import { useRouter, usePathname } from "@/i18n/navigation";
-import { routing } from "@/i18n/routing";
+import { usePathname, useRouter } from "@/i18n/navigation";
+import { HeaderButton } from "./HeaderButton";
 
+const NAMES = { fr: "Français", en: "English" } as const;
+
+/** Two languages: the button offers the other one. */
 export function LanguageSwitcher() {
-  const locale = useLocale();
+  const other = useLocale() === "en" ? "fr" : "en";
   const router = useRouter();
   const pathname = usePathname();
 
-  const handleSwitch = (newLocale: string) => {
-    router.replace(pathname, { locale: newLocale });
-  };
-
   return (
-    <div className="flex items-center gap-1 rounded-lg border p-1">
-      {routing.locales.map((loc) => (
-        <button
-          key={loc}
-          onClick={() => handleSwitch(loc)}
-          className={`rounded-md px-2 py-1 text-xs font-medium transition-colors ${
-            locale === loc
-              ? "bg-primary text-primary-foreground"
-              : "text-muted-foreground hover:text-foreground"
-          }`}
-        >
-          {loc.toUpperCase()}
-        </button>
-      ))}
-    </div>
+    <HeaderButton
+      lang={other}
+      aria-label={NAMES[other]}
+      className="font-semibold"
+      onClick={() => router.replace(pathname, { locale: other })}
+    >
+      {other.toUpperCase()}
+    </HeaderButton>
   );
 }

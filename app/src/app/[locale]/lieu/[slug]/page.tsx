@@ -1,36 +1,22 @@
-import { notFound } from "next/navigation";
 import { readFileSync } from "fs";
-import { getDataFilePath } from "@/lib/utils/data-path";
-import { getTranslations, getLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getLocale, getTranslations } from "next-intl/server";
+import { notFound } from "next/navigation";
 import { Link } from "@/i18n/navigation";
-import {
-  MapPin,
-  Clock,
-  Globe,
-  Instagram,
-  ExternalLink,
-  ArrowLeft,
-  Music,
-  Users,
-  Euro,
-  Tag,
-  Star,
-  Info,
-} from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Separator } from "@/components/ui/separator";
-import { LieuMapSection } from "@/components/map/LieuMapSection";
 import { LieuEvents } from "@/components/cards/LieuEvents";
+import { LieuRow } from "@/components/cards/LieuRow";
+import { LieuMapSection } from "@/components/map/LieuMapSection";
+import { FavoriteButton } from "@/components/shared/FavoriteButton";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
+import { OpenStatusBadge } from "@/components/shared/OpenStatusBadge";
+import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { StickyActionBar } from "@/components/shared/StickyActionBar";
-import { PhotoGallery } from "@/components/shared/PhotoGallery";
-import { LieuPhoto } from "@/components/shared/LieuPhoto";
-import { PageTransition } from "@/components/shared/PageTransition";
+import { getDataFilePath } from "@/lib/utils/data-path";
+import { cityOf, describe, euros, isFeatureList, rating, streetOf } from "@/lib/utils/lieu-line";
 import { translateLieu } from "@/lib/utils/translations";
-import { formatLocation } from "@/lib/utils/format";
 import type { Lieu } from "@/types";
-import type { Metadata } from "next";
 
 interface LieuPageProps {
   params: Promise<{ slug: string; locale: string }>;
@@ -40,434 +26,239 @@ let cachedLieux: Lieu[] | null = null;
 
 function loadLieux(): Lieu[] {
   if (cachedLieux) return cachedLieux;
-
   try {
-    const parsed = JSON.parse(
-      readFileSync(getDataFilePath("merged-geocoded.json"), "utf-8")
-    ) as Lieu[];
-    cachedLieux = parsed;
-    return parsed;
+    cachedLieux = JSON.parse(readFileSync(getDataFilePath("merged-geocoded.json"), "utf-8")) as Lieu[];
   } catch (primaryErr) {
     console.error("[loadLieux] primary file failed:", primaryErr);
-    try {
-      const parsed = JSON.parse(
-        readFileSync(getDataFilePath("merged.json"), "utf-8")
-      ) as Lieu[];
-      cachedLieux = parsed;
-      return parsed;
-    } catch (fallbackErr) {
-      console.error("[loadLieux] fallback file also failed:", fallbackErr);
-      throw new Error("Failed to load venue data");
-    }
+    cachedLieux = JSON.parse(readFileSync(getDataFilePath("merged.json"), "utf-8")) as Lieu[];
   }
+  return cachedLieux;
 }
 
-function formatHoraires(horaires: Lieu["horaires"], dayLabels: Record<string, string>): string[] {
-  if (!horaires) return [];
-  if (horaires.texte) return [horaires.texte];
-  const days: (keyof Omit<NonNullable<Lieu["horaires"]>, "texte">)[] = [
-    "lundi",
-    "mardi",
-    "mercredi",
-    "jeudi",
-    "vendredi",
-    "samedi",
-    "dimanche",
-  ];
-  const labels: Record<string, string> = {
-    lundi: dayLabels.day_mon,
-    mardi: dayLabels.day_tue,
-    mercredi: dayLabels.day_wed,
-    jeudi: dayLabels.day_thu,
-    vendredi: dayLabels.day_fri,
-    samedi: dayLabels.day_sat,
-    dimanche: dayLabels.day_sun,
-  };
-  return days
-    .filter((d) => horaires[d])
-    .map((d) => `${labels[d]} : ${horaires[d]}`);
-}
+/** By slug; events link to a venue by its id. */
+const findLieu = (key: string) => loadLieux().find((l) => l.slug === key) ?? loadLieux().find((l) => l.id === key);
+
+const DAYS = [
+  ["lundi", "day_mon"],
+  ["mardi", "day_tue"],
+  ["mercredi", "day_wed"],
+  ["jeudi", "day_thu"],
+  ["vendredi", "day_fri"],
+  ["samedi", "day_sat"],
+  ["dimanche", "day_sun"],
+] as const;
 
 export async function generateMetadata({ params }: LieuPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const lieux = loadLieux();
-  const lieu = lieux.find((l) => l.slug === slug);
+  const lieu = findLieu(slug);
   const t = await getTranslations("lieu");
-
   if (!lieu) return { title: t("not_found") };
 
-  const description = lieu.description
-    ? lieu.description.slice(0, 160)
-    : `${lieu.nom} — ${lieu.type === "club" ? t("type_club") : t("type_bar")} à Lyon${lieu.arrondissement ? ` ${lieu.arrondissement}` : ""}`;
+  const kind = lieu.type === "club" ? t("type_club") : t("type_bar");
+  const description = isFeatureList(lieu)
+    ? [kind, lieu.adresse, lieu.specificites.join(", ")].filter(Boolean).join(". ").slice(0, 160)
+    : describe(lieu.description).slice(0, 160);
 
   return {
-    title: `${lieu.nom} — Lyon Night Guide`,
+    title: `${lieu.nom}, Lyon Night Guide`,
     description,
-    openGraph: {
-      title: lieu.nom,
-      description,
-      type: "website",
-    },
+    openGraph: { title: lieu.nom, description, type: "website" },
   };
 }
 
+function Fact({ label, children }: { readonly label: string; readonly children: React.ReactNode }) {
+  return (
+    <div className="grid grid-cols-[7.5rem_minmax(0,1fr)] gap-x-4 border-b py-2.5">
+      <dt className="text-muted-foreground">{label}</dt>
+      <dd className="font-semibold">{children}</dd>
+    </div>
+  );
+}
+
+/** Google Maps route, to the address when it has a street, else to the coordinates. */
+function directionsTo(lieu: Lieu): string {
+  const to = streetOf(lieu.adresse) ? `${lieu.nom}, ${lieu.adresse}` : `${lieu.coordonnees?.lat},${lieu.coordonnees?.lng}`;
+  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}`;
+}
+
+const LINK =
+  "inline-flex min-h-11 items-center font-semibold underline decoration-signal decoration-[3px] underline-offset-4 hover:decoration-primary";
+
 export default async function LieuPage({ params }: LieuPageProps) {
   const { slug } = await params;
-  const lieux = loadLieux();
-  const rawLieu = lieux.find((l) => l.slug === slug);
-
+  const rawLieu = findLieu(slug);
   if (!rawLieu) notFound();
 
   const t = await getTranslations("lieu");
-  const tNav = await getTranslations("nav");
   const locale = await getLocale();
-
   const lieu = translateLieu(rawLieu, locale);
 
-  const dayLabels = {
-    day_mon: t("day_mon"), day_tue: t("day_tue"), day_wed: t("day_wed"),
-    day_thu: t("day_thu"), day_fri: t("day_fri"), day_sat: t("day_sat"), day_sun: t("day_sun"),
-  };
-  const horairesLines = formatHoraires(lieu.horaires, dayLabels);
+  const street = streetOf(lieu.adresse);
+  const city = cityOf(lieu.arrondissement);
+  const place = [street, lieu.quartier, city].filter(Boolean).join(", ") || "Lyon";
+  const hours = lieu.horaires?.texte
+    ? lieu.horaires.texte.split(/,\s*/)
+    : DAYS.filter(([d]) => lieu.horaires?.[d]).map(([d, key]) => `${t(key)} ${lieu.horaires![d]}`);
+  const priceName = { "€": t("price_budget"), "€€": t("price_mid"), "€€€": t("price_upscale") }[lieu.prix.fourchette];
+  const listOnly = isFeatureList(lieu);
 
-  /* Deduplicate: don't show specificites that are identical to description */
-  const uniqueSpecificites = lieu.specificites.filter(
-    (spec) => spec.toLowerCase().trim() !== lieu.description.toLowerCase().trim()
-  );
-
-  /* Price label */
-  const priceLabel =
-    lieu.prix.fourchette === "€"
-      ? t("price_budget")
-      : lieu.prix.fourchette === "€€"
-        ? t("price_mid")
-        : t("price_upscale");
-
-  /* Find similar venues — same category OR same type with musique overlap, up to 6 */
-  const similar = lieux
+  /* Same category, or same type with music in common; best rated first */
+  const similar = loadLieux()
     .filter(
       (l) =>
         l.id !== lieu.id &&
         (l.categorie === rawLieu.categorie ||
-          (l.type === rawLieu.type &&
-          l.musique.some((m) => rawLieu.musique.includes(m))))
+          (l.type === rawLieu.type && l.musique.some((m) => rawLieu.musique.includes(m))))
     )
-    .sort((a, b) => (b.note ?? 0) - (a.note ?? 0))
+    .sort(
+      (a, b) =>
+        Number(b.arrondissement === rawLieu.arrondissement) - Number(a.arrondissement === rawLieu.arrondissement) ||
+        (b.note ?? 0) - (a.note ?? 0)
+    )
     .slice(0, 6)
     .map((l) => translateLieu(l, locale));
 
-  /* Check if the venue has sparse data */
-  const isSparse = !lieu.note && !lieu.resume_avis && lieu.photos.length === 0 && !lieu.horaires;
-
   return (
-    <PageTransition>
-    <div className="mx-auto max-w-4xl px-4 py-6 pb-20 md:pb-0">
+    <div className="mx-auto max-w-[84rem] px-4 pb-36 pt-6 md:px-8 md:pb-24 md:pt-8">
       <JsonLd type="lieu" lieu={lieu} />
 
-      {/* Back + share */}
-      <div className="mb-4 flex items-center justify-between">
-        <Link
-          href="/explorer"
-          className="flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          {tNav("explore")}
-        </Link>
-        <ShareButton title={lieu.nom} text={lieu.description} />
-      </div>
-
-      {/* Hero banner */}
-      <div className="relative mb-8 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-muted to-muted/50 md:h-72">
-        <LieuPhoto lieu={lieu} sizes="(max-width: 768px) 100vw, 896px" priority wide />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-        {/* Overlay content on hero */}
-        <div className="absolute bottom-4 left-4 right-4">
-          <div className="flex items-end justify-between gap-4">
-            <div>
-              <Badge variant="secondary" className="mb-2 text-xs">
-                {lieu.type === "club" ? t("type_club") : t("type_bar")}
-              </Badge>
-              <h1 className="text-2xl font-bold text-white drop-shadow-lg md:text-3xl">
-                {lieu.nom}
-              </h1>
-              <p className="mt-1 text-sm text-white/80">
-                <MapPin className="mr-1 inline h-3.5 w-3.5" />
-                {formatLocation(lieu)}
-              </p>
-            </div>
-            {lieu.note != null && (
-              <div className="flex shrink-0 items-center gap-1 rounded-xl bg-black/40 px-3 py-1.5 backdrop-blur">
-                <Star className="h-4 w-4 fill-amber-400 text-amber-400" />
-                <span className="text-lg font-bold text-white">{lieu.note}</span>
-                <span className="text-xs text-white/70">/5</span>
-              </div>
-            )}
+      <header className="mb-8 border-b-2 border-primary pb-5">
+        <div className="mb-3 flex items-center justify-between">
+          <Link href="/explorer" className="min-h-9 underline underline-offset-4 hover:no-underline">
+            {t("back_to_list")}
+          </Link>
+          <div className="hidden gap-6 md:flex">
+            <FavoriteButton lieuId={lieu.id} />
+            <ShareButton title={lieu.nom} />
           </div>
         </div>
-      </div>
+        <h1 className="text-6xl leading-[0.9] md:text-8xl">{lieu.nom}</h1>
+        <p className="mt-3 text-lg">
+          {lieu.type === "club" ? t("type_club") : t("type_bar")}, {place}
+          <OpenStatusBadge horaires={rawLieu.horaires} />
+        </p>
+      </header>
 
-      {/* Photo gallery */}
-      <PhotoGallery photos={lieu.photos} alt={lieu.nom} />
+      <div className="mb-14 grid gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="relative aspect-[4/3] overflow-hidden bg-secondary lg:order-2">
+          <LieuPhoto lieu={lieu} sizes="(max-width: 1024px) 100vw, 640px" priority wide />
+        </div>
 
-      {/* ===== Quick Facts Grid ===== */}
-      <section className="mb-8">
-        <h2 className="mb-4 text-lg font-semibold">{t("quick_facts")}</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-          {/* Price */}
-          <div className="flex items-start gap-3 rounded-xl border bg-card p-3">
-            <Euro className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            <div>
-              <p className="text-xs text-muted-foreground">{t("price_level")}</p>
-              <p className="text-sm font-semibold">{lieu.prix.fourchette} · {priceLabel}</p>
+        <div>
+          <dl className="border-t">
+            {lieu.note !== null && (
+              <Fact label={t("rating")}>
+                {rating(lieu.note, locale)}
+                <span className="font-normal text-muted-foreground">/5</span>
+              </Fact>
+            )}
+            <Fact label={t("price")}>
+              {lieu.prix.fourchette} <span className="font-normal">{priceName}</span>
               {lieu.prix.pinte_moy && (
-                <p className="text-xs text-muted-foreground">
-                  {t("avg_pint")}: {lieu.prix.pinte_moy}€
-                </p>
+                <span className="block font-normal">{t("pint_price", { price: euros(lieu.prix.pinte_moy, locale) })}</span>
               )}
               {lieu.prix.cocktail_moy && (
-                <p className="text-xs text-muted-foreground">
-                  {t("avg_cocktail")}: {lieu.prix.cocktail_moy}€
-                </p>
+                <span className="block font-normal">
+                  {t("cocktail_price", { price: euros(lieu.prix.cocktail_moy, locale) })}
+                </span>
               )}
-            </div>
-          </div>
-
-          {/* Music */}
-          {lieu.musique.length > 0 && (
-            <div className="flex items-start gap-3 rounded-xl border bg-card p-3">
-              <Music className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <p className="text-xs text-muted-foreground">{t("music_style")}</p>
-                <p className="text-sm font-semibold">{lieu.musique.slice(0, 3).join(", ")}</p>
-                {lieu.musique.length > 3 && (
-                  <p className="text-xs text-muted-foreground">+{lieu.musique.length - 3}</p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* Category */}
-          <div className="flex items-start gap-3 rounded-xl border bg-card p-3">
-            <Tag className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            <div>
-              <p className="text-xs text-muted-foreground">{t("category")}</p>
-              <p className="text-sm font-semibold">{lieu.categorie}</p>
-              {lieu.sous_categories.length > 0 && (
-                <p className="text-xs text-muted-foreground">
-                  {lieu.sous_categories.join(", ")}
-                </p>
+            </Fact>
+            {lieu.musique.length > 0 && <Fact label={t("music")}>{lieu.musique.join(", ")}</Fact>}
+            <Fact label={t("hours")}>
+              {hours.length > 0 ? (
+                hours.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))
+              ) : (
+                <span className="font-normal text-muted-foreground">{t("hours_unknown")}</span>
               )}
-            </div>
-          </div>
+            </Fact>
+            <Fact label={t("category")}>{lieu.categorie}</Fact>
+            {lieu.clientele && <Fact label={t("clientele")}>{lieu.clientele}</Fact>}
+            {lieu.capacite && <Fact label={t("capacity")}>{t("places", { count: lieu.capacite })}</Fact>}
+            {lieu.telephone && (
+              <Fact label={t("phone")}>
+                <a href={`tel:${lieu.telephone.replace(/\s/g, "")}`} className="underline underline-offset-4">
+                  {lieu.telephone}
+                </a>
+              </Fact>
+            )}
+          </dl>
 
-          {/* Location */}
-          <div className="flex items-start gap-3 rounded-xl border bg-card p-3">
-            <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-            <div>
-              <p className="text-xs text-muted-foreground">{t("neighborhood")}</p>
-              <p className="text-sm font-semibold">
-                {lieu.quartier ?? (lieu.arrondissement ? `Lyon ${lieu.arrondissement}` : "Lyon")}
-              </p>
-              {lieu.quartier && lieu.arrondissement && (
-                <p className="text-xs text-muted-foreground">Lyon {lieu.arrondissement}</p>
-              )}
-            </div>
-          </div>
-
-          {/* Clientele */}
-          {lieu.clientele && (
-            <div className="flex items-start gap-3 rounded-xl border bg-card p-3">
-              <Users className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <p className="text-xs text-muted-foreground">{t("clientele")}</p>
-                <p className="text-sm font-semibold">{lieu.clientele}</p>
-              </div>
-            </div>
+          {lieu.description && !listOnly && <p className="mt-6 max-w-[62ch] text-lg">{describe(lieu.description)}</p>}
+          {lieu.specificites.length > 0 && !(rawLieu.specificites.length === 1 && !listOnly) && (
+            <ul className="mt-5 flex flex-wrap gap-1.5" aria-label={t("features")}>
+              {lieu.specificites.map((spec) => (
+                <li key={spec} className="rounded-sm bg-secondary px-2 py-1 text-[0.95rem]">
+                  {describe(spec) || spec}
+                </li>
+              ))}
+            </ul>
           )}
-
-          {/* Capacity */}
-          {lieu.capacite && (
-            <div className="flex items-start gap-3 rounded-xl border bg-card p-3">
-              <Users className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <p className="text-xs text-muted-foreground">{t("capacity")}</p>
-                <p className="text-sm font-semibold">{t("places", { count: lieu.capacite })}</p>
-              </div>
+          {lieu.resume_avis && (
+            <div className="mt-6 max-w-[62ch]">
+              <h2 className="mb-2 text-3xl">{t("reviews_summary")}</h2>
+              <p>{describe(lieu.resume_avis)}</p>
             </div>
           )}
 
-          {/* Hours (compact) */}
-          {horairesLines.length > 0 && (
-            <div className="flex items-start gap-3 rounded-xl border bg-card p-3 col-span-2 sm:col-span-1">
-              <Clock className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-              <div>
-                <p className="text-xs text-muted-foreground">{t("hours")}</p>
-                {horairesLines.map((line) => (
-                  <p key={line} className="text-sm font-semibold">{line}</p>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
-
-      {/* Links */}
-      {(lieu.site_web || lieu.instagram || lieu.google_maps) && (
-        <div className="mb-8 flex flex-wrap gap-3">
-          {lieu.site_web && (
-            <a
-              href={lieu.site_web}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm text-primary hover:bg-primary/5 transition-colors"
-            >
-              <Globe className="h-4 w-4" />
-              {t("website")}
-            </a>
-          )}
-          {lieu.instagram && (
-            <a
-              href={
-                lieu.instagram.startsWith("http")
-                  ? lieu.instagram
-                  : `https://instagram.com/${lieu.instagram.replace("@", "")}`
-              }
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm text-primary hover:bg-primary/5 transition-colors"
-            >
-              <Instagram className="h-4 w-4" />
-              Instagram
-            </a>
-          )}
-          {lieu.google_maps && (
-            <a
-              href={lieu.google_maps}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-1.5 rounded-lg border px-3 py-2 text-sm text-primary hover:bg-primary/5 transition-colors"
-            >
-              <ExternalLink className="h-4 w-4" />
-              Google Maps
-            </a>
-          )}
-        </div>
-      )}
-
-      <Separator className="mb-8" />
-
-      {/* ===== About Section — combines description + unique specificites ===== */}
-      <section className="mb-8">
-        <h2 className="mb-3 text-lg font-semibold">{t("about")}</h2>
-        {lieu.description && (
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {lieu.description}
+          <p className="mt-5 flex flex-wrap gap-x-6">
+            {lieu.site_web && (
+              <a href={lieu.site_web} target="_blank" rel="noopener noreferrer" className={LINK}>
+                {t("website")}
+              </a>
+            )}
+            {lieu.instagram && (
+              <a
+                href={
+                  lieu.instagram.startsWith("http")
+                    ? lieu.instagram
+                    : `https://instagram.com/${lieu.instagram.replace("@", "")}`
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className={LINK}
+              >
+                Instagram
+              </a>
+            )}
           </p>
-        )}
-
-        {/* Specificites as tags — only those not duplicated from description */}
-        {uniqueSpecificites.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {uniqueSpecificites.map((spec) => (
-              <Badge key={spec} variant="secondary" className="text-xs">
-                {spec}
-              </Badge>
-            ))}
-          </div>
-        )}
-      </section>
-
-      {/* Résumé des avis */}
-      {lieu.resume_avis && (
-        <section className="mb-8">
-          <h2 className="mb-3 text-lg font-semibold">{t("reviews_summary")}</h2>
-          <div className="rounded-xl border bg-card p-4">
-            <p className="text-sm leading-relaxed text-muted-foreground italic">
-              &ldquo;{lieu.resume_avis}&rdquo;
-            </p>
-          </div>
-        </section>
-      )}
-
-      {/* Sparse data notice */}
-      {isSparse && (
-        <div className="mb-8 flex items-start gap-3 rounded-xl border border-dashed border-muted-foreground/30 bg-muted/30 p-4">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
-          <p className="text-sm text-muted-foreground">{t("no_info")}</p>
         </div>
-      )}
+      </div>
 
-      {/* Événements à venir */}
+      <PhotoGallery photos={lieu.photos} alt={lieu.nom} />
+
       <LieuEvents lieuId={lieu.id} />
 
-      {/* Mini-carte */}
       {lieu.coordonnees && (
         <LieuMapSection
           lat={lieu.coordonnees.lat}
           lng={lieu.coordonnees.lng}
           name={lieu.nom}
+          slug={lieu.slug}
           adresse={lieu.adresse}
           googleMaps={lieu.google_maps}
         />
       )}
 
-      {/* ===== Similar venues — expanded to 6, with richer cards ===== */}
       {similar.length > 0 && (
-        <section className="mb-8">
-          <Separator className="mb-6" />
-          <h2 className="mb-4 text-lg font-semibold">{t("explore_similar")}</h2>
-          <div className="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
+        <section>
+          <h2 className="mb-4 text-4xl">{t("explore_similar")}</h2>
+          <ul className="border-t-2 border-primary">
             {similar.map((s) => (
-              <Link
-                key={s.id}
-                href={`/lieu/${s.slug}`}
-                className="group rounded-xl border bg-card overflow-hidden transition-all hover:border-primary/30 hover:shadow-lg"
-              >
-                {/* Mini cover */}
-                <div className="relative h-28 bg-gradient-to-br from-muted to-muted/50">
-                  <LieuPhoto lieu={s} sizes="280px" />
-                </div>
-                <div className="p-3">
-                  <p className="text-sm font-semibold group-hover:text-primary transition-colors">
-                    {s.nom}
-                  </p>
-                  <div className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
-                    {s.note && (
-                      <span className="flex items-center gap-0.5">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        {s.note}
-                      </span>
-                    )}
-                    <span>{s.prix.fourchette}</span>
-                    {s.arrondissement && <span>Lyon {s.arrondissement}</span>}
-                  </div>
-                  {s.musique.length > 0 && (
-                    <p className="mt-1 truncate text-xs text-muted-foreground">
-                      ♫ {s.musique.slice(0, 2).join(", ")}
-                    </p>
-                  )}
-                  {s.categorie && (
-                    <Badge variant="outline" className="mt-2 text-[10px]">
-                      {s.categorie}
-                    </Badge>
-                  )}
-                </div>
-              </Link>
+              <LieuRow key={s.id} lieu={s} />
             ))}
-          </div>
+          </ul>
         </section>
       )}
 
-      {/* Sticky action bar — mobile only */}
       <StickyActionBar
         lieuId={lieu.id}
         lieuNom={lieu.nom}
-        description={lieu.description}
-        googleMaps={lieu.google_maps ?? undefined}
-        lat={lieu.coordonnees?.lat}
-        lng={lieu.coordonnees?.lng}
+        directions={street || lieu.coordonnees ? directionsTo(lieu) : null}
       />
     </div>
-    </PageTransition>
   );
 }

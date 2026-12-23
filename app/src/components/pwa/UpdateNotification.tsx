@@ -31,7 +31,7 @@ export function UpdateNotification({ registration }: UpdateNotificationProps) {
 
   return (
     <div className="fixed top-4 left-4 right-4 z-50 md:left-auto md:right-6 md:max-w-sm">
-      <div className="flex items-center gap-3 rounded-xl border bg-card p-3 shadow-lg">
+      <div className="flex items-center gap-3 rounded-sm border bg-card p-3">
         <RefreshCw className="h-5 w-5 text-primary shrink-0" />
         <p className="flex-1 text-sm">{t("update_available")}</p>
         <Button size="sm" onClick={handleUpdate}>

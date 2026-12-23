@@ -7,8 +7,8 @@ export function Footer() {
   const lang = useLocale() === "en" ? "en" : "fr";
 
   return (
-    <footer className="border-t">
-      <div className="mx-auto max-w-7xl space-y-3 px-4 py-10 pb-28 text-xs leading-relaxed text-muted-foreground md:pb-10">
+    <footer className="border-t-2 border-primary">
+      <div className="mx-auto max-w-[84rem] space-y-3 px-4 py-8 pb-28 text-sm leading-relaxed text-muted-foreground md:px-8 md:pb-10">
         <p>
           {t("disclaimer")}{" "}
           <Link href="/mentions-legales" className="underline underline-offset-2 hover:text-foreground">

@@ -67,7 +67,7 @@ export default function CreateGroupPage() {
   return (
     <div className="mx-auto max-w-lg px-4 py-8">
       <FadeIn>
-        <h1 className="mb-6 text-2xl font-bold">{t("create")}</h1>
+        <h1 className="text-5xl md:text-6xl">{t("create")}</h1>
 
         <form onSubmit={handleSubmit} className="space-y-5">
           {/* Group name */}
@@ -93,7 +93,7 @@ export default function CreateGroupPage() {
             </label>
             <textarea
               id="desc"
-              className="flex min-h-[80px] w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="flex min-h-[80px] w-full rounded-sm border border-input bg-background px-3 py-2 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
               placeholder={t("description_placeholder")}
@@ -110,7 +110,7 @@ export default function CreateGroupPage() {
                   key={e}
                   type="button"
                   onClick={() => setEmoji(e)}
-                  className={`rounded-lg p-2 text-2xl transition-colors ${
+                  className={`rounded-sm p-2 text-2xl transition-colors ${
                     emoji === e
                       ? "bg-primary/20 ring-2 ring-primary"
                       : "bg-card hover:bg-accent"
@@ -129,7 +129,7 @@ export default function CreateGroupPage() {
               <button
                 type="button"
                 onClick={() => setPrivacy("private")}
-                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-sm px-4 py-2 text-sm font-medium transition-colors ${
                   privacy === "private"
                     ? "bg-primary text-primary-foreground"
                     : "bg-card text-muted-foreground hover:text-foreground"
@@ -140,7 +140,7 @@ export default function CreateGroupPage() {
               <button
                 type="button"
                 onClick={() => setPrivacy("public")}
-                className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                className={`rounded-sm px-4 py-2 text-sm font-medium transition-colors ${
                   privacy === "public"
                     ? "bg-primary text-primary-foreground"
                     : "bg-card text-muted-foreground hover:text-foreground"
@@ -152,7 +152,7 @@ export default function CreateGroupPage() {
           </div>
 
           {error && (
-            <p className="text-sm text-red-500">{error}</p>
+            <p className="text-sm text-destructive">{error}</p>
           )}
 
           <Button type="submit" className="w-full" disabled={submitting}>

@@ -1,26 +1,25 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapPin, Star } from "lucide-react";
-import { useLocale } from "next-intl";
+import { MapPin } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { cityOf, drinkPrice, streetOf } from "@/lib/utils/lieu-line";
 import { translateLieu } from "@/lib/utils/translations";
 import type { Lieu } from "@/types";
 
-interface ChatMiniCardsProps {
-  readonly lieuIds: string[];
-}
-
-export function ChatMiniCards({ lieuIds }: ChatMiniCardsProps) {
+/** The venues of an answer, each with its page and its place on the map. */
+export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[] }) {
   const [lieux, setLieux] = useState<Lieu[]>([]);
   const locale = useLocale();
+  const t = useTranslations("chat");
+  const ids = [...new Set(lieuIds)].slice(0, 4).join("|");
 
   useEffect(() => {
-    if (lieuIds.length === 0) return;
-
-    async function fetchLieux() {
-      const results = await Promise.all(
-        lieuIds.slice(0, 4).map(async (id) => {
+    let cancelled = false;
+    async function load() {
+      const found = await Promise.all(
+        ids.split("|").map(async (id) => {
           try {
             const res = await fetch(`/api/lieux/${encodeURIComponent(id)}`);
             const json = await res.json();
@@ -30,46 +29,41 @@ export function ChatMiniCards({ lieuIds }: ChatMiniCardsProps) {
           }
         })
       );
-      setLieux(results.filter((l): l is Lieu => l !== null));
+      if (!cancelled) setLieux(found.filter((l): l is Lieu => l !== null));
     }
-
-    fetchLieux();
-  }, [lieuIds, locale]);
+    void load();
+    return () => {
+      cancelled = true;
+    };
+  }, [ids, locale]);
 
   if (lieux.length === 0) return null;
 
   return (
-    <div className="space-y-1.5 pl-2">
+    <ul className="border-t-2 border-primary" data-testid="chat-venues">
       {lieux.map((lieu) => (
-        <Link
-          key={lieu.id}
-          href={`/lieu/${lieu.slug}`}
-          className="flex items-center gap-3 rounded-xl border bg-card p-2.5 transition-colors hover:border-primary/30"
-        >
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-lg">
-            {lieu.type === "club" ? "🎵" : "🍺"}
-          </div>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold">{lieu.nom}</p>
-            <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              {lieu.note && (
-                <span className="flex items-center gap-0.5 text-amber-400">
-                  <Star className="h-3 w-3 fill-current" />
-                  {lieu.note}
-                </span>
-              )}
-              <span>{lieu.prix.fourchette}</span>
-              <span className="flex items-center gap-0.5">
-                <MapPin className="h-3 w-3" />
-                {lieu.arrondissement
-                  ? `Lyon ${lieu.arrondissement}`
-                  : lieu.quartier ?? ""}
-              </span>
-            </div>
-          </div>
-          <span className="text-xs text-primary">{locale === "en" ? "View →" : "Voir →"}</span>
-        </Link>
+        <li key={lieu.id} className="flex items-center gap-3 border-b py-2">
+          <Link href={`/lieu/${lieu.slug}`} className="group min-w-0 flex-1">
+            <span className="block font-display text-2xl font-extrabold leading-none decoration-signal decoration-[3px] underline-offset-4 group-hover:underline">
+              {lieu.nom}
+            </span>
+            <span className="mt-0.5 block text-sm text-muted-foreground">
+              {[streetOf(lieu.adresse), cityOf(lieu.arrondissement), lieu.prix.fourchette, drinkPrice(lieu.prix, locale)]
+                .filter(Boolean)
+                .join(", ")}
+            </span>
+          </Link>
+          {lieu.coordonnees && (
+            <Link
+              href={`/carte?lieu=${lieu.slug}`}
+              className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-sm border border-input px-3 text-sm font-semibold hover:bg-secondary"
+            >
+              <MapPin className="size-4 text-signal" aria-hidden="true" />
+              {t("on_map")}
+            </Link>
+          )}
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

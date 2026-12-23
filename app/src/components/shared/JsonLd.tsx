@@ -14,8 +14,8 @@ export function JsonLd({ type, lieu, event }: JsonLdProps) {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "Lyon Night Guide",
-      description: "Le guide ultime de la vie nocturne lyonnaise — bars, clubs et événements.",
-      url: "https://lyon-night-guide.vercel.app",
+      description: "Bars et clubs de Lyon avec leurs prix, leur musique et leur adresse, et l'agenda de la ville.",
+      url: "https://lyon-inky.vercel.app",
     };
   } else if (type === "lieu" && lieu) {
     data = {

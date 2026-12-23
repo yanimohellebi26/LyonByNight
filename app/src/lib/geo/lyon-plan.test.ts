@@ -43,8 +43,10 @@ describe("plan of Lyon", () => {
 });
 
 describe("district photos", () => {
-  it.each(QUARTIERS.map((q) => [q.id, q] as const))("%s has a local file, an author and a licence", (_, q) => {
-    expect(existsSync(join(process.cwd(), "public", q.image))).toBe(true);
+  it.each(QUARTIERS.map((q) => [q.id, q] as const))("%s has a file per theme, an author and a licence", (_, q) => {
+    for (const theme of ["jour", "nuit"]) {
+      expect(existsSync(join(process.cwd(), "public/images/quartiers", `${q.id}-${theme}.webp`))).toBe(true);
+    }
     expect(q.credit.author).not.toBe("");
     expect(q.credit.license).toMatch(/^CC /);
     expect(q.credit.source).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);

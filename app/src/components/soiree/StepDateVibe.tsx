@@ -1,42 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { Wine, PartyPopper, Palette, Compass, ArrowRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import type { VibeKey } from "@/lib/soiree/vibes";
 
-interface VibeOption {
-  readonly key: VibeKey;
-  readonly icon: React.ReactNode;
-  readonly titleKey: string;
-  readonly descKey: string;
-}
-
-const VIBE_OPTIONS: readonly VibeOption[] = [
-  {
-    key: "chill",
-    icon: <Wine className="h-6 w-6" />,
-    titleKey: "vibe_chill",
-    descKey: "vibe_chill_desc",
-  },
-  {
-    key: "party",
-    icon: <PartyPopper className="h-6 w-6" />,
-    titleKey: "vibe_party",
-    descKey: "vibe_party_desc",
-  },
-  {
-    key: "culture",
-    icon: <Palette className="h-6 w-6" />,
-    titleKey: "vibe_culture",
-    descKey: "vibe_culture_desc",
-  },
-  {
-    key: "discover",
-    icon: <Compass className="h-6 w-6" />,
-    titleKey: "vibe_discover",
-    descKey: "vibe_discover_desc",
-  },
-];
+const VIBES = ["chill", "party", "culture", "discover"] as const satisfies readonly VibeKey[];
 
 interface StepDateVibeProps {
   readonly date: string;
@@ -46,25 +14,13 @@ interface StepDateVibeProps {
   readonly onNext: () => void;
 }
 
-export function StepDateVibe({
-  date,
-  onDateChange,
-  vibes,
-  onToggleVibe,
-  onNext,
-}: StepDateVibeProps) {
+export function StepDateVibe({ date, onDateChange, vibes, onToggleVibe, onNext }: StepDateVibeProps) {
   const t = useTranslations("soiree");
 
-  const canProceed = vibes.length > 0 && date.length > 0;
-
   return (
-    <div className="space-y-6 py-4">
-      {/* Date picker */}
+    <div className="space-y-8">
       <div>
-        <label
-          htmlFor="soiree-date"
-          className="mb-2 block text-sm font-medium text-muted-foreground"
-        >
+        <label htmlFor="soiree-date" className="mb-2 block text-lg font-semibold">
           {t("date_label")}
         </label>
         <input
@@ -72,54 +28,36 @@ export function StepDateVibe({
           type="date"
           value={date}
           onChange={(e) => onDateChange(e.target.value)}
-          className="w-full rounded-xl border border-border bg-card px-4 py-3 text-sm font-medium transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="h-12 w-full max-w-60 rounded-sm border border-input bg-card px-3 text-base"
         />
       </div>
 
-      {/* Vibe selector */}
-      <div className="grid grid-cols-2 gap-3">
-        {VIBE_OPTIONS.map((vibe) => {
-          const isActive = vibes.includes(vibe.key);
-          return (
-            <button
-              key={vibe.key}
-              type="button"
-              aria-pressed={isActive}
-              onClick={() => onToggleVibe(vibe.key)}
-              className={`flex flex-col items-start gap-2 rounded-xl border p-4 text-left transition-all ${
-                isActive
-                  ? "border-primary bg-primary/5 shadow-sm"
-                  : "border-border bg-card hover:border-primary/30 hover:bg-primary/[0.02]"
-              }`}
-            >
-              <div
-                className={`transition-colors ${
-                  isActive ? "text-primary" : "text-muted-foreground"
+      <fieldset>
+        <legend className="mb-2 text-lg font-semibold">{t("vibe_label")}</legend>
+        <div className="border-t-2 border-primary">
+          {VIBES.map((vibe) => {
+            const active = vibes.includes(vibe);
+            return (
+              <button
+                key={vibe}
+                type="button"
+                aria-pressed={active}
+                onClick={() => onToggleVibe(vibe)}
+                className={`flex w-full flex-wrap items-baseline gap-x-4 border-b px-3 py-3 text-left ${
+                  active ? "bg-signal text-signal-foreground" : "hover:bg-secondary"
                 }`}
               >
-                {vibe.icon}
-              </div>
-              <div>
-                <p className="text-sm font-semibold">{t(vibe.titleKey)}</p>
-                <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                  {t(vibe.descKey)}
-                </p>
-              </div>
-            </button>
-          );
-        })}
-      </div>
+                <span className="w-full font-display text-3xl font-extrabold leading-none sm:w-40">{t(`vibe_${vibe}`)}</span>
+                <span>{t(`vibe_${vibe}_desc`)}</span>
+              </button>
+            );
+          })}
+        </div>
+      </fieldset>
 
-      {/* Next button */}
-      <button
-        type="button"
-        disabled={!canProceed}
-        onClick={onNext}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-primary px-7 py-3 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/20 transition-all hover:shadow-xl hover:shadow-primary/30 hover:brightness-110 disabled:opacity-40 disabled:shadow-none disabled:hover:brightness-100"
-      >
+      <Button size="lg" disabled={vibes.length === 0 || date === ""} onClick={onNext}>
         {t("next")}
-        <ArrowRight className="h-4 w-4" />
-      </button>
+      </Button>
     </div>
   );
 }

@@ -11,7 +11,30 @@ export function compareEvents(
   );
 }
 
-/** "Tonight" only holds for an event known to start in the evening */
-export function isEvening(event: Pick<Evenement, "heure_debut">): boolean {
-  return event.heure_debut >= "17:00";
+/** "20:30" → "20 h 30" in French, unchanged in English */
+export function formatHour(time: string, locale: string): string {
+  if (locale === "en") return time;
+  const [h, m] = time.split(":");
+  return m && m !== "00" ? `${Number(h)}\u00a0h\u00a0${m}` : `${Number(h)}\u00a0h`;
+}
+
+export interface AgendaDay<T> {
+  readonly date: string;
+  /** One slot per start time, in order; `hour` is null for the events that give none, listed last. */
+  readonly slots: readonly { readonly hour: string | null; readonly events: readonly T[] }[];
+}
+
+/** Events as an agenda: days in order, then start times in order. */
+export function toAgenda<T extends Pick<Evenement, "date" | "heure_debut">>(events: readonly T[]): AgendaDay<T>[] {
+  const days = new Map<string, Map<string | null, T[]>>();
+  for (const event of [...events].sort(compareEvents)) {
+    const slots = days.get(event.date) ?? new Map<string | null, T[]>();
+    const hour = event.heure_debut || null;
+    slots.set(hour, [...(slots.get(hour) ?? []), event]);
+    days.set(event.date, slots);
+  }
+  return [...days].map(([date, slots]) => ({
+    date,
+    slots: [...slots].map(([hour, list]) => ({ hour, events: list })),
+  }));
 }

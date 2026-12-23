@@ -3,16 +3,15 @@
 import { useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import { LieuPhoto } from "@/components/shared/LieuPhoto";
+import { LieuRow } from "@/components/cards/LieuRow";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { isDemoUser } from "@/lib/demo-user";
 import { useFavorites } from "@/hooks/useFavorites";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Calendar, Users, Heart, ChevronRight, Settings, Star } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { PageTransition } from "@/components/shared/PageTransition";
+import { translateLieu } from "@/lib/utils/translations";
 import type { Lieu } from "@/types";
 
 interface Profile {
@@ -27,7 +26,7 @@ export default function ProfilPage() {
   const { user, loading: authLoading } = useAuth();
   const visitor = isDemoUser(user);
   const tVisitor = useTranslations("visitor");
-  const { favoriteIds, isHydrated } = useFavorites();
+  const { favoriteIds, isHydrated, toggleFavorite } = useFavorites();
 
   const [profile, setProfile] = useState<Profile | null>(null);
   const [displayName, setDisplayName] = useState("");
@@ -81,11 +80,11 @@ export default function ProfilPage() {
 
     async function fetchFavorites() {
       try {
-        const res = await fetch("/api/lieux?limit=100");
+        const res = await fetch("/api/lieux?limit=1000");
         const json = await res.json();
         if (json.success) {
           const matched = (json.data as Lieu[]).filter((l) => favoriteIds.includes(l.id));
-          setFavoriteLieux(matched.slice(0, 6));
+          setFavoriteLieux(matched.map((l) => translateLieu(l, locale)));
         }
       } catch {
         /* ignore */
@@ -93,7 +92,7 @@ export default function ProfilPage() {
     }
 
     void fetchFavorites();
-  }, [isHydrated, favoriteIds]);
+  }, [isHydrated, favoriteIds, locale]);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -130,151 +129,71 @@ export default function ProfilPage() {
     );
   }
 
+  const activity = [
+    { href: "/explorer", label: t("stats_favorites"), count: isHydrated ? favoriteIds.length : null },
+    { href: "/evenements", label: t("my_events"), count: eventCount },
+    { href: "/groupes", label: t("my_groups"), count: groupCount },
+  ] as const;
+
   return (
-    <PageTransition>
-    <div className="mx-auto max-w-2xl px-4 py-8 space-y-8">
-      <h1 className="font-display text-2xl font-bold">{t("profile")}</h1>
+    <div className="mx-auto max-w-[84rem] px-4 pb-24 pt-8 md:px-8 md:pt-10">
+      <h1 className="text-5xl md:text-6xl">{t("profile")}</h1>
+      <p className="mb-8 mt-2 text-muted-foreground">
+        {user.email}
+        {memberSince && <>, {t("member_since", { date: memberSince })}</>}
+      </p>
 
-      {/* Profile header + form */}
-      <form onSubmit={handleSave} className="space-y-4">
-        <div className="flex items-center gap-4">
-          <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-3xl font-bold text-primary-foreground ring-2 ring-primary/30">
-            {displayName.charAt(0).toUpperCase() || "?"}
-          </div>
-          <div>
-            <p className="text-lg font-semibold">{displayName || user.email}</p>
-            <p className="text-sm text-muted-foreground">{user.email}</p>
-            {memberSince && (
-              <p className="text-xs text-muted-foreground">{t("member_since", { date: memberSince })}</p>
-            )}
-          </div>
-        </div>
+      <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+        <div>
+          <form onSubmit={handleSave}>
+            <label htmlFor="displayName" className="mb-2 block font-semibold">
+              {t("display_name")}
+            </label>
+            <div className="flex gap-2">
+              <Input
+                id="displayName"
+                value={displayName}
+                onChange={(e) => setDisplayName(e.target.value)}
+                minLength={2}
+                maxLength={50}
+                required
+                readOnly={visitor}
+              />
+              <Button type="submit" disabled={saving || visitor}>
+                {saving ? t("loading") : t("save")}
+              </Button>
+            </div>
+            <p role="status" className="mt-2 text-[0.95rem] text-muted-foreground">
+              {visitor ? tVisitor("profile_read_only") : saved && t("saved")}
+            </p>
+          </form>
 
-        <div className="space-y-2">
-          <label htmlFor="displayName" className="text-sm font-medium">
-            {t("display_name")}
-          </label>
-          <Input
-            id="displayName"
-            value={displayName}
-            onChange={(e) => setDisplayName(e.target.value)}
-            minLength={2}
-            maxLength={50}
-            required
-            readOnly={visitor}
-          />
-        </div>
-
-        <div className="flex items-center gap-3">
-          <Button type="submit" disabled={saving || visitor}>
-            {saving ? t("loading") : t("save")}
-          </Button>
-          {saved && (
-            <span className="text-sm text-green-600">{t("saved")}</span>
-          )}
-          {visitor && (
-            <span className="text-sm text-muted-foreground">{tVisitor("profile_read_only")}</span>
-          )}
-        </div>
-      </form>
-
-      {/* Stats grid */}
-      <div className="grid grid-cols-3 gap-3">
-        <div className="rounded-xl border bg-card p-4 text-center">
-          <Heart className="mx-auto mb-2 h-5 w-5 text-red-500" />
-          <p className="font-display text-2xl font-bold">{isHydrated ? favoriteIds.length : "—"}</p>
-          <p className="text-xs text-muted-foreground">{t("stats_favorites")}</p>
-        </div>
-        <div className="rounded-xl border bg-card p-4 text-center">
-          <Calendar className="mx-auto mb-2 h-5 w-5 text-primary" />
-          <p className="font-display text-2xl font-bold">{eventCount}</p>
-          <p className="text-xs text-muted-foreground">{t("stats_events")}</p>
-        </div>
-        <div className="rounded-xl border bg-card p-4 text-center">
-          <Users className="mx-auto mb-2 h-5 w-5 text-accent" />
-          <p className="font-display text-2xl font-bold">{groupCount}</p>
-          <p className="text-xs text-muted-foreground">{t("stats_groups")}</p>
-        </div>
-      </div>
-
-      {/* Favorite venues */}
-      <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold">{t("favorite_venues")}</h2>
-          {favoriteLieux.length > 0 && (
-            <Link href="/explorer" className="text-sm text-primary hover:underline">
-              {t("see_all_favorites")}
-            </Link>
-          )}
-        </div>
-        {isHydrated && favoriteLieux.length === 0 ? (
-          <div className="flex flex-col items-center gap-2 rounded-xl border border-dashed border-muted-foreground/30 py-8 text-center text-muted-foreground">
-            <Heart className="h-8 w-8" />
-            <p className="text-sm">{t("no_favorites")}</p>
-          </div>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2 md:grid-cols-3">
-            {favoriteLieux.map((lieu) => (
-              <Link
-                key={lieu.id}
-                href={`/lieu/${lieu.slug}`}
-                className="flex items-center gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/30 hover:shadow-sm"
-              >
-                <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                  <LieuPhoto lieu={lieu} sizes="56px" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold">{lieu.nom}</p>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
-                    <span className="uppercase">{lieu.type}</span>
-                    {lieu.note && (
-                      <span className="flex items-center gap-0.5">
-                        <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        {lieu.note}
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </Link>
+          <h2 className="mb-3 mt-8 text-3xl">{t("my_activity")}</h2>
+          <ul className="border-t-2 border-primary">
+            {activity.map(({ href, label, count }) => (
+              <li key={href} className="border-b">
+                <Link href={href} className="flex min-h-12 items-center justify-between hover:bg-secondary">
+                  <span>{label}</span>
+                  <span className="text-xl font-bold tabular-nums">{count}</span>
+                </Link>
+              </li>
             ))}
-          </div>
-        )}
-      </div>
-
-      {/* Quick actions */}
-      <div className="space-y-3">
-        <h2 className="text-lg font-semibold">{t("my_activity")}</h2>
-        <div className="grid gap-3 sm:grid-cols-3">
-          <Link href="/evenements" className="flex items-center gap-3 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-sm">
-            <Calendar className="h-5 w-5 text-primary" />
-            <div className="flex-1">
-              <p className="text-sm font-medium">{t("my_events")}</p>
-              <p className="text-xs text-muted-foreground">
-                {eventCount > 0 ? `${eventCount}` : t("coming_soon")}
-              </p>
-            </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground" />
-          </Link>
-          <Link href="/groupes" className="flex items-center gap-3 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-sm">
-            <Users className="h-5 w-5 text-primary" />
-            <div className="flex-1">
-              <p className="text-sm font-medium">{t("my_groups")}</p>
-              <p className="text-xs text-muted-foreground">
-                {groupCount > 0 ? `${groupCount}` : t("coming_soon")}
-              </p>
-            </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground" />
-          </Link>
-          <Link href="/profil" className="flex items-center gap-3 rounded-xl border bg-card p-4 transition-all hover:border-primary/30 hover:shadow-sm">
-            <Settings className="h-5 w-5 text-muted-foreground" />
-            <div className="flex-1">
-              <p className="text-sm font-medium">{t("settings")}</p>
-            </div>
-            <ChevronRight className="h-4 w-4 text-muted-foreground" />
-          </Link>
+          </ul>
         </div>
+
+        <section>
+          <h2 className="mb-3 text-3xl">{t("favorite_venues")}</h2>
+          {isHydrated && favoriteLieux.length === 0 ? (
+            <p className="border-t-2 border-primary py-4">{t("no_favorites")}</p>
+          ) : (
+            <ul className="border-t-2 border-primary">
+              {favoriteLieux.map((lieu) => (
+                <LieuRow key={lieu.id} lieu={lieu} onToggleFavorite={toggleFavorite} isFavorite />
+              ))}
+            </ul>
+          )}
+        </section>
       </div>
     </div>
-    </PageTransition>
   );
 }

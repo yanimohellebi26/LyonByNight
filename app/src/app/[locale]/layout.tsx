@@ -8,7 +8,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BottomNav } from "@/components/layout/BottomNav";
 import { ChatPanel } from "@/components/chat/ChatPanel";
-import { ThemeProvider } from "@/components/shared/ThemeProvider";
+import { ChatProvider } from "@/components/chat/ChatProvider";
+import { ThemeSync } from "@/components/layout/ThemeSync";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { VisitorBanner } from "@/components/auth/VisitorBanner";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
@@ -17,6 +18,8 @@ import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import "@fontsource-variable/sofia-sans";
 import "@fontsource-variable/sofia-sans-extra-condensed";
 import "../globals.css";
+
+const THEME_SCRIPT = `try{if(localStorage.getItem("lng-theme")==="dark")document.documentElement.classList.add("dark")}catch{}`;
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -43,13 +46,14 @@ export default async function LocaleLayout({
   const t = await getTranslations("common");
 
   return (
-    <html lang={locale} className="dark" suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-        <meta name="theme-color" content="#7c3aed" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#EDEFEE" />
+        {/* Before the first paint, so that a saved night theme does not flash white */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <meta name="apple-mobile-web-app-title" content="LyonNight" />
         <link rel="apple-touch-icon" href="/icons/icon-180.png" />
       </head>
@@ -59,10 +63,11 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <NuqsAdapter>
           <AuthProvider>
-          <ThemeProvider>
+          <ChatProvider>
+            <ThemeSync />
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-white focus:outline-none"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:rounded focus:bg-primary focus:px-4 focus:py-2 focus:text-primary-foreground"
             >
               {t("skip_to_content")}
             </a>
@@ -74,7 +79,7 @@ export default async function LocaleLayout({
             <ChatPanel />
             <ServiceWorkerRegister />
             <InstallPrompt />
-          </ThemeProvider>
+          </ChatProvider>
           </AuthProvider>
           </NuqsAdapter>
         </NextIntlClientProvider>

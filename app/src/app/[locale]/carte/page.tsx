@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, useCallback } from "react";
+import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
 import {
   Search,
@@ -17,28 +18,13 @@ import { Slider } from "@/components/ui/slider";
 import { MapView } from "@/components/map/MapView";
 import { LieuMiniCard } from "@/components/cards/LieuMiniCard";
 import { AddressSearch } from "@/components/shared/AddressSearch";
-import { translateLieu, translateFilterLabel } from "@/lib/utils/translations";
+import { QuickFilters, type QuickFiltersValue } from "@/components/filters/QuickFilters";
+import { translateLieu } from "@/lib/utils/translations";
 import type { Lieu } from "@/types";
 
-const MUSIC_GENRES = [
-  "Techno", "Electro", "Latino", "Rock", "Jazz", "Hip-hop",
-  "House", "Pop", "Reggaeton", "Live", "DJ",
-] as const;
-
-const PRICE_OPTIONS = ["€", "€€", "€€€"] as const;
-
-const ARRONDISSEMENTS = ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "9e"] as const;
-
-interface MapFilters {
-  type: string | null;
-  musique: string[];
-  fourchette: string | null;
-  arrondissement: string | null;
-}
-
-const EMPTY_FILTERS: MapFilters = {
+const EMPTY_FILTERS: QuickFiltersValue = {
   type: null,
-  musique: [],
+  musique: null,
   fourchette: null,
   arrondissement: null,
 };
@@ -49,14 +35,15 @@ export default function CartePage() {
   const tFilters = useTranslations("filters");
   const tMap = useTranslations("map");
   const locale = useLocale();
+  const focusSlug = useSearchParams().get("lieu");
 
   const [lieux, setLieux] = useState<Lieu[]>([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
   const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [panelOpen, setPanelOpen] = useState(true);
+  const [panelOpen, setPanelOpen] = useState(focusSlug === null);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [filters, setFilters] = useState<MapFilters>(EMPTY_FILTERS);
+  const [filters, setFilters] = useState<QuickFiltersValue>(EMPTY_FILTERS);
 
   /* Geo search state */
   const [geoCenter, setGeoCenter] = useState<{
@@ -68,7 +55,7 @@ export default function CartePage() {
 
   const activeFilterCount =
     (filters.type ? 1 : 0) +
-    filters.musique.length +
+    (filters.musique?.split(",").length ?? 0) +
     (filters.fourchette ? 1 : 0) +
     (filters.arrondissement ? 1 : 0);
 
@@ -77,8 +64,7 @@ export default function CartePage() {
     const params = new URLSearchParams({ limit: "1000" });
     if (search) params.set("q", search);
     if (filters.type) params.set("type", filters.type);
-    if (filters.musique.length > 0)
-      params.set("musique", filters.musique.join(","));
+    if (filters.musique) params.set("musique", filters.musique);
     if (filters.fourchette) params.set("fourchette", filters.fourchette);
     if (filters.arrondissement)
       params.set("arrondissement", filters.arrondissement);
@@ -109,18 +95,8 @@ export default function CartePage() {
 
   const geoLieux = lieux.filter((l) => l.coordonnees != null);
 
-  const toggleMusique = (genre: string) => {
-    const lower = genre.toLowerCase();
-    setFilters((prev) => ({
-      ...prev,
-      musique: prev.musique.includes(lower)
-        ? prev.musique.filter((m) => m !== lower)
-        : [...prev.musique, lower],
-    }));
-  };
-
   return (
-    <div className="relative h-[calc(100vh-4rem)]">
+    <div className="relative h-[calc(100dvh-8rem)] overflow-hidden md:h-[calc(100dvh-4rem)]">
       <h1 className="sr-only">{t("map")}</h1>
 
       {/* ── Filter bar (top overlay) ──
@@ -130,7 +106,7 @@ export default function CartePage() {
         <Button
           variant={filtersOpen ? "default" : "outline"}
           size="sm"
-          className="gap-1.5 shadow-lg"
+          className={`h-10 gap-1.5 px-3 text-base ${filtersOpen ? "" : "bg-background"}`}
           onClick={() => setFiltersOpen((v) => !v)}
         >
           <SlidersHorizontal className="h-4 w-4" />
@@ -146,7 +122,7 @@ export default function CartePage() {
           <Button
             variant="ghost"
             size="sm"
-            className="gap-1 text-xs shadow-lg bg-background/80 backdrop-blur-sm"
+            className="h-10 gap-1 bg-background text-base"
             onClick={() => setFilters(EMPTY_FILTERS)}
           >
             <X className="h-3.5 w-3.5" />
@@ -157,7 +133,7 @@ export default function CartePage() {
         <Button
           variant="outline"
           size="sm"
-          className="gap-1.5 shadow-lg bg-background/80 backdrop-blur-sm ml-auto"
+          className="ml-auto h-10 gap-1.5 bg-background px-3 text-base"
           onClick={() => {
             if (navigator.geolocation) {
               navigator.geolocation.getCurrentPosition(
@@ -181,121 +157,16 @@ export default function CartePage() {
 
       {/* ── Filter panel dropdown ── */}
       {filtersOpen && (
-        <div className="absolute left-3 top-12 z-20 w-80 rounded-xl border bg-card p-4 shadow-xl space-y-4">
-          {/* Type */}
-          <div>
-            <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-              {tFilters("type")}
-            </p>
-            <div className="flex gap-2">
-              {(["bar", "club"] as const).map((type) => (
-                <button
-                  key={type}
-                  onClick={() =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      type: prev.type === type ? null : type,
-                    }))
-                  }
-                  className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                    filters.type === type
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                  }`}
-                >
-                  {tFilters(type)}
-                </button>
-              ))}
-            </div>
-          </div>
+        <div className="absolute left-3 top-12 z-20 w-80 max-h-[calc(100%-4rem)] max-w-[calc(100%-1.5rem)] space-y-4 overflow-y-auto rounded-sm border-2 border-primary bg-background p-4">
+          <QuickFilters stacked filters={filters} onFilterChange={(updates) => setFilters((prev) => ({ ...prev, ...updates }))} />
 
-          {/* Music */}
-          <div>
-            <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-              {tFilters("music")}
-            </p>
-            <div className="flex flex-wrap gap-1.5">
-              {MUSIC_GENRES.map((genre) => {
-                const isActive = filters.musique.includes(genre.toLowerCase());
-                return (
-                  <button
-                    key={genre}
-                    onClick={() => toggleMusique(genre)}
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-medium transition-colors ${
-                      isActive
-                        ? "bg-primary text-primary-foreground"
-                        : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                    }`}
-                  >
-                    {translateFilterLabel(genre, locale)}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Price */}
-          <div>
-            <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-              {tFilters("price")}
-            </p>
-            <div className="flex gap-2">
-              {PRICE_OPTIONS.map((price) => (
-                <button
-                  key={price}
-                  onClick={() =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      fourchette: prev.fourchette === price ? null : price,
-                    }))
-                  }
-                  className={`rounded-full px-3 py-1 text-xs font-mono font-medium transition-colors ${
-                    filters.fourchette === price
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                  }`}
-                >
-                  {price}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Arrondissement */}
-          <div>
-            <p className="mb-1.5 text-xs font-medium text-muted-foreground">
-              {tFilters("district")}
-            </p>
-            <div className="grid grid-cols-4 gap-1.5">
-              {ARRONDISSEMENTS.map((arr) => (
-                <button
-                  key={arr}
-                  onClick={() =>
-                    setFilters((prev) => ({
-                      ...prev,
-                      arrondissement:
-                        prev.arrondissement === arr ? null : arr,
-                    }))
-                  }
-                  className={`rounded-lg px-2 py-1 text-[11px] font-medium transition-colors ${
-                    filters.arrondissement === arr
-                      ? "bg-primary text-primary-foreground"
-                      : "bg-secondary text-secondary-foreground hover:bg-secondary/80"
-                  }`}
-                >
-                  {arr}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <p className="text-xs text-muted-foreground">
+          <p className="text-sm text-muted-foreground">
             {tMap("results_count", { count: geoLieux.length })}
           </p>
 
           {/* Geo search */}
           <div className="border-t pt-3">
-            <p className="mb-1.5 text-xs font-medium text-muted-foreground">
+            <p className="mb-1.5 text-sm font-medium text-muted-foreground">
               {tMap("search_proximity")}
             </p>
             <AddressSearch
@@ -308,7 +179,7 @@ export default function CartePage() {
             />
             {geoCenter && (
               <div>
-                <p className="mb-1 text-xs text-muted-foreground">
+                <p className="mb-1 text-sm text-muted-foreground">
                   {tMap("radius")} : <span className="text-foreground font-medium">{radiusKm} km</span>
                 </p>
                 <Slider
@@ -339,22 +210,23 @@ export default function CartePage() {
           panelOpen ? "translate-x-0" : "-translate-x-80"
         }`}
       >
-        <div className="flex h-full w-80 flex-col border-r bg-background">
-          <div className="border-b p-3 pt-12">
+        <div className="flex h-full w-80 flex-col border-r-2 border-r-primary bg-background">
+          <div className="border-b p-3 pt-16">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder={`${t("map")}…`}
+                placeholder={tFilters("search_placeholder")}
+                aria-label={tFilters("search_label")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-9"
               />
             </div>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-sm text-muted-foreground">
               {tMap("venues_on_map", { count: geoLieux.length })}
             </p>
           </div>
-          <div className="flex-1 overflow-y-auto p-2 space-y-2">
+          <div className="flex-1 overflow-y-auto">
             {loading ? (
               <div className="flex justify-center py-10">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -381,7 +253,7 @@ export default function CartePage() {
           onClick={() => setPanelOpen((v) => !v)}
           aria-label={panelOpen ? tMap("hide_list") : tMap("show_list")}
           aria-expanded={panelOpen}
-          className="mt-14 flex h-10 w-6 items-center justify-center rounded-r-lg border border-l-0 bg-background text-muted-foreground hover:text-foreground"
+          className="mt-16 flex h-10 w-6 items-center justify-center border-2 border-l-0 border-primary bg-background text-muted-foreground hover:text-foreground"
         >
           {panelOpen ? (
             <ChevronLeft className="h-4 w-4" />
@@ -394,32 +266,36 @@ export default function CartePage() {
       {/* Mobile bottom sheet */}
       <div
         className={`absolute bottom-0 left-0 right-0 z-10 flex flex-col md:hidden transition-transform duration-300 ${
-          panelOpen ? "translate-y-0" : "translate-y-[calc(100%-3rem)]"
+          panelOpen ? "translate-y-0" : "translate-y-[calc(100%-2.5rem)]"
         }`}
       >
         {/* Drag handle */}
         <button
           onClick={() => setPanelOpen((v) => !v)}
-          className="flex items-center justify-center rounded-t-xl border border-b-0 bg-background py-2"
+          aria-label={panelOpen ? tMap("hide_list") : tMap("show_list")}
+          aria-expanded={panelOpen}
+          className="flex h-10 items-center justify-center gap-2 border-t-2 border-primary bg-background font-semibold"
         >
-          <div className="h-1 w-10 rounded-full bg-muted-foreground/30" />
+          <ChevronRight className={`size-4 transition-transform ${panelOpen ? "rotate-90" : "-rotate-90"}`} aria-hidden="true" />
+          {panelOpen ? tMap("hide_list") : tMap("show_list")}
         </button>
-        <div className="flex h-[40vh] flex-col border-t bg-background">
+        <div className="flex h-[38dvh] flex-col border-t bg-background">
           <div className="border-b px-3 py-2">
             <div className="relative">
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
               <Input
-                placeholder={`${t("map")}…`}
+                placeholder={tFilters("search_placeholder")}
+                aria-label={tFilters("search_label")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 className="pl-9"
               />
             </div>
-            <p className="mt-1 text-xs text-muted-foreground">
+            <p className="mt-1 text-sm text-muted-foreground">
               {tMap("venues_on_map", { count: geoLieux.length })}
             </p>
           </div>
-          <div className="flex-1 overflow-y-auto p-2 space-y-2">
+          <div className="flex-1 overflow-y-auto">
             {loading ? (
               <div className="flex justify-center py-6">
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
@@ -448,7 +324,8 @@ export default function CartePage() {
         hoveredId={hoveredId}
         onHover={setHoveredId}
         className="h-full w-full"
-        controlsOffsetTop={48} // below the filter bar, which covered the zoom-in button
+        focusSlug={focusSlug}
+        controlsOffsetTop={56} // below the filter bar, which covered the zoom-in button
         radiusCircle={
           geoCenter
             ? { lat: geoCenter.lat, lng: geoCenter.lng, radiusKm }

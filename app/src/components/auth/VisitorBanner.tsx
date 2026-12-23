@@ -25,17 +25,17 @@ export function VisitorBanner() {
   return (
     <div
       role="status"
-      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b border-primary/20 bg-primary/10 px-4 py-2 text-sm"
+      className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 border-b bg-secondary px-4 py-2"
     >
       <span className="flex items-center gap-2">
         <Eye className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
         {t("banner")}
       </span>
       <span className="flex items-center gap-3">
-        <button type="button" onClick={() => leave("/register")} className="font-medium text-primary hover:underline">
+        <button type="button" onClick={() => leave("/register")} className="min-h-8 font-semibold underline underline-offset-4">
           {t("create_account")}
         </button>
-        <button type="button" onClick={() => leave("/")} className="text-muted-foreground hover:underline">
+        <button type="button" onClick={() => leave("/")} className="min-h-8 underline underline-offset-4">
           {t("leave")}
         </button>
       </span>

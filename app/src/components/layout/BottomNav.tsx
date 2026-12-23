@@ -1,43 +1,38 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { CalendarDays, GitCompareArrows, List, Map, MessageCircleQuestion } from "lucide-react";
+import { useAssistant } from "@/components/chat/ChatProvider";
 import { Link, usePathname } from "@/i18n/navigation";
-import { Compass, Map, GitCompareArrows, Calendar } from "lucide-react";
+
+const ITEM = "flex h-full flex-1 flex-col items-center justify-center gap-1 text-[0.8rem] font-semibold";
 
 export function BottomNav() {
   const t = useTranslations("nav");
   const pathname = usePathname();
+  const { open } = useAssistant();
 
-  const items = [
-    { href: "/explorer" as const, label: t("explore"), icon: Compass },
-    { href: "/carte" as const, label: t("map"), icon: Map },
-    { href: "/comparer" as const, label: t("compare"), icon: GitCompareArrows },
-    { href: "/evenements" as const, label: t("events"), icon: Calendar },
-  ];
+  const item = (href: "/explorer" | "/carte" | "/evenements" | "/comparer", label: string, Icon: typeof Map) => (
+    <Link
+      href={href}
+      aria-current={pathname === href ? "page" : undefined}
+      className={`${ITEM} border-t-4 ${pathname === href ? "border-signal" : "border-transparent"}`}
+    >
+      <Icon className="size-5" aria-hidden="true" />
+      {label}
+    </Link>
+  );
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-background/90 backdrop-blur-xl md:hidden">
-      <div className="glow-line" />
-      <div className="flex h-16 items-center justify-around">
-        {items.map(({ href, label, icon: Icon }) => {
-          const isActive = pathname === href;
-          return (
-            <Link
-              key={href + label}
-              href={href}
-              className={`relative flex flex-col items-center gap-0.5 px-3 py-1.5 text-[11px] transition-colors ${
-                isActive ? "text-primary" : "text-muted-foreground"
-              }`}
-            >
-              <Icon className={`h-5 w-5 transition-transform ${isActive ? "scale-110" : ""}`} />
-              <span className="font-medium">{label}</span>
-              {isActive && (
-                <span className="absolute -bottom-1.5 h-0.5 w-6 rounded-full bg-primary" />
-              )}
-            </Link>
-          );
-        })}
-      </div>
+    <nav className="fixed inset-x-0 bottom-0 z-50 flex h-16 border-t-2 border-primary bg-background md:hidden">
+      {item("/explorer", t("explore"), List)}
+      {item("/carte", t("map"), Map)}
+      <button type="button" onClick={open} className={`${ITEM} border-t-4 border-transparent`}>
+        <MessageCircleQuestion className="size-5" aria-hidden="true" />
+        {t("chat")}
+      </button>
+      {item("/evenements", t("agenda"), CalendarDays)}
+      {item("/comparer", t("compare"), GitCompareArrows)}
     </nav>
   );
 }

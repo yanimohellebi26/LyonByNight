@@ -14,16 +14,16 @@ import "mapbox-gl/dist/mapbox-gl.css";
 import Supercluster from "supercluster";
 import type { Lieu } from "@/types";
 import { LieuMiniCard } from "@/components/cards/LieuMiniCard";
+import { useTheme } from "@/hooks/useTheme";
+import { MapPinShape } from "./MapPinShape";
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
 
 /* Lyon center coordinates */
 const LYON_CENTER = { latitude: 45.7578, longitude: 4.832, zoom: 13 };
 
-const TYPE_COLOR: Record<string, string> = {
-  bar: "#FF6B35",
-  club: "#7C3AED",
-};
+/* The red ink of each theme, for the layers Mapbox paints itself */
+const SIGNAL = { light: "#FF4A4A", dark: "#FF7B74" } as const;
 
 /* Generate a GeoJSON circle polygon (64 points) */
 function createCircleGeoJSON(
@@ -65,6 +65,8 @@ interface MapViewProps {
   readonly radiusCircle?: RadiusCircle | null;
   /** Pushes the zoom and locate buttons down, below an overlay drawn over the map's top edge. */
   readonly controlsOffsetTop?: number;
+  /** Slug of a venue to open and centre once the map is ready. */
+  readonly focusSlug?: string | null;
 }
 
 type LieuPointProperties = {
@@ -82,7 +84,11 @@ export function MapView({
   className,
   radiusCircle,
   controlsOffsetTop = 0,
+  focusSlug,
 }: MapViewProps) {
+  const { theme } = useTheme();
+  const [ready, setReady] = useState(false);
+  const focused = useRef<string | null>(null);
   const mapRef = useRef<MapRef>(null);
   const [selectedLieu, setSelectedLieu] = useState<Lieu | null>(null);
   const [viewport, setViewport] = useState({
@@ -172,29 +178,38 @@ export function MapView({
     }
   }, [hoveredId, geoLieux]);
 
+  /* Open the venue asked for in the address, once */
+  useEffect(() => {
+    if (!ready || !focusSlug || focused.current === focusSlug) return;
+    const lieu = geoLieux.find((l) => l.slug === focusSlug);
+    if (!lieu) return;
+    focused.current = focusSlug;
+    const id = requestAnimationFrame(() => handleMarkerClick(lieu));
+    return () => cancelAnimationFrame(id);
+  }, [ready, focusSlug, geoLieux, handleMarkerClick]);
+
   if (!MAPBOX_TOKEN) {
     return (
-      <div
-        className={`flex items-center justify-center rounded-2xl border bg-card ${className ?? ""}`}
-      >
-        <p className="text-sm text-muted-foreground">
-          Ajoutez NEXT_PUBLIC_MAPBOX_TOKEN dans .env.local
-        </p>
+      <div className={`flex items-center justify-center bg-card p-6 ${className ?? ""}`}>
+        <p className="max-w-[40ch] text-center">Ajoutez NEXT_PUBLIC_MAPBOX_TOKEN dans .env.local</p>
       </div>
     );
   }
 
   return (
-    <div className={`overflow-hidden rounded-2xl ${className ?? ""}`}>
+    <div className={`overflow-hidden ${className ?? ""}`}>
       <Map
         ref={mapRef}
         initialViewState={LYON_CENTER}
         style={{ width: "100%", height: "100%" }}
-        mapStyle="mapbox://styles/mapbox/dark-v11"
+        mapStyle={theme === "dark" ? "mapbox://styles/mapbox/dark-v11" : "mapbox://styles/mapbox/light-v11"}
         mapboxAccessToken={MAPBOX_TOKEN}
         performanceMetricsCollection={false}
         onClick={() => setSelectedLieu(null)}
-        onLoad={handleMoveEnd}
+        onLoad={() => {
+          handleMoveEnd();
+          setReady(true);
+        }}
         onMoveEnd={handleMoveEnd}
       >
         <NavigationControl
@@ -231,7 +246,7 @@ export function MapView({
                 }}
               >
                 <div
-                  className="flex cursor-pointer items-center justify-center rounded-full bg-primary/90 text-xs font-bold text-primary-foreground shadow-lg ring-2 ring-primary/30 transition-transform hover:scale-110"
+                  className="flex cursor-pointer items-center justify-center rounded-full border-2 border-background bg-primary text-sm font-bold text-primary-foreground transition-transform hover:scale-110"
                   style={{ width: size, height: size }}
                 >
                   {count}
@@ -245,7 +260,6 @@ export function MapView({
           if (!lieu) return null;
 
           const isHovered = lieu.id === hoveredId;
-          const color = TYPE_COLOR[lieu.type] ?? "#FF6B35";
 
           return (
             <Marker
@@ -259,21 +273,11 @@ export function MapView({
               }}
             >
               <div
-                className="flex cursor-pointer items-center justify-center transition-transform"
-                style={{
-                  transform: isHovered ? "scale(1.4)" : "scale(1)",
-                }}
+                className="cursor-pointer"
                 onMouseEnter={() => onHover?.(lieu.id)}
                 onMouseLeave={() => onHover?.(null)}
               >
-                <svg width="28" height="36" viewBox="0 0 28 36">
-                  <path
-                    d="M14 0C6.268 0 0 6.268 0 14c0 10.5 14 22 14 22s14-11.5 14-22C28 6.268 21.732 0 14 0z"
-                    fill={color}
-                    opacity={isHovered ? 1 : 0.85}
-                  />
-                  <circle cx="14" cy="13" r="5" fill="white" />
-                </svg>
+                <MapPinShape type={lieu.type} active={isHovered || lieu.id === selectedLieu?.id} />
               </div>
             </Marker>
           );
@@ -287,9 +291,9 @@ export function MapView({
             offset={40}
             closeOnClick={false}
             onClose={() => setSelectedLieu(null)}
-            className="[&_.mapboxgl-popup-content]:rounded-xl [&_.mapboxgl-popup-content]:border [&_.mapboxgl-popup-content]:border-border [&_.mapboxgl-popup-content]:bg-card [&_.mapboxgl-popup-content]:p-0 [&_.mapboxgl-popup-content]:shadow-xl"
+            className="[&_.mapboxgl-popup-close-button]:hidden [&_.mapboxgl-popup-content]:rounded-sm [&_.mapboxgl-popup-content]:border [&_.mapboxgl-popup-content]:border-primary [&_.mapboxgl-popup-content]:bg-card [&_.mapboxgl-popup-content]:p-0 [&_.mapboxgl-popup-content]:shadow-none"
           >
-            <div className="w-56">
+            <div className="w-60" data-testid="map-popup">
               <LieuMiniCard lieu={selectedLieu} />
             </div>
           </Popup>
@@ -310,7 +314,7 @@ export function MapView({
               id="radius-fill"
               type="fill"
               paint={{
-                "fill-color": "#FF6B35",
+                "fill-color": SIGNAL[theme],
                 "fill-opacity": 0.08,
               }}
             />
@@ -318,7 +322,7 @@ export function MapView({
               id="radius-border"
               type="line"
               paint={{
-                "line-color": "#FF6B35",
+                "line-color": SIGNAL[theme],
                 "line-width": 2,
                 "line-opacity": 0.5,
                 "line-dasharray": [3, 2],
