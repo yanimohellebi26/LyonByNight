@@ -22,11 +22,9 @@ test.describe.configure({ mode: "serial" });
 test.use({ locale: "fr-FR", colorScheme: "dark" });
 test.setTimeout(120_000);
 
-// Keep the onboarding modal, cookie banner and PWA prompt out of the pictures.
+// Keep the PWA prompt out of the pictures.
 test.beforeEach(async ({ page }) => {
   await page.addInitScript(() => {
-    localStorage.setItem("lyon-night-onboarding-done", "true");
-    localStorage.setItem("lng-cookie-consent", "declined");
     localStorage.setItem("pwa-install-dismissed", "1");
     localStorage.setItem("lng-theme", "dark");
   });

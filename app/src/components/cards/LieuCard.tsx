@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { MapPin, GitCompareArrows, Heart } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -9,7 +8,7 @@ import { RatingStars } from "@/components/shared/RatingStars";
 import { PriceDisplay } from "@/components/shared/PriceDisplay";
 import { MusicTags } from "@/components/shared/MusicTags";
 import { OpenStatusBadge } from "@/components/shared/OpenStatusBadge";
-import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 import { formatLocation } from "@/lib/utils/format";
 
 interface LieuCardProps {
@@ -31,7 +30,6 @@ export function LieuCard({
 }: LieuCardProps) {
   const t = useTranslations("lieu");
   const tHome = useTranslations("home");
-  const coverSrc = lieu.photo_cover ?? getPlaceholderImage(lieu.id, lieu.categorie, lieu.type);
 
   return (
     <Link
@@ -40,13 +38,10 @@ export function LieuCard({
     >
       {/* Photo area / category banner */}
       <div className="relative flex h-32 items-center justify-center overflow-hidden sm:h-40 bg-gradient-to-br from-muted to-muted/50">
-        <Image
-          src={coverSrc}
-          alt={lieu.nom}
-          fill
+        <LieuPhoto
+          lieu={lieu}
           className="object-cover transition-transform duration-500 group-hover:scale-110"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          unoptimized
         />
         <div className="absolute left-3 top-3 flex items-center gap-1.5">
           <span className="rounded-full bg-background/70 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider backdrop-blur-md">

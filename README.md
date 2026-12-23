@@ -139,7 +139,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 16 fichiers, 206 tests
+# Tests unitaires (Vitest) : 17 fichiers, 203 tests
 npm test
 
 # Mode watch
@@ -171,7 +171,8 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 | `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
 | `format.test.ts` | Formatage des notes, prix, adresses et slugs |
 | `api-logic.test.ts` | Intégrité des données, filtres, tri, pagination, distance et recherche (logique de `/api/lieux` et `/api/search`) |
-| `placeholder-images.test.ts` | Choix des images de repli |
+| `lyon-plan.test.ts` (`lib/geo/`) | Plan dessiné de Lyon : arrondissements, position des lieux, photos de quartiers créditées |
+| `filter-options.test.ts` (`lib/`) | Puces de l'explorateur : chaque choix de musique, prix ou arrondissement correspond à au moins un lieu |
 | `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
 | `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
 

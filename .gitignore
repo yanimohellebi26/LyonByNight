@@ -26,3 +26,5 @@ data/*.json
 *.pem
 ideas.md
 ESN_ONE_PAGER.md
+# scratch folder (screenshots, downloads)
+.travail/

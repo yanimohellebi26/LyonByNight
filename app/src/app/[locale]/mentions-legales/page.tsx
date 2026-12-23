@@ -78,7 +78,7 @@ export default function MentionsLegalesPage() {
         <section>
           <h2 className="mb-3 text-base font-semibold text-foreground">5. Cookies et stockage local</h2>
           <p className="mb-2">
-            Ce site utilise uniquement un stockage technique, dans votre navigateur :
+            Voici tout ce que le site enregistre dans votre navigateur :
           </p>
           <ul className="ml-4 list-disc space-y-1">
             <li>
@@ -86,12 +86,17 @@ export default function MentionsLegalesPage() {
               préférence de thème (clair/sombre). Durée : illimitée.
             </li>
             <li>
-              <strong className="text-foreground">lng-cookie-consent</strong> : mémorisation
-              de votre choix de consentement cookies. Durée : illimitée.
+              <strong className="text-foreground">NEXT_LOCALE</strong> : cookie de langue
+              (français ou anglais).
             </li>
             <li>
-              Favoris, recherches récentes et préférences d&apos;accueil : ils restent dans
-              votre navigateur jusqu&apos;à ce que vous les effaciez.
+              Favoris, recherches récentes et refus d&apos;installer l&apos;application : ils
+              restent dans votre navigateur jusqu&apos;à ce que vous les effaciez.
+            </li>
+            <li>
+              <strong className="text-foreground">mapbox.eventData</strong> : identifiant
+              aléatoire enregistré par Mapbox sur les pages qui affichent une carte, pour
+              compter l&apos;usage de son service.
             </li>
             <li>
               Cookies de session Supabase : déposés seulement si vous vous connectez, ou en
@@ -99,7 +104,9 @@ export default function MentionsLegalesPage() {
             </li>
           </ul>
           <p className="mt-2">
-            Aucun cookie publicitaire ni de traçage tiers n&apos;est utilisé.
+            Aucun cookie publicitaire ni de mesure d&apos;audience n&apos;est utilisé. Ce
+            stockage sert aux fonctions que vous demandez : le site n&apos;affiche donc pas de
+            bandeau de consentement.
           </p>
         </section>
 

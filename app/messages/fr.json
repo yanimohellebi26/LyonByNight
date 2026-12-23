@@ -225,17 +225,10 @@
     "show_list": "Afficher la liste"
   },
   "footer": {
-    "disclaimer": "Données à titre indicatif",
-    "legal": "Mentions légales & Cookies"
-  },
-  "cookies": {
-    "consent": "Consentement cookies",
-    "close": "Fermer",
-    "title": "Cookies",
-    "description": "Nous utilisons des cookies techniques nécessaires au fonctionnement du site (carte Mapbox, préférences thème). Aucun cookie publicitaire.",
-    "learn_more": "En savoir plus",
-    "accept": "Accepter",
-    "decline": "Refuser"
+    "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",
+    "legal": "Mentions légales",
+    "photo_credits": "Photos de quartiers recadrées, Wikimedia Commons :",
+    "plan_credits": "Plan de Lyon : IGN Admin Express, © contributeurs OpenStreetMap."
   },
   "error_page": {
     "title": "Une erreur est survenue",
@@ -404,20 +397,6 @@
     "ios_instructions": "Appuyez sur le bouton Partager puis « Sur l'écran d'accueil »",
     "update_available": "Nouvelle version disponible",
     "update_button": "Mettre à jour"
-  },
-  "onboarding": {
-    "step_music": "Quels styles de musique tu aimes ?",
-    "step_budget": "Quel est ton budget ?",
-    "step_districts": "Quels quartiers tu préfères ?",
-    "next": "Suivant",
-    "skip": "Passer",
-    "done": "C'est parti !",
-    "budget_low": "Budget",
-    "budget_low_desc": "Bars étudiants & happy hours",
-    "budget_mid": "Modéré",
-    "budget_mid_desc": "Cocktails bars & brasseries",
-    "budget_high": "Premium",
-    "budget_high_desc": "Rooftops & clubs select"
   },
   "visitor": {
     "button": "Explorer en visiteur",

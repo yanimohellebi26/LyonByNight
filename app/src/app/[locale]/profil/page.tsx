@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { isDemoUser } from "@/lib/demo-user";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -221,14 +221,7 @@ export default function ProfilPage() {
                 className="flex items-center gap-3 rounded-xl border bg-card p-3 transition-all hover:border-primary/30 hover:shadow-sm"
               >
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-lg">
-                  <Image
-                    src={lieu.photo_cover ?? `https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=200&h=200&fit=crop`}
-                    alt={lieu.nom}
-                    fill
-                    className="object-cover"
-                    sizes="56px"
-                    unoptimized
-                  />
+                  <LieuPhoto lieu={lieu} sizes="56px" />
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-semibold">{lieu.nom}</p>

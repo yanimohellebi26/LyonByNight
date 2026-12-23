@@ -1,32 +1,39 @@
-"use client";
-
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { QUARTIERS } from "@/lib/quartiers";
 
 export function Footer() {
   const t = useTranslations("footer");
+  const lang = useLocale() === "en" ? "en" : "fr";
 
   return (
     <footer className="border-t">
-      <div className="mx-auto max-w-7xl px-4 py-10">
-        <div className="flex flex-col items-center gap-4 text-center">
-          <p className="font-display text-lg font-bold tracking-tight">
-            Lyon<span className="text-primary">Night</span>
-          </p>
-          <p className="max-w-sm text-xs leading-relaxed text-muted-foreground">
-            {t("disclaimer")}
-          </p>
-          <div className="flex items-center gap-4 text-xs text-muted-foreground">
-            <span>© {new Date().getFullYear()}</span>
-            <span className="h-3 w-px bg-border" />
-            <Link
-              href="/mentions-legales"
-              className="hover:text-foreground transition-colors"
-            >
-              {t("legal")}
-            </Link>
-          </div>
-        </div>
+      <div className="mx-auto max-w-7xl space-y-3 px-4 py-10 pb-28 text-xs leading-relaxed text-muted-foreground md:pb-10">
+        <p>
+          {t("disclaimer")}{" "}
+          <Link href="/mentions-legales" className="underline underline-offset-2 hover:text-foreground">
+            {t("legal")}
+          </Link>
+        </p>
+        <p data-testid="photo-credits">
+          {t("photo_credits")}{" "}
+          {QUARTIERS.map((q, i) => (
+            <span key={q.id}>
+              {i > 0 && ", "}
+              {q.name[lang]}{" "}
+              <a
+                href={q.credit.source}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline underline-offset-2 hover:text-foreground"
+              >
+                {q.credit.author}
+              </a>{" "}
+              ({q.credit.license})
+            </span>
+          ))}
+          . {t("plan_credits")}
+        </p>
       </div>
     </footer>
   );

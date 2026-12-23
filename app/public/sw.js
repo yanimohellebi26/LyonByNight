@@ -1,4 +1,4 @@
-const CACHE_VERSION = "lyon-night-v2";
+const CACHE_VERSION = "lyon-night-v3";
 const PRECACHE_URLS = [
   "/offline.html",
   "/manifest.json",
@@ -58,7 +58,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // External images (Unsplash, etc.): stale-while-revalidate
+  // External images (venue and event photos): stale-while-revalidate
   if (url.origin !== self.location.origin) {
     event.respondWith(
       caches.match(request).then((cached) => {

@@ -11,8 +11,6 @@ const VIBES = ["Chill", "Festif", "Culture", "Découverte"] as const;
 
 async function suggestionsFor(page: Page, vibes: readonly string[]) {
   await page.addInitScript(() => {
-    localStorage.setItem("lyon-night-onboarding-done", "true");
-    localStorage.setItem("lng-cookie-consent", "declined");
     localStorage.setItem("pwa-install-dismissed", "1");
   });
   await page.goto("/fr/soiree", { waitUntil: "networkidle" });

@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { SafeImage } from "@/components/shared/SafeImage";
 import { Calendar, Clock, ExternalLink, MapPin, Music, Ticket } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Badge } from "@/components/ui/badge";
@@ -16,24 +16,6 @@ interface EventCardProps {
   /** ISO date string (YYYY-MM-DD) for "today", passed from server to prevent hydration mismatch */
   readonly serverToday?: string;
 }
-
-/** Curated Unsplash photos per event type (landscape, 400x200 crop) */
-const TYPE_IMAGES: Record<string, string> = {
-  concert: "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=300&fit=crop",
-  dj_set: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=600&h=300&fit=crop",
-  soiree_theme: "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?w=600&h=300&fit=crop",
-  quiz: "https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=600&h=300&fit=crop",
-  cultural: "https://images.unsplash.com/photo-1554907984-15263bfd63bd?w=600&h=300&fit=crop",
-  student: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&h=300&fit=crop",
-  erasmus: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=300&fit=crop",
-  scientific: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&h=300&fit=crop",
-  theater: "https://images.unsplash.com/photo-1503095396549-807759245b35?w=600&h=300&fit=crop",
-  festival: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?w=600&h=300&fit=crop",
-  expo: "https://images.unsplash.com/photo-1531243269054-5ebf6f34081e?w=600&h=300&fit=crop",
-  workshop: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=300&fit=crop",
-  sport: "https://images.unsplash.com/photo-1461896836934-bd45ba8bfb5f?w=600&h=300&fit=crop",
-  autre: "https://images.unsplash.com/photo-1499364615650-ec38552f4f34?w=600&h=300&fit=crop",
-};
 
 export function EventCard({ event, compact, serverToday }: EventCardProps) {
   const t = useTranslations("events");
@@ -82,26 +64,17 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
   const config = TYPE_CONFIG[event.type] ?? TYPE_CONFIG.autre;
   const dateLabel = formatDate(event.date);
   const isTonightOrTomorrow = dateLabel === t("tonight") || dateLabel === t("today") || dateLabel === t("tomorrow");
-  const typeImage = TYPE_IMAGES[event.type] || TYPE_IMAGES.autre;
-  // Scraped images are hotlinked from the source sites, which may rate-limit
-  // (esnfrance.org answers 429 to bursts) or remove them: fall back to the
-  // type photo instead of showing a broken image.
-  const [imageFailed, setImageFailed] = useState(false);
-  const imageUrl = event.image && !imageFailed ? event.image : typeImage;
-  const onImageError = () => setImageFailed(true);
 
   if (compact) {
     return (
       <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-card p-3 transition-all hover:border-primary/40 hover:shadow-sm">
         <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-lg">
-          <Image
-            src={imageUrl}
+          <SafeImage
+            src={event.image}
             alt=""
-            fill
-            className="object-cover"
             sizes="40px"
-            unoptimized
-            onError={onImageError}
+            className="object-cover"
+            fallback={<Calendar className="absolute inset-0 m-auto h-4 w-4 text-muted-foreground" />}
           />
         </div>
         <div className="min-w-0 flex-1">
@@ -125,14 +98,12 @@ export function EventCard({ event, compact, serverToday }: EventCardProps) {
     <div className="group overflow-hidden rounded-2xl border border-border/50 bg-card transition-all duration-500 hover:border-primary/40 hover:shadow-[0_8px_40px_-12px] hover:shadow-primary/20">
       {/* Header with photo */}
       <div className="relative h-40 overflow-hidden">
-        <Image
-          src={imageUrl}
+        <SafeImage
+          src={event.image}
           alt={event.titre}
-          fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          unoptimized
-          onError={onImageError}
+          fallback={<div className="absolute inset-0 bg-secondary" />}
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent" />
         <div className="absolute left-3 top-3">

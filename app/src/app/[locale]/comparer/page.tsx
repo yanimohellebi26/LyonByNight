@@ -3,10 +3,9 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import Image from "next/image";
 import { X, Plus, Search, Share2, Check } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { RatingStars } from "@/components/shared/RatingStars";
@@ -302,14 +301,7 @@ export default function ComparerPage() {
                   >
                     <div className="relative rounded-xl border bg-card overflow-hidden">
                       <div className="relative h-24 bg-gradient-to-br from-muted to-muted/50">
-                        <Image
-                          src={lieu.photo_cover ?? getPlaceholderImage(lieu.id, lieu.categorie, lieu.type)}
-                          alt={lieu.nom}
-                          fill
-                          className="object-cover"
-                          sizes="200px"
-                          unoptimized
-                        />
+                        <LieuPhoto lieu={lieu} sizes="200px" />
                       </div>
                       <div className="relative p-3">
                         <button

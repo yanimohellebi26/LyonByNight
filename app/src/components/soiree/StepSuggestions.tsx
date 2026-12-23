@@ -2,12 +2,11 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import { ArrowLeft, ArrowRight, MapPin, Star } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 import type { Lieu, Evenement } from "@/types";
 import type { VibeKey } from "@/lib/soiree/vibes";
-import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 
 interface StepSuggestionsProps {
   readonly date: string;
@@ -141,9 +140,6 @@ export function StepSuggestions({
         <div className="space-y-3">
           {suggestedVenues.map((venue) => {
             const isSelected = selectedVenues.some((v) => v.id === venue.id);
-            const coverSrc =
-              venue.photo_cover ??
-              getPlaceholderImage(venue.id, venue.categorie, venue.type);
 
             return (
               <button
@@ -159,14 +155,7 @@ export function StepSuggestions({
               >
                 {/* Thumbnail */}
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-muted">
-                  <Image
-                    src={coverSrc}
-                    alt={venue.nom}
-                    fill
-                    className="object-cover"
-                    sizes="64px"
-                    unoptimized
-                  />
+                  <LieuPhoto lieu={venue} sizes="64px" />
                 </div>
 
                 {/* Info */}
