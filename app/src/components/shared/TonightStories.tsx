@@ -1,25 +1,17 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Lieu } from "@/types";
-import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 
 const STORY_DURATION_MS = 5000;
 
 interface TonightStoriesProps {
   readonly venues: readonly Lieu[];
-}
-
-function getVenueCover(venue: Lieu): string {
-  return (
-    venue.photo_cover ??
-    getPlaceholderImage(venue.id, venue.categorie, venue.type)
-  );
 }
 
 function getTypeBadge(type: string): string {
@@ -139,7 +131,6 @@ export function TonightStories({ venues }: TonightStoriesProps) {
       <div className="flex gap-4 overflow-x-auto pb-2 scrollbar-hide px-1">
         {venues.map((venue, i) => {
           const hasEvent = getTonightEvent(venue) !== null;
-          const cover = getVenueCover(venue);
 
           return (
             <button
@@ -158,15 +149,8 @@ export function TonightStories({ venues }: TonightStoriesProps) {
                     : "bg-border"
                 }`}
               >
-                <div className="h-[72px] w-[72px] rounded-full border-2 border-background overflow-hidden">
-                  <Image
-                    src={cover}
-                    alt={venue.nom}
-                    width={72}
-                    height={72}
-                    className="h-full w-full object-cover"
-                    unoptimized
-                  />
+                <div className="relative h-[72px] w-[72px] rounded-full border-2 border-background overflow-hidden">
+                  <LieuPhoto lieu={venue} sizes="72px" />
                 </div>
               </div>
               <span className="max-w-[80px] truncate text-[10px] text-muted-foreground">
@@ -236,14 +220,7 @@ export function TonightStories({ venues }: TonightStoriesProps) {
             >
               {/* Cover photo */}
               <div className="relative h-64 w-full">
-                <Image
-                  src={getVenueCover(activeVenue)}
-                  alt={activeVenue.nom}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 448px"
-                  unoptimized
-                />
+                <LieuPhoto lieu={activeVenue} sizes="(max-width: 768px) 100vw, 448px" />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
 
                 {/* Type badge */}

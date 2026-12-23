@@ -16,7 +16,6 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "s3-media3.fl.yelpcdn.com" },
       { protocol: "https", hostname: "s3-media4.fl.yelpcdn.com" },
       { protocol: "https", hostname: "fastly.4sqi.net" },
-      { protocol: "https", hostname: "images.unsplash.com" },
     ],
   },
   async headers() {

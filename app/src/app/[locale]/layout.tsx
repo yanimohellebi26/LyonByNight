@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Playfair_Display, DM_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -16,19 +15,10 @@ import { CookieBanner } from "@/components/shared/CookieBanner";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { OnboardingModal } from "@/components/shared/OnboardingModal";
+// Sofia Sans (OFL) ships with the site: the build does not depend on Google Fonts.
+import "@fontsource-variable/sofia-sans";
+import "@fontsource-variable/sofia-sans-extra-condensed";
 import "../globals.css";
-
-const playfair = Playfair_Display({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meta");
@@ -66,7 +56,7 @@ export default async function LocaleLayout({
         <link rel="apple-touch-icon" href="/icons/icon-180.png" />
       </head>
       <body
-        className={`${playfair.variable} ${dmSans.variable} font-sans antialiased bg-background text-foreground`}
+        className="font-sans antialiased bg-background text-foreground"
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <NuqsAdapter>

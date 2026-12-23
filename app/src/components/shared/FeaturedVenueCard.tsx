@@ -1,11 +1,10 @@
 "use client";
 
-import Image from "next/image";
 import { Star } from "lucide-react";
 import { useTranslations, useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Lieu } from "@/types";
-import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 
 interface FeaturedVenueCardProps {
   readonly lieu: Lieu;
@@ -16,9 +15,6 @@ export function FeaturedVenueCard({ lieu }: FeaturedVenueCardProps) {
   const tLieu = useTranslations("lieu");
   const locale = useLocale();
 
-  const coverSrc =
-    lieu.photo_cover ?? getPlaceholderImage(lieu.id, lieu.categorie, lieu.type);
-
   const badgeLabel = locale === "fr" ? "Coup de c\u0153ur" : "Editor\u2019s Pick";
 
   return (
@@ -26,13 +22,11 @@ export function FeaturedVenueCard({ lieu }: FeaturedVenueCardProps) {
       href={`/lieu/${lieu.slug}`}
       className="group relative block h-64 w-full overflow-hidden rounded-2xl border border-border/50 md:h-80"
     >
-      <Image
-        src={coverSrc}
-        alt={lieu.nom}
-        fill
+      <LieuPhoto
+        lieu={lieu}
         className="object-cover transition-transform duration-700 group-hover:scale-105"
         sizes="(max-width: 768px) 100vw, 1152px"
-        unoptimized
+        wide
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 

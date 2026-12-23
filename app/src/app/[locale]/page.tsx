@@ -73,19 +73,22 @@ export default async function HomePage() {
   const tonightIds = getTonightLieuIds();
   const serverToday = new Date().toISOString().split("T")[0];
 
+  /* Venues put forward on this page all have a photo of their own */
+  const withPhoto = allLieux.filter((l) => l.photo_cover);
+
   /* Top-rated lieux (trending) */
-  const trending = [...allLieux]
+  const trending = withPhoto
     .filter((l) => l.note != null)
     .sort((a, b) => (b.note ?? 0) - (a.note ?? 0))
     .slice(0, 6);
 
   /* Lieux open tonight for "Ce soir" section */
-  const tonight = [...allLieux]
+  const tonight = withPhoto
     .filter((l) => isOpenTonight(l.horaires))
     .slice(0, 6);
 
   /* Bars with best price */
-  const budgetFriendly = [...allLieux]
+  const budgetFriendly = withPhoto
     .filter((l) => l.prix.fourchette === "€")
     .slice(0, 3);
 
@@ -235,7 +238,7 @@ export default async function HomePage() {
         </FadeIn>
         <FadeIn delay={0.1}>
           <div className="flex gap-4 overflow-x-auto pb-2 md:grid md:grid-cols-4 md:overflow-visible">
-            <CollectionGrid />
+            <CollectionGrid lieux={allLieux} />
           </div>
         </FadeIn>
       </section>

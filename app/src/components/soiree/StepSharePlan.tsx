@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import Image from "next/image";
 import {
   ArrowLeft,
   Copy,
@@ -13,7 +12,7 @@ import {
   Check,
 } from "lucide-react";
 import type { SoireePlan } from "@/app/[locale]/soiree/page";
-import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 
 interface StepSharePlanProps {
   readonly plan: SoireePlan;
@@ -95,10 +94,6 @@ export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
       {plan.venues.length > 0 && (
         <div className="space-y-2">
           {plan.venues.map((venue, i) => {
-            const coverSrc =
-              venue.photo_cover ??
-              getPlaceholderImage(venue.id, venue.categorie, venue.type);
-
             return (
               <div
                 key={venue.id}
@@ -111,14 +106,7 @@ export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
 
                 {/* Thumbnail */}
                 <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-lg bg-muted">
-                  <Image
-                    src={coverSrc}
-                    alt={venue.nom}
-                    fill
-                    className="object-cover"
-                    sizes="48px"
-                    unoptimized
-                  />
+                  <LieuPhoto lieu={venue} sizes="48px" />
                 </div>
 
                 {/* Info */}

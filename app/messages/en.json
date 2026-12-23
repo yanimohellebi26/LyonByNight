@@ -225,8 +225,10 @@
     "show_list": "Show the list"
   },
   "footer": {
-    "disclaimer": "Data for informational purposes",
-    "legal": "Legal notices & Cookies"
+    "disclaimer": "Hours and prices are indicative: check with the venue before you go.",
+    "legal": "Legal notice",
+    "photo_credits": "District photos, cropped, from Wikimedia Commons:",
+    "plan_credits": "Plan of Lyon: IGN Admin Express, © OpenStreetMap contributors."
   },
   "cookies": {
     "consent": "Cookie consent",

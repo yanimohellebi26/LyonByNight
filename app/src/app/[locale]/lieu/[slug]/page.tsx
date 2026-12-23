@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { readFileSync } from "fs";
-import Image from "next/image";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -26,7 +25,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { StickyActionBar } from "@/components/shared/StickyActionBar";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
-import { getPlaceholderImage } from "@/lib/placeholder-images";
+import { LieuPhoto } from "@/components/shared/LieuPhoto";
 import { PageTransition } from "@/components/shared/PageTransition";
 import { translateLieu } from "@/lib/utils/translations";
 import { formatLocation } from "@/lib/utils/format";
@@ -125,7 +124,6 @@ export default async function LieuPage({ params }: LieuPageProps) {
 
   const lieu = translateLieu(rawLieu, locale);
 
-  const coverSrc = lieu.photo_cover ?? getPlaceholderImage(lieu.id, lieu.categorie, lieu.type);
   const dayLabels = {
     day_mon: t("day_mon"), day_tue: t("day_tue"), day_wed: t("day_wed"),
     day_thu: t("day_thu"), day_fri: t("day_fri"), day_sat: t("day_sat"), day_sun: t("day_sun"),
@@ -180,15 +178,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
 
       {/* Hero banner */}
       <div className="relative mb-8 flex h-56 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-br from-muted to-muted/50 md:h-72">
-        <Image
-          src={coverSrc}
-          alt={lieu.nom}
-          fill
-          className="object-cover"
-          sizes="(max-width: 768px) 100vw, 896px"
-          priority
-          unoptimized
-        />
+        <LieuPhoto lieu={lieu} sizes="(max-width: 768px) 100vw, 896px" priority wide />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
         {/* Overlay content on hero */}
         <div className="absolute bottom-4 left-4 right-4">
@@ -435,14 +425,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
               >
                 {/* Mini cover */}
                 <div className="relative h-28 bg-gradient-to-br from-muted to-muted/50">
-                  <Image
-                    src={s.photo_cover ?? getPlaceholderImage(s.id, s.categorie, s.type)}
-                    alt={s.nom}
-                    fill
-                    className="object-cover"
-                    sizes="280px"
-                    unoptimized
-                  />
+                  <LieuPhoto lieu={s} sizes="280px" />
                 </div>
                 <div className="p-3">
                   <p className="text-sm font-semibold group-hover:text-primary transition-colors">

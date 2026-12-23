@@ -225,8 +225,10 @@
     "show_list": "Afficher la liste"
   },
   "footer": {
-    "disclaimer": "Données à titre indicatif",
-    "legal": "Mentions légales & Cookies"
+    "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",
+    "legal": "Mentions légales",
+    "photo_credits": "Photos de quartiers recadrées, Wikimedia Commons :",
+    "plan_credits": "Plan de Lyon : IGN Admin Express, © contributeurs OpenStreetMap."
   },
   "cookies": {
     "consent": "Consentement cookies",
