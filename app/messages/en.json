@@ -230,15 +230,6 @@
     "photo_credits": "District photos, cropped, from Wikimedia Commons:",
     "plan_credits": "Plan of Lyon: IGN Admin Express, © OpenStreetMap contributors."
   },
-  "cookies": {
-    "consent": "Cookie consent",
-    "close": "Close",
-    "title": "Cookies",
-    "description": "We use technical cookies necessary for the site to function (Mapbox map, theme preferences). No advertising cookies.",
-    "learn_more": "Learn more",
-    "accept": "Accept",
-    "decline": "Decline"
-  },
   "error_page": {
     "title": "An error occurred",
     "description": "Something went wrong. Please try again.",
@@ -406,20 +397,6 @@
     "ios_instructions": "Tap the Share button then \"Add to Home Screen\"",
     "update_available": "New version available",
     "update_button": "Update"
-  },
-  "onboarding": {
-    "step_music": "What music styles do you like?",
-    "step_budget": "What's your budget?",
-    "step_districts": "Which neighborhoods do you prefer?",
-    "next": "Next",
-    "skip": "Skip",
-    "done": "Let's go!",
-    "budget_low": "Budget",
-    "budget_low_desc": "Student bars & happy hours",
-    "budget_mid": "Moderate",
-    "budget_mid_desc": "Cocktail bars & brasseries",
-    "budget_high": "Premium",
-    "budget_high_desc": "Rooftops & select clubs"
   },
   "visitor": {
     "button": "Explore as a visitor",

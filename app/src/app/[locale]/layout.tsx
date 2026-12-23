@@ -11,10 +11,8 @@ import { ChatPanel } from "@/components/chat/ChatPanel";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { VisitorBanner } from "@/components/auth/VisitorBanner";
-import { CookieBanner } from "@/components/shared/CookieBanner";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
-import { OnboardingModal } from "@/components/shared/OnboardingModal";
 // Sofia Sans (OFL) ships with the site: the build does not depend on Google Fonts.
 import "@fontsource-variable/sofia-sans";
 import "@fontsource-variable/sofia-sans-extra-condensed";
@@ -74,10 +72,8 @@ export default async function LocaleLayout({
             <Footer />
             <BottomNav />
             <ChatPanel />
-            <CookieBanner />
             <ServiceWorkerRegister />
             <InstallPrompt />
-            <OnboardingModal />
           </ThemeProvider>
           </AuthProvider>
           </NuqsAdapter>

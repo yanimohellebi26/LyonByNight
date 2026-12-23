@@ -230,15 +230,6 @@
     "photo_credits": "Photos de quartiers recadrées, Wikimedia Commons :",
     "plan_credits": "Plan de Lyon : IGN Admin Express, © contributeurs OpenStreetMap."
   },
-  "cookies": {
-    "consent": "Consentement cookies",
-    "close": "Fermer",
-    "title": "Cookies",
-    "description": "Nous utilisons des cookies techniques nécessaires au fonctionnement du site (carte Mapbox, préférences thème). Aucun cookie publicitaire.",
-    "learn_more": "En savoir plus",
-    "accept": "Accepter",
-    "decline": "Refuser"
-  },
   "error_page": {
     "title": "Une erreur est survenue",
     "description": "Quelque chose s'est mal passé. Veuillez réessayer.",
@@ -406,20 +397,6 @@
     "ios_instructions": "Appuyez sur le bouton Partager puis « Sur l'écran d'accueil »",
     "update_available": "Nouvelle version disponible",
     "update_button": "Mettre à jour"
-  },
-  "onboarding": {
-    "step_music": "Quels styles de musique tu aimes ?",
-    "step_budget": "Quel est ton budget ?",
-    "step_districts": "Quels quartiers tu préfères ?",
-    "next": "Suivant",
-    "skip": "Passer",
-    "done": "C'est parti !",
-    "budget_low": "Budget",
-    "budget_low_desc": "Bars étudiants & happy hours",
-    "budget_mid": "Modéré",
-    "budget_mid_desc": "Cocktails bars & brasseries",
-    "budget_high": "Premium",
-    "budget_high_desc": "Rooftops & clubs select"
   },
   "visitor": {
     "button": "Explorer en visiteur",

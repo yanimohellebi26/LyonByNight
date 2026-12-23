@@ -61,8 +61,6 @@ test.describe("map page on a desktop screen", () => {
 
   test("the list panel folds and unfolds with real clicks", async ({ page }) => {
     await page.addInitScript(() => {
-      localStorage.setItem("lyon-night-onboarding-done", "true");
-      localStorage.setItem("lng-cookie-consent", "declined");
       localStorage.setItem("pwa-install-dismissed", "1");
     });
     const errors = trackPageErrors(page);

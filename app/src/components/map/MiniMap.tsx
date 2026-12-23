@@ -42,6 +42,7 @@ export function MiniMap({
         style={{ width: "100%", height: "100%" }}
         mapStyle="mapbox://styles/mapbox/dark-v11"
         mapboxAccessToken={MAPBOX_TOKEN}
+        performanceMetricsCollection={false}
         interactive={false}
         attributionControl={false}
       >

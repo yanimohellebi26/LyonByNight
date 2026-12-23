@@ -18,10 +18,8 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { useDebounce } from "@/hooks/useDebounce";
 import { LieuCard } from "@/components/cards/LieuCard";
 import { LieuCardSkeletonGrid } from "@/components/cards/LieuCardSkeleton";
-import {
-  FilterSidebar,
-  FilterSheet,
-} from "@/components/filters/FilterPanel";
+import { QuickFilters } from "@/components/filters/QuickFilters";
+import { FilterSheet } from "@/components/filters/FilterPanel";
 import { ContextualBanner } from "@/components/shared/ContextualBanner";
 import { translateLieu } from "@/lib/utils/translations";
 import { PageTransition } from "@/components/shared/PageTransition";
@@ -224,6 +222,13 @@ export default function ExplorerPage() {
         </div>
       </div>
 
+      <div className="mb-6">
+        <QuickFilters
+          filters={filters}
+          onFilterChange={(updates) => setFilters({ ...updates, page: "1" })}
+        />
+      </div>
+
       {/* ── Active mode indicator ── */}
       {(tonightMode || favoritesMode) && (
         <div className="mb-4 flex items-center gap-2 rounded-lg border border-primary/20 bg-primary/5 px-4 py-2">
@@ -249,21 +254,11 @@ export default function ExplorerPage() {
       )}
 
       {/* ── Result count ── */}
-      <p className="mb-4 text-sm text-muted-foreground">
+      <p className="mb-4 text-sm text-muted-foreground" data-testid="result-count">
         {loading ? tCommon("loading") : t("results", { count: total })}
       </p>
 
-      {/* ── Main layout: sidebar + grid ── */}
-      <div className="grid gap-6 lg:grid-cols-[280px_1fr]">
-        <FilterSidebar
-          filters={filters}
-          onFilterChange={(updates) =>
-            setFilters({ ...updates, page: "1" } as Record<string, string | null>)
-          }
-          onClear={clearFilters}
-          activeCount={activeCount}
-        />
-
+      <div>
         <div>
           {loading ? (
             <LieuCardSkeletonGrid count={6} />

@@ -3,7 +3,6 @@
 import { useTranslations, useLocale } from "next-intl";
 import { SlidersHorizontal, RotateCcw } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import { Slider } from "@/components/ui/slider";
 import {
   Sheet,
@@ -13,50 +12,8 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { ARRONDISSEMENTS, MUSIC_GENRES, PRICE_OPTIONS } from "@/lib/filter-options";
 import { translateFilterLabel } from "@/lib/utils/translations";
-
-/* ─── Grouped music genres (simplified from raw data) ─── */
-const MUSIC_GENRES = [
-  "Techno",
-  "Electro",
-  "Latino",
-  "Rock",
-  "Jazz",
-  "Hip-hop",
-  "House",
-  "Pop",
-  "Reggaeton",
-  "Variété",
-  "Live",
-  "DJ",
-] as const;
-
-const PRICE_OPTIONS = ["€", "€€", "€€€"] as const;
-
-const ARRONDISSEMENTS = [
-  "1er",
-  "2e",
-  "3e",
-  "4e",
-  "5e",
-  "6e",
-  "7e",
-  "9e",
-] as const;
-
-const SPECIFICITES = [
-  "terrasse",
-  "happy hour",
-  "LGBTQ+ friendly",
-  "jeux de société",
-  "cocktails",
-  "piste de danse",
-  "karaoké",
-  "concerts",
-  "rooftop",
-  "péniche",
-  "speakeasy",
-] as const;
 
 interface Filters {
   type: string | null;
@@ -257,33 +214,6 @@ function FilterContent({
         </div>
       </section>
 
-      {/* Spécificités */}
-      <section>
-        <h3 className="mb-3 text-sm font-medium text-muted-foreground">
-          {t("features")}
-        </h3>
-        <div className="space-y-2">
-          {SPECIFICITES.map((spec) => {
-            // specificités filter uses the "q" param as text search
-            // For a proper implementation, we'd need a separate param,
-            // but for MVP we keep it simple
-            return (
-              <label
-                key={spec}
-                className="flex cursor-pointer items-center gap-2 text-sm"
-              >
-                <Checkbox
-                  checked={false}
-                  disabled
-                  className="border-muted-foreground/50"
-                />
-                <span className="capitalize">{translateFilterLabel(spec, locale)}</span>
-              </label>
-            );
-          })}
-        </div>
-      </section>
-
       {/* Result count (mobile) */}
       {resultCount != null && (
         <Button className="w-full" size="lg">
@@ -294,24 +224,13 @@ function FilterContent({
   );
 }
 
-/* ─── Desktop: sticky sidebar ─── */
-export function FilterSidebar(props: FilterPanelProps) {
-  return (
-    <aside className="hidden lg:block">
-      <div className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto rounded-2xl border bg-card p-5 scrollbar-thin">
-        <FilterContent {...props} />
-      </div>
-    </aside>
-  );
-}
-
 /* ─── Mobile: bottom sheet ─── */
 export function FilterSheet(props: FilterPanelProps) {
   const t = useTranslations("filters");
 
   return (
     <Sheet>
-      <SheetTrigger className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-input bg-background px-3 text-sm font-medium shadow-xs transition-colors hover:bg-accent hover:text-accent-foreground lg:hidden h-8">
+      <SheetTrigger className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md border border-input bg-background px-3 text-sm font-medium transition-colors hover:border-primary hover:text-primary h-8">
           <SlidersHorizontal className="h-4 w-4" />
           {t("title")}
           {props.activeCount > 0 && (
