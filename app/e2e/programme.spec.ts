@@ -86,6 +86,37 @@ test("the night theme is kept from one page and one language to the next", async
   await expect(html).toHaveClass(/dark/);
 });
 
+for (const viewport of [SIZES[0], SIZES[3]]) {
+  test(`an answer leads to the map, ${viewport.width} px wide`, async ({ page, request }) => {
+    await page.setViewportSize(viewport);
+    const { data } = await (await request.get("/api/lieux?limit=1000")).json();
+    const id = data.find((l: { slug: string }) => l.slug === "the-soda-club").id;
+    const events = [
+      { type: "start" },
+      { type: "text-start", id: "0" },
+      { type: "text-delta", id: "0", delta: `Voici un bar.\n\n[id:${id}] **The Soda Club** : cocktails *maison*.` },
+      { type: "text-end", id: "0" },
+      { type: "finish" },
+    ];
+    await page.route("**/api/chat", (route) =>
+      route.fulfill({
+        headers: { "content-type": "text/event-stream", "x-vercel-ai-ui-message-stream": "v1" },
+        body: events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join("") + "data: [DONE]\n\n",
+      })
+    );
+    await page.goto("/fr");
+    await page.getByTestId("ask-box").getByRole("listitem").first().getByRole("button").click();
+    const panel = page.getByTestId("chat-panel");
+    await expect(panel).toContainText("The Soda Club : cocktails maison.");
+    const link = panel.getByRole("link", { name: "Voir sur la carte" });
+    await expect(link).toBeInViewport({ ratio: 1 });
+    await link.click();
+    await expect(page).toHaveURL(/carte\?lieu=the-soda-club/);
+    // Beside the map on a wide screen, out of its way on a phone
+    await expect(panel).toHaveCount(viewport.width >= 1100 ? 1 : 0);
+  });
+}
+
 test.describe("venue page on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 

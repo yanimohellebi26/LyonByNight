@@ -19,10 +19,15 @@ export function ChatBubble({ role, content }: ChatBubbleProps) {
   );
 }
 
-/** Bold (**text**) is kept; [id:xxx] marks are dropped, ChatMiniCards shows those venues. */
+/** Bold and italics are kept; [id:xxx] marks are dropped, ChatMiniCards shows those venues. */
 function formatContent(text: string): ReactNode {
   return text
-    .replace(/ *\[id:[^\]]*\]?/g, "")
-    .split(/(\*\*[^*]+\*\*)/g)
-    .map((part, i) => (part.startsWith("**") && part.endsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part));
+    .replace(/^[ \t]*\[id:[^\]\n]*\]?[ \t]*/gm, "")
+    .replace(/ *\[id:[^\]\n]*\]?/g, "")
+    .split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g)
+    .map((part, i) => {
+      if (/^\*\*[^*]+\*\*$/.test(part)) return <strong key={i}>{part.slice(2, -2)}</strong>;
+      if (/^\*[^*]+\*$/.test(part)) return <em key={i}>{part.slice(1, -1)}</em>;
+      return part;
+    });
 }

@@ -291,9 +291,10 @@ export function MapView({
             offset={40}
             closeOnClick={false}
             onClose={() => setSelectedLieu(null)}
-            className="[&_.mapboxgl-popup-close-button]:hidden [&_.mapboxgl-popup-content]:rounded-sm [&_.mapboxgl-popup-content]:border [&_.mapboxgl-popup-content]:border-primary [&_.mapboxgl-popup-content]:bg-card [&_.mapboxgl-popup-content]:p-0 [&_.mapboxgl-popup-content]:shadow-none"
+            maxWidth="none"
+            className="lieu-popup"
           >
-            <div className="w-60" data-testid="map-popup">
+            <div className="w-64 font-sans text-base text-foreground [&>a]:border-b-0" data-testid="map-popup">
               <LieuMiniCard lieu={selectedLieu} />
             </div>
           </Popup>
