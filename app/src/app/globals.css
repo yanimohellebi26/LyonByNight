@@ -140,3 +140,18 @@
     scrollbar-width: none;
   }
 }
+
+/* Mapbox's stylesheet loads after this one and paints its popup white: hence !important. */
+.lieu-popup .mapboxgl-popup-content {
+  padding: 0 !important;
+  border: 2px solid var(--primary);
+  border-radius: 2px !important;
+  background: var(--card) !important;
+  box-shadow: none !important;
+}
+.lieu-popup .mapboxgl-popup-tip {
+  border-top-color: var(--primary) !important;
+}
+.lieu-popup .mapboxgl-popup-close-button {
+  display: none;
+}

@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { MapPin } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { useAssistant } from "./ChatProvider";
 import { cityOf, drinkPrice, streetOf } from "@/lib/utils/lieu-line";
 import { translateLieu } from "@/lib/utils/translations";
 import type { Lieu } from "@/types";
@@ -13,6 +14,8 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
   const [lieux, setLieux] = useState<Lieu[]>([]);
   const locale = useLocale();
   const t = useTranslations("chat");
+  const { close } = useAssistant();
+  const listRef = useRef<HTMLUListElement>(null);
   const ids = [...new Set(lieuIds)].slice(0, 4).join("|");
 
   useEffect(() => {
@@ -37,10 +40,15 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
     };
   }, [ids, locale]);
 
+  // They load after the text: bring them into view
+  useEffect(() => {
+    if (lieux.length > 0) listRef.current?.scrollIntoView({ block: "nearest" });
+  }, [lieux]);
+
   if (lieux.length === 0) return null;
 
   return (
-    <ul className="border-t-2 border-primary" data-testid="chat-venues">
+    <ul ref={listRef} className="border-t-2 border-primary" data-testid="chat-venues">
       {lieux.map((lieu) => (
         <li key={lieu.id} className="flex items-center gap-3 border-b py-2">
           <Link href={`/lieu/${lieu.slug}`} className="group min-w-0 flex-1">
@@ -56,6 +64,10 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
           {lieu.coordonnees && (
             <Link
               href={`/carte?lieu=${lieu.slug}`}
+              onClick={() => {
+                // The panel would hide the venue on a phone or a tablet
+                if (window.innerWidth < 1100) close();
+              }}
               className="flex min-h-10 shrink-0 items-center gap-1.5 rounded-sm border border-input px-3 text-sm font-semibold hover:bg-secondary"
             >
               <MapPin className="size-4 text-signal" aria-hidden="true" />

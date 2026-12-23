@@ -12,9 +12,9 @@ test.setTimeout(60_000);
 
 /**
  * Console errors and uncaught exceptions seen while the page is open.
- * A third-party resource that fails to load (event pictures are hotlinked
- * from the source sites, which may rate-limit) is not counted: the card falls
- * back to its own picture. It is still listed in the test annotations.
+ * A third-party resource that fails to load (some venue photos are hotlinked
+ * from the source sites, which may rate-limit) is not counted: the page falls
+ * back to the drawn map. It is still listed in the test annotations.
  */
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -58,6 +58,26 @@ test("explorer, then a venue page, without console errors", async ({ page }) => 
   await expect(page.locator("h1").first()).not.toBeEmpty();
   expect(errors).toEqual([]);
 });
+
+for (const theme of ["light", "dark"]) {
+  test(`a venue opened on the map is readable, ${theme} theme`, async ({ page }) => {
+    await page.addInitScript((value) => localStorage.setItem("lng-theme", value), theme);
+    await page.goto("/fr/carte?lieu=the-soda-club");
+    const popup = page.getByTestId("map-popup");
+    await expect(popup).toContainText("The Soda Club", { timeout: 30_000 });
+    const look = await popup.evaluate((el) => {
+      const box = el.closest(".mapboxgl-popup-content")!;
+      const probe = document.createElement("i");
+      probe.style.background = "var(--card)";
+      document.body.append(probe);
+      return {
+        background: getComputedStyle(box).backgroundColor === getComputedStyle(probe).backgroundColor,
+        inside: box.scrollWidth <= box.clientWidth,
+      };
+    });
+    expect(look).toEqual({ background: true, inside: true });
+  });
+}
 
 test("events page lists events", async ({ page }) => {
   const errors = trackErrors(page);
