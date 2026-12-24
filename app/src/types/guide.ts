@@ -1,0 +1,129 @@
+import type { Coordonnees } from "./index";
+
+/** The nine parts of the guide, in the order they are offered. */
+export const UNIVERS = [
+  "sortir",
+  "manger",
+  "culture",
+  "patrimoine",
+  "sport",
+  "nature",
+  "loisirs",
+  "etudier",
+  "shopping",
+] as const;
+export type Univers = (typeof UNIVERS)[number];
+
+/** Start and end in minutes from Monday 00:00; the end of a Sunday night goes past 10080. */
+export type Ouverture = readonly [start: number, end: number];
+
+/** Where a piece of information comes from, or a guide that names the place. */
+export interface Source {
+  readonly nom: string;
+  readonly url: string;
+  readonly date: string | null;
+}
+
+export interface Bilingue {
+  readonly fr: string | null;
+  readonly en: string | null;
+}
+
+/** What a first-time visitor needs to know; only the city's must-sees have it. */
+export interface Visite {
+  readonly priorite: number | string | null;
+  readonly duree_min: number | null;
+  readonly moments: readonly string[] | null;
+  readonly interieur: boolean | null;
+  readonly reservation: string | boolean | null;
+  readonly fermetures: string | null;
+  readonly tarif_plein_eur: number | null;
+  readonly tarif_etudiant_eur: number | null;
+  readonly note_tarif: string | null;
+  readonly transport: string | null;
+  readonly saison: string | null;
+  readonly sources: readonly string[] | null;
+  readonly pourquoi: Bilingue;
+  readonly conseil: Bilingue;
+}
+
+/**
+ * A place of the guide, for the evening (data/lieux.json) or the day
+ * (data/adresses.json). Null means "not known", never "no".
+ */
+export interface Lieu {
+  readonly id: string;
+  readonly nom: string;
+  readonly slug: string;
+  readonly univers: Univers;
+  /** Keys of `genres` in messages/*.json, the main one first. */
+  readonly genres: readonly string[];
+
+  readonly adresse: string | null;
+  /** "1er" to "9e", or null outside Lyon. */
+  readonly arrondissement: string | null;
+  readonly quartier: string | null;
+  readonly coordonnees: Coordonnees;
+
+  /** An ordinary week, public holidays left out. */
+  readonly ouvertures: readonly Ouverture[] | null;
+  readonly horaires_osm: string | null;
+  readonly horaires_texte: string | null;
+
+  readonly site_web: string | null;
+  readonly instagram: string | null;
+  readonly telephone: string | null;
+  readonly google_maps: string;
+
+  readonly terrasse: boolean | null;
+  readonly wifi: boolean | null;
+  readonly manger: boolean | null;
+  readonly acces_fauteuil: boolean | null;
+  readonly gratuit: boolean | null;
+  readonly tarif_min: number | null;
+  readonly tarif_max: number | null;
+  readonly prix: { readonly pinte: number | null; readonly cocktail: number | null };
+  readonly happy_hours_osm: string | null;
+  readonly cuisine: readonly string[];
+  readonly musique: readonly string[];
+  readonly description: string | null;
+  readonly wikidata: string | null;
+
+  /** Fields taken from an older list and not checked since: shown as indicative. */
+  readonly non_verifie: readonly string[];
+  /** Media that recommend the place. */
+  readonly guides: readonly Source[];
+  readonly sources: readonly Source[];
+  readonly visite: Visite | null;
+  readonly date_maj: string;
+}
+
+/** What a line of a list shows. */
+export interface LieuListe extends Pick<
+  Lieu,
+  | "id"
+  | "nom"
+  | "slug"
+  | "univers"
+  | "genres"
+  | "adresse"
+  | "arrondissement"
+  | "coordonnees"
+  | "ouvertures"
+  | "prix"
+  | "gratuit"
+  | "tarif_min"
+  | "musique"
+  | "cuisine"
+  | "non_verifie"
+> {
+  /** Number of guides that name it. */
+  readonly guides: number;
+  /** Km from the point asked for, when there is one. */
+  readonly distance?: number;
+}
+
+/** What a dot on a map needs. */
+export interface LieuPoint extends Pick<Lieu, "id" | "nom" | "slug" | "univers" | "arrondissement" | "coordonnees"> {
+  readonly genre: string;
+}

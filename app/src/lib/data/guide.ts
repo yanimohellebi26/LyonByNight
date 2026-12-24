@@ -1,0 +1,68 @@
+import { readFileSync } from "fs";
+import { getDataFilePath } from "@/lib/utils/data-path";
+import type { Lieu } from "@/types/guide";
+
+type Raw = Partial<Lieu> &
+  Pick<Lieu, "id" | "nom" | "slug" | "coordonnees" | "google_maps" | "sources" | "date_maj"> & {
+    readonly type?: "bar" | "club";
+    readonly genre?: string;
+  };
+
+/** The two files say the same things in slightly different ways; the site sees one kind of place. */
+function toLieu(raw: Raw): Lieu {
+  const evening = raw.univers === undefined;
+  const genres = raw.genres ?? (raw.genre ? [raw.genre] : []);
+  const plainBar = evening && !genres.some((g) => g === "pub" || g === "club");
+  return {
+    id: raw.id,
+    nom: raw.nom,
+    slug: raw.slug,
+    univers: raw.univers ?? "sortir",
+    genres: plainBar ? ["bar", ...genres] : genres,
+    adresse: raw.adresse ?? null,
+    arrondissement: raw.arrondissement ?? null,
+    quartier: raw.quartier ?? null,
+    coordonnees: raw.coordonnees,
+    ouvertures: raw.ouvertures ?? null,
+    horaires_osm: raw.horaires_osm ?? null,
+    horaires_texte: raw.horaires_texte ?? null,
+    site_web: raw.site_web ?? null,
+    instagram: raw.instagram ?? null,
+    telephone: raw.telephone ?? null,
+    google_maps: raw.google_maps,
+    terrasse: raw.terrasse ?? null,
+    wifi: raw.wifi ?? null,
+    manger: raw.manger ?? null,
+    acces_fauteuil: raw.acces_fauteuil ?? null,
+    gratuit: raw.gratuit ?? null,
+    tarif_min: raw.tarif_min ?? null,
+    tarif_max: raw.tarif_max ?? null,
+    prix: raw.prix ?? { pinte: null, cocktail: null },
+    happy_hours_osm: raw.happy_hours_osm ?? null,
+    cuisine: raw.cuisine ?? [],
+    musique: raw.musique ?? [],
+    description: raw.description ?? null,
+    wikidata: raw.wikidata ?? null,
+    non_verifie: raw.non_verifie ?? [],
+    guides: raw.guides ?? [],
+    sources: raw.sources,
+    visite: raw.visite ?? null,
+    date_maj: raw.date_maj,
+  };
+}
+
+let cache: { readonly all: readonly Lieu[]; readonly byKey: ReadonlyMap<string, Lieu> } | null = null;
+
+function load() {
+  if (cache) return cache;
+  const read = (file: string) => (JSON.parse(readFileSync(getDataFilePath(file), "utf-8")) as Raw[]).map(toLieu);
+  const all = [...read("lieux.json"), ...read("adresses.json")];
+  cache = { all, byKey: new Map(all.flatMap((l) => [[l.id, l] as const, [l.slug, l] as const])) };
+  return cache;
+}
+
+/** Every place of the guide, evening and day. Server only: the browser goes through /api/guide. */
+export const getGuide = (): readonly Lieu[] => load().all;
+
+/** By id or slug. */
+export const getLieu = (key: string): Lieu | null => load().byKey.get(key) ?? null;

@@ -1,0 +1,61 @@
+import { describe, expect, it } from "vitest";
+import type { Ouverture } from "@/types/guide";
+import { isHoliday, isOpenAt, isOpenLate, lyonDate, openStatus, rangesOfDay, weekMinute } from "./hours";
+
+const at = (day: number, h: number, m = 0) => day * 1440 + h * 60 + m;
+/** Friday 18:00-03:00 and Sunday 20:00-02:00 */
+const bar: Ouverture[] = [
+  [at(4, 18), at(5, 3)],
+  [at(6, 20), at(7, 2)],
+];
+
+describe("opening hours", () => {
+  it("reads the week in Lyon, whatever the clock of the machine", () => {
+    expect(weekMinute(new Date("2026-12-21T00:30:00Z"))).toBe(at(0, 1, 30)); // a Monday, in winter
+    expect(weekMinute(new Date("2026-07-05T22:15:00Z"))).toBe(at(0, 0, 15)); // still Sunday in UTC
+    expect(lyonDate(new Date("2026-07-05T22:15:00Z"))).toBe("2026-07-06");
+  });
+
+  it("follows a night past midnight, and Sunday night into Monday", () => {
+    expect(isOpenAt(bar, at(5, 2, 59))).toBe(true);
+    expect(isOpenAt(bar, at(5, 3))).toBe(false);
+    expect(isOpenAt(bar, at(0, 1))).toBe(true);
+    expect(isOpenAt(null, 0)).toBeNull();
+  });
+
+  it("tells who is still open after midnight, for the night in progress", () => {
+    expect(isOpenLate(bar, at(4, 15))).toBe(true);
+    expect(isOpenLate(bar, at(5, 1))).toBe(true); // one in the morning: still Friday night
+    expect(isOpenLate(bar, at(5, 12))).toBe(false);
+    expect(isOpenLate([[at(4, 18), at(5, 0)]], at(4, 15))).toBe(false); // closes at midnight sharp
+  });
+
+  it("says until when, or from when", () => {
+    expect(openStatus(bar, at(4, 20))).toEqual({ state: "open", until: at(5, 3) });
+    expect(openStatus(bar, at(5, 2, 30))).toEqual({ state: "closing", until: at(5, 3) });
+    expect(openStatus(bar, at(0, 1))).toEqual({ state: "open", until: at(0, 2) });
+    expect(openStatus(bar, at(5, 12))).toEqual({ state: "closed", from: at(6, 20) });
+    expect(openStatus(bar, at(1, 12))).toEqual({ state: "closed", from: at(4, 18) });
+    expect(openStatus([[0, 10080]], at(3, 3))).toEqual({ state: "open", until: null });
+    expect(openStatus(null, 0)).toEqual({ state: "unknown" });
+  });
+
+  it("joins ranges that touch", () => {
+    const split: Ouverture[] = [
+      [at(4, 18), at(5, 0)],
+      [at(5, 0), at(5, 4)],
+    ];
+    expect(openStatus(split, at(4, 20))).toEqual({ state: "open", until: at(5, 4) });
+  });
+
+  it("cuts the week by day", () => {
+    expect(rangesOfDay(bar, 4)).toEqual([[1080, 1620]]);
+    expect(rangesOfDay(bar, 5)).toEqual([]);
+    expect(rangesOfDay([[0, 10080]], 3)).toEqual([[0, 1440]]);
+  });
+
+  it("knows the French public holidays", () => {
+    for (const day of ["2026-12-25", "2027-03-29", "2027-05-06", "2027-05-17"]) expect(isHoliday(day), day).toBe(true);
+    for (const day of ["2026-12-24", "2027-03-28", "2027-05-18"]) expect(isHoliday(day), day).toBe(false);
+  });
+});
