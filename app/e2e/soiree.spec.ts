@@ -13,7 +13,9 @@ async function suggestionsFor(page: Page, vibes: readonly string[]) {
   await page.addInitScript(() => {
     localStorage.setItem("pwa-install-dismissed", "1");
   });
-  await page.goto("/fr/soiree", { waitUntil: "networkidle" });
+  await page.goto("/fr/soiree");
+  // The counts come once the page is live: a click before that would be lost.
+  await expect(page.getByRole("button", { name: /^Chill.*\d+ lieux/ })).toBeVisible();
   for (const vibe of vibes) {
     const button = page.getByRole("button", { name: new RegExp(`^${vibe}`) });
     await button.click();

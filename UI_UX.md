@@ -2,6 +2,8 @@
 
 > Description détaillée de l'interface utilisateur, des écrans, du design system et des parcours utilisateurs.
 
+> Document de départ, gardé pour mémoire. Le projet a changé depuis : les données ne viennent plus de Yelp ni de Foursquare, et le guide couvre aussi la journée. Le [README](README.md) décrit l'état actuel.
+
 ---
 
 ## 1. Philosophie de design

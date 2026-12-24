@@ -1,6 +1,6 @@
 # Lyon Night Guide
 
-Bars et clubs de Lyon avec leurs prix, leur musique et leur adresse, l'agenda de la ville et un assistant qui répond aux questions. L'interface reprend le programme de quartier imprimé en deux encres : bleu pour lire, rouge pour « ici », « maintenant » et « choisi ».
+Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, sport, parcs, lieux pour étudier, l'agenda de la semaine et un assistant qui répond aux questions. L'interface reprend le programme de quartier imprimé en deux encres : bleu pour lire, rouge pour « ici », « maintenant » et « choisi ».
 
 **Démo en ligne : [lyon-inky.vercel.app](https://lyon-inky.vercel.app)** (aucune installation, aucun compte requis)
 
@@ -8,9 +8,9 @@ Bars et clubs de Lyon avec leurs prix, leur musique et leur adresse, l'agenda de
 
 ![Page d'accueil](docs/screenshots/accueil.jpg)
 
-| Carte des lieux | Explorateur et filtres |
+| Carte des adresses | Explorateur et filtres |
 |---|---|
-| ![Carte Mapbox avec regroupement des lieux](docs/screenshots/carte.jpg) | ![Liste des lieux avec filtres](docs/screenshots/explorer.jpg) |
+| ![Carte de Lyon avec regroupement des adresses](docs/screenshots/carte.jpg) | ![Liste des lieux avec filtres](docs/screenshots/explorer.jpg) |
 | **Fiche d'un lieu** | **Agenda des événements** |
 | ![Fiche d'un établissement](docs/screenshots/fiche-lieu.jpg) | ![Agenda des événements de la semaine](docs/screenshots/evenements.jpg) |
 
@@ -22,20 +22,27 @@ Bars et clubs de Lyon avec leurs prix, leur musique et leur adresse, l'agenda de
 
 | Fonctionnalité | Détail |
 |---------|--------|
-| 🧭 Plan de Lyon | Accueil : plan dessiné des neuf arrondissements, un point par lieu ; chaque arrondissement ouvre sa liste. Il revient partout : filtre par arrondissement dans l'explorateur, position sur chaque fiche, trajet d'une soirée |
-| 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation ; `/carte?lieu=<slug>` ouvre un lieu. Le plan dessiné tient la place pendant le chargement, ou sans jeton Mapbox ni WebGL |
-| 🕕 Horaires | Quand ils sont connus, montrés sur une frise de 18 h à 6 h |
-| 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
+| 🧭 Accueil | Cinq entrées : sortir ce soir, cette semaine, première visite, sortir à plusieurs, explorer. À côté, le plan dessiné de Lyon : un point rouge par adresse du soir, bleu par adresse de jour ; chaque arrondissement ouvre sa liste |
+| 🔍 Explorateur | Neuf rubriques, puis les types de lieux de la rubrique, puis des filtres : ouvert maintenant ou après minuit, première visite, terrasse, gratuit, Wi-Fi, accès fauteuil, cité par un guide, près de moi, arrondissement. Tout est dans l'adresse de la page. Une fiche qui ne donne pas l'information demandée n'est jamais écartée en silence : la page dit combien il y en a et propose de les afficher |
+| 📍 Fiche | Horaires de la semaine et état actuel, itinéraire, site, téléphone, médias qui citent le lieu, sources avec leur date, adresses à deux pas, lien vers les avis Google Maps, « signaler une erreur ». Ce qui n'a pas été vérifié est marqué « indicatif » |
+| 🗺️ Carte | Mapbox GL JS, une forme et une couleur par rubrique, regroupement (supercluster), mêmes filtres que l'explorateur, sélection à emporter vers un parcours (`/visiter?lieux=slug,slug`). Sans jeton Mapbox ni WebGL, le plan dessiné prend le relais |
+| ⭐ Note Google en direct | Facultative (`GOOGLE_PLACES_API_KEY`) : demandée à l'ouverture d'une fiche, jamais enregistrée. Sans clé, rien ne s'affiche |
 | 🎉 Événements | Agenda par jour et par heure, collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
-| 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
-| ⚖️ Comparateur | Jusqu'à 4 établissements face à face, avec le plan et la distance ; la sélection est dans l'adresse |
-| 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions, trajet numéroté avec les distances à vol d'oiseau, à partager |
+| 🤖 Assistant IA | `/api/chat` : recherche dans tout le guide selon les critères de la conversation (type, secteur, cuisine, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
+| ⚖️ Comparateur | Jusqu'à 4 adresses face à face, avec le plan et la distance ; la sélection est dans l'adresse |
+| 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions ouvertes ce soir-là et proches les unes des autres, trajet numéroté avec les distances à vol d'oiseau, à partager |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
 | 🌍 i18n | Français (défaut) et anglais via next-intl |
 | 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
-Les données de base (791 lieux, dont 776 avec coordonnées, dans `data/merged-geocoded.json`) sont lues depuis des fichiers JSON : la démo et les tests tournent sans base de données. Supabase sert aux comptes et aux groupes, ou à la place des fichiers avec `DATA_SOURCE=supabase`.
+Le guide compte 650 adresses du soir (`data/lieux.json`, dont 190 citées par au moins un média) et 2328 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux comptes, aux groupes et aux événements des membres.
+
+### D'où viennent les données
+
+Les adresses sont réunies par `scripts/guide/` à partir de trois bases publiques : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Chaque fiche garde ses sources et leur date.
+
+Le site n'affiche ni note, ni fourchette de prix, ni photo d'établissement. Les premières versions en montraient, tirées en grande partie de l'API Yelp : ses conditions ne permettent pas de les conserver, et les notes avaient été recalculées. Ces fichiers et les scripts qui les produisaient ont été supprimés en décembre 2026. Il reste des trous : 1492 adresses sur 2978 ont des horaires exploitables, et peu donnent un prix.
 
 ---
 
@@ -83,7 +90,7 @@ Le site est disponible sur [http://localhost:3000](http://localhost:3000).
 
 ## 🔑 Variables d'environnement
 
-Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se lance et les pages lieux, explorateur et événements fonctionnent ; seuls la carte, l'assistant IA et les comptes (Supabase) restent inactifs.
+Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se lance et le guide, l'agenda et le plan dessiné fonctionnent ; seuls le fond de carte Mapbox, l'assistant IA et les comptes (Supabase) restent inactifs.
 
 | Variable | Rôle |
 |----------|------|
@@ -91,10 +98,10 @@ Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se la
 | `VERTEX_API_KEY` | Assistant IA, modèle essayé en premier : Gemini par Vertex AI (clé « express » ; une clé AI Studio ne convient pas) |
 | `GEMINI_MODEL` | Optionnel : modèle Gemini (défaut `gemini-3.5-flash`) |
 | `OPENAI_API_KEY` | Assistant IA, modèle de repli (gpt-4o-mini) |
-| `DATA_SOURCE` | `json` (défaut, lit `data/*.json`) ou `supabase` |
+| `DATA_SOURCE` | Agenda seulement : `json` (défaut, lit `data/events.json`) ou `supabase` (tables `evenements` et `user_events`) |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes et groupes ; requis si `DATA_SOURCE=supabase` |
-| `YELP_API_KEY` | Optionnel : complète les réponses de l'assistant quand peu de lieux locaux correspondent |
-| `SUPABASE_SERVICE_ROLE_KEY` | Scripts `scripts/seed-supabase.ts` et `scripts/run-migrations.ts` uniquement |
+| `GOOGLE_PLACES_API_KEY` | Optionnel : note Google Maps en direct sur les fiches (« Places API (New) ») |
+| `SUPABASE_SERVICE_ROLE_KEY` | Script `scripts/run-migrations.ts` et mode visiteur |
 
 ---
 
@@ -108,27 +115,30 @@ LyonByNight/
 │   │   │   ├── [locale]/         # Routes FR/EN
 │   │   │   │   ├── page.tsx      # Accueil
 │   │   │   │   ├── explorer/     # Liste + filtres
-│   │   │   │   ├── carte/        # Carte Mapbox
+│   │   │   │   ├── carte/        # Carte Mapbox ou plan dessiné
 │   │   │   │   ├── lieu/[slug]/  # Fiche établissement
 │   │   │   │   ├── evenements/   # Agenda
 │   │   │   │   ├── comparer/     # Comparateur
 │   │   │   │   ├── soiree/       # Préparer une soirée
 │   │   │   │   ├── groupes/      # Groupes et votes
 │   │   │   │   └── login/, register/, profil/, mentions-legales/
-│   │   │   └── api/              # lieux, search, events, chat, groups, user-events
-│   │   ├── components/           # layout, cards, map, chat, filters, soiree, groups…
+│   │   │   └── api/              # guide, soiree, avis-google, events, chat, groups, user-events
+│   │   ├── components/           # layout, guide, map, plan, chat, events, soiree, groups…
 │   │   └── lib/
 │   │       ├── chat/             # Modèles de l'assistant, repli, limite par IP
 │   │       ├── rag/              # Recherche des lieux pour l'assistant, et son évaluation
-│   │       ├── data/             # Accès aux données (JSON ou Supabase)
-│   │       └── utils/            # geo, format, horaires + tests Vitest
+│   │       ├── data/             # Lecture du guide et de l'agenda
+│   │       ├── guide/            # Filtres, horaires, genres, recherche par mots
+│   │       ├── geo/, map/        # Plan dessiné, distances, regroupement des points
+│   │       └── utils/            # Dates, distances
 │   ├── e2e/                      # Tests Playwright
 │   └── messages/                 # Traductions fr / en
 ├── data/
-│   ├── merged-geocoded.json      # 791 établissements, dont 776 géocodés
+│   ├── lieux.json                # Adresses du soir
+│   ├── adresses.json             # Adresses de jour
 │   ├── events.json               # Événements, mis à jour chaque semaine
-│   ├── quartiers/                # Photos de quartiers avant tramage (Wikimedia Commons)
-│   └── raw/                      # Premières listes saisies à la main (non utilisées)
+│   ├── premiere-liste.json       # Première liste saisie à la main, réduite à ce qui reste utilisable
+│   └── quartiers/                # Photos de quartiers avant tramage (Wikimedia Commons)
 ├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)
 ├── supabase/migrations/          # Schéma SQL
 └── docs/screenshots/             # Captures du README
@@ -144,7 +154,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 22 fichiers, 289 tests
+# Tests unitaires (Vitest) : 27 fichiers, 271 tests
 npm test
 
 # Mode watch
@@ -159,35 +169,34 @@ npm run test:e2e
 npm run test:live
 ```
 
-Tests unitaires (`app/src/lib/utils/`, sauf mention) :
+Tests unitaires :
 
 | Fichier | Ce qui est vérifié |
 |---------|--------------------|
-| `app/src/lib/demo.test.ts` | Mode visiteur : seul le compte de démonstration est reconnu, les écritures répondent 403 avec un message lisible |
-| `scripts/lib/univ-lyon1-badge.test.ts` | Collecte : retrait du badge de date (« 15 déc. Événement ») des titres de l'agenda Lyon 1, date de début et passage à l'année suivante |
-| `scripts/scrape-events.test.ts` | Collecte, sur des extraits HTML enregistrés (`scripts/fixtures/`) : une carte sans date est ignorée, une heure absente reste vide, un événement recollecté remplace l'ancien |
-| `app/src/lib/search/events.test.ts` | Recherche d'événements à venir ; chaque événement stocké a une source, une date lisible et n'apparaît qu'une fois |
-| `app/src/lib/soiree/vibes.test.ts` | Préparer une soirée : chaque ambiance propose des lieux qui lui correspondent |
+| `app/src/lib/data/guide.test.ts` | Le guide : identifiants uniques, coordonnées, horaires et sources valides ; aucune note, fourchette de prix ou photo, plus rien qui vienne de Yelp |
+| `app/src/lib/guide/filters.test.ts` | Filtres de l'explorateur, comptes d'adresses sans l'information, tri, élargissement |
+| `app/src/lib/guide/hours.test.ts` | Horaires : ouvert maintenant, après minuit, nuit du dimanche au lundi, jours fériés |
+| `app/src/lib/guide/genres.test.ts` | Chaque type de lieu des données a un nom en français et en anglais |
+| `app/src/lib/guide/line.test.ts`, `links.test.ts` | Adresse, prix et heures selon la langue ; itinéraire, Instagram, issue GitHub préremplie |
+| `app/src/lib/google/rating.test.ts` | Note Google en direct, avec des réponses simulées : champs demandés, lieu reconnu, rien sans clé, limite par IP |
+| `app/src/lib/map/clusters.test.ts`, `ink.test.ts` | Regroupement des points et couleurs du fond de carte |
+| `app/src/lib/geo/lyon-plan.test.ts`, `plan-view.test.ts` | Plan dessiné : arrondissements, position des adresses, cadrage, ordre des étapes ; photos de quartiers créditées, une par thème |
+| `app/src/lib/soiree/vibes.test.ts` | Préparer une soirée : chaque ambiance propose des lieux qui lui correspondent et qui ne sont pas fermés ce soir-là |
 | `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
-| `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation et cohérence des questions annotées |
+| `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation, cohérence des questions annotées, chiffres de ce README |
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
+| `app/src/lib/search/events.test.ts`, `app/src/lib/data/events.test.ts` | Agenda : événements à venir, source et date de chacun, rattachement à une adresse du guide |
+| `app/src/lib/search/keywords.test.ts` | Mots entiers, au singulier ou au pluriel, sans accents |
+| `app/src/lib/demo.test.ts` | Mode visiteur : seul le compte de démonstration est reconnu, les écritures répondent 403 avec un message lisible |
 | `app/src/app/contrast.test.ts` | Couleurs des deux thèmes : contraste AA de chaque texte, 3:1 pour les éléments graphiques |
-| `lieu-line.test.ts` | Ligne d'un lieu : rue, arrondissement, prix et note selon la langue |
-| `event-time.test.ts` | Agenda par jour et par heure, événements sans heure en fin de journée, date seule dans les données structurées |
-| `geo.test.ts` | Distance de Haversine |
-| `boundingBox.test.ts` | Rectangle de recherche autour d'un point (rayon en km) |
-| `format.test.ts` | Formatage des notes, prix, adresses et slugs |
-| `api-logic.test.ts` | Intégrité des données, filtres, tri, pagination, distance et recherche (logique de `/api/lieux` et `/api/search`) |
-| `lyon-plan.test.ts` (`lib/geo/`) | Plan dessiné de Lyon : arrondissements, position des lieux, photos de quartiers créditées, une par thème |
-| `filter-options.test.ts` (`lib/`) | Puces de l'explorateur : chaque choix de musique, prix ou arrondissement correspond à au moins un lieu |
-| `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
-| `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
+| `app/src/lib/utils/` | Dates de l'agenda, distances, mêmes clés de traduction dans les deux langues, configuration Vercel et PWA |
+| `scripts/scrape-events.test.ts`, `scripts/lib/univ-lyon1-badge.test.ts` | Collecte de l'agenda sur des extraits HTML enregistrés (`scripts/fixtures/`) |
 
-Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. `app/e2e/soiree.spec.ts` parcourt « Préparer une soirée ». `app/e2e/programme.spec.ts` vérifie la mise en page de 390 à 1440 px (quatre sections au plus sur l'accueil, assistant sur le premier écran, aucun prix coupé ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
-`npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (photos de lieux hébergées par les sites sources) sont tolérées : elles sont remplacées par la position du lieu sur le plan et listées dans le rapport.
+`npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/guide`, en échouant à la moindre erreur de console. Une ressource tierce qui ne se charge pas est tolérée et notée dans le rapport.
 
-Les captures de ce README (`docs/screenshots/`) se régénèrent avec `npm run build && npm run screenshots` (`app/e2e/screenshots.spec.ts`, ignoré par `npm run test:e2e`). Sans `NEXT_PUBLIC_MAPBOX_TOKEN` au build, la capture de la carte est prise sur la démo en ligne.
+Les captures de ce README (`docs/screenshots/`) se régénèrent avec `npm run build && npm run screenshots` (`app/e2e/screenshots.spec.ts`, ignoré par `npm run test:e2e`). Sans `NEXT_PUBLIC_MAPBOX_TOKEN` au build, la capture de la carte montre le plan dessiné.
 
 ---
 
@@ -218,14 +227,13 @@ Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
 
 | Script | Rôle |
 |--------|------|
-| `scrape-venues.ts`, `merge-data.ts`, `geocode-addresses.ts` | Collecte, fusion et géocodage des établissements |
-| `enrich-*.ts`, `generate-descriptions.ts`, `fetch-photos.ts` | Descriptions, photos et enrichissements |
+| `guide/collecter.mjs` puis `guide/construire.mjs` (`npm run guide:collecter`, `guide:construire`) | Collecte des bases publiques, puis écriture de `data/lieux.json` et `data/adresses.json` |
 | `scrape-events.ts` | Agenda (visiterlyon.com, lyon.fr, Eventbrite, universités…) |
 | `halftone-quartiers.mjs` (à lancer avec `node`) | Trame de points des photos de quartiers, une version par thème |
-| `seed-supabase.ts`, `run-migrations.ts` | Chargement dans Supabase |
+| `run-migrations.ts` | Migrations SQL de Supabase |
 
 ```bash
-npm install                 # dépendances de la racine (cheerio, supabase-js)
+npm install                 # dépendances de la racine (cheerio, opening_hours)
 npm run scrape-events       # met à jour data/events.json
 ```
 
@@ -235,10 +243,10 @@ La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à
 
 ## 🤝 Contribuer
 
-Ce projet est personnel. Pour signaler une erreur sur un établissement ou demander son retrait, ouvrir une issue GitHub.
+Ce projet est personnel. Pour corriger une adresse ou demander son retrait, utiliser « Signaler une erreur » au bas de sa fiche : le lien ouvre une issue GitHub déjà remplie.
 
 ---
 
 ## 📜 Licence
 
-Code sous licence [MIT](LICENSE). Les informations sur les établissements et les événements sont collectées sur des sources publiques tierces et restent soumises à leurs propres conditions. Voir aussi les [mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).
+Code sous licence [MIT](LICENSE). `data/lieux.json` et `data/adresses.json` dérivent en partie d'OpenStreetMap et sont donc sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) : © les contributeurs d'OpenStreetMap ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Les événements restent soumis aux conditions de leurs sources. Voir aussi les [mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).

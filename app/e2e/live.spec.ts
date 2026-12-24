@@ -12,9 +12,8 @@ test.setTimeout(60_000);
 
 /**
  * Console errors and uncaught exceptions seen while the page is open.
- * A third-party resource that fails to load (some venue photos are hotlinked
- * from the source sites, which may rate-limit) is not counted: the page falls
- * back to the drawn map. It is still listed in the test annotations.
+ * A third-party resource that fails to load is not counted, but it is listed in
+ * the test annotations.
  */
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -87,8 +86,8 @@ test("events page lists events", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("venues API answers", async ({ request }) => {
-  const res = await request.get("/api/lieux?limit=5");
+test("guide API answers", async ({ request }) => {
+  const res = await request.get("/api/guide?limit=5");
   expect(res.ok()).toBe(true);
   const body = await res.json();
   expect(body.meta.total).toBeGreaterThan(700);

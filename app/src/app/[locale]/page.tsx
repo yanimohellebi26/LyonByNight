@@ -92,16 +92,16 @@ export default async function HomePage() {
                 <li key={key} className="border-b">
                   <Link
                     href={href}
-                    className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-2 hover:bg-secondary sm:grid-cols-[15rem_minmax(0,1fr)_auto] sm:py-2.5"
+                    className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 py-2 hover:bg-secondary sm:max-lg:grid-cols-[15rem_minmax(0,1fr)_auto] sm:max-lg:py-2.5 xl:grid-cols-[15rem_minmax(0,1fr)_auto] xl:py-2.5"
                   >
                     <span className="font-display text-[1.75rem] font-extrabold leading-none decoration-signal decoration-[3px] underline-offset-4 group-hover:underline sm:text-[2rem]">
                       {t(`entry_${key}`)}
                     </span>
-                    <span className="col-start-1 row-start-2 text-[0.95rem] leading-snug text-muted-foreground sm:col-start-2 sm:row-start-1">
+                    <span className="col-start-1 row-start-2 text-[0.95rem] leading-snug text-muted-foreground sm:max-lg:col-start-2 sm:max-lg:row-start-1 xl:col-start-2 xl:row-start-1">
                       {t(`entry_${key}_text`, { count: number.format(evening) })}
                     </span>
                     <ArrowRight
-                      className="row-span-2 mr-1 size-5 transition-transform group-hover:translate-x-1 group-hover:text-signal sm:row-span-1"
+                      className="row-span-2 mr-1 size-5 transition-transform group-hover:translate-x-1 group-hover:text-signal sm:max-lg:row-span-1 xl:row-span-1"
                       aria-hidden="true"
                     />
                   </Link>

@@ -6,16 +6,13 @@
  *   npm run screenshots
  *
  * Pages come from the local production build started by Playwright.
- * The map needs a Mapbox token at build time; without one it is taken from
- * MAP_BASE_URL (the live demo by default), cropped to the map itself.
+ * The map shows the street tiles when NEXT_PUBLIC_MAPBOX_TOKEN was set at build
+ * time, the drawn plan otherwise.
  */
 import { test, type Page } from "@playwright/test";
 import { join } from "path";
 
 const OUT = join(__dirname, "..", "..", "docs", "screenshots");
-const MAP_BASE_URL = process.env.NEXT_PUBLIC_MAPBOX_TOKEN
-  ? ""
-  : process.env.MAP_BASE_URL ?? "https://lyon-inky.vercel.app";
 
 test.skip(!process.env.CAPTURE_SCREENSHOTS, "set CAPTURE_SCREENSHOTS=1 to run");
 test.describe.configure({ mode: "serial" });
@@ -29,12 +26,12 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-async function shot(page: Page, name: string, clip?: { x: number; y: number; width: number; height: number }) {
-  await page.screenshot({ path: join(OUT, `${name}.jpg`), type: "jpeg", quality: 80, clip });
+async function shot(page: Page, name: string) {
+  await page.screenshot({ path: join(OUT, `${name}.jpg`), type: "jpeg", quality: 80 });
 }
 
 async function settle(page: Page, url: string, ms = 2500) {
-  await page.goto(url, { waitUntil: "networkidle" });
+  await page.goto(url, { waitUntil: "load" });
   await page.waitForTimeout(ms); // let entrance animations finish
 }
 
@@ -57,15 +54,8 @@ test.describe("desktop", () => {
   });
 
   test("map", async ({ page }) => {
-    await page.goto(`${MAP_BASE_URL}/fr/carte`, { waitUntil: "networkidle" });
-    const canvas = page.locator(".mapboxgl-canvas").first();
-    await canvas.waitFor({ timeout: 20_000 });
-    // Fold the side list so the picture shows the map only.
-    const fold = page.getByRole("button", { name: "Masquer la liste" });
-    if (await fold.isVisible()) await fold.click();
-    await page.waitForTimeout(4000); // panel transition, tiles and clusters
-    const box = (await canvas.boundingBox())!;
-    await shot(page, "carte", box);
+    await settle(page, "/fr/carte?visite=1", 5000);
+    await shot(page, "carte");
   });
 });
 

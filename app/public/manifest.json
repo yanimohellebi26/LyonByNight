@@ -1,7 +1,7 @@
 {
   "name": "Lyon Night Guide",
   "short_name": "LyonNight",
-  "description": "Bars, clubs et agenda des soirées à Lyon",
+  "description": "Adresses de jour et de nuit et agenda de la semaine à Lyon",
   "start_url": "/",
   "id": "/",
   "display": "standalone",

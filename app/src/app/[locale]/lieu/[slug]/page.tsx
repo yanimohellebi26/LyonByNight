@@ -33,6 +33,19 @@ async function kindOf(lieu: Lieu): Promise<string> {
   ].join(", ");
 }
 
+/** "museedesconfluences.fr", with its last word ("tarifs") when several pages of the site are cited. */
+function siteName(url: string, all: readonly string[]): string {
+  const { hostname, pathname } = new URL(url);
+  const site = hostname.replace("www.", "");
+  const page = pathname.split("/").filter(Boolean).at(-1);
+  const alone = all.filter((other) => new URL(other).hostname === hostname).length === 1;
+  return alone || !page
+    ? site
+    : `${site}, ${decodeURIComponent(page)
+        .replace(/\.\w+$/, "")
+        .replaceAll("-", " ")}`;
+}
+
 export async function generateMetadata({ params }: LieuPageProps): Promise<Metadata> {
   const lieu = getLieu((await params).slug);
   if (!lieu) return { title: (await getTranslations("lieu"))("not_found") };
@@ -335,7 +348,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
                   ...lieu.sources,
                   ...(visite?.sources ?? [])
                     .filter((url) => ![...lieu.sources, ...lieu.guides].some((s) => s.url === url))
-                    .map((url) => ({ nom: new URL(url).hostname.replace("www.", ""), url, date: null })),
+                    .map((url, _, all) => ({ nom: siteName(url, all), url, date: null })),
                 ]}
                 locale={locale}
               />

@@ -1,8 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
- * Every picture on these pages must really show: a remote photo that fails is
- * replaced by the drawn plan, so none may stay broken. Runs on the local build
+ * Every picture on these pages must really show, and none is hotlinked. Runs on the local build
  * and on the deployed site (`npm run test:live`).
  */
 test.use({ locale: "fr-FR" });
@@ -20,11 +19,13 @@ async function imagesOf(page: Page, path: string) {
     }
   });
   const visible = () =>
-    page.locator("img").evaluateAll((imgs) =>
-      (imgs as HTMLImageElement[])
-        .filter((i) => i.offsetParent !== null)
-        .map((i) => ({ src: i.currentSrc || i.src, width: i.complete ? i.naturalWidth : -1 }))
-    );
+    page
+      .locator("img")
+      .evaluateAll((imgs) =>
+        (imgs as HTMLImageElement[])
+          .filter((i) => i.offsetParent !== null)
+          .map((i) => ({ src: i.currentSrc || i.src, width: i.complete ? i.naturalWidth : -1 }))
+      );
   await expect.poll(async () => (await visible()).filter((i) => i.width <= 0), { timeout: 20_000 }).toEqual([]);
   return visible();
 }
@@ -40,9 +41,4 @@ test("the six district photos show, each with its credit", async ({ page }) => {
   const images = await imagesOf(page, "/fr");
   expect(new Set(images.filter((i) => i.src.includes("quartiers")).map((i) => i.src)).size).toBe(6);
   await expect(page.getByTestId("photo-credits").getByRole("link")).toHaveCount(6);
-});
-
-test("a venue without a photo shows its position on the plan", async ({ page }) => {
-  await page.goto("/fr/lieu/le-mos-maker-of-stories");
-  await expect(page.getByTestId("lieu-plan").first()).toBeVisible();
 });

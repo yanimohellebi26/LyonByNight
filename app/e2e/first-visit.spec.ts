@@ -27,16 +27,16 @@ for (const path of ["/fr", "/en"]) {
 
 test("a district chip filters the list", async ({ page }) => {
   await page.goto("/fr/explorer");
-  const chips = page.getByTestId("quick-filters");
+  const chips = page.getByTestId("guide-filters");
   const count = page.getByTestId("result-count");
-  await expect(count).toHaveText(/\d+ résultats/);
+  await expect(count).toHaveText(/\d+ adresses/);
   const before = await count.innerText();
 
   const chip = chips.getByRole("button", { name: "4e", exact: true });
   await chip.click();
   await expect(chip).toHaveAttribute("aria-pressed", "true");
   await expect(page).toHaveURL(/arrondissement=4e/);
-  await expect(count).toHaveText(/\d+ résultats/);
+  await expect(count).toHaveText(/\d+ adresses/);
   await expect(count).not.toHaveText(before);
 
   await chip.click();

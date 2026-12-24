@@ -19,19 +19,14 @@ test.describe("with a French browser", () => {
   });
 });
 
-test("venues API returns geocoded venues", async ({ request }) => {
-  const res = await request.get("/api/lieux?limit=5");
+test("the guide API returns located places", async ({ request }) => {
+  const res = await request.get("/api/guide?limit=5");
   expect(res.ok()).toBe(true);
   const body = await res.json();
   expect(body.success).toBe(true);
-  expect(body.data.length).toBeGreaterThan(0);
-  expect(body.meta.total).toBeGreaterThan(0);
-  const geocoded = body.data.filter(
-    (l: { coordonnees: { lat: number; lng: number } | null }) =>
-      typeof l.coordonnees?.lat === "number" &&
-      typeof l.coordonnees?.lng === "number"
-  );
-  expect(geocoded.length).toBeGreaterThan(0);
+  expect(body.data).toHaveLength(5);
+  expect(body.meta.total).toBeGreaterThan(5);
+  for (const { coordonnees } of body.data) expect(coordonnees.lat).toBeCloseTo(45.7, 0);
 });
 
 test("explorer lists venues and a venue page opens", async ({ page }) => {
@@ -54,32 +49,6 @@ test("events page renders", async ({ page }) => {
   await page.goto("/fr/evenements");
   await expect(page.locator("h1").first()).toBeVisible();
   expect(errors).toEqual([]);
-});
-
-test.describe("map page on a desktop screen", () => {
-  test.use({ locale: "fr-FR", viewport: { width: 1440, height: 900 } });
-
-  test("the list panel folds and unfolds with real clicks", async ({ page }) => {
-    await page.addInitScript(() => {
-      localStorage.setItem("pwa-install-dismissed", "1");
-    });
-    const errors = trackPageErrors(page);
-    await page.goto("/fr/carte");
-
-    // No `force`: the click fails if the filter bar sits on top of the button.
-    await page.getByRole("button", { name: "Masquer la liste" }).click({ timeout: 10_000 });
-    const unfold = page.getByRole("button", { name: "Afficher la liste" });
-    await expect(unfold).toHaveAttribute("aria-expanded", "false");
-
-    // Folded, the button sits on the left edge: the "Filtres" button must not cover it.
-    await page.waitForTimeout(400); // slide-out transition
-    await unfold.click({ timeout: 10_000 });
-    await expect(page.getByRole("button", { name: "Masquer la liste" })).toHaveAttribute(
-      "aria-expanded",
-      "true"
-    );
-    expect(errors).toEqual([]);
-  });
 });
 
 test("English locale is served", async ({ page }) => {

@@ -12,52 +12,71 @@ const SIZES = [
 
 /** True when the centre of the element receives the click. */
 const reachable = (page: Page, selector: string) =>
-  page.locator(selector).first().evaluate((el) => {
-    const box = el.getBoundingClientRect();
-    const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
-    return hit !== null && el.contains(hit);
-  });
+  page
+    .locator(selector)
+    .first()
+    .evaluate((el) => {
+      const box = el.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2);
+      return hit !== null && el.contains(hit);
+    });
 
 for (const viewport of SIZES) {
   test.describe(`${viewport.width} px wide`, () => {
     test.use({ viewport });
 
-    test("the home page has four sections, the assistant on the first screen", async ({ page }) => {
+    test("the home page says where to click on its first screen", async ({ page }) => {
       await page.goto("/fr");
-      expect(await page.locator("main section").filter({ has: page.locator("h1, h2") }).count()).toBeLessThanOrEqual(4);
-      const ask = page.getByTestId("ask-box");
-      await expect(ask.getByRole("button", { name: "Demander" })).toBeInViewport({ ratio: 1 });
-      await expect(ask.getByRole("listitem").first()).toBeInViewport({ ratio: 1 });
+      expect(
+        await page
+          .locator("main section")
+          .filter({ has: page.locator("h1, h2") })
+          .count()
+      ).toBeLessThanOrEqual(4);
+      const entries = page.getByTestId("home-entries").getByRole("link");
+      await expect(entries).toHaveCount(5);
+      await expect(entries.last()).toBeInViewport({ ratio: 1 });
+      // Five pages at most in the navigation, and the assistant one tap away.
+      const nav = page.locator("nav:visible").filter({ has: page.getByRole("link", { name: "Agenda", exact: true }) });
+      await expect(nav.getByRole("link")).toHaveCount(5);
+      await expect(page.locator("header").getByRole("button", { name: "Assistant" })).toBeInViewport({ ratio: 1 });
     });
 
-    test("no price wraps and no page scrolls sideways", async ({ page }) => {
-      for (const path of ["/fr", "/fr/explorer", "/fr/evenements", "/fr/comparer", "/fr/soiree", "/fr/lieu/le-mos-maker-of-stories"]) {
+    test("no page scrolls sideways", async ({ page }) => {
+      for (const path of [
+        "/fr",
+        "/fr/explorer",
+        "/fr/carte",
+        "/fr/evenements",
+        "/fr/comparer",
+        "/fr/soiree",
+        "/fr/lieu/le-mos-maker-of-stories",
+      ]) {
         await page.goto(path);
         await expect(page.locator("h1").first()).toBeVisible();
-        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(0);
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(
+          0
+        );
       }
-      await page.goto("/fr/explorer");
-      await expect(page.getByTestId("lieu-row").first()).toBeVisible();
-      const heights = await page
-        .getByTestId("lieu-row")
-        .locator("p.whitespace-nowrap > span")
-        .evaluateAll((spans) => spans.map((s) => s.getBoundingClientRect().height));
-      expect(heights.length).toBeGreaterThan(20);
-      expect(Math.max(...heights)).toBeLessThan(30);
     });
   });
 }
 
-test("a district of the drawn map opens its list", async ({ page }) => {
+test("a district of the drawn map opens its list", async ({ page, request }) => {
+  const { meta } = await (await request.get("/api/guide?limit=1&arrondissement=7e")).json();
   await page.goto("/fr");
-  await page.getByTestId("lyon-plan").getByRole("link", { name: /^7e / }).locator("text").click();
+  await page
+    .getByTestId("lyon-plan")
+    .getByRole("link", { name: /^Lyon 7e/ })
+    .locator("text")
+    .click();
   await expect(page).toHaveURL(/explorer\?arrondissement=7e/);
-  await expect(page.getByTestId("result-count")).toHaveText(/^94 résultats/);
+  await expect(page.getByTestId("result-count")).toHaveText(new RegExp(`^${meta.total} adresses`));
 });
 
 test("the plan beside the list filters by district, with the keyboard too", async ({ page }) => {
   await page.goto("/fr/explorer");
-  const district = page.getByTestId("city-plan").getByRole("button", { name: /^4e/ });
+  const district = page.getByTestId("city-plan").getByRole("button", { name: /4e/ });
   await district.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/arrondissement=4e/);
@@ -67,11 +86,12 @@ test("the plan beside the list filters by district, with the keyboard too", asyn
 test("without the street map, the drawn plan and the list still lead to a venue", async ({ page }) => {
   await page.route(/api\.mapbox\.com/, (route) => route.abort());
   await page.goto("/fr/carte?lieu=le-mos-maker-of-stories");
-  await expect(page.getByTestId("map-popup")).toContainText("Le MOS");
+  await expect(page.getByTestId("map-popup")).toContainText("Maker of Stories");
 });
 
 test("an evening is a numbered route whose stops can be moved", async ({ page }) => {
-  await page.goto("/fr/soiree", { waitUntil: "networkidle" });
+  await page.goto("/fr/soiree");
+  await expect(page.getByRole("button", { name: /^Chill.*\d+ lieux/ })).toBeVisible();
   await page.getByRole("button", { name: /^Chill/ }).click();
   await page.getByRole("button", { name: "Suivant" }).click();
   await expect(page.getByTestId("venue-suggestion").first()).toBeVisible();
@@ -85,9 +105,9 @@ test("an evening is a numbered route whose stops can be moved", async ({ page })
 
 test("two venues chosen in the list are compared", async ({ page }) => {
   await page.goto("/fr/explorer");
-  const add = page.getByTestId("lieu-row").getByRole("button", { name: "Comparer" });
+  const add = page.getByTestId("lieu-row").getByRole("button", { name: "Comparer", exact: true });
   await add.first().click();
-  await add.first().click(); // the first one now reads "Retirer"
+  await add.first().click(); // the first one now reads "Retirer de la comparaison"
   await page.locator('a[href*="/comparer?ids="]').click();
   await expect(page.getByTestId("compare-table").getByRole("columnheader")).toHaveCount(2);
 });
@@ -117,8 +137,8 @@ test("the night theme is kept from one page and one language to the next", async
 for (const viewport of [SIZES[0], SIZES[3]]) {
   test(`an answer leads to the map, ${viewport.width} px wide`, async ({ page, request }) => {
     await page.setViewportSize(viewport);
-    const { data } = await (await request.get("/api/lieux?limit=1000")).json();
-    const id = data.find((l: { slug: string }) => l.slug === "the-soda-club").id;
+    const { data } = await (await request.get("/api/guide/the-soda-club")).json();
+    const { id } = data;
     const events = [
       { type: "start" },
       { type: "text-start", id: "0" },

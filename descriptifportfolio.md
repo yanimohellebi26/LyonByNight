@@ -1,10 +1,10 @@
 # Lyon Night Guide
 
 ## Tagline
-Interactive nightlife guide for Lyon with AI chatbot, interactive map, and venue comparator.
+Guide to Lyon by day and by night, with an AI assistant, a map and a weekly agenda.
 
 ## Description
-A full-stack web application for discovering Lyon's nightlife — bars, clubs, concerts, and events. Features an AI-powered chatbot for personalized recommendations, an interactive Mapbox map with clustering, advanced filters (type, neighborhood, ambiance, price), and a side-by-side venue comparator. Built with modern web technologies and deployed on Vercel.
+A full-stack web application for finding what to do in Lyon: bars and clubs, restaurants, museums, sport, parks and events, built on open data (OpenStreetMap, ONLYLYON, SIRENE). Features an AI-powered chatbot for personalized recommendations, an interactive Mapbox map with clustering, advanced filters (kind of place, district, opening hours, terrace, access), and a side-by-side venue comparator. Built with modern web technologies and deployed on Vercel.
 
 ## Motivation
 Solving a real local need — there's no good single tool for discovering Lyon's nightlife scene. This combines curated data, geospatial search, and AI-powered recommendations into one polished experience.
@@ -15,14 +15,14 @@ Solving a real local need — there's no good single tool for discovering Lyon's
 - **Database**: Supabase (PostgreSQL + PostGIS + pgvector)
 - **AI/ML**: OpenAI GPT-4o, RAG pipeline
 - **Maps**: Mapbox GL JS
-- **APIs**: Yelp Fusion, Foursquare
+- **Data**: OpenStreetMap, ONLYLYON Tourisme, SIRENE
 - **Media**: Cloudinary
 - **DevOps**: Vercel, i18n (FR/EN)
 
 ## Key Features
 - Interactive Mapbox map with clustering, dark mode, and geolocation
 - RAG-powered AI chatbot for personalized nightlife recommendations
-- Advanced filters (type, neighborhood, distance, rating, ambiance, price)
+- Advanced filters (kind of place, district, distance, opening hours, terrace, wheelchair access)
 - Side-by-side venue comparator (up to 4 venues)
 - Event scraping and agenda display
 - Internationalization (French/English) and PWA-ready
@@ -31,7 +31,7 @@ Solving a real local need — there's no good single tool for discovering Lyon's
 - Full-stack Next.js development with App Router
 - Geospatial queries with PostGIS
 - RAG pipeline design and implementation
-- Third-party API integration (Yelp, Foursquare, Mapbox)
+- Third-party API integration (Mapbox, Google Places)
 - PWA architecture and i18n
 
 ## Category
