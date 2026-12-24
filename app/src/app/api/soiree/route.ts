@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { getGuide } from "@/lib/data/guide";
 import { packPoint, toListe } from "@/lib/guide/filters";
 import { lyonDate } from "@/lib/guide/hours";
+import { startOf } from "@/lib/soiree/plan";
 import { VIBE_KEYS, isVibeKey, placesFor, suggestVenues } from "@/lib/soiree/vibes";
 
 /**
@@ -17,7 +18,8 @@ export function GET(request: NextRequest) {
   try {
     const guide = getGuide();
     if (vibes.length > 0) {
-      return NextResponse.json({ success: true, data: suggestVenues(guide, vibes, date).map((l) => toListe(l)) });
+      const places = suggestVenues(guide, vibes, date, 5, startOf(date));
+      return NextResponse.json({ success: true, data: places.map((l) => toListe(l)) });
     }
     const covered = VIBE_KEYS.map((v) => [v, placesFor(guide, v)] as const);
     const shown = new Set([...guide.filter((l) => l.univers === "sortir"), ...covered.flatMap(([, lieux]) => lieux)]);

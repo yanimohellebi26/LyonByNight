@@ -2,6 +2,7 @@ import { DAY, isHoliday, rangesOfDay } from "@/lib/guide/hours";
 import { haversineDistance } from "@/lib/utils/geo";
 import { keywordPattern, normalizeText } from "@/lib/search/keywords";
 import type { Lieu } from "@/types/guide";
+import { fits } from "./plan";
 
 export const VIBE_KEYS = ["chill", "party", "culture", "discover"] as const;
 export type VibeKey = (typeof VIBE_KEYS)[number];
@@ -61,12 +62,15 @@ export function opensOn(lieu: Lieu, date: string): boolean | null {
  * interleaved, and a place that fits several of them comes first. A place known
  * to be closed that evening is left out; one whose hours are known goes before
  * one that does not say, and one within walking distance of the first before the rest.
+ * A place joins the others only if one evening is enough to go to all of them while
+ * they are open: two clubs after a bar, not five clubs at once.
  */
 export function suggestVenues(
   lieux: readonly Lieu[],
   vibes: readonly VibeKey[],
   date: string,
-  limit = 5
+  limit = 5,
+  from?: number
 ): readonly Lieu[] {
   const opening = new Map(lieux.map((l) => [l.id, opensOn(l, date)]));
   const free = lieux.filter((l) => opening.get(l.id) !== false);
@@ -92,7 +96,8 @@ export function suggestVenues(
   for (let i = 0; i < longest; i++) {
     for (const queue of queues) {
       if (picked.size >= limit) return [...picked.values()];
-      if (queue[i]) picked.set(queue[i].id, queue[i]);
+      const lieu = queue[i];
+      if (lieu && !picked.has(lieu.id) && fits([...picked.values(), lieu], date, from)) picked.set(lieu.id, lieu);
     }
   }
   return [...picked.values()];

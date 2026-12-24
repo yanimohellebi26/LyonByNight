@@ -92,6 +92,7 @@ test("without the street map, the drawn plan and the list still lead to a venue"
 test("an evening is a numbered route whose stops can be moved", async ({ page }) => {
   await page.goto("/fr/soiree");
   await expect(page.getByRole("button", { name: /^Chill.*\d+ lieux/ })).toBeVisible();
+  await page.getByLabel("Date", { exact: true }).fill(new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10));
   await page.getByRole("button", { name: /^Chill/ }).click();
   await page.getByRole("button", { name: "Suivant" }).click();
   await expect(page.getByTestId("venue-suggestion").first()).toBeVisible();

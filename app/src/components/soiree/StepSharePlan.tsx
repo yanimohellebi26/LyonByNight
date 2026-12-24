@@ -10,6 +10,8 @@ import { useLabels } from "@/components/guide/useLabels";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { distanceBetween, formatDistance } from "@/lib/geo/route";
+import { isEve, isHoliday } from "@/lib/guide/hours";
+import { hourText, startOf, timesOf } from "@/lib/soiree/plan";
 import { formatHour } from "@/lib/utils/event-time";
 import { placeLine } from "@/lib/guide/line";
 import type { LieuListe } from "@/types/guide";
@@ -38,6 +40,12 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
   /** 0 = Monday */
   const weekday = (new Date(`${plan.date}T12:00:00Z`).getUTCDay() + 6) % 7;
 
+  const times = timesOf(plan.venues, plan.date, startOf(plan.date));
+  const when = (i: number) => {
+    const at = times[i];
+    return at === null ? t("closed_then") : t("around", { time: formatHour(hourText(at), locale) });
+  };
+
   function moveUp(i: number) {
     const next = [...plan.venues];
     [next[i - 1], next[i]] = [next[i], next[i - 1]];
@@ -46,7 +54,7 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
 
   /** The plan as plain text, for a message to friends. */
   function planText(): string {
-    const venues = plan.venues.map((v, i) => `${i + 1}. ${[v.nom, placeLine(v)].filter(Boolean).join(", ")}`);
+    const venues = plan.venues.map((v, i) => `${i + 1}. ${[v.nom, when(i), placeLine(v)].filter(Boolean).join(", ")}`);
     const events = plan.events.map(
       (e) =>
         `- ${[e.titre, e.heure_debut ? formatHour(e.heure_debut, locale) : tEvents("time_unknown"), e.lieu_nom].filter(Boolean).join(", ")}`
@@ -88,6 +96,9 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
         {t("your_plan")}
         <span className="block font-sans text-lg font-normal first-letter:uppercase">{day}</span>
       </h2>
+      {(isEve(plan.date) || isHoliday(plan.date)) && (
+        <p className="border-l-4 border-signal pl-3">{t("date_doubt")}</p>
+      )}
 
       {plan.venues.length > 0 && (
         <ol data-testid="route">
@@ -116,7 +127,10 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
                         {venue.nom}
                       </Link>
                     </h3>
-                    <p className="mt-1 text-muted-foreground">
+                    <p className="mt-1 font-semibold" data-testid="stop-time">
+                      {[when(i), !venue.ouvertures && t("hours_unknown")].filter(Boolean).join(", ")}
+                    </p>
+                    <p className="text-muted-foreground">
                       {[labels.kind(venue), placeLine(venue)].filter(Boolean).join(", ")}
                     </p>
                     {labels.price(venue) && <p>{labels.price(venue)}</p>}

@@ -16,6 +16,8 @@ async function suggestionsFor(page: Page, vibes: readonly string[]) {
   await page.goto("/fr/soiree");
   // The counts come once the page is live: a click before that would be lost.
   await expect(page.getByRole("button", { name: /^Chill.*\d+ lieux/ })).toBeVisible();
+  // Two weeks ahead: late in the evening, tonight has room for one or two stops only.
+  await page.getByLabel("Date", { exact: true }).fill(new Date(Date.now() + 14 * 864e5).toISOString().slice(0, 10));
   for (const vibe of vibes) {
     const button = page.getByRole("button", { name: new RegExp(`^${vibe}`) });
     await button.click();

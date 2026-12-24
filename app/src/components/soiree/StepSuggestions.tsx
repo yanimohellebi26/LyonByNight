@@ -7,7 +7,8 @@ import { HoursBar } from "@/components/guide/Hours";
 import { PlaceRowSkeletons } from "@/components/guide/PlaceRow";
 import { useLabels } from "@/components/guide/useLabels";
 import { Button } from "@/components/ui/button";
-import { orderStops } from "@/lib/geo/route";
+import { isEve, isHoliday } from "@/lib/guide/hours";
+import { hourText, isEveningEvent, orderEvening, startOf, timesOf } from "@/lib/soiree/plan";
 import type { VibeKey } from "@/lib/soiree/vibes";
 import { formatHour } from "@/lib/utils/event-time";
 import { placeLine } from "@/lib/guide/line";
@@ -77,7 +78,7 @@ const toggled = <T extends { id: string }>(list: readonly T[], item: T): T[] =>
 const load = <T,>(url: string): Promise<T[]> =>
   fetch(url)
     .then((r) => r.json())
-    .then((json) => (json.success ? json.data.slice(0, 5) : []));
+    .then((json) => (json.success ? json.data : []));
 
 export function StepSuggestions({
   date,
@@ -108,8 +109,8 @@ export function StepSuggestions({
       })
       .then(([rawVenues, rawEvents]) => {
         if (cancelled) return;
-        const venues = orderStops(rawVenues);
-        setFound({ venues, events: rawEvents });
+        const venues = orderEvening(rawVenues, date, startOf(date));
+        setFound({ venues, events: rawEvents.filter(isEveningEvent).slice(0, 5) });
         // Start from the whole list: the visitor removes what they do not want.
         if (selectedVenues.length === 0) onSelectedVenuesChange(venues);
       });
@@ -122,6 +123,14 @@ export function StepSuggestions({
 
   /** 0 = Monday */
   const day = (new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7;
+
+  const times = new Map(timesOf(selectedVenues, date, startOf(date)).map((at, i) => [selectedVenues[i].id, at]));
+  /** "vers 21 h", or why the time is in doubt */
+  const when = (l: LieuListe) => {
+    const at = times.get(l.id);
+    if (at === undefined) return null;
+    return at === null ? t("closed_then") : t("around", { time: formatHour(hourText(at), locale) });
+  };
 
   if (!found) {
     return (
@@ -149,6 +158,7 @@ export function StepSuggestions({
         <section>
           <h2 className="text-3xl">{t("venues")}</h2>
           <p className="mb-3 mt-1 text-muted-foreground">{t("venues_note")}</p>
+          {(isEve(date) || isHoliday(date)) && <p className="mb-3 border-l-4 border-signal pl-3">{t("date_doubt")}</p>}
           <div className="border-t border-border">
             {found.venues.map((l) => (
               <Pick
@@ -157,7 +167,9 @@ export function StepSuggestions({
                 key={l.id}
                 testId="venue-suggestion"
                 name={l.nom}
-                detail={[labels.kind(l), placeLine(l), labels.price(l)].filter(Boolean).join(", ")}
+                detail={[when(l), labels.kind(l), placeLine(l), labels.price(l), !l.ouvertures && t("hours_unknown")]
+                  .filter(Boolean)
+                  .join(", ")}
                 picked={selectedVenues.some((v) => v.id === l.id)}
                 onToggle={() => onSelectedVenuesChange(toggled(selectedVenues, l))}
               >

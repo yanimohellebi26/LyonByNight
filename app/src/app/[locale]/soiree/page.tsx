@@ -8,8 +8,10 @@ import { StepSuggestions } from "@/components/soiree/StepSuggestions";
 import { StepSharePlan } from "@/components/soiree/StepSharePlan";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
-import { formatDistance, orderStops, routeLength } from "@/lib/geo/route";
+import { formatDistance, routeLength } from "@/lib/geo/route";
 import { unpackPoint, type PackedPoint } from "@/lib/guide/filters";
+import { lyonDate } from "@/lib/guide/hours";
+import { orderEvening, startOf } from "@/lib/soiree/plan";
 import type { VibeKey } from "@/lib/soiree/vibes";
 import type { Evenement } from "@/types";
 import type { LieuListe, LieuPoint } from "@/types/guide";
@@ -21,7 +23,7 @@ export interface SoireePlan {
 }
 
 const STEPS = ["step_date", "step_suggestions", "step_share"] as const;
-const today = () => new Date().toISOString().split("T")[0];
+const today = () => lyonDate();
 
 export default function SoireePage() {
   const t = useTranslations("soiree");
@@ -129,7 +131,7 @@ export default function SoireePage() {
             date={date}
             vibes={vibes}
             selectedVenues={venues}
-            onSelectedVenuesChange={(list) => setVenues(orderStops(list))}
+            onSelectedVenuesChange={(list) => setVenues(orderEvening(list, date, startOf(date)))}
             selectedEvents={events}
             onSelectedEventsChange={setEvents}
             onActive={setActiveId}
