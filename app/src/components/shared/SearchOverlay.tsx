@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Search, X } from "lucide-react";
 import { useDebounce } from "@/hooks/useDebounce";
-import { Link } from "@/i18n/navigation";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useLabels } from "@/components/guide/useLabels";
 import { placeLine } from "@/lib/guide/line";
 import type { Evenement } from "@/types";
@@ -57,6 +57,7 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
   const t = useTranslations("common");
   const labels = useLabels();
   const locale = useLocale();
+  const router = useRouter();
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<{ query: string; venues: Result[]; events: Result[] } | null>(null);
   const [recent] = useState(loadRecent);
@@ -95,7 +96,7 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
           })),
           events: events.map((e) => ({
             id: e.id,
-            href: e.lieu_id ? `/lieu/${e.lieu_id}` : "/evenements",
+            href: `/evenement/${encodeURIComponent(e.id)}`,
             title: e.titre,
             detail: [
               new Date(`${e.date}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
@@ -120,6 +121,8 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
   const current = searching && found?.query === debounced ? found : null;
   const all = current ? [...current.venues, ...current.events] : [];
 
+  const listHref = `/explorer?q=${encodeURIComponent(query.trim())}`;
+
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === "Escape") onClose();
@@ -130,9 +133,14 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
       if (e.key === "Enter" && active >= 0) {
         e.preventDefault();
         resultsRef.current?.querySelectorAll("a")[active]?.click();
+      } else if (e.key === "Enter" && e.target instanceof HTMLInputElement && query.trim()) {
+        e.preventDefault();
+        saveRecent(query);
+        router.push(listHref);
+        onClose();
       }
     },
-    [active, all.length, onClose]
+    [active, all.length, onClose, query, listHref, router]
   );
 
   const terms = (title: string, list: readonly string[]) => (
@@ -218,6 +226,18 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
           {current && all.length === 0 && <p className="border-t p-4">{t("no_results")}</p>}
           {current && group(t("search_venues"), current.venues, 0)}
           {current && group(t("search_events"), current.events, current.venues.length)}
+          {current && current.venues.length > 0 && (
+            <Link
+              href={listHref}
+              onClick={() => {
+                saveRecent(query);
+                onClose();
+              }}
+              className="flex min-h-11 items-center border-t px-4 font-semibold underline underline-offset-4"
+            >
+              {t("search_all")}
+            </Link>
+          )}
         </div>
       </div>
     </div>

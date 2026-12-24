@@ -44,6 +44,23 @@ export function isOpenLate(hours: Hours, minute: number): boolean | null {
   return isOpenAt(hours, (night + 1) * DAY + LATE);
 }
 
+/** An evening starts here, and a place has to stay open this long after to be worth the trip. */
+const EVENING = 19 * 60;
+const WORTH_IT = 60;
+
+/** For the night in progress or to come: 0 open now, 1 opens later, 2 does not say, 3 closed. */
+export function tonightRank(hours: Hours, minute: number): 0 | 1 | 2 | 3 {
+  if (!hours || hours.length === 0) return 2;
+  const night = Math.floor((minute - NIGHT_CUT) / DAY) * DAY;
+  const from = Math.max(minute, night + EVENING);
+  const to = night + DAY + NIGHT_CUT;
+  const worth = hours.some(([start, end]) =>
+    [-WEEK, 0, WEEK].some((shift) => Math.min(end + shift, to) - Math.max(start + shift, from) >= Math.min(WORTH_IT, to - from))
+  );
+  if (!worth) return 3;
+  return isOpenAt(hours, minute) ? 0 : 1;
+}
+
 export type OpenStatus =
   | { readonly state: "unknown" }
   /** `until` and `from` are minutes of the week; `until` is null when it never closes. */
@@ -101,6 +118,9 @@ export function isHoliday(iso: string): boolean {
   const days = (Date.parse(iso) - easter(Number(iso.slice(0, 4))).getTime()) / 86_400_000;
   return days === 1 || days === 39 || days === 50;
 }
+
+/** Christmas Eve and New Year's Eve: not holidays, but many places close early or change everything. */
+export const isEve = (iso: string): boolean => /-12-(24|31)$/.test(iso);
 
 /** Whether `minute`, the next one of its kind after `now` (both minutes of the week), falls on a public holiday. */
 export function holidayAt(minute: number, now: number, today: string): boolean {

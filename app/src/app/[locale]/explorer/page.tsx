@@ -23,6 +23,7 @@ interface Answer {
     readonly total: number;
     readonly pages: number;
     readonly ferie: boolean;
+    readonly veille: boolean;
     readonly guides: boolean;
   };
 }
@@ -52,6 +53,13 @@ export default function ExplorerPage() {
   const ids = onlyFavorites && isHydrated ? favoriteIds.join(",") : null;
   const listQuery = query();
   const cityQuery = query(["arrondissement", "tri", "page"]);
+
+  // The search of the header can change the address while this page is open.
+  const [seenQuery, setSeenQuery] = useState(params.q);
+  if (params.q !== seenQuery) {
+    setSeenQuery(params.q);
+    if ((params.q ?? "") !== debouncedSearch) setSearchInput(params.q ?? "");
+  }
 
   useEffect(() => {
     if (debouncedSearch !== (params.q ?? "")) set({ q: debouncedSearch || null });
@@ -105,6 +113,7 @@ export default function ExplorerPage() {
   const known = meta && filters.inconnus ? total - meta.inconnus.total : total;
   const sorts: readonly Sort[] = [
     ...(meta?.guides ? (["guides"] as const) : []),
+    ...(filters.univers === "sortir" || params.tri === "soir" ? (["soir"] as const) : []),
     ...(filters.pres ? (["distance"] as const) : []),
     "nom",
   ];
@@ -179,7 +188,14 @@ export default function ExplorerPage() {
             ))}
           </select>
         </div>
-        {meta?.ferie && <p className="mb-3 border-l-4 border-signal pl-3">{t("holiday")}</p>}
+        {(meta?.ferie || meta?.veille) && (
+          <p className="mb-3 border-l-4 border-signal pl-3">{t(meta.ferie ? "holiday" : "eve")}</p>
+        )}
+        {meta?.corrige && total > 0 && (
+          <p className="mb-3" data-testid="corrected">
+            {t("corrected", { typed: params.q ?? "", used: meta.corrige })}
+          </p>
+        )}
         {meta && !error && <UnknownNote state={state} results={meta} />}
 
         {error ? (

@@ -61,9 +61,19 @@ export function UnknownNote({ state, results: { inconnus } }: Props) {
   );
 }
 
+/** Kinds offered when the words typed find nothing, whatever the other filters. */
+const NEAR_KINDS = [
+  ["sortir", "bar"],
+  ["sortir", "club"],
+  ["manger", "restaurant"],
+  ["culture", "musee"],
+  ["nature", "parc"],
+] as const;
+
 /** Nothing matches: each filter that would bring places back, with how many. */
 export function EmptyResults({ state, results: { elargir } }: Props) {
   const t = useTranslations("guide");
+  const tGenres = useTranslations("genres");
   const name = useCriterion(state);
   const ways = (Object.entries(elargir) as [Criterion, number][]).sort((a, b) => b[1] - a[1]);
 
@@ -84,6 +94,27 @@ export function EmptyResults({ state, results: { elargir } }: Props) {
         <button type="button" onClick={state.clear} className={LINK}>
           {t("clear")}
         </button>
+      )}
+      {state.filters.q && (
+        <>
+          <p className="mb-1 mt-5">{t("near_kinds")}</p>
+          <ul className="flex flex-wrap gap-x-5">
+            {NEAR_KINDS.map(([univers, genre]) => (
+              <li key={genre}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    state.clear();
+                    state.set({ univers, genre });
+                  }}
+                  className={LINK}
+                >
+                  {tGenres(genre)}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </div>
   );

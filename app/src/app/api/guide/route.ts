@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getGuide } from "@/lib/data/guide";
 import { SORTS, filterGuide, parseFilters, toListe, type Sort } from "@/lib/guide/filters";
-import { isHoliday, lyonDate, weekMinute } from "@/lib/guide/hours";
+import { isEve, isHoliday, lyonDate, weekMinute } from "@/lib/guide/hours";
 
 const MAX_LIMIT = 100;
 
@@ -35,6 +35,7 @@ export function GET(request: NextRequest) {
         guides: guide.some((l) => l.guides.length > 0),
         /** The hours are those of an ordinary week. */
         ferie: isHoliday(lyonDate()),
+        veille: isEve(lyonDate()),
       },
     });
   } catch (err) {

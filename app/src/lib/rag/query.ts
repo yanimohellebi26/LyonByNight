@@ -75,7 +75,7 @@ export const THEMES: Record<string, Theme> = {
  * Kinds of places, by the words people use. The first ones win: "climbing gym"
  * is read as climbing, and the gym is taken out before the next line.
  */
-const KINDS: readonly (readonly [ask: RegExp, genres: readonly string[]])[] = [
+export const KINDS: readonly (readonly [ask: RegExp, genres: readonly string[]])[] = [
   [
     /\b(?:cafes?|coffee ?shops?)\b.*\b(?:reviser|etudier|travailler|bosser|study|work|wi-?fi)\b/g,
     ["cafe-wifi", "coworking"],
@@ -133,7 +133,7 @@ const PARTS: readonly (readonly [ask: RegExp, univers: readonly Univers[]])[] = 
   [/\b(?:shopping|boutiques?|shops?)\b/g, ["shopping"]],
 ];
 
-const CUISINES: readonly (readonly [ask: RegExp, cuisine: readonly string[]])[] = [
+export const CUISINES: readonly (readonly [ask: RegExp, cuisine: readonly string[]])[] = [
   [/\b(?:italiens?|italiennes?|italian)\b/g, ["italian"]],
   [/\bpizz(?:as?|erias?)\b/g, ["pizza"]],
   [/\b(?:burgers?|hamburgers?)\b/g, ["burger"]],
@@ -211,9 +211,9 @@ const STOP_WORDS = new Set(
   )
 );
 
-const CLUB = /\b(clubs?|boites?( de nuit)?|discotheques?|night ?clubs?|clubbing)\b/;
+export const CLUB = /\b(clubs?|boites?( de nuit)?|boites? a danser|discotheques?|night ?clubs?|clubbing)\b/;
 const BAR = /\b(bars?|pubs?|bistrots?|tavernes?)\b/;
-const CHEAP =
+export const CHEAP =
   /\b(?:pas|not) (?:trop |too )?(?:chere?s?|expensive)\b|\bbon marche\b|\bmoins chere?s?\b|\btrop chere?s?\b|\bcheap(?:er)?\b|\btoo expensive\b|\babordables?\b|\baffordable\b|\bpetits? (?:budgets?|prix)\b|\beconomiques?\b|\bfauches?\b|\bbudget (?:serre|etudiant)\b|\bgratuite?s?\b|\bfree\b/g;
 const LATE = /\b(?:tard|apres minuit|toute la nuit|late|after midnight|all night)\b/;
 const NOW = /\b(?:maintenant|en ce moment|tout de suite|open now|right now|ouverte?s? (?:maintenant|actuellement))\b/;

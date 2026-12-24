@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Ouverture } from "@/types/guide";
 import {
   holidayAt,
+  isEve,
   isHoliday,
   isOpenAt,
   isOpenLate,
@@ -9,6 +10,7 @@ import {
   openParts,
   openStatus,
   rangesOfDay,
+  tonightRank,
   weekMinute,
 } from "./hours";
 
@@ -94,5 +96,21 @@ describe("opening hours", () => {
   it("knows the French public holidays", () => {
     for (const day of ["2026-12-25", "2027-03-29", "2027-05-06", "2027-05-17"]) expect(isHoliday(day), day).toBe(true);
     for (const day of ["2026-12-24", "2027-03-28", "2027-05-18"]) expect(isHoliday(day), day).toBe(false);
+  });
+});
+
+describe("tonight", () => {
+  it("puts what is open first, then what opens later, what does not say, what is closed", () => {
+    expect(tonightRank(bar, at(4, 21))).toBe(0);
+    expect(tonightRank(bar, at(4, 14))).toBe(1);
+    expect(tonightRank(null, at(4, 21))).toBe(2);
+    expect(tonightRank(bar, at(3, 21))).toBe(3);
+    expect(tonightRank(bar, at(5, 1))).toBe(0); // still Friday night
+    expect(tonightRank([[at(4, 8), at(4, 19)]], at(4, 14))).toBe(3); // open now, not tonight
+    expect(tonightRank([[0, 10080]], at(6, 23))).toBe(0);
+  });
+
+  it("knows the two eves", () => {
+    expect(["2026-12-24", "2026-12-31", "2026-12-25", "2027-01-15"].map(isEve)).toEqual([true, true, false, false]);
   });
 });

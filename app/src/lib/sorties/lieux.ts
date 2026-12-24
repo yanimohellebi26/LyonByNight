@@ -2,7 +2,7 @@ import { randomBytes } from "crypto";
 import { getEventById, isAt } from "@/lib/data/events";
 import { getGuide, getLieu } from "@/lib/data/guide";
 import { placeLine } from "@/lib/guide/line";
-import { searchScore } from "@/lib/guide/search";
+import { finder } from "@/lib/guide/find";
 import type { Evenement } from "@/types";
 import type { Lieu } from "@/types/guide";
 import { isCityName } from "./calendrier";
@@ -21,12 +21,20 @@ const toSortieLieu = (lieu: Lieu): SortieLieu => ({
   slug: lieu.slug,
 });
 
+/** The same place with the hours the guide has today. For what is sent to the page, not for what is saved. */
+export function withHours<T extends SortieLieu>(lieu: T): T {
+  const ouvertures = lieu.slug ? getLieu(lieu.slug)?.ouvertures : null;
+  return ouvertures ? { ...lieu, ouvertures } : lieu;
+}
+
 /** Places of the guide that answer every word of the search, the name first. */
 export async function searchPlaces(query: string, limit = 7): Promise<LieuTrouve[]> {
   const text = query.trim().slice(0, 80);
   if (text.length < 2) return [];
-  return getGuide()
-    .map((lieu) => ({ lieu, score: searchScore(lieu, text) }))
+  const guide = getGuide();
+  const { score } = finder(guide, text);
+  return guide
+    .map((lieu) => ({ lieu, score: score(lieu) }))
     .filter(({ score }) => score > 0)
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)

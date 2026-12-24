@@ -93,6 +93,10 @@ export function OpenState({ lieu, className = "" }: { readonly lieu: Place; read
   const now = useWeekMinute();
   if (!now) return null;
   const status = openStatus(lieu.ouvertures, now.minute);
+  // The hours of an ordinary week do not hold on the eves of Christmas and New Year.
+  const today = Math.floor(now.minute / DAY);
+  const doubtful =
+    now.eve && status.state !== "unknown" && (status.state !== "closed" || Math.floor(status.from / DAY) === today);
 
   let text: string;
   if (status.state === "unknown") text = t("state_unknown");
@@ -111,7 +115,9 @@ export function OpenState({ lieu, className = "" }: { readonly lieu: Place; read
   } else if (status.until === null) text = t("state_always");
   else text = t(status.state === "open" ? "state_open" : "state_closing", { time: clock(status.until, locale) });
 
-  const lit = !now.holiday && (status.state === "open" || status.state === "closing");
+  if (doubtful) text = t("state_eve", { state: text });
+
+  const lit = !now.holiday && !doubtful && (status.state === "open" || status.state === "closing");
   return (
     <span
       data-testid="open-state"

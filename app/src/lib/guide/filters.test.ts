@@ -83,6 +83,20 @@ describe("filters of the guide", () => {
   });
 });
 
+describe("open tonight first", () => {
+  it("orders by the hours of the night, before the guides", () => {
+    const cited = [{ nom: "Petit Bulletin", url: "https://example.org", date: null }];
+    const list = [
+      make("ferme", { ouvertures: [[0, 60]], guides: cited }),
+      make("muet", { guides: cited }),
+      make("plus-tard", { ouvertures: [[3 * 1440 + 1380, 3 * 1440 + 1700]] }),
+      make("ouvert", { ouvertures: [[3 * 1440 + 1080, 3 * 1440 + 1500]] }),
+    ];
+    const thursday = 3 * 1440 + 20 * 60;
+    expect(ids(filterGuide(list, filters(""), thursday, "soir"))).toEqual(["ouvert", "plus-tard", "muet", "ferme"]);
+  });
+});
+
 describe("filters on the real guide", () => {
   const guide = getGuide();
 

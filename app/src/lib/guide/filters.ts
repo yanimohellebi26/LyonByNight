@@ -1,16 +1,16 @@
 import { haversineDistance } from "@/lib/utils/geo";
 import { UNIVERS, type Lieu, type LieuListe, type LieuPoint, type Univers } from "@/types/guide";
 import { universOf } from "./genres";
-import { isOpenAt, isOpenLate } from "./hours";
+import { finder } from "./find";
+import { isOpenAt, isOpenLate, tonightRank } from "./hours";
 import { zoneOf } from "./line";
-import { searchScore } from "./search";
 
 /** Yes/no filters, each one a `=1` parameter of the address. */
 export const TOGGLES = ["visite", "terrasse", "gratuit", "wifi", "fauteuil", "cite"] as const;
 export type Toggle = (typeof TOGGLES)[number];
 export const OPENINGS = ["maintenant", "tard"] as const;
 export type Opening = (typeof OPENINGS)[number];
-export const SORTS = ["guides", "distance", "nom"] as const;
+export const SORTS = ["guides", "soir", "distance", "nom"] as const;
 export type Sort = (typeof SORTS)[number];
 
 /** The filters shared by the explorer, the map and /api/guide, under the names they have in the address. */
@@ -109,6 +109,8 @@ export interface GuideResults {
   };
   /** Results if this one filter were removed, for the filters in use. */
   readonly elargir: Partial<Record<Criterion, number>>;
+  /** What was searched instead of the words typed, when those gave nothing: a typing mistake. */
+  readonly corrige: string | null;
 }
 
 const names = new Intl.Collator("fr", { sensitivity: "base", numeric: true });
@@ -136,6 +138,7 @@ export function filterGuide(
   const filtres = Object.fromEntries(TOGGLES.map((k) => [k, 0])) as Record<Toggle, number>;
   const add = (counts: Record<string, number | undefined>, key: string) => (counts[key] = (counts[key] ?? 0) + 1);
   const ids = f.ids && new Set(f.ids);
+  const search = f.q ? finder(all, f.q) : null;
   let unknownTotal = 0;
 
   for (const lieu of all) {
@@ -154,8 +157,8 @@ export function filterGuide(
         "genre",
         f.genre.some((g) => lieu.genres.includes(g)),
       );
-    const score = f.q ? searchScore(lieu, f.q) : 0;
-    if (f.q) check("q", score > 0);
+    const score = search ? search.score(lieu) : 0;
+    if (search) check("q", score > 0);
     if (f.arrondissement) check("arrondissement", zone === f.arrondissement);
     if (f.ouvert) check("ouvert", (f.ouvert === "tard" ? isOpenLate : isOpenAt)(lieu.ouvertures, minute));
     for (const key of TOGGLES) if (f[key]) check(key, toggleValue(lieu, key));
@@ -180,12 +183,15 @@ export function filterGuide(
     kept.push({ lieu, distance, score, unknown: unknown.length > 0 });
   }
 
+  // Tonight's places in order: open now, open later, silent, closed.
+  const rank = new Map(sort === "soir" ? kept.map(({ lieu }) => [lieu.id, tonightRank(lieu.ouvertures, minute)]) : []);
   const byName = (a: Lieu, b: Lieu) => names.compare(a.nom, b.nom);
   kept.sort((a, b) => {
     if (a.unknown !== b.unknown) return a.unknown ? 1 : -1;
     if (sort === "nom") return byName(a.lieu, b.lieu);
     if (sort === "distance" && f.pres) return a.distance! - b.distance!;
     return (
+      (rank.get(a.lieu.id) ?? 0) - (rank.get(b.lieu.id) ?? 0) ||
       b.score - a.score ||
       (f.visite ? (a.lieu.visite?.priorite ?? 9) - (b.lieu.visite?.priorite ?? 9) : 0) ||
       b.lieu.guides.length - a.lieu.guides.length ||
@@ -203,6 +209,7 @@ export function filterGuide(
     inconnus: { total: unknownTotal, par },
     facettes: { univers, genres, arrondissements, filtres },
     elargir: Object.fromEntries(active),
+    corrige: search?.corrected ?? null,
   };
 }
 

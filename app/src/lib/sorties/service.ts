@@ -3,7 +3,7 @@ import { getEventById } from "@/lib/data/events";
 import { addDays, parisToday } from "@/lib/calendar/paris";
 import { CODE_PATTERN, hashKey, keyMatches, newCode, newKey } from "./cles";
 import { SortieError } from "./erreurs";
-import { resolveLieu } from "./lieux";
+import { resolveLieu, withHours } from "./lieux";
 import {
   creationSchema,
   gestionSchema,
@@ -49,7 +49,7 @@ function toPublic(sortie: SortieRow, participants: readonly ParticipantRow[]): S
     evenement: sortie.evenement,
     heure: sortie.heure,
     dates: sortie.dates,
-    lieux: sortie.lieux,
+    lieux: sortie.lieux.map(withHours),
     dateRetenue: sortie.dateRetenue,
     lieuRetenu: sortie.lieuRetenu,
     close: sortie.close,

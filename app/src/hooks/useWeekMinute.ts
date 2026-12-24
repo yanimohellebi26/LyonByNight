@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { isHoliday, lyonDate, weekMinute } from "@/lib/guide/hours";
+import { isEve, isHoliday, lyonDate, weekMinute } from "@/lib/guide/hours";
 
 export interface LyonClock {
   /** Minutes since Monday 00:00 in Lyon */
@@ -10,6 +10,8 @@ export interface LyonClock {
   readonly date: string;
   /** A public holiday: the usual hours may not hold. */
   readonly holiday: boolean;
+  /** Christmas Eve or New Year's Eve, from six in the morning. */
+  readonly eve: boolean;
 }
 
 /* One clock for the page, however many rows read it. */
@@ -19,7 +21,7 @@ const listeners = new Set<() => void>();
 
 const at = (minute: number): LyonClock => {
   const date = lyonDate();
-  return { minute, date, holiday: isHoliday(date) };
+  return { minute, date, holiday: isHoliday(date), eve: isEve(date) && minute % 1440 >= 360 };
 };
 
 const tick = () => {

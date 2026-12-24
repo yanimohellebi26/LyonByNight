@@ -87,7 +87,6 @@
     "google_reviews": "Voir les avis sur Google Maps",
     "cited_by": "Cité par",
     "sources": "D'où viennent ces informations",
-    "updated": "Fiche mise à jour le {date}.",
     "report": "Signaler une erreur",
     "nearby_same": "Dans le même genre, à côté",
     "nearby_other": "Aussi à deux pas",
@@ -105,7 +104,9 @@
     "booking_needed": "obligatoire",
     "season": "Saison",
     "organise": "Organiser une sortie ici",
-    "photo_credit": "Photo : {author}, {licence}"
+    "photo_credit": "Photo : {author}, {licence}",
+    "latest_source": "Source la plus récente : {date}.",
+    "latest_source_unknown": "Date des sources inconnue."
   },
   "compare": {
     "title": "Comparer des adresses",
@@ -250,7 +251,9 @@
     "sources_text": "Nous reprenons le titre, la date, le lieu et le prix, avec un lien vers la page de l'organisateur. Les horaires peuvent changer : vérifiez avant de vous déplacer.",
     "updated": "Dernière mise à jour :",
     "source_count": "{count, plural, =0 {aucun événement} one {# événement} other {# événements}}",
-    "source_down": "N'a pas répondu à la dernière lecture : ses événements datent de la précédente."
+    "source_down": "N'a pas répondu à la dernière lecture : ses événements datent de la précédente.",
+    "languages_groups": "Ces associations accueillent les étudiants étrangers toute l'année :",
+    "languages_all": "Voir tous les groupes internationaux"
   },
   "propose_event": {
     "meta_title": "Proposer un événement",
@@ -350,7 +353,8 @@
     "close": "Fermer",
     "previous": "Précédent",
     "next": "Suivant",
-    "search_examples": "musée|jazz|piscine|bouchon"
+    "search_examples": "musée|jazz|piscine|bouchon",
+    "search_all": "Voir toutes les adresses"
   },
   "map": {
     "my_location": "Ma position",
@@ -384,11 +388,11 @@
     "plan_credits": "Plan de Lyon : IGN Admin Express, © contributeurs OpenStreetMap.",
     "compare": "Comparer des adresses",
     "evening": "Préparer une soirée",
-    "groups": "Mes groupes",
     "data_credits": "Données : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0.",
     "outings": "Mes sorties",
     "student_life": "Trouver son groupe",
-    "all_photos": "Tous les crédits des photos"
+    "all_photos": "Tous les crédits des photos",
+    "groups": "Mes groupes"
   },
   "error_page": {
     "title": "Une erreur est survenue",
@@ -534,7 +538,7 @@
     "vibe_label": "Ambiance, une ou plusieurs",
     "searching": "Recherche des lieux et des événements…",
     "venues": "Lieux",
-    "events": "Événements du jour",
+    "events": "Événements de la soirée",
     "back": "Retour",
     "share": "Partager",
     "text_title": "Notre soirée du",
@@ -545,7 +549,11 @@
     "plan_lit": "{count, plural, one {# lieu correspond} other {# lieux correspondent}} à votre choix.",
     "plan_route": "{count} étapes, {distance} à vol d'oiseau du premier au dernier lieu.",
     "plan_route_hint": "Gardez au moins deux lieux pour voir le trajet.",
-    "move_up": "Avancer {name}"
+    "move_up": "Avancer {name}",
+    "around": "vers {time}",
+    "closed_then": "fermé à cette heure, d'après nos horaires",
+    "hours_unknown": "horaires non connus, à vérifier",
+    "date_doubt": "Jour férié ou veille de fête : vérifiez les horaires auprès de chaque lieu."
   },
   "pwa": {
     "install_title": "Installer Lyon Night Guide",
@@ -769,7 +777,12 @@
     "google_policy": "avis non vérifiés",
     "filter_visite": "Première visite",
     "within": "à moins de {distance}",
-    "state_opens_holiday": "{day} est férié, horaires à vérifier"
+    "state_opens_holiday": "{day} est férié, horaires à vérifier",
+    "sort_soir": "Ouverts ce soir d'abord",
+    "eve": "Veille de fête : beaucoup de lieux changent leurs horaires aujourd'hui. Vérifiez avant de partir.",
+    "state_eve": "{state} (veille de fête, à vérifier)",
+    "corrected": "Rien pour « {typed} ». Voici les adresses pour « {used} ».",
+    "near_kinds": "Ou voyez toutes les adresses de ce type :"
   },
   "visiter": {
     "title": "Visiter Lyon",
@@ -1016,7 +1029,6 @@
     "missing_title": "Il manque le nom de la sortie.",
     "privacy_create": "La page n'est visible qu'avec son lien et s'efface {days} jours après la date.",
     "legal": "Vos données",
-    "groups_option": "Vous sortez toujours avec les mêmes ? <a>Les groupes</a> gardent la liste des membres, avec un compte.",
     "preview": "Aperçu de l'invitation",
     "preview_empty": "Votre invitation apparaîtra ici.",
     "plan_label": "Plan de Lyon avec les lieux proposés",
@@ -1111,7 +1123,10 @@
       "trop": "Trop de demandes depuis votre connexion. Réessayez dans quelques minutes.",
       "indisponible": "Le service ne répond pas. Réessayez dans un instant.",
       "reseau": "Pas de connexion. Rien n'a été enregistré."
-    }
+    },
+    "closed_day": "{name} : fermé le {day}, d'après nos horaires. Vérifiez auprès du lieu.",
+    "closed_hour": "{name} : fermé le {day} à {hour}, d'après nos horaires. Vérifiez auprès du lieu.",
+    "groups_option": "Vous sortez toujours avec les mêmes ? <a>Les groupes</a> gardent la liste des membres, avec un compte."
   },
   "calendar": {
     "title": "Dans votre agenda",

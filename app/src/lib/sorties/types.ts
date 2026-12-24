@@ -1,5 +1,6 @@
 import { addDays } from "@/lib/calendar/paris";
 import type { Coordonnees } from "@/types";
+import type { Ouverture } from "@/types/guide";
 
 /** Outings shared by a link, without an account. */
 export const LIMITS = {
@@ -29,6 +30,8 @@ export interface SortieLieu {
   readonly coordonnees: Coordonnees | null;
   /** Page of the venue in the guide, when it has one */
   readonly slug: string | null;
+  /** Read from the guide each time, never saved with the outing: hours change */
+  readonly ouvertures?: readonly Ouverture[];
 }
 
 export interface Votes {

@@ -31,7 +31,7 @@ const PLACES_SHOWN = 4;
 
 /** The five things people come for: the page, its photograph, and the district one that stands in for it. */
 const ENTRIES = [
-  ["tonight", "/explorer?univers=sortir", "sortir", "terreaux"],
+  ["tonight", "/explorer?univers=sortir&tri=soir", "sortir", "terreaux"],
   ["week", "/evenements", "culture", "presquile"],
   ["visit", "/visiter", "patrimoine", "vieux-lyon"],
   ["outing", "/sortie", "etudiante", "guillotiere"],

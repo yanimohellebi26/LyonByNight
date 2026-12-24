@@ -7,20 +7,21 @@ type Labels = Record<string, string>;
 const labels = (key: "genres" | "univers" | "cuisine", id: string) =>
   [fr, en].map((m) => (m[key] as Labels)[id] ?? id).join(" ");
 
-const index = new WeakMap<Lieu, { readonly name: string; readonly rest: string }>();
+const index = new WeakMap<Lieu, { readonly name: string; readonly kinds: string; readonly rest: string }>();
 
 /** Words without accents, each after a space, so that " vin" does not find "couvin". */
-const words = (text: string) =>
+export const words = (text: string) =>
   ` ${normalizeText(text)
     .replace(/[^a-z0-9]+/g, " ")
     .trim()}`;
 
 /** What a place can be found by; kept in memory with the place itself. */
-function textOf(lieu: Lieu) {
+export function textOf(lieu: Lieu) {
   let text = index.get(lieu);
   if (!text) {
     text = {
       name: words(lieu.nom),
+      kinds: words([...lieu.genres.map((g) => labels("genres", g)), ...lieu.cuisine.map((c) => labels("cuisine", c))].join(" ")),
       rest: words(
         [
           labels("univers", lieu.univers),
@@ -42,7 +43,7 @@ function textOf(lieu: Lieu) {
 }
 
 /** Words that would match nearly everything, or nothing. */
-const EMPTY = /^(le|la|les|l|un|une|de|du|des|d|a|au|aux|et|ou|en|the|of|in|and)$/;
+export const EMPTY = /^(le|la|les|l|un|une|de|du|des|d|a|au|aux|et|ou|en|the|of|in|and)$/;
 
 /**
  * 0 unless every word is found at the start of a word of the place; more when

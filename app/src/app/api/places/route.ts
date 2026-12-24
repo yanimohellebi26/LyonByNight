@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getEventById } from "@/lib/data/events";
-import { placeOfEvent, resolveLieu, searchPlaces } from "@/lib/sorties/lieux";
+import { placeOfEvent, resolveLieu, searchPlaces, withHours } from "@/lib/sorties/lieux";
 
 /**
  * GET /api/places?q=confluences       bars, clubs and other addresses of the guide, by name, street or kind
@@ -15,9 +15,9 @@ export async function GET(request: Request) {
     if (eventId || lieu) {
       const event = eventId ? await getEventById(eventId) : null;
       const place = lieu ? await resolveLieu({ ref: lieu }) : event && (await placeOfEvent(event));
-      return NextResponse.json({ success: true, data: place ? [place] : [] });
+      return NextResponse.json({ success: true, data: place ? [withHours(place)] : [] });
     }
-    return NextResponse.json({ success: true, data: await searchPlaces(query.get("q") ?? "") });
+    return NextResponse.json({ success: true, data: (await searchPlaces(query.get("q") ?? "")).map(withHours) });
   } catch (error) {
     console.error("[GET /api/places]", error);
     return NextResponse.json({ success: false, error: "indisponible" }, { status: 500 });
