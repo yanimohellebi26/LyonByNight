@@ -120,6 +120,7 @@ LyonByNight/
 │   │   │   │   ├── evenements/   # Agenda
 │   │   │   │   ├── comparer/     # Comparateur
 │   │   │   │   ├── soiree/       # Préparer une soirée
+│   │   │   │   ├── visiter/      # Visiter Lyon : parcours d'un jour à une semaine
 │   │   │   │   ├── groupes/      # Groupes et votes
 │   │   │   │   └── login/, register/, profil/, mentions-legales/
 │   │   │   └── api/              # guide, soiree, avis-google, events, chat, groups, user-events
@@ -182,6 +183,7 @@ Tests unitaires :
 | `app/src/lib/map/clusters.test.ts`, `ink.test.ts` | Regroupement des points et couleurs du fond de carte |
 | `app/src/lib/geo/lyon-plan.test.ts`, `plan-view.test.ts` | Plan dessiné : arrondissements, position des adresses, cadrage, ordre des étapes ; photos de quartiers créditées, une par thème |
 | `app/src/lib/soiree/vibes.test.ts` | Préparer une soirée : chaque ambiance propose des lieux qui lui correspondent et qui ne sont pas fermés ce soir-là |
+| `app/src/lib/visite/visite.test.ts`, `generate.test.ts` | Visiter Lyon : fermetures, horaires, budget, distances, aucun doublon, toutes les combinaisons de durée et d'envies |
 | `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
 | `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation, cohérence des questions annotées, chiffres de ce README |
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
@@ -192,7 +194,7 @@ Tests unitaires :
 | `app/src/lib/utils/` | Dates de l'agenda, distances, mêmes clés de traduction dans les deux langues, configuration Vercel et PWA |
 | `scripts/scrape-events.test.ts`, `scripts/lib/univ-lyon1-badge.test.ts` | Collecte de l'agenda sur des extraits HTML enregistrés (`scripts/fixtures/`) |
 
-Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `visiter.spec.ts` compose un parcours, le modifie, le partage par son adresse, l'exporte et l'imprime. `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/guide`, en échouant à la moindre erreur de console. Une ressource tierce qui ne se charge pas est tolérée et notée dans le rapport.
 

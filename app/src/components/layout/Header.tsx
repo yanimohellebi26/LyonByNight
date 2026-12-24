@@ -65,7 +65,7 @@ export function Header() {
               key={href}
               href={href}
               aria-current={pathname === href ? "page" : undefined}
-              className={`flex items-center whitespace-nowrap border-b-4 px-1.5 pt-1 font-semibold lg:px-3.5 ${
+              className={`flex items-center whitespace-nowrap border-b-4 px-1 pt-1 font-semibold lg:px-2 xl:px-3.5 ${
                 pathname === href ? "border-signal" : "border-transparent hover:border-border"
               }`}
             >

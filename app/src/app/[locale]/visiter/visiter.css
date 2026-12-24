@@ -1,0 +1,124 @@
+/* The trip on paper: one A4 sheet a day, blue and red on white whatever the theme. */
+.print-sheets {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm 13mm;
+  }
+
+  body:has(.print-sheets) {
+    background: #fff;
+  }
+  body:has(.print-sheets) > *:not(main),
+  main:has(.print-sheets) > *:not(.print-sheets) {
+    display: none !important;
+  }
+  main:has(.print-sheets) {
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+
+  .print-sheets {
+    --background: #ffffff;
+    --foreground: #23309e;
+    --plan-land: #ffffff;
+    --plan-line: #8c95c9;
+    --plan-water: #b9c0e4;
+    --signal: #ff4a4a;
+    --signal-foreground: #230e2e;
+    display: block;
+    color: #23309e;
+    font-size: 9.5pt;
+    line-height: 1.3;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .print-sheets article {
+    display: flex;
+    flex-direction: column;
+    height: 272mm;
+    overflow: hidden;
+    break-after: page;
+  }
+  .print-sheets article:last-child {
+    break-after: auto;
+  }
+  .print-sheets header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8mm;
+    border-bottom: 0.7mm solid #23309e;
+    padding-bottom: 2mm;
+  }
+  .print-sheets h1 {
+    font-size: 25pt;
+  }
+  .print-sheets header p {
+    font-size: 12pt;
+    white-space: nowrap;
+  }
+  .print-sheets header p::first-letter {
+    text-transform: uppercase;
+  }
+  .print-plan {
+    /* The programme comes first: a long day gets a smaller plan. */
+    flex: 1 1 84mm;
+    min-height: 48mm;
+    max-height: 84mm;
+    border-bottom: 0.3mm solid #8c95c9;
+  }
+  .print-summary {
+    padding: 2mm 0 3mm;
+    font-weight: 600;
+  }
+  .print-sheets ol {
+    flex: none;
+  }
+  .print-sheets li {
+    display: grid;
+    grid-template-columns: 7mm 17mm 1fr;
+    gap: 2mm;
+    padding: 1.6mm 0;
+    border-top: 0.2mm solid #b7bedb;
+    break-inside: avoid;
+  }
+  .print-number {
+    display: grid;
+    place-items: center;
+    width: 6mm;
+    height: 6mm;
+    border-radius: 50%;
+    background: #ff4a4a;
+    color: #230e2e;
+    font-weight: 700;
+  }
+  .print-time {
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .print-sheets li strong {
+    display: block;
+    font-size: 11.5pt;
+    line-height: 1.15;
+  }
+  .print-sheets li div > span,
+  .print-sheets li em {
+    display: block;
+  }
+  .print-sheets li em {
+    color: #4b56a6;
+    font-style: normal;
+  }
+  .print-sheets footer {
+    display: block;
+    border: 0;
+    margin-top: auto;
+    padding-top: 2mm;
+    font-size: 8pt;
+    color: #4b56a6;
+  }
+}
