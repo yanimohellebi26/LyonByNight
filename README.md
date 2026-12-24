@@ -41,18 +41,20 @@ Les données de base (791 lieux, dont 776 avec coordonnées, dans `data/merged-g
 
 ## 🎯 Recherche de l'assistant : évaluation
 
-Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, arrondissement ou quartier, prix, thème) et s'en sert comme filtres. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
+Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, cuisine, arrondissement ou quartier, thème) et s'en sert comme filtres sur tout le guide, soir et journée. Un petit prix ou « ouvert maintenant » servent seulement à classer : trop peu de fiches donnent ces informations pour écarter les autres. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
 
-La recherche est mesurée sur 50 questions annotées (`app/src/lib/rag/eval/questions.json`), écrites avant le correctif : 28 ont servi à la mise au point, 22 ont été gardées de côté pour un passage final unique.
+La recherche est mesurée sur 65 questions annotées (`app/src/lib/rag/eval/questions.json`) : 34 ont servi à la mise au point, 31 ont été gardées de côté pour un passage final unique.
 
 | Recherche | Mise au point : contraintes respectées | Mise au point : rappel à 10 | Test : contraintes respectées | Test : rappel à 10 |
 |---|---|---|---|---|
-| Tri par note (référence) | 8 % | 8 % | 5 % | 5 % |
-| Avant correctif | 46 % | 51 % | 17 % | 22 % |
-| **Après correctif** | **99 %** | **99 %** | **98 %** | **98 %** |
+| Lieux les plus cités (référence) | 7 % | 7 % | 2 % | 5 % |
+| Champ de recherche d'Explorer (référence) | 22 % | 11 % | 11 % | 11 % |
+| **Assistant** | **95 %** | **99 %** | **93 %** | **100 %** |
 
 - *Contraintes respectées* : part des lieux renvoyés (10 au plus) qui respectent tous les critères annotés de la question.
 - *Rappel à 10* : lieux pertinents renvoyés, rapportés au nombre qu'il était possible de renvoyer.
+
+Les questions ont changé avec les données. Sur les 50 de la première version, 16 portaient sur une fourchette de prix (« bar pas cher ») : cette information n'existe plus, elles ont été retirées. 31 questions sur la culture, le sport, les restaurants, les lieux pour étudier, le patrimoine, la nature et les boutiques ont été ajoutées, écrites et annotées avant toute modification de la recherche. Les scores ne se comparent donc pas à ceux des versions précédentes.
 
 ```bash
 cd app
@@ -60,7 +62,7 @@ npm run eval:rag              # questions de mise au point, sans clé d'API
 npm run eval:rag -- --all     # avec les questions de test
 ```
 
-Limites : les questions ont été écrites par l'auteur du correctif, pas par de vrais utilisateurs, et portent sur des critères présents dans les données ; un score proche de 100 % ne dit donc rien des demandes plus vagues (« un bar romantique »). La pertinence est déduite des champs des fiches (type, arrondissement, prix, mots du thème), pas d'un avis humain sur chaque lieu. Seule la recherche est évaluée, pas le texte rédigé par le modèle. Les horaires ne servent pas de filtre (116 fiches sur 791 en ont), et 20 lieux sans arrondissement ne sortent pas quand un secteur est demandé.
+Limites : les questions ont été écrites par l'auteur de la recherche, pas par de vrais utilisateurs, et portent sur des critères présents dans les données ; un score proche de 100 % ne dit donc rien des demandes plus vagues (« un bar romantique »). La pertinence est déduite des champs des fiches, pas d'un avis humain sur chaque lieu. Le score de contraintes baisse aussi quand moins de 3 lieux existent, puisque la recherche complète la liste. Seule la recherche est évaluée, pas le texte rédigé par le modèle.
 
 ---
 

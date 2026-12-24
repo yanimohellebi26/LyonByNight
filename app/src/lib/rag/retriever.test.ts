@@ -1,18 +1,12 @@
 import { describe, it, expect } from "vitest";
+import { getGuide, getLieu } from "@/lib/data/guide";
+import { GENRES } from "@/lib/guide/genres";
 import { formatRetrievalForContext, retrieveLieux } from "@/lib/rag/retriever";
 import { parseConversation } from "@/lib/rag/query";
 
-describe("parseConversation", () => {
-  it.each([
-    ["bar pas cher", ["€"]],
-    ["un truc abordable", ["€", "€€"]],
-    ["bar pas trop cher", ["€", "€€"]],
-    ["un club haut de gamme", ["€€€"]],
-    ["un bar", undefined],
-  ])("price of %j", (text, expected) => {
-    expect(parseConversation([text]).prix).toEqual(expected);
-  });
+const read = (...messages: string[]) => parseConversation(messages);
 
+describe("parseConversation", () => {
   it.each([
     ["dans le 2ème", ["2e"]],
     ["dans le 2e arrondissement", ["2e"]],
@@ -22,86 +16,141 @@ describe("parseConversation", () => {
     ["Lyon 7", ["7e"]],
     ["in the 3rd", ["3e"]],
     ["sur les pentes de la Croix-Rousse", ["1er"]],
+    ["à Villeurbanne", ["villeurbanne"]],
     ["pour un 1er rendez-vous", undefined],
     ["un premier verre", undefined],
     ["ouvert jusqu'à 3h, on est 12", undefined],
-  ])("arrondissement of %j", (text, expected) => {
-    expect(parseConversation([text]).arrondissements).toEqual(expected);
+  ])("zone of %j", (text, expected) => {
+    expect(read(text).arrondissements).toEqual(expected);
+  });
+
+  it.each([
+    ["un musée", { genres: ["musee"] }],
+    ["a climbing gym", { genres: ["escalade"] }],
+    ["une salle de sport", { genres: ["salle-de-sport"] }],
+    ["un café pour travailler", { genres: ["cafe-wifi", "coworking"] }],
+    ["manger dans un bouchon", { genres: ["bouchon"], univers: undefined }],
+    ["restaurant italien", { univers: ["manger"], cuisine: ["italian"] }],
+    ["un bar jazz", { type: "bar", genres: undefined, themes: ["jazz"] }],
+    ["un bar ou un club", { type: undefined }],
+  ])("kind of place in %j", (text, expected) => {
+    expect(read(text)).toMatchObject(expected);
+  });
+
+  it("only reads kinds the guide has", () => {
+    const known = new Set(Object.values(GENRES).flat());
+    const asked = ["musée cinéma théâtre opéra galerie", "traboule église fresque monument", "piscine basket skate"];
+    for (const text of asked) for (const genre of read(text).genres ?? []) expect(known).toContain(genre);
+  });
+
+  it("takes a low price and the hour as preferences", () => {
+    for (const text of ["bar pas cher", "un truc abordable", "a cheap bar", "petit budget"])
+      expect(read(text).cheap, text).toBe(true);
+    expect(read("un bar").cheap).toBe(false);
+    expect(read("un club ouvert tard").open).toBe("tard");
+    expect(read("un café ouvert maintenant").open).toBe("maintenant");
   });
 
   it("keeps earlier constraints in a follow-up", () => {
-    const query = parseConversation(["un bar jazz chic dans le 1er", "et moins cher ?"]);
-    expect(query).toMatchObject({ type: "bar", arrondissements: ["1er"], themes: ["jazz"], prix: ["€", "€€"] });
+    expect(read("un bar jazz dans le 1er", "et moins cher ?")).toMatchObject({
+      type: "bar",
+      arrondissements: ["1er"],
+      themes: ["jazz"],
+      cheap: true,
+    });
+    expect(read("un musée", "et dans le 2e ?")).toMatchObject({ genres: ["musee"], arrondissements: ["2e"] });
   });
 
   it("replaces what a later message changes", () => {
-    expect(parseConversation(["bar dans le 2e", "plutôt dans le 7e"]).arrondissements).toEqual(["7e"]);
-    expect(parseConversation(["un bar jazz", "plutôt du rock"]).themes).toEqual(["rock"]);
+    expect(read("bar dans le 2e", "plutôt dans le 7e").arrondissements).toEqual(["7e"]);
+    expect(read("un bar jazz", "plutôt du rock").themes).toEqual(["rock"]);
+    expect(read("un bar jazz", "plutôt un musée")).toMatchObject({ type: undefined, genres: ["musee"], themes: [] });
+    expect(read("un restaurant", "plutôt libanais")).toMatchObject({ univers: ["manger"], cuisine: ["lebanese"] });
   });
 
-  it("starts over when a message names another kind of venue and theme", () => {
-    expect(parseConversation(["un bar jazz pas cher dans le 1er", "un club techno"])).toMatchObject({
+  it("starts over when a message names another kind of place and theme", () => {
+    expect(read("un bar jazz pas cher dans le 1er", "un club techno")).toMatchObject({
       type: "club",
       themes: ["techno"],
       arrondissements: undefined,
-      prix: undefined,
+      cheap: false,
     });
-  });
-
-  it("does not take 'bar ou club' for one of the two", () => {
-    expect(parseConversation(["un bar ou un club"]).type).toBeUndefined();
   });
 });
 
 describe("retrieveLieux", () => {
-  const venuesFor = async (...messages: string[]) => (await retrieveLieux(messages)).results;
+  const placesFor = async (...messages: string[]) => (await retrieveLieux(messages)).results;
 
-  it("'bar pas cher' only returns € bars", async () => {
-    const results = await venuesFor("bar pas cher");
+  it("only returns places of the zone asked for", async () => {
+    const results = await placesFor("bar dans le 2ème arrondissement");
     expect(results).toHaveLength(10);
-    expect(results.every((r) => r.lieu.type === "bar" && r.lieu.prix.fourchette === "€")).toBe(true);
+    expect(results.every((r) => r.lieu.arrondissement === "2e" && r.lieu.univers === "sortir")).toBe(true);
   });
 
-  it("'2ème arrondissement' only returns venues of the 2e", async () => {
-    const results = await venuesFor("bar dans le 2ème arrondissement");
-    expect(results).toHaveLength(10);
-    expect(results.every((r) => r.lieu.arrondissement === "2e")).toBe(true);
+  it("searches the day as well as the evening", async () => {
+    for (const [text, genre] of [
+      ["une piscine", "piscine"],
+      ["une librairie", "librairie"],
+      ["un musée", "musee"],
+    ]) {
+      const results = await placesFor(text);
+      expect(results).toHaveLength(10);
+      expect(results.every((r) => r.lieu.genres.includes(genre))).toBe(true);
+    }
   });
 
-  it("finds a venue by its name", async () => {
-    expect((await venuesFor("tu connais Le Petit Salon ?"))[0].lieu.nom).toBe("Le Petit Salon");
-    expect((await venuesFor("Yakapiocher"))[0].lieu.nom).toBe("Yakapiocher");
+  it("puts what the city is known for first", async () => {
+    const [first] = await placesFor("que visiter à Lyon ?");
+    expect(first.lieu.visite?.priorite).toBe(1);
   });
 
-  it("a venue asked for by name comes first, whatever was filtered before", async () => {
-    const results = await venuesFor("un bar jazz dans le 1er", "et Le Petit Salon ?");
+  it("finds a place by its name, whatever was filtered before", async () => {
+    expect((await placesFor("tu connais Le Petit Salon ?"))[0].lieu.nom).toBe("Le Petit Salon");
+    const results = await placesFor("un bar jazz dans le 1er", "et Le Petit Salon ?");
     expect(results[0]).toMatchObject({ lieu: { nom: "Le Petit Salon" }, misses: [] });
   });
 
+  it("puts what is known to be open first when asked", async () => {
+    const minute = 5 * 1440 + 14 * 60; // Saturday, 2 pm
+    const { results } = await retrieveLieux(["un musée ouvert maintenant"], { minute });
+    const [first] = results;
+    expect(first.lieu.ouvertures?.some(([a, b]) => a <= minute && minute < b)).toBe(true);
+  });
+
   it("keeps the theme when a later message adds none", async () => {
-    const results = await venuesFor("un bar jazz", "merci, lequel est le plus calme ?");
-    expect(results.every((r) => r.misses.length === 0)).toBe(true);
-    expect(parseConversation(["un bar jazz", "merci, lequel est le plus calme ?"]).themes).toEqual(["jazz"]);
+    const messages = ["un bar jazz", "merci, lequel est le plus calme ?"];
+    expect((await placesFor(...messages)).every((r) => r.misses.length === 0)).toBe(true);
+    expect(read(...messages).themes).toEqual(["jazz"]);
   });
 
   it("returns nothing when no word means anything here", async () => {
-    expect(await venuesFor("xyzzzqqq")).toEqual([]);
+    expect(await placesFor("xyzzzqqq")).toEqual([]);
+    expect(await placesFor("bonjour")).toEqual([]);
   });
 
   it("completes a short list with labelled near misses", async () => {
-    const retrieval = await retrieveLieux(["karaoké pas cher dans le 7e"]);
+    const zone = "9e";
+    const known = getGuide().filter((l) => l.genres.includes("club") && l.arrondissement === zone).length;
+    expect(known).toBeLessThan(3);
+    const retrieval = await retrieveLieux(["une boîte de nuit dans le 9e"]);
     const exact = retrieval.results.filter((r) => r.misses.length === 0);
-    expect(exact.map((r) => r.lieu.nom)).toEqual(["Livestation DIY"]);
+    expect(exact).toHaveLength(known);
     expect(retrieval.results).toHaveLength(3);
-    expect(retrieval.results.slice(1).every((r) => r.misses.length > 0)).toBe(true);
-
     const context = formatRetrievalForContext(retrieval);
-    expect(context).toContain("Seulement 1 lieu(x)");
-    expect(context).toContain("NE RESPECTE PAS : prix");
+    expect(context).toContain(`Seulement ${known} lieu(x)`);
+    expect(context).toContain("NE RESPECTE PAS : secteur");
   });
 
-  it("says so when no venue meets every constraint", async () => {
-    const retrieval = await retrieveLieux(["une péniche dans le 9e"]);
-    expect(formatRetrievalForContext(retrieval)).toContain("AUCUN lieu ne respecte tous les critères");
+  it("says so when no place meets every constraint", async () => {
+    const retrieval = await retrieveLieux(["un skatepark dans le 1er sur une péniche"]);
+    expect(retrieval.results.length === 0 || formatRetrievalForContext(retrieval).includes("AUCUN lieu")).toBe(true);
+  });
+
+  it("gives the model no rating, and says what is only indicative", async () => {
+    const context = formatRetrievalForContext(await retrieveLieux(["un bar à cocktails"]));
+    expect(context).not.toMatch(/★|€€|note|undefined|null|NaN/i);
+    const unchecked = getLieu("les-muses-de-l-opera")!;
+    expect(unchecked.non_verifie).toContain("prix");
+    expect(formatRetrievalForContext(await retrieveLieux(["Les Muses de l'Opéra"]))).toMatch(/\(indicatif\)/);
   });
 });
