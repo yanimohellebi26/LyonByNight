@@ -12,15 +12,19 @@ import { sortiesApi } from "@/lib/sorties/client";
 import { decided, type SortiePublique } from "@/lib/sorties/types";
 import { formatHour } from "@/lib/utils/event-time";
 import { AnswerForm } from "./AnswerForm";
+import { BringList } from "./BringList";
 import { ClosedNote } from "./ClosedNote";
+import { Expenses } from "./Expenses";
 import { Invitation } from "./Invitation";
+import { Discussion } from "./Discussion";
 import { DecidePanel, ManagePanel } from "./OrganiserPanel";
 import { SharePanel } from "./SharePanel";
 import { SortieCalendar } from "./SortieCalendar";
 import { LEFT_EDGE, LINK } from "./styles";
 import { WhoComes } from "./WhoComes";
 
-const REFRESH_MS = 30_000;
+/** Short enough for a discussion; nothing is read while the page is hidden. */
+const REFRESH_MS = 10_000;
 
 interface SortieViewProps {
   readonly initial: SortiePublique;
@@ -128,6 +132,8 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
       <AnswerForm sortie={sortie} mine={mine} onChange={change} />
     </section>
   );
+  const group = { sortie, mine, cle, onChange: change };
+  const discussion = <Discussion {...group} />;
   const calendar = <SortieCalendar sortie={sortie} origin={origin} />;
   const share = (
     <section aria-labelledby="share">
@@ -222,6 +228,9 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
             ) : (
               answer
             )}
+            {sortie.formule && <BringList {...group} />}
+            {sortie.formule && <Expenses {...group} />}
+            {discussion}
             {calendar}
           </div>
           <div className="space-y-12">

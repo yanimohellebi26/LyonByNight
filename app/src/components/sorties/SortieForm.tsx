@@ -12,7 +12,7 @@ import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues, CITY_BOX } from "@/lib/geo/plan-view";
 import { sortiesApi } from "@/lib/sorties/client";
 import { hasContact, hasLink } from "@/lib/sorties/texte";
-import { LIMITS, type SortieLieu } from "@/lib/sorties/types";
+import { FORMULES, LIMITS, type Formule, type SortieLieu } from "@/lib/sorties/types";
 import type { Evenement } from "@/types";
 import { ClosedNote } from "./ClosedNote";
 import { DayPicker } from "./DayPicker";
@@ -20,12 +20,13 @@ import { EventPicker } from "./EventPicker";
 import { HourPicker } from "./HourPicker";
 import { Invitation } from "./Invitation";
 import { PlacePicker, toInput } from "./PlacePicker";
-import { CHOSEN, FIELD, LABEL, LEFT_EDGE, LINK } from "./styles";
+import { CHOSEN, FIELD, LABEL, LEFT_EDGE, LINK, UNCHOSEN } from "./styles";
 
-type Start = "event" | "place" | "idea";
+type Start = "event" | "place" | "together" | "idea";
 const STARTS = [
   ["event", "start_event"],
   ["place", "start_place"],
+  ["together", "start_together"],
   ["idea", "start_idea"],
 ] as const satisfies readonly (readonly [Start, string])[];
 
@@ -54,6 +55,8 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
 
   const [start, setStart] = useState<Start>(from.event ? "event" : "place");
   const [event, setEvent] = useState(from.event);
+  const [formule, setFormule] = useState<Formule>("maison");
+  const [address, setAddress] = useState("");
   const [title, setTitle] = useState("");
   const [days, setDays] = useState<string[]>(from.event && from.event.date >= today ? [from.event.date] : []);
   const [hour, setHour] = useState<string | null>(from.event ? from.event.heure_debut || null : "20:00");
@@ -74,8 +77,15 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
         ? places.length > 1
           ? t("title_many")
           : (places[0]?.nom ?? "")
-        : "";
+        : start === "together"
+          ? t(`formules.${formule}`)
+          : "";
   const finalTitle = (title.trim() || auto).slice(0, LIMITS.titre).trim();
+
+  /* Someone's home or a spot in a park: typed, never searched in the guide. */
+  const where = address.trim();
+  const home: SortieLieu[] = where ? [{ id: "home", nom: where, adresse: null, coordonnees: null, slug: null }] : [];
+  const shownPlaces = start === "together" ? home : places;
 
   async function pickEvent(picked: Evenement) {
     lastPick.current = picked.id;
@@ -107,7 +117,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
     if (days.length === 0) found.days = t("missing_day");
     if (!name.trim()) found.name = t("missing_name");
     else if (hasContact(name) || hasLink(name)) found.name = t("erreurs.contact");
-    if ([title, note].some(hasLink)) found.form = t("erreurs.lien");
+    if ([title, note, start === "together" ? address : ""].some(hasLink)) found.form = t("erreurs.lien");
     return found;
   }
 
@@ -131,8 +141,9 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
       prenom: name.trim(),
       heure: hour,
       dates: days,
-      lieux: places.map(toInput),
+      lieux: start === "together" ? home.map(({ nom }) => ({ nom })) : places.map(toInput),
       evenement: event?.id ?? null,
+      formule: start === "together" ? formule : null,
     });
     if (!created.ok) {
       setSending(false);
@@ -147,7 +158,10 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
     router.push(sortie.ok ? `/sortie/${code}` : `/sortie/${code}#gestion=${cle}`);
   }
 
-  const located = useMemo(() => places.filter((p) => isOnPlan(p.coordonnees)), [places]);
+  const located = useMemo(
+    () => (start === "together" ? [] : places.filter((p) => isOnPlan(p.coordonnees))),
+    [places, start],
+  );
   const box = useMemo(
     () => (located.length > 0 ? boxOfVenues(located, { margin: 90, min: 300 }) : CITY_BOX),
     [located],
@@ -174,14 +188,14 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
       </PhotoBand>
       <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,42vw)]">
         <form ref={formRef} onSubmit={submit} noValidate className={`pb-14 pt-8 md:pt-10 ${LEFT_EDGE}`}>
-          <div role="group" aria-label={t("start_label")} className="mb-5 flex border border-input">
+          <div role="group" aria-label={t("start_label")} className="mb-5 grid grid-cols-2 border border-input sm:grid-cols-4">
             {STARTS.map(([value, key]) => (
               <button
                 key={value}
                 type="button"
                 aria-pressed={start === value}
                 onClick={() => changeStart(value)}
-                className={`min-h-12 flex-1 whitespace-nowrap px-1 leading-tight sm:text-lg transition-colors ${start === value ? `${CHOSEN} font-semibold` : "hover:bg-secondary"}`}
+                className={`min-h-12 whitespace-nowrap px-1 leading-tight sm:text-lg transition-colors ${start === value ? `${CHOSEN} font-semibold` : "hover:bg-secondary"}`}
               >
                 {t(key)}
               </button>
@@ -209,6 +223,24 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
                   <EventPicker today={today} onPick={pickEvent} />
                 ))}
               {start === "place" && <PlacePicker label={t("where")} value={places} onChange={setPlaces} />}
+              {start === "together" && (
+                <>
+                  <div role="group" aria-label={t("start_together")} className="grid gap-2 sm:grid-cols-3">
+                    {FORMULES.map((value) => (
+                      <button
+                        key={value}
+                        type="button"
+                        aria-pressed={formule === value}
+                        onClick={() => setFormule(value)}
+                        className={`min-h-12 rounded-sm border px-3 text-lg ${formule === value ? `${CHOSEN} font-semibold` : UNCHOSEN}`}
+                      >
+                        {t(`formules.${value}`)}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-lg">{t("together_text")}</p>
+                </>
+              )}
               {start === "idea" && (
                 <>
                   <label htmlFor={`${id}-idea`} className="sr-only">
@@ -244,6 +276,27 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
               )}
             </fieldset>
 
+            {start === "together" && (
+              <div>
+                <label htmlFor={`${id}-address`} className={LABEL}>
+                  {t("where")} <span className="font-normal text-muted-foreground">{t("optional")}</span>
+                </label>
+                <input
+                  id={`${id}-address`}
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  maxLength={LIMITS.lieu}
+                  autoComplete="off"
+                  placeholder={t("address_placeholder")}
+                  aria-describedby={`${id}-address-hint`}
+                  className={FIELD}
+                />
+                <p id={`${id}-address-hint`} className="mt-2 text-muted-foreground">
+                  {t("address_hint")}
+                </p>
+              </div>
+            )}
+
             {(start === "idea" || (start === "event" && event)) && (
               <fieldset className="min-w-0">
                 <legend className={LABEL}>
@@ -254,7 +307,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
             )}
 
             {/* The hours of a theatre are those of its desk: an event sets its own. */}
-            {!event && <ClosedNote lieux={places} dates={days} heure={hour} />}
+            {!event && start !== "together" && <ClosedNote lieux={places} dates={days} heure={hour} />}
 
             <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
               <div data-field="name">
@@ -336,9 +389,9 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
                 mot={note.trim()}
                 heure={hour}
                 dates={days}
-                lieux={places}
+                lieux={shownPlaces}
                 date={days.length === 1 ? days[0] : null}
-                lieu={places.length === 1 ? places[0] : null}
+                lieu={shownPlaces.length === 1 ? shownPlaces[0] : null}
               />
             ) : (
               <p className="max-w-[24ch] font-display text-5xl font-extrabold leading-[0.95]">{t("preview_empty")}</p>

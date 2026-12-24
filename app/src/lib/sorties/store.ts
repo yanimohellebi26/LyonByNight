@@ -1,7 +1,7 @@
 import { SortieError } from "./erreurs";
 import { createMemoryStore } from "./store-memoire";
 import { createSupabaseStore } from "./store-supabase";
-import type { Reponse, SortieLieu, Votes } from "./types";
+import type { ApportPublic, DepensePublique, Formule, MessagePublic, Reponse, SortieLieu, Votes } from "./types";
 
 /** A stored outing. `cleHash` never leaves the server. */
 export interface SortieRow {
@@ -12,6 +12,7 @@ export interface SortieRow {
   readonly organisateur: string;
   readonly organisateurId: string;
   readonly evenement: { readonly id: string; readonly titre: string } | null;
+  readonly formule: Formule | null;
   readonly heure: string | null;
   readonly dates: readonly string[];
   readonly lieux: readonly SortieLieu[];
@@ -31,7 +32,15 @@ export interface ParticipantRow {
   readonly votes: Votes;
 }
 
-export type SortiePatch = Partial<Omit<SortieRow, "code" | "cleHash" | "organisateur" | "organisateurId" | "evenement">>;
+export interface SortieLue {
+  readonly sortie: SortieRow;
+  readonly participants: ParticipantRow[];
+  readonly messages: MessagePublic[];
+  readonly apports: ApportPublic[];
+  readonly depenses: DepensePublique[];
+}
+
+export type SortiePatch = Partial<Omit<SortieRow, "code" | "cleHash" | "organisateur" | "organisateurId" | "evenement" | "formule">>;
 export type ParticipantPatch = Partial<Omit<ParticipantRow, "id" | "cleHash">>;
 
 /**
@@ -41,12 +50,23 @@ export type ParticipantPatch = Partial<Omit<ParticipantRow, "id" | "cleHash">>;
  */
 export interface SortieStore {
   create(sortie: SortieRow, organisateur: ParticipantRow): Promise<void>;
-  get(code: string): Promise<{ sortie: SortieRow; participants: ParticipantRow[] } | null>;
+  get(code: string): Promise<SortieLue | null>;
   update(code: string, patch: SortiePatch): Promise<void>;
   remove(code: string): Promise<void>;
   addParticipant(code: string, participant: ParticipantRow): Promise<void>;
   updateParticipant(code: string, id: string, patch: ParticipantPatch): Promise<void>;
+  /** Takes the person's messages away too. */
   removeParticipant(code: string, id: string): Promise<void>;
+  /** Throws `discussion_pleine` past the limit. */
+  addMessage(code: string, message: MessagePublic): Promise<void>;
+  removeMessage(code: string, id: string): Promise<void>;
+  /** Like addDepense, throws `liste_pleine` past the limit. */
+  addApport(code: string, apport: ApportPublic): Promise<void>;
+  /** Taking what someone else has just taken throws `deja_pris`, even when two requests race. */
+  setApport(code: string, id: string, parId: string | null): Promise<void>;
+  removeApport(code: string, id: string): Promise<void>;
+  addDepense(code: string, depense: DepensePublique): Promise<void>;
+  removeDepense(code: string, id: string): Promise<void>;
   /** Deletes the outings whose last day is before `today`; returns how many. */
   purge(today: string): Promise<number>;
 }

@@ -14,6 +14,8 @@ const DAY = 24 * HOUR;
 const limiters = {
   create: createRateLimiter([{ max: 15, windowMs: HOUR }, { max: 40, windowMs: DAY }], [{ max: 1_000, windowMs: DAY }]),
   write: createRateLimiter([{ max: 60, windowMs: 5 * MINUTE }, { max: 600, windowMs: DAY }], [{ max: 5_000, windowMs: DAY }]),
+  /** Each one costs a call to the model */
+  scan: createRateLimiter([{ max: 6, windowMs: 10 * MINUTE }, { max: 20, windowMs: DAY }], [{ max: 200, windowMs: DAY }]),
   read: createRateLimiter([{ max: 300, windowMs: 5 * MINUTE }], [{ max: 5_000, windowMs: 5 * MINUTE }]),
 };
 
@@ -34,6 +36,18 @@ export async function readBody(request: Request): Promise<unknown> {
   } catch {
     throw new SortieError("invalide");
   }
+}
+
+const PHOTO_BYTES = 3_000_000;
+
+/** The photo of a receipt: the page makes it a small JPEG before sending it. */
+export async function readPhoto(request: Request): Promise<Uint8Array> {
+  if (request.headers.get("content-type") !== "image/jpeg") throw new SortieError("invalide");
+  if (Number(request.headers.get("content-length") ?? 0) > PHOTO_BYTES) throw new SortieError("trop_long");
+  const bytes = new Uint8Array(await request.arrayBuffer());
+  if (bytes.length > PHOTO_BYTES) throw new SortieError("trop_long");
+  if (bytes[0] !== 0xff || bytes[1] !== 0xd8) throw new SortieError("invalide");
+  return bytes;
 }
 
 /** The key travels in a header: an address ends up in logs and histories. */

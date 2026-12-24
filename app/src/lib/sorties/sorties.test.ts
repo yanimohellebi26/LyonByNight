@@ -13,6 +13,8 @@ import {
   manageSortie,
   readSortie,
   removeAnswer,
+  removeMessage,
+  writeMessage,
 } from "./service";
 import type { SortieStore } from "./store";
 import { createMemoryStore } from "./store-memoire";
@@ -278,5 +280,50 @@ describe("free text", () => {
     expect(cleanLine(`a${"\u0301".repeat(40)}`).length).toBeLessThan(6);
     expect(cleanLine("👩‍🎓")).toBe("👩‍🎓");
     expect(cleanText("a\r\n\r\nb\nc\nd\ne\nf")).toBe("a\nb\nc\nd e f");
+  });
+});
+
+describe("the discussion", () => {
+  const guest = async (code: string, prenom: string) =>
+    (await answer(store, code, { prenom, reponse: "oui" })).participant;
+
+  it("takes messages from whoever answered, with their own key, even once answers are closed", async () => {
+    const { code, cle } = await create();
+    const tom = await guest(code, "Tom");
+    const lea = await guest(code, "Léa");
+    await manageSortie(store, code, cle, { close: true });
+    const { messages } = await writeMessage(store, code, tom.cle, { auteur: tom.id, texte: "  J'arrive à 21 h  " });
+    expect(messages).toMatchObject([{ auteurId: tom.id, texte: "J'arrive à 21 h" }]);
+    await refused(writeMessage(store, code, lea.cle, { auteur: tom.id, texte: "Faux" }), "cle");
+    await refused(writeMessage(store, code, null, { auteur: tom.id, texte: "Faux" }), "cle");
+    await refused(writeMessage(store, code, tom.cle, { auteur: tom.id, texte: " " }), "invalide");
+    await refused(writeMessage(store, code, tom.cle, { auteur: tom.id, texte: "voir https://x.example" }), "lien");
+  });
+
+  it("lets the author and the organiser delete, nobody else", async () => {
+    const { code, cle } = await create();
+    const tom = await guest(code, "Tom");
+    const lea = await guest(code, "Léa");
+    const write = async (texte: string) =>
+      (await writeMessage(store, code, tom.cle, { auteur: tom.id, texte })).messages.at(-1)!.id;
+    const [a, b] = [await write("un"), await write("deux")];
+    await refused(removeMessage(store, code, a, lea.cle), "cle");
+    await removeMessage(store, code, a, tom.cle);
+    expect((await removeMessage(store, code, b, cle)).messages).toEqual([]);
+  });
+
+  it("forgets the messages of someone who leaves", async () => {
+    const { code } = await create();
+    const tom = await guest(code, "Tom");
+    await writeMessage(store, code, tom.cle, { auteur: tom.id, texte: "Finalement non" });
+    expect((await removeAnswer(store, code, tom.id, tom.cle)).messages).toEqual([]);
+  });
+
+  it("stops at its limit", async () => {
+    const { code } = await create();
+    const tom = await guest(code, "Tom");
+    const send = () => writeMessage(store, code, tom.cle, { auteur: tom.id, texte: "ok" });
+    for (let i = 0; i < LIMITS.messages; i++) await send();
+    await refused(send(), "discussion_pleine");
   });
 });

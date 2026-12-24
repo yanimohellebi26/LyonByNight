@@ -46,8 +46,12 @@ test("the search understands « boîte de nuit », corrects a mistake, and never
 test("the search of the header leads to the event itself, and Enter to the list", async ({ page, request }) => {
   const { data } = await (await request.get("/api/events?q=concert")).json();
   await page.goto("/fr/explorer");
-  await page.keyboard.press("Control+k");
   const box = page.getByRole("dialog").getByRole("textbox");
+  // The shortcut answers once the header is live.
+  await expect(async () => {
+    if (!(await box.isVisible())) await page.keyboard.press("Control+k");
+    await expect(box).toBeVisible({ timeout: 1_000 });
+  }).toPass();
   await box.fill("concert");
   await page.getByRole("dialog").locator(`a[href$="/evenement/${encodeURIComponent(data[0].id)}"]`).click();
   await expect(page.locator("h1")).toHaveText(data[0].titre);

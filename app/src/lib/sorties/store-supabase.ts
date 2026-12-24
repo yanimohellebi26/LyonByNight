@@ -1,10 +1,17 @@
 import { createClient, type PostgrestError } from "@supabase/supabase-js";
 import { SortieError } from "./erreurs";
 import type { ParticipantPatch, ParticipantRow, SortiePatch, SortieRow, SortieStore } from "./store";
+import type { DepensePublique } from "./types";
 
-/** Tables of supabase/migrations/010_sorties.sql, closed to every key but the service one. */
+/** Tables of supabase/migrations/010_sorties.sql and 012, closed to every key but the service one. */
 const SORTIES = "sorties";
 const PARTICIPANTS = "sorties_participants";
+const MESSAGES = "sorties_messages";
+const APPORTS = "sorties_apports";
+const DEPENSES = "sorties_depenses";
+
+/** Read with the outing, each in the order of creation. */
+const LISTS = [PARTICIPANTS, MESSAGES, APPORTS, DEPENSES];
 
 const SORTIE_COLUMNS = {
   code: "code",
@@ -14,6 +21,7 @@ const SORTIE_COLUMNS = {
   organisateur: "organisateur",
   organisateurId: "organisateur_id",
   evenement: "evenement",
+  formule: "formule",
   heure: "heure",
   dates: "dates",
   lieux: "lieux",
@@ -55,6 +63,8 @@ function check(error: PostgrestError | null): void {
   if (error.code === "23505") throw new SortieError("prenom_pris");
   if (error.code === "23503") throw new SortieError("introuvable"); // deleted in the meantime
   if (error.message.includes("sortie_complete")) throw new SortieError("complet");
+  if (error.message.includes("discussion_pleine")) throw new SortieError("discussion_pleine");
+  if (error.message.includes("liste_pleine")) throw new SortieError("liste_pleine");
   if (error.message.includes("sorties_trop")) throw new SortieError("trop", 3600);
   console.error("[sorties] Supabase:", error.code, error.message);
   throw new SortieError("indisponible");
@@ -77,18 +87,35 @@ export function createSupabaseStore(url: string, serviceKey: string): SortieStor
       }
     },
     async get(code) {
-      const { data, error } = await db
-        .from(SORTIES)
-        .select(`*, ${PARTICIPANTS}(*)`)
-        .eq("code", code)
-        .order("cree_le", { referencedTable: PARTICIPANTS })
-        .maybeSingle();
+      const query = db.from(SORTIES).select(`*, ${LISTS.map((list) => `${list}(*)`).join(", ")}`).eq("code", code);
+      for (const list of LISTS) query.order("cree_le", { referencedTable: list });
+      const { data, error } = await query.maybeSingle();
       check(error);
       if (!data) return null;
-      const row = data as Record<string, unknown>;
+      const row = data as unknown as Record<string, unknown>;
+      const rows = (list: string) => row[list] as Record<string, unknown>[];
       return {
         sortie: toSortie(row),
-        participants: (row[PARTICIPANTS] as Record<string, unknown>[]).map(toParticipant),
+        participants: rows(PARTICIPANTS).map(toParticipant),
+        messages: rows(MESSAGES).map((m) => ({
+          id: m.id as string,
+          auteurId: m.auteur as string,
+          texte: m.texte as string,
+          le: m.cree_le as string,
+        })),
+        apports: rows(APPORTS).map((a) => ({
+          id: a.id as string,
+          nom: a.nom as string,
+          auteurId: a.auteur as string | null,
+          parId: a.par as string | null,
+        })),
+        depenses: rows(DEPENSES).map((d) => ({
+          id: d.id as string,
+          payeurId: d.payeur as string,
+          libelle: d.libelle as string,
+          centimes: d.centimes as number,
+          articles: d.articles as DepensePublique["articles"],
+        })),
       };
     },
     async update(code, patch) {
@@ -105,6 +132,30 @@ export function createSupabaseStore(url: string, serviceKey: string): SortieStor
     },
     async removeParticipant(code, id) {
       check((await db.from(PARTICIPANTS).delete().eq("sortie", code).eq("id", id)).error);
+    },
+    async addMessage(code, { id, auteurId, texte, le }) {
+      check((await db.from(MESSAGES).insert({ id, sortie: code, auteur: auteurId, texte, cree_le: le })).error);
+    },
+    async removeMessage(code, id) {
+      check((await db.from(MESSAGES).delete().eq("sortie", code).eq("id", id)).error);
+    },
+    async addApport(code, { id, nom, auteurId, parId }) {
+      check((await db.from(APPORTS).insert({ id, sortie: code, nom, auteur: auteurId, par: parId })).error);
+    },
+    async setApport(code, id, parId) {
+      const update = db.from(APPORTS).update({ par: parId }).eq("sortie", code).eq("id", id);
+      const { data, error } = await (parId ? update.is("par", null) : update).select("id");
+      check(error);
+      if (parId && data?.length === 0) throw new SortieError("deja_pris");
+    },
+    async removeApport(code, id) {
+      check((await db.from(APPORTS).delete().eq("sortie", code).eq("id", id)).error);
+    },
+    async addDepense(code, { id, payeurId, libelle, centimes, articles }) {
+      check((await db.from(DEPENSES).insert({ id, sortie: code, payeur: payeurId, libelle, centimes, articles })).error);
+    },
+    async removeDepense(code, id) {
+      check((await db.from(DEPENSES).delete().eq("sortie", code).eq("id", id)).error);
     },
     async purge() {
       const { data, error } = await db.rpc("purger_sorties");

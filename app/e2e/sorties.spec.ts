@@ -85,6 +85,15 @@ test("create, answer from another browser, vote, settle, add to the calendar", a
   expect(ics).toMatch(/DTSTART;TZID=Europe\/Paris:\d{8}T210000/);
   await expect(guest.getByTestId("calendar").getByRole("link", { name: /S'abonner \(Apple/ })).toHaveAttribute("href", /^webcal:/);
 
+  // They talk on the same page; the other side reads without reloading.
+  const talk = (page: Page) => page.getByTestId("discussion");
+  await talk(guest).getByLabel("Votre message").fill("Je passe te prendre à 20 h 30");
+  await talk(guest).getByRole("button", { name: "Envoyer" }).click();
+  await expect(talk(guest).getByRole("listitem")).toContainText("Je passe te prendre");
+  await expect(talk(host).getByRole("listitem")).toContainText("Tom", { timeout: 15_000 });
+  await talk(host).getByRole("button", { name: "Supprimer le message de Tom" }).click();
+  await expect(talk(host)).toContainText("Personne n'a encore écrit");
+
   // Both find it again in "Mes sorties".
   await guest.goto("/fr/mes-sorties");
   await expect(guest.getByRole("link", { name: "Dernier verre" })).toBeVisible();
@@ -166,4 +175,51 @@ test("an event has its page, its preview image, its calendar file and its outing
   await page.getByRole("link", { name: "Y aller à plusieurs" }).click();
   await expect(page).toHaveURL(/\/fr\/sortie\?evenement=/);
   await expect(page.locator('[data-field="what"]')).toContainText(title);
+});
+
+test("house party: who brings what, a scanned receipt, the cost shared", async ({ browser }) => {
+  const host = await (await browser.newContext(PHONE)).newPage();
+  await host.goto("/fr/sortie");
+  await host.getByRole("button", { name: "Entre nous" }).click();
+  await host.getByRole("button", { name: "Soirée à la maison" }).click();
+  await host.getByLabel(/^Où/).fill("Chez Inès");
+  await host.locator('[data-field="days"] button').nth(2).click();
+  await host.getByLabel("Votre prénom ou surnom").fill("Inès");
+  await host.getByRole("button", { name: "Créer le lien" }).click();
+  await expect(host.getByRole("heading", { level: 1 })).toHaveText("Soirée à la maison");
+  await expect(host.getByTestId("where")).toHaveText("Chez Inès");
+
+  const bring = (page: Page) => page.getByTestId("bring");
+  await bring(host).getByRole("button", { name: "Glaçons" }).click();
+  await expect(bring(host).getByRole("listitem")).toHaveCount(1);
+  await bring(host).getByLabel("Quelque chose à apporter").fill("Tarte aux pralines");
+  await bring(host).getByRole("button", { name: "Je l'apporte" }).click();
+  await expect(bring(host)).toContainText("Il manque quelqu'un pour 1 chose");
+
+  const guest = await (await browser.newContext(PHONE)).newPage();
+  await guest.goto(new URL(host.url()).pathname);
+  await expect(guest.getByTestId("expenses").getByRole("button")).toHaveCount(0);
+  await answers(guest).getByLabel("Votre prénom ou surnom").fill("Tom");
+  await answers(guest).getByRole("button", { name: "Je viens" }).click();
+  await bring(guest).getByRole("button", { name: "Je m'en charge : Glaçons" }).click();
+  await expect(bring(guest)).toContainText("Tout est pris");
+
+  // The model is not called here: its answer is given.
+  await guest.route("**/ticket?*", async (route) => {
+    expect(route.request().headers()["content-type"]).toBe("image/jpeg");
+    await route.fulfill({
+      json: { success: true, data: { magasin: "Halles", centimes: 3000, articles: [{ nom: "Vin", centimes: 1800 }, { nom: "Shampoing", centimes: 400 }, { nom: "Pain", centimes: 800 }] } },
+    });
+  });
+  const spend = (page: Page) => page.getByTestId("expenses");
+  await spend(guest).locator("input[type=file]").setInputFiles("public/icons/icon-192.png");
+  await expect(spend(guest).getByLabel("Montant (€)")).toHaveValue("30,00");
+  await spend(guest).getByRole("button", { name: "Retirer Shampoing" }).click();
+  await expect(spend(guest).getByLabel("Montant (€)")).toHaveValue("26,00");
+  await spend(guest).getByRole("button", { name: "Partager" }).click();
+  await expect(spend(guest).getByTestId("refunds")).toContainText(/Inès → Vous\s?: 13,00/);
+
+  await host.reload();
+  await expect(spend(host).getByTestId("refunds")).toContainText(/Vous → Tom\s?: 13,00/);
+  expect(await host.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });

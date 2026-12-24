@@ -114,8 +114,13 @@ export default function MentionsLegalesPage() {
           </h3>
           <p className="mb-2">
             Organiser une sortie ou y répondre ne demande ni compte, ni e-mail, ni numéro. Le site enregistre ce que
-            vous écrivez (nom de la sortie, jours, lieux, mot), votre prénom ou surnom, votre réponse et vos votes.
-            Toute personne qui a le lien peut les lire ; la page n&apos;est pas proposée aux moteurs de recherche.
+            vous écrivez (nom de la sortie, jours, lieux, mot), votre prénom ou surnom, votre réponse, vos votes, vos
+            messages, ce que vous apportez et vos dépenses pour le groupe. Toute personne qui a le lien peut les lire ; la page n&apos;est pas proposée aux moteurs de recherche.
+          </p>
+          <p className="mb-2">
+            La photo d&apos;un ticket de caisse est réduite dans votre navigateur, transmise à un fournisseur d&apos;IA
+            (section 6) qui en lit les lignes, et le site ne l&apos;enregistre pas. Seuls les articles et le montant que
+            vous validez sont gardés.
           </p>
           <p className="mb-2">
             Chacun peut retirer sa réponse depuis l&apos;appareil qui l&apos;a donnée, et la personne qui organise peut

@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { isDay } from "@/lib/calendar/paris";
 import { cleanLine, cleanText, hasContact, hasLink } from "./texte";
-import { LIMITS, REPONSES } from "./types";
+import { FORMULES, LIMITS, REPONSES } from "./types";
 
 const noLink = (text: string) => !hasLink(text);
 
@@ -42,6 +42,7 @@ export const creationSchema = z.strictObject({
   dates: days,
   lieux,
   evenement: z.string().max(80).nullable().default(null),
+  formule: z.enum(FORMULES).nullable().default(null),
 });
 export type Creation = z.input<typeof creationSchema>;
 
@@ -71,3 +72,33 @@ export const modificationSchema = z
   .strictObject({ prenom: prenomSchema, reponse: z.enum(REPONSES), dates: voteDates, lieux: voteLieux })
   .partial();
 export type Modification = z.input<typeof modificationSchema>;
+
+export const messageSchema = z.strictObject({
+  auteur: z.uuid(),
+  texte: z
+    .string()
+    .max(LIMITS.message * 4)
+    .transform(cleanText)
+    .pipe(z.string().min(1).max(LIMITS.message).refine(noLink, "lien")),
+});
+
+export const apportSchema = z.strictObject({
+  auteur: z.uuid(),
+  nom: line(LIMITS.article),
+  /** Whether the person adding it brings it too */
+  jApporte: z.boolean().default(false),
+});
+export const priseSchema = z.strictObject({ auteur: z.uuid(), jApporte: z.boolean() });
+
+const centimes = z.int().min(1).max(LIMITS.centimes);
+export const depenseSchema = z.strictObject({
+  auteur: z.uuid(),
+  libelle: line(LIMITS.article),
+  centimes,
+  /** A discount is a negative line */
+  articles: z
+    .array(z.strictObject({ nom: line(LIMITS.article), centimes: z.int().min(-LIMITS.centimes).max(LIMITS.centimes) }))
+    .max(LIMITS.articles)
+    .default([]),
+});
+export type DepenseInput = Omit<z.input<typeof depenseSchema>, "auteur">;

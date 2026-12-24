@@ -12,6 +12,15 @@ export const LIMITS = {
   dates: 7,
   lieux: 5,
   participants: 60,
+  message: 280,
+  messages: 300,
+  /** Things to bring, and the length of a name */
+  apports: 60,
+  article: 60,
+  depenses: 30,
+  articles: 60,
+  /** 5,000 euros */
+  centimes: 500_000,
   /** How far ahead a date can be, in days */
   horizon: 366,
   /** Days a page stays after its last date */
@@ -46,6 +55,41 @@ export interface ParticipantPublic {
   readonly votes: Votes;
 }
 
+/** Outings where people bring things and share the cost. */
+export const FORMULES = ["maison", "cuisine", "pique-nique"] as const;
+export type Formule = (typeof FORMULES)[number];
+
+export interface ApportPublic {
+  readonly id: string;
+  readonly nom: string;
+  /** Who added it; null once they left */
+  readonly auteurId: string | null;
+  /** Who brings it; null while nobody does */
+  readonly parId: string | null;
+}
+
+export interface Article {
+  readonly nom: string;
+  readonly centimes: number;
+}
+
+export interface DepensePublique {
+  readonly id: string;
+  readonly payeurId: string;
+  readonly libelle: string;
+  readonly centimes: number;
+  /** The lines of the receipt, when it was scanned */
+  readonly articles: readonly Article[];
+}
+
+export interface MessagePublic {
+  readonly id: string;
+  readonly auteurId: string;
+  readonly texte: string;
+  /** ISO instant */
+  readonly le: string;
+}
+
 /** What anyone with the link can read. */
 export interface SortiePublique {
   readonly code: string;
@@ -66,6 +110,11 @@ export interface SortiePublique {
   readonly expireLe: string;
   readonly modifieLe: string;
   readonly participants: readonly ParticipantPublic[];
+  readonly formule: Formule | null;
+  /** The three lists, oldest first */
+  readonly messages: readonly MessagePublic[];
+  readonly apports: readonly ApportPublic[];
+  readonly depenses: readonly DepensePublique[];
 }
 
 /** The settled day and place: the one picked, or the only one proposed. */
