@@ -1,0 +1,73 @@
+import { z } from "zod";
+import { isDay } from "@/lib/calendar/paris";
+import { cleanLine, cleanText, hasContact, hasLink } from "./texte";
+import { LIMITS, REPONSES } from "./types";
+
+const noLink = (text: string) => !hasLink(text);
+
+const line = (max: number, min = 1) =>
+  z.string().max(max * 4).transform(cleanLine).pipe(z.string().min(min).max(max).refine(noLink, "lien"));
+
+export const prenomSchema = line(LIMITS.prenom)
+  .refine((s) => !hasContact(s), "contact")
+  .refine((s) => /[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(s), "invalide");
+const titreSchema = line(LIMITS.titre);
+const motSchema = z
+  .string()
+  .max(LIMITS.mot * 4)
+  .transform(cleanText)
+  .pipe(z.string().max(LIMITS.mot).refine(noLink, "lien"));
+
+const unique = <T>(list: readonly T[]) => [...new Set(list)];
+const day = z.string().refine(isDay, "invalide");
+const days = z.array(day).min(1).max(LIMITS.dates).transform((list) => unique(list).sort());
+const hour = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/).nullable();
+
+/** A venue of the guide or an event by its id, or a place typed by hand. Never a position: the server knows them. */
+const lieuInput = z.union([
+  z.strictObject({ ref: z.string().min(1).max(80) }),
+  z.strictObject({ nom: line(LIMITS.lieu), adresse: line(LIMITS.adresse, 0).optional() }),
+]);
+export type LieuInput = z.infer<typeof lieuInput>;
+const lieux = z.array(lieuInput).max(LIMITS.lieux);
+
+const voteDates = z.array(day).max(LIMITS.dates).transform(unique);
+const voteLieux = z.array(z.string().max(80)).max(LIMITS.lieux).transform(unique);
+
+export const creationSchema = z.strictObject({
+  titre: titreSchema,
+  mot: motSchema.default(""),
+  prenom: prenomSchema,
+  heure: hour,
+  dates: days,
+  lieux,
+  evenement: z.string().max(80).nullable().default(null),
+});
+export type Creation = z.input<typeof creationSchema>;
+
+export const gestionSchema = z
+  .strictObject({
+    titre: titreSchema,
+    mot: motSchema,
+    heure: hour,
+    dates: days,
+    lieux,
+    dateRetenue: day.nullable(),
+    lieuRetenu: z.string().max(80).nullable(),
+    close: z.boolean(),
+  })
+  .partial();
+export type Gestion = z.input<typeof gestionSchema>;
+
+export const reponseSchema = z.strictObject({
+  prenom: prenomSchema,
+  reponse: z.enum(REPONSES),
+  dates: voteDates.default([]),
+  lieux: voteLieux.default([]),
+});
+export type ReponseInput = z.input<typeof reponseSchema>;
+
+export const modificationSchema = z
+  .strictObject({ prenom: prenomSchema, reponse: z.enum(REPONSES), dates: voteDates, lieux: voteLieux })
+  .partial();
+export type Modification = z.input<typeof modificationSchema>;

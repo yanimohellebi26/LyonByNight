@@ -1,0 +1,26 @@
+/** Codes the pages turn into sentences (messages: sortie.erreurs). */
+export const ERREURS = {
+  invalide: 400,
+  lien: 400,
+  contact: 400,
+  date_passee: 400,
+  cle: 403,
+  introuvable: 404,
+  prenom_pris: 409,
+  close: 409,
+  complet: 409,
+  trop_long: 413,
+  trop: 429,
+  indisponible: 503,
+} as const;
+export type Erreur = keyof typeof ERREURS;
+
+export class SortieError extends Error {
+  constructor(
+    readonly code: Erreur,
+    readonly retryAfter?: number
+  ) {
+    super(code);
+    this.name = "SortieError";
+  }
+}
