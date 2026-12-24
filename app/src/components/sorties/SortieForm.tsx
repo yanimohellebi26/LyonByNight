@@ -1,0 +1,351 @@
+"use client";
+
+import { useId, useMemo, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { CityPlan } from "@/components/plan/CityPlan";
+import { Button } from "@/components/ui/button";
+import { lastName, rememberName, rememberSortie, useInBrowser, useMesSorties } from "@/hooks/useMesSorties";
+import { Link, useRouter } from "@/i18n/navigation";
+import { isOnPlan } from "@/lib/geo/lyon-plan";
+import { boxOfVenues, CITY_BOX } from "@/lib/geo/plan-view";
+import { sortiesApi } from "@/lib/sorties/client";
+import { hasContact, hasLink } from "@/lib/sorties/texte";
+import { LIMITS, type SortieLieu } from "@/lib/sorties/types";
+import type { Evenement } from "@/types";
+import { DayPicker } from "./DayPicker";
+import { EventPicker } from "./EventPicker";
+import { HourPicker } from "./HourPicker";
+import { Invitation } from "./Invitation";
+import { PlacePicker, toInput } from "./PlacePicker";
+import { CHOSEN, FIELD, LABEL, LEFT_EDGE, LINK } from "./styles";
+
+type Start = "event" | "place" | "idea";
+const STARTS = [
+  ["event", "start_event"],
+  ["place", "start_place"],
+  ["idea", "start_idea"],
+] as const satisfies readonly (readonly [Start, string])[];
+
+export interface SortieFormStart {
+  readonly event: Pick<Evenement, "id" | "titre" | "date" | "heure_debut"> | null;
+  readonly place: SortieLieu | null;
+}
+
+interface SortieFormProps {
+  readonly today: string;
+  /** From a link of the agenda or of a venue page */
+  readonly from: SortieFormStart;
+}
+
+type Field = "what" | "days" | "name";
+
+/** One page, no steps: what, when, who asks. The invitation takes shape beside it on a wide screen. */
+export function SortieForm({ today, from }: SortieFormProps) {
+  const t = useTranslations("sortie");
+  const router = useRouter();
+  const mine = useMesSorties();
+  const inBrowser = useInBrowser();
+  const id = useId();
+
+  const [start, setStart] = useState<Start>(from.event ? "event" : "place");
+  const [event, setEvent] = useState(from.event);
+  const [title, setTitle] = useState("");
+  const [days, setDays] = useState<string[]>(from.event && from.event.date >= today ? [from.event.date] : []);
+  const [hour, setHour] = useState<string | null>(from.event ? from.event.heure_debut || null : "20:00");
+  const [places, setPlaces] = useState<SortieLieu[]>(from.place ? [from.place] : []);
+  const [note, setNote] = useState("");
+  const [typedName, setTypedName] = useState<string | null>(null);
+  const [problems, setProblems] = useState<Partial<Record<Field | "form", string>>>({});
+  const [sending, setSending] = useState(false);
+  const formRef = useRef<HTMLFormElement>(null);
+  const lastPick = useRef<string | null>(null);
+
+  /* The name kept from last time shows once the page is in the browser. */
+  const name = typedName ?? (inBrowser ? lastName() : "");
+  const auto =
+    start === "event" ? (event?.titre ?? "") : start === "place" ? (places.length > 1 ? t("title_many") : (places[0]?.nom ?? "")) : "";
+  const finalTitle = (title.trim() || auto).slice(0, LIMITS.titre).trim();
+
+  async function pickEvent(picked: Evenement) {
+    lastPick.current = picked.id;
+    setEvent(picked);
+    setDays([picked.date]);
+    setHour(picked.heure_debut || null);
+    setProblems({});
+    const res = await fetch(`/api/places?evenement=${encodeURIComponent(picked.id)}`).catch(() => null);
+    const json = await res?.json().catch(() => null);
+    // Unless another event, or another start, was chosen in the meantime.
+    if (lastPick.current === picked.id) setPlaces(json?.success ? json.data : []);
+  }
+
+  function changeStart(next: Start) {
+    if (next === start) return;
+    lastPick.current = null;
+    if (start === "event" && event) {
+      setEvent(null);
+      setPlaces([]);
+    }
+    setStart(next);
+    setProblems({});
+  }
+
+  function check(): Partial<Record<Field | "form", string>> {
+    const found: Partial<Record<Field | "form", string>> = {};
+    if (start === "event" && !event) found.what = t("missing_event");
+    else if (!finalTitle) found.what = start === "place" ? t("missing_place") : t("missing_idea");
+    if (days.length === 0) found.days = t("missing_day");
+    if (!name.trim()) found.name = t("missing_name");
+    else if (hasContact(name) || hasLink(name)) found.name = t("erreurs.contact");
+    if ([title, note].some(hasLink)) found.form = t("erreurs.lien");
+    return found;
+  }
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    const found = check();
+    setProblems(found);
+    const first = (["what", "days", "name"] as const).find((f) => found[f]);
+    if (first) {
+      const section = formRef.current?.querySelector(`[data-field=${first}]`);
+      section?.scrollIntoView({ block: "center" });
+      section?.querySelector<HTMLElement>("input, button")?.focus({ preventScroll: true });
+      return;
+    }
+    if (found.form) return;
+
+    setSending(true);
+    const created = await sortiesApi.create({
+      titre: finalTitle,
+      mot: note,
+      prenom: name.trim(),
+      heure: hour,
+      dates: days,
+      lieux: places.map(toInput),
+      evenement: event?.id ?? null,
+    });
+    if (!created.ok) {
+      setSending(false);
+      setProblems({ form: t(`erreurs.${created.error}`) });
+      return;
+    }
+    const { code, cle } = created.data;
+    rememberName(name.trim());
+    const sortie = await sortiesApi.read(code);
+    if (sortie.ok) rememberSortie(sortie.data, { cle });
+    // Without the copy just above, the key still travels in the address, which the page then hides.
+    router.push(sortie.ok ? `/sortie/${code}` : `/sortie/${code}#gestion=${cle}`);
+  }
+
+  const located = useMemo(() => places.filter((p) => isOnPlan(p.coordonnees)), [places]);
+  const box = useMemo(
+    () => (located.length > 0 ? boxOfVenues(located, { margin: 90, min: 300 }) : CITY_BOX),
+    [located]
+  );
+  const problem = (field: Field) =>
+    problems[field] && (
+      <p id={`${id}-${field}-problem`} className="mt-2 font-semibold text-destructive">
+        {problems[field]}
+      </p>
+    );
+
+  return (
+    <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,42vw)]">
+      <form ref={formRef} onSubmit={submit} noValidate className={`pb-14 pt-8 md:pt-10 ${LEFT_EDGE}`}>
+        <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
+        <p className="mb-6 mt-2 text-lg">
+          {t("intro")}{" "}
+          {mine.length > 0 && (
+            <Link href="/mes-sorties" className={LINK}>
+              {t("mine_link", { count: mine.length })}
+            </Link>
+          )}
+        </p>
+
+        <div role="group" aria-label={t("start_label")} className="mb-5 flex border border-input">
+          {STARTS.map(([value, key]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={start === value}
+              onClick={() => changeStart(value)}
+              className={`min-h-12 flex-1 whitespace-nowrap px-1 leading-tight sm:text-lg transition-colors ${start === value ? `${CHOSEN} font-semibold` : "hover:bg-secondary"}`}
+            >
+              {t(key)}
+            </button>
+          ))}
+        </div>
+
+        <div className="space-y-8">
+          <div data-field="what">
+            {start === "event" &&
+              (event ? (
+                <div className="flex items-start gap-4 border-l-4 border-signal py-1 pl-4">
+                  <p className="min-w-0 flex-1 font-display text-3xl font-extrabold leading-none">{event.titre}</p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setEvent(null);
+                      setPlaces([]);
+                    }}
+                    className={LINK}
+                  >
+                    {t("change")}
+                  </button>
+                </div>
+              ) : (
+                <EventPicker today={today} onPick={pickEvent} />
+              ))}
+            {start === "place" && <PlacePicker label={t("where")} value={places} onChange={setPlaces} />}
+            {start === "idea" && (
+              <>
+                <label htmlFor={`${id}-idea`} className="sr-only">
+                  {t("idea_label")}
+                </label>
+                <input
+                  id={`${id}-idea`}
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  maxLength={LIMITS.titre}
+                  autoComplete="off"
+                  placeholder={t("idea_placeholder")}
+                  aria-invalid={Boolean(problems.what)}
+                  aria-describedby={problems.what ? `${id}-what-problem` : undefined}
+                  className={FIELD}
+                />
+              </>
+            )}
+            {problem("what")}
+          </div>
+
+          <fieldset data-field="days" className="min-w-0">
+            <legend className={LABEL}>{t("when")}</legend>
+            <DayPicker today={today} value={days} onChange={setDays} />
+            {problem("days")}
+          </fieldset>
+
+          <fieldset className="min-w-0">
+            <legend className={LABEL}>{t("hour")}</legend>
+            <HourPicker value={hour} onChange={setHour} />
+            {start === "event" && event && !event.heure_debut && (
+              <p className="mt-2 text-muted-foreground">{t("event_hour_unknown")}</p>
+            )}
+          </fieldset>
+
+          {(start === "idea" || (start === "event" && event)) && (
+            <fieldset className="min-w-0">
+              <legend className={LABEL}>
+                {t("where")} <span className="font-normal text-muted-foreground">{t("optional")}</span>
+              </legend>
+              <PlacePicker label={t("where")} value={places} onChange={setPlaces} />
+            </fieldset>
+          )}
+
+          <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
+            <div data-field="name">
+              <label htmlFor={`${id}-name`} className={LABEL}>
+                {t("your_name")}
+              </label>
+              <input
+                id={`${id}-name`}
+                value={name}
+                onChange={(e) => setTypedName(e.target.value)}
+                maxLength={LIMITS.prenom}
+                autoComplete="given-name"
+                placeholder={t("name_placeholder")}
+                aria-invalid={Boolean(problems.name)}
+                aria-describedby={problems.name ? `${id}-name-problem` : undefined}
+                className={FIELD}
+              />
+              {problem("name")}
+            </div>
+            {start !== "idea" && (
+              <div>
+                <label htmlFor={`${id}-title`} className={LABEL}>
+                  {t("outing_name")} <span className="font-normal text-muted-foreground">{t("optional")}</span>
+                </label>
+                <input
+                  id={`${id}-title`}
+                  value={title}
+                  onChange={(e) => setTitle(e.target.value)}
+                  maxLength={LIMITS.titre}
+                  autoComplete="off"
+                  placeholder={auto || t("title_placeholder")}
+                  className={FIELD}
+                />
+              </div>
+            )}
+            <div className="sm:col-span-2">
+              <label htmlFor={`${id}-note`} className={LABEL}>
+                {t("note")} <span className="font-normal text-muted-foreground">{t("optional")}</span>
+              </label>
+              <textarea
+                id={`${id}-note`}
+                value={note}
+                onChange={(e) => setNote(e.target.value)}
+                maxLength={LIMITS.mot}
+                rows={2}
+                placeholder={t("note_placeholder")}
+                className={`${FIELD} resize-y py-2.5`}
+              />
+            </div>
+          </div>
+
+          <div>
+            <Button type="submit" size="lg" disabled={sending} className="h-14 w-full text-xl sm:w-auto sm:px-10">
+              {sending ? t("creating") : t("create")}
+            </Button>
+            <p role="alert" className="mt-2 font-semibold text-destructive empty:hidden">
+              {problems.form}
+            </p>
+            <p className="mt-4 max-w-[60ch] text-muted-foreground">
+              {t("privacy_create", { days: LIMITS.garde })}{" "}
+              <Link href="/mentions-legales" className="underline underline-offset-2">
+                {t("legal")}
+              </Link>
+            </p>
+            <p className="mt-2 max-w-[60ch] text-muted-foreground">
+              {t.rich("groups_option", {
+                a: (text) => (
+                  <Link href="/groupes" className="underline underline-offset-2">
+                    {text}
+                  </Link>
+                ),
+              })}
+            </p>
+          </div>
+        </div>
+      </form>
+
+      <aside
+        aria-label={t("preview")}
+        className="night hidden flex-col lg:sticky lg:top-16 lg:flex lg:h-[calc(100dvh-4rem)]"
+      >
+        <div className="px-8 pb-6 pt-10">
+          {finalTitle || days.length > 0 ? (
+            <Invitation
+              as="p"
+              organisateur={name.trim()}
+              titre={finalTitle || "…"}
+              mot={note.trim()}
+              heure={hour}
+              dates={days}
+              lieux={places}
+              date={days.length === 1 ? days[0] : null}
+              lieu={places.length === 1 ? places[0] : null}
+            />
+          ) : (
+            <p className="max-w-[24ch] font-display text-5xl font-extrabold leading-[0.95]">{t("preview_empty")}</p>
+          )}
+        </div>
+        <CityPlan
+          venues={located.length === 1 ? located : []}
+          stops={located.length > 1 ? located : []}
+          activeId={located.length === 1 ? located[0].id : null}
+          box={box}
+          label={t("plan_label")}
+          className="min-h-0 w-full flex-1"
+        />
+      </aside>
+    </div>
+  );
+}

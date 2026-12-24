@@ -38,3 +38,10 @@ export function toAgenda<T extends Pick<Evenement, "date" | "heure_debut">>(even
     slots: [...slots].map(([hour, list]) => ({ hour, events: list })),
   }));
 }
+
+/** The descriptions of the agenda often start without a capital. */
+export const sentences = (text: string) =>
+  text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .join(" ");

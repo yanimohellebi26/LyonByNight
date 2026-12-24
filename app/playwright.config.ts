@@ -29,5 +29,7 @@ export default defineConfig({
         url: `http://127.0.0.1:${PORT}/fr`,
         reuseExistingServer: false,
         timeout: 60_000,
+        // Outings in memory: the tests never write to a real database.
+        env: { SORTIES_STOCKAGE: "memoire", SORTIES_SANS_LIMITE: "1" },
       },
 });

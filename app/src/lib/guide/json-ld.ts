@@ -1,3 +1,5 @@
+import type { SortieLieu } from "@/lib/sorties/types";
+import type { Evenement } from "@/types";
 import type { Lieu } from "@/types/guide";
 import { DAY } from "./hours";
 import { streetOf } from "./line";
@@ -66,5 +68,28 @@ export function lieuJsonLd(lieu: Lieu): Record<string, unknown> {
         closes: b - a === DAY ? "23:59" : time(b),
       })),
     }),
+  };
+}
+
+/** An event of the agenda, at the place the guide knows or at the name its source gives. */
+export function eventJsonLd(event: Evenement, place: SortieLieu | null): Record<string, unknown> {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Event",
+    name: event.titre,
+    description: event.description || undefined,
+    // Without a known time, the day alone is a valid schema.org date.
+    startDate: event.heure_debut ? `${event.date}T${event.heure_debut}:00` : event.date,
+    endDate: event.heure_fin ? `${event.date}T${event.heure_fin}:00` : undefined,
+    url: event.url,
+    location: {
+      "@type": "Place",
+      name: place?.nom ?? "Lyon",
+      address: place?.adresse ?? "Lyon",
+      ...(place?.coordonnees && {
+        geo: { "@type": "GeoCoordinates", latitude: place.coordonnees.lat, longitude: place.coordonnees.lng },
+      }),
+    },
+    ...(event.artiste && { performer: { "@type": "PerformingGroup", name: event.artiste } }),
   };
 }

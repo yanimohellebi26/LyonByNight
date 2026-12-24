@@ -177,3 +177,8 @@ export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]
   // After the venue names are filled in, so a search can find them
   return filters.q && filters.q.trim().length >= 2 ? searchEvents(events, filters.q, today) : events;
 }
+
+/** One event, whatever its date; null once it has left the agenda. */
+export async function getEventById(id: string): Promise<Evenement | null> {
+  return (await getEvents()).find((e) => e.id === id) ?? null;
+}
