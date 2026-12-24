@@ -1,0 +1,37 @@
+[
+ {
+  "slug": "le-bec-de-jazz",
+  "nom": "Le Bec de Jazz",
+  "motif": "fermé au registre des entreprises depuis le 2024-03-01, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39481530200028",
+  "depuis": "2026-12-24"
+ },
+ {
+  "slug": "le-meltdown",
+  "nom": "Meltdown Lyon",
+  "motif": "fermé au registre des entreprises depuis le 2024-10-31, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80921743300022",
+  "depuis": "2026-12-24"
+ },
+ {
+  "slug": "the-monkey-club",
+  "nom": "The Monkey Club",
+  "motif": "fermé au registre des entreprises depuis le 2024-10-18, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53948869200010",
+  "depuis": "2026-12-24"
+ },
+ {
+  "slug": "villa-pizza",
+  "nom": "Villa Pizza",
+  "motif": "fermé au registre des entreprises depuis le 2024-06-14, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91141117100018",
+  "depuis": "2026-12-24"
+ },
+ {
+  "slug": "xs-bar",
+  "nom": "XS BAR",
+  "motif": "fermé au registre des entreprises depuis le 2025-04-11, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52457070200018",
+  "depuis": "2026-12-24"
+ }
+]

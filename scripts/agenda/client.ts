@@ -12,6 +12,17 @@ export interface Client {
   readonly json: <T>(url: string) => Promise<T>;
 }
 
+export interface ClientPages extends Client {
+  /** A page of a site nobody chose by hand: robots.txt is read again at each redirection, and a refusal to be mined is respected. */
+  readonly page: (url: string) => Promise<Page>;
+}
+
+export interface Page {
+  /** Address after redirections. */
+  readonly url: string;
+  readonly html: string;
+}
+
 interface Regle {
   readonly permis: boolean;
   readonly motif: string;
@@ -58,22 +69,40 @@ export function estPermis(regles: readonly Regle[], chemin: string): boolean {
   return meilleur.permis;
 }
 
+/** Old sites still write in Latin-1, and say so in the header or in the page. */
+function decoder(octets: ArrayBuffer, type: string): string {
+  const tete = new TextDecoder("latin1").decode(octets.slice(0, 2048));
+  const nom = type.match(/charset=["']?([\w-]+)/i)?.[1] ?? tete.match(/<meta[^>]+charset=["']?([\w-]+)/i)?.[1] ?? "utf-8";
+  try {
+    return new TextDecoder(nom).decode(octets);
+  } catch {
+    return new TextDecoder().decode(octets);
+  }
+}
+
 interface Options {
   readonly fetch?: typeof fetch;
   readonly attendre?: (ms: number) => Promise<void>;
+  readonly delai?: number;
 }
+
+const POIDS_MAX = 4_000_000;
+/** The text and data mining reservation of the 2019 directive, as a header or in the page. */
+const RESERVE = /<meta[^>]+name=["']tdm-reservation["'][^>]+content=["']1["']/i;
 
 export function creerClient({
   fetch: appeler = fetch,
   attendre = (ms) => new Promise((r) => setTimeout(r, ms)),
-}: Options = {}): Client {
+  delai = TIMEOUT_MS,
+}: Options = {}): ClientPages {
   const files = new Map<string, Promise<unknown>>();
   const robots = new Map<string, { regles: Regle[]; pause: number }>();
 
-  const requete = (url: string) =>
+  const requete = (url: string, options: RequestInit = {}) =>
     appeler(url, {
+      ...options,
       headers: { "User-Agent": USER_AGENT, "Accept-Language": "fr" },
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+      signal: AbortSignal.timeout(delai),
     });
 
   async function lireRobots(origine: string) {
@@ -114,18 +143,50 @@ export function creerClient({
     }
   }
 
+  /** One request of a page: its content, or the address it sends to. */
+  async function etape(url: string): Promise<Page | string> {
+    const { origin, pathname, search } = new URL(url);
+    const { regles, pause } = await lireRobots(origin);
+    if (!estPermis(regles, pathname + search)) throw new Refus(`robots.txt interdit ${pathname}`);
+    const res = await requete(url, { redirect: "manual" });
+    try {
+      const cible = res.headers.get("location");
+      if (res.status >= 300 && res.status < 400 && cible) return new URL(cible, url).href;
+      if (!res.ok) throw res.status < 500 ? new Refus(`réponse ${res.status}`) : new Error(`réponse ${res.status}`);
+      if (res.headers.get("tdm-reservation") === "1") throw new Refus("fouille de données réservée");
+      if (!/html/.test(res.headers.get("content-type") ?? "")) throw new Error("pas une page");
+      if (Number(res.headers.get("content-length") ?? 0) > POIDS_MAX) throw new Error("page trop lourde");
+      const html = decoder(await res.arrayBuffer(), res.headers.get("content-type") ?? "").slice(0, POIDS_MAX);
+      if (RESERVE.test(html)) throw new Refus("fouille de données réservée");
+      return { url, html };
+    } finally {
+      await attendre(Math.max(PAUSE_MS, pause));
+    }
+  }
+
+  async function page(url: string): Promise<Page> {
+    let suivante = url;
+    for (let saut = 0; saut < 6; saut++) {
+      const { protocol, host } = new URL(suivante);
+      if (!/^https?:$/.test(protocol)) throw new Error("adresse illisible");
+      const adresse = suivante;
+      const lu = await aSonTour(host, () => etape(adresse));
+      if (typeof lu !== "string") return lu;
+      suivante = lu;
+    }
+    throw new Error("trop de redirections");
+  }
+
   /** Requests to one site wait for each other, whichever source they come from. */
-  function texte(url: string): Promise<string> {
-    const { host } = new URL(url);
-    const suite = (files.get(host) ?? Promise.resolve()).then(
-      () => lire(url),
-      () => lire(url)
-    );
+  function aSonTour<T>(host: string, faire: () => Promise<T>): Promise<T> {
+    const suite = (files.get(host) ?? Promise.resolve()).then(faire, faire);
     files.set(host, suite);
     return suite;
   }
 
-  return { texte, json: async <T>(url: string) => JSON.parse(await texte(url)) as T };
+  const texte = (url: string): Promise<string> => aSonTour(new URL(url).host, () => lire(url));
+
+  return { texte, page, json: async <T>(url: string) => JSON.parse(await texte(url)) as T };
 }
 
 export class Refus extends Error {}

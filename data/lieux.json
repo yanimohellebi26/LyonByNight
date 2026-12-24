@@ -113,7 +113,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5116858721",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-3",
@@ -175,7 +181,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-4",
@@ -275,7 +282,13 @@
     8280,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2502529853",
+   "date": "2024-06-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-5",
@@ -364,7 +377,13 @@
     8280,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2119146688",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-6",
@@ -461,7 +480,13 @@
     9240,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/243510439",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-7",
@@ -550,7 +575,13 @@
     8340,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7610379739",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-9",
@@ -675,7 +706,13 @@
     9750,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1975495621",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-10",
@@ -751,7 +788,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-11",
@@ -821,7 +859,8 @@
   ],
   "date_maj": "2026-12-24",
   "tarif_max": 10,
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-12",
@@ -895,7 +934,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-13",
@@ -982,7 +1022,13 @@
     9780,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8104330717",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-15",
@@ -1078,7 +1124,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/270477183",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-16",
@@ -1156,7 +1208,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7433527651",
+   "date": "2024-06-30",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-19",
@@ -1297,7 +1355,13 @@
     8310,
     8610
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6685453837",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-22",
@@ -1413,7 +1477,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "visiterlyon.com",
+   "url": "https://www.visiterlyon.com/sortir/nocturne/bon-plan/les-rooftops-de-lyon",
+   "date": "2026-12-24",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-23",
@@ -1474,7 +1544,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-28",
@@ -1531,7 +1602,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-29",
@@ -1617,7 +1689,13 @@
     7860,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6988034560",
+   "date": "2026-02-23",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-30",
@@ -1720,7 +1798,13 @@
     9300,
     9600
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6861000078",
+   "date": "2026-06-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-32",
@@ -1811,7 +1895,13 @@
     8640,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2193018390",
+   "date": "2025-05-05",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-33",
@@ -1901,7 +1991,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6146232983",
+   "date": "2026-02-13",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-35",
@@ -1975,6 +2071,11 @@
     "nom": "Répertoire SIRENE",
     "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80428975900024",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2025-02-27"
    }
   ],
   "date_maj": "2026-12-24",
@@ -2003,7 +2104,13 @@
     8040,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2237256788",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-40",
@@ -2103,7 +2210,13 @@
     9540,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3494567893",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-41",
@@ -2201,7 +2314,13 @@
     7860,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2019554933",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-44",
@@ -2284,7 +2403,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8822458669",
+   "date": "2026-08-02",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-45",
@@ -2377,7 +2502,13 @@
     9180,
     9600
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9571622403",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-46",
@@ -2471,7 +2602,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11366310369",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-47",
@@ -2579,7 +2716,13 @@
     9540,
     9840
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3627385136",
+   "date": "2026-03-07",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-48",
@@ -2677,7 +2820,13 @@
     9540,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4747925321",
+   "date": "2025-10-31",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-50",
@@ -2761,7 +2910,13 @@
     9480,
     9900
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/252468615",
+   "date": "2025-08-27",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-51",
@@ -2869,7 +3024,13 @@
     9345,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2183058825",
+   "date": "2026-03-27",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-53",
@@ -2961,7 +3122,13 @@
     8160,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1825539647",
+   "date": "2026-07-09",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-54",
@@ -3043,7 +3210,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-55",
@@ -3153,7 +3321,13 @@
     9480,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/690603960",
+   "date": "2023-10-28",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-56",
@@ -3258,7 +3432,13 @@
     9900,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/372660775",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-59",
@@ -3276,7 +3456,7 @@
    "lat": 45.76458,
    "lng": 4.840766
   },
-  "horaires_osm": "Mo-Fr 15:00-24:30; Sa 11:00-00:30; Su 11:00-22:00; Oct 15-Feb 15 Off",
+  "horaires_osm": "Mo-Fr 15:00-00:30; Sa 11:00-00:30; Su 11:00-22:00; Oct 15-Feb 15 off",
   "horaires_texte": null,
   "site_web": "https://labarge-lyon.fr",
   "instagram": null,
@@ -3334,7 +3514,13 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2356855440",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-62",
@@ -3441,7 +3627,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7499147567",
+   "date": "2026-08-05",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-64",
@@ -3516,7 +3708,13 @@
     8580,
     8940
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13243754635",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-65",
@@ -3589,7 +3787,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-67",
@@ -3671,7 +3870,13 @@
     2460,
     3000
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2504142140",
+   "date": "2025-03-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-69",
@@ -3825,7 +4030,14 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-03-30",
+   "lu_le": "2026-12-24",
+   "jusquau": "2027-04-05"
+  }
  },
  {
   "id": "l3-70",
@@ -3903,7 +4115,13 @@
     8610,
     9000
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11001312141",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-71",
@@ -3921,7 +4139,7 @@
    "lat": 45.740817,
    "lng": 4.848825
   },
-  "horaires_osm": null,
+  "horaires_osm": "Fr,Sa 23:30-07:00",
   "horaires_texte": "Toute l'année le vendredi et samedi de 23h30 à 7h.",
   "site_web": "https://www.lpslyon.fr/",
   "instagram": "https://www.instagram.com/lepetitsalonlyon/",
@@ -4003,7 +4221,22 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    7170,
+    7620
+   ],
+   [
+    8610,
+    9060
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-03-05",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-72",
@@ -4068,7 +4301,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-76",
@@ -4150,7 +4384,13 @@
     8580,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11192705358",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-77",
@@ -4206,7 +4446,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-78",
@@ -4288,6 +4529,11 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/lieux-de-spectacle?page=2",
     "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2025-04-30"
    }
   ],
   "date_maj": "2026-12-24",
@@ -4319,7 +4565,8 @@
    }
   },
   "gratuit": false,
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-82",
@@ -4374,7 +4621,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-88",
@@ -4428,7 +4676,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-93",
@@ -4534,7 +4783,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/271245853",
+   "date": "2023-10-19",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-94",
@@ -4670,7 +4925,13 @@
     9360,
     10079
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6651896452",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-95",
@@ -4765,7 +5026,13 @@
     8280,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2260878575",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-96",
@@ -4874,7 +5141,13 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/75645202",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-97",
@@ -4983,7 +5256,13 @@
     9120,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1823015859",
+   "date": "2023-07-29",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-98",
@@ -5036,7 +5315,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l3-99",
@@ -5128,7 +5408,13 @@
     7860,
     8760
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3615474942",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l3-102",
@@ -5191,7 +5477,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l1-youcocktailbar",
@@ -5280,7 +5567,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/270480846",
+   "date": "2025-03-17",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-contrast",
@@ -5376,7 +5669,13 @@
     8250,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7501661848",
+   "date": "2025-03-24",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-blackforestsociety",
@@ -5465,7 +5764,13 @@
     8280,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3606692522",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-bambi",
@@ -5540,7 +5845,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10762149404",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-coquelicotbar",
@@ -5616,7 +5927,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2077185044",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-olme",
@@ -5672,7 +5989,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l1-callelatino",
@@ -5761,7 +6079,13 @@
     8640,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11366289969",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-modulo",
@@ -5780,7 +6104,7 @@
    "lat": 45.764277,
    "lng": 4.840726
   },
-  "horaires_osm": "Mo-Fr 12:00-01:00, Sa,Su 10:00-01:00",
+  "horaires_osm": "Mo-Su 12:00-01:00; 2026 Dec 21-2026 Dec 30 off",
   "horaires_texte": null,
   "site_web": "https://restaurant-modulo.fr",
   "instagram": "https://www.instagram.com/modulo_restaurant/",
@@ -5863,14 +6187,20 @@
     7260
    ],
    [
-    7800,
+    7920,
     8700
    ],
    [
-    9240,
+    9360,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-12-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-lapassagere",
@@ -5956,7 +6286,13 @@
     9480,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2077022276",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-berzingue",
@@ -6040,7 +6376,13 @@
     9540,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/728647873",
+   "date": "2024-07-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-latenium",
@@ -6141,7 +6483,13 @@
     9540,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1680182407",
+   "date": "2026-03-15",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-lespetitsjoueurs",
@@ -6220,7 +6568,13 @@
     9600,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8108778708",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-yakapiocher",
@@ -6310,7 +6664,13 @@
     9540,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4767264635",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-moijmenfousjetriche",
@@ -6399,7 +6759,13 @@
     9540,
     9780
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1870660175",
+   "date": "2024-09-27",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-overcraftcafe",
@@ -6484,7 +6850,13 @@
     8280,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8112596462",
+   "date": "2026-04-28",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-shrubbery",
@@ -6575,7 +6947,13 @@
     8250,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6196612485",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-barlesgamins",
@@ -6649,7 +7027,13 @@
     8160,
     8670
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2193023171",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-dryeast",
@@ -6743,7 +7127,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8653047556",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-mousse",
@@ -6824,7 +7214,13 @@
     8160,
     8580
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7379273258",
+   "date": "2026-08-21",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-brasseriedelamour",
@@ -6907,7 +7303,13 @@
     8220,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9504717418",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-popandwine",
@@ -7023,7 +7425,13 @@
     8220,
     8550
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9556101351",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-lacavecafeterroir",
@@ -7111,7 +7519,13 @@
     8280,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7495276302",
+   "date": "2025-10-18",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-lecomptoirdesbuvards",
@@ -7171,7 +7585,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l1-hotclubdelyon",
@@ -7269,7 +7684,8 @@
    }
   },
   "gratuit": false,
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l1-bigeasy",
@@ -7371,7 +7787,13 @@
     8640,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8098270240",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-houseofbears",
@@ -7453,7 +7875,13 @@
     7980,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2913786814",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-loftclublyon",
@@ -7522,7 +7950,13 @@
     8580,
     9000
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/248737175",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-lambassadeclublyon",
@@ -7576,7 +8010,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l1-distrikt",
@@ -7632,7 +8067,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l1-fkbistroclub",
@@ -7688,7 +8124,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l1-ayersrock",
@@ -7787,7 +8224,13 @@
     8400,
     9000
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2502529817",
+   "date": "2024-04-09",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-barrioclub",
@@ -7866,7 +8309,13 @@
     8400,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3139885913",
+   "date": "2026-03-16",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l2-flanruinpub",
@@ -7953,7 +8402,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/75637333",
+   "date": "2025-12-12",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l2-laferia",
@@ -8047,7 +8502,13 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4224086193",
+   "date": "2026-11-17",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l2-cabanacafe",
@@ -8153,7 +8614,14 @@
     8640,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5859940650",
+   "date": null,
+   "lu_le": "2026-12-24"
+  },
+  "horaires_a_verifier": true
  },
  {
   "id": "l2-lebarberousse",
@@ -8225,7 +8693,13 @@
     8460,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2283821175",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l2-lookbar",
@@ -8242,7 +8716,7 @@
    "lat": 45.762283,
    "lng": 4.828556
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 18:30-04:00",
   "horaires_texte": "Toute l'année tous les jours de 18h30 à 4h. Fermeture exceptionnelle le 1er mai.",
   "site_web": "https://look-bar-lyon.business.site/",
   "instagram": "https://www.instagram.com/lookbarlyon/",
@@ -8288,7 +8762,46 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    0,
+    240
+   ],
+   [
+    1110,
+    1680
+   ],
+   [
+    2550,
+    3120
+   ],
+   [
+    3990,
+    4560
+   ],
+   [
+    5430,
+    6000
+   ],
+   [
+    6870,
+    7440
+   ],
+   [
+    8310,
+    8880
+   ],
+   [
+    9750,
+    10080
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-03-05",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l2-bigwhite",
@@ -8390,7 +8903,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2477064566",
+   "date": "2025-03-12",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-1",
@@ -8479,7 +8998,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2356837273",
+   "date": "2024-04-09",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-5",
@@ -8592,7 +9117,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/60203774",
+   "date": "2026-10-16",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-27",
@@ -8647,7 +9178,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-51",
@@ -8740,7 +9272,13 @@
     9240,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/246746075",
+   "date": "2026-10-16",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-87",
@@ -8837,7 +9375,13 @@
     9420,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1868899993",
+   "date": "2026-06-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-119",
@@ -8929,7 +9473,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6906110495",
+   "date": "2026-06-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-137",
@@ -9031,7 +9581,13 @@
     8220,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3824873160",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-162",
@@ -9076,7 +9632,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-164",
@@ -9156,7 +9713,13 @@
     9750,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2092767316",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-168",
@@ -9232,7 +9795,13 @@
     8160,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7501744140",
+   "date": "2023-09-16",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-282",
@@ -9286,7 +9855,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-283",
@@ -9349,7 +9919,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-284",
@@ -9427,7 +9998,13 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6449268484",
+   "date": "2023-09-22",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-289",
@@ -9519,7 +10096,13 @@
     9150,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1386224243",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-290",
@@ -9603,7 +10186,13 @@
     9300,
     10050
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/61946256",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-294",
@@ -9655,7 +10244,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-295",
@@ -9700,7 +10290,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-296",
@@ -9750,7 +10341,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-302",
@@ -9802,7 +10394,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-311",
@@ -9854,7 +10447,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-455",
@@ -9903,7 +10497,13 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4437699289",
+   "date": "2020-06-10",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-13",
@@ -9920,7 +10520,7 @@
    "lat": 45.758383,
    "lng": 4.836713
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 12:00-23:30",
   "horaires_texte": "Du 01/01 au 31/12 tous les jours de 12h à 23h30.",
   "site_web": null,
   "instagram": "https://www.instagram.com/ledome_bar/",
@@ -9969,7 +10569,42 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    720,
+    1410
+   ],
+   [
+    2160,
+    2850
+   ],
+   [
+    3600,
+    4290
+   ],
+   [
+    5040,
+    5730
+   ],
+   [
+    6480,
+    7170
+   ],
+   [
+    7920,
+    8610
+   ],
+   [
+    9360,
+    10050
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-02-12",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-29",
@@ -10024,7 +10659,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-69",
@@ -10098,7 +10734,13 @@
     8190,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2030128839",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-97",
@@ -10151,7 +10793,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-98",
@@ -10268,7 +10911,13 @@
     9660,
     10050
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "visiterlyon.com",
+   "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs/celest-bar",
+   "date": "2026-12-24",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-132",
@@ -10353,7 +11002,13 @@
     9240,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/26723977",
+   "date": "2025-09-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-135",
@@ -10403,7 +11058,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-145",
@@ -10454,7 +11110,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-147",
@@ -10513,7 +11170,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-163",
@@ -10558,7 +11216,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-166",
@@ -10603,7 +11262,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-453",
@@ -10714,7 +11374,13 @@
     9810,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7495276303",
+   "date": "2023-10-08",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-482",
@@ -10764,7 +11430,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-529",
@@ -10822,7 +11489,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-542",
@@ -10908,7 +11576,13 @@
     9210,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3380553585",
+   "date": "2026-04-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-582",
@@ -10963,7 +11637,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-585",
@@ -11034,7 +11709,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-589",
@@ -11089,7 +11765,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-590",
@@ -11139,7 +11816,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-42",
@@ -11236,7 +11914,13 @@
     9510,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3718546955",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-45",
@@ -11335,7 +12019,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2205019195",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-59",
@@ -11415,7 +12105,13 @@
     9480,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3736835090",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-96",
@@ -11469,7 +12165,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-106",
@@ -11531,7 +12228,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-111",
@@ -11546,7 +12244,7 @@
    "lat": 45.765803,
    "lng": 4.827764
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Sa 17:00-24:00",
   "horaires_texte": "Toute l'année le mardi, mercredi, jeudi, vendredi et samedi de 17h à 0h.",
   "site_web": "https://www.baragones.fr/",
   "instagram": null,
@@ -11586,7 +12284,34 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    2460,
+    2880
+   ],
+   [
+    3900,
+    4320
+   ],
+   [
+    5340,
+    5760
+   ],
+   [
+    6780,
+    7200
+   ],
+   [
+    8220,
+    8640
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-10-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-157",
@@ -11689,7 +12414,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2077032484",
+   "date": "2026-07-15",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-172",
@@ -11707,7 +12438,7 @@
    "lat": 45.767387,
    "lng": 4.857517
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo 08:00-18:00; Tu,We,Th,Fr,Sa 08:00-01:00",
   "horaires_texte": null,
   "site_web": "https://www.cafejuliette.com/",
   "instagram": null,
@@ -11746,7 +12477,38 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    480,
+    1080
+   ],
+   [
+    1920,
+    2940
+   ],
+   [
+    3360,
+    4380
+   ],
+   [
+    4800,
+    5820
+   ],
+   [
+    6240,
+    7260
+   ],
+   [
+    7680,
+    8700
+   ]
+  ],
+  "horaires_source": {
+   "nom": "cafejuliette.com",
+   "url": "https://cafejuliette.com/",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-173",
@@ -11865,7 +12627,13 @@
     9750,
     10079
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1704079358",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-179",
@@ -11921,7 +12689,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-184",
@@ -12019,7 +12788,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5130495451",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-188",
@@ -12064,7 +12839,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-200",
@@ -12135,7 +12911,13 @@
     8040,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7122780885",
+   "date": "2025-07-08",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-202",
@@ -12215,7 +12997,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/270479936",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-203",
@@ -12260,7 +13048,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-15",
@@ -12360,7 +13149,13 @@
     7800,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/518972471",
+   "date": "2024-04-19",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-44",
@@ -12418,7 +13213,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-56",
@@ -12517,7 +13313,13 @@
     6930,
     7080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3471713593",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-114",
@@ -12567,7 +13369,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-338",
@@ -12612,7 +13415,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-339",
@@ -12665,7 +13469,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-345",
@@ -12710,7 +13515,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-364",
@@ -12767,7 +13573,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-371",
@@ -12873,7 +13680,13 @@
     9300,
     9660
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/830263191",
+   "date": "2022-11-20",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-20",
@@ -12891,7 +13704,7 @@
    "lat": 45.762349,
    "lng": 4.840505
   },
-  "horaires_osm": "Mo-Fr 15:00-01:00; Sa,Su 12:00-01:00; Nov-Mar Off",
+  "horaires_osm": "Mo-Fr 15:00-01:00; Sa,Su 12:00-01:00; Nov-Mar off",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -12937,7 +13750,13 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2092711145",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-64",
@@ -13056,7 +13875,13 @@
     9810,
     9990
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1614254718",
+   "date": "2026-03-27",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-105",
@@ -13103,7 +13928,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-110",
@@ -13159,7 +13985,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-388",
@@ -13245,7 +14072,13 @@
     9240,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7580971615",
+   "date": "2026-10-18",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-389",
@@ -13263,7 +14096,7 @@
    "lat": 45.728138,
    "lng": 4.830534
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Th 10:45-01:00; Fr,Sa 10:45-04:00; Su 10:45-24:00",
   "horaires_texte": "Toute l'année. Fermeture exceptionnelle le 1er mai. Toute l'année Ouverture le lundi, mardi, mercredi et jeudi de 10h45 à 1h. Le vendredi et samedi de 10h45 à 4h. Le dimanche de 10h45 à 0h. Fermeture exceptionnelle le 1er mai. Happy Hours de 17h à 20h.",
   "site_web": "http://www.ninkasi.fr",
   "instagram": null,
@@ -13304,7 +14137,42 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    645,
+    1500
+   ],
+   [
+    2085,
+    2940
+   ],
+   [
+    3525,
+    4380
+   ],
+   [
+    4965,
+    5760
+   ],
+   [
+    6405,
+    7440
+   ],
+   [
+    7845,
+    8640
+   ],
+   [
+    9285,
+    10080
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2024-09-24",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-392",
@@ -13395,7 +14263,13 @@
     9120,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5538563321",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-393",
@@ -13494,7 +14368,13 @@
     9150,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2322616721",
+   "date": "2023-03-07",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-395",
@@ -13546,7 +14426,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-396",
@@ -13598,7 +14479,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-399",
@@ -13682,7 +14564,13 @@
     9270,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2463494308",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-400",
@@ -13727,7 +14615,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-406",
@@ -13832,7 +14721,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8300633091",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-37",
@@ -13948,7 +14843,13 @@
     8310,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9809304925",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-225",
@@ -13995,7 +14896,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-232",
@@ -14040,7 +14942,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-329",
@@ -14085,7 +14988,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-80",
@@ -14130,7 +15034,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-210",
@@ -14180,7 +15085,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-214",
@@ -14242,7 +15148,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-220",
@@ -14292,7 +15199,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-239",
@@ -14337,7 +15245,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-242",
@@ -14382,7 +15291,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-244",
@@ -14458,7 +15368,13 @@
     10020,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7610500464",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l4-245",
@@ -14503,7 +15419,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-261",
@@ -14548,7 +15465,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-262",
@@ -14593,7 +15511,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-236",
@@ -14645,7 +15564,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "l4-409",
@@ -14695,7 +15615,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "enrich-7",
@@ -14793,7 +15714,13 @@
     9540,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5871205186",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "enrich-8",
@@ -14869,7 +15796,13 @@
     8100,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2204957491",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "enrich-9",
@@ -14960,7 +15893,13 @@
     7770,
     8370
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12441604401",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "enrich-10",
@@ -15043,7 +15982,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13948512537",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "enrich-14",
@@ -15061,7 +16006,7 @@
    "lat": 45.748433,
    "lng": 4.854575
   },
-  "horaires_osm": "Tu-Sa 17:00-24:00; PH closed",
+  "horaires_osm": "Mo-Fr 17:00-24:00; Sa,Su off",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -15110,6 +16055,10 @@
   "date_maj": "2026-12-24",
   "ouvertures": [
    [
+    1020,
+    1440
+   ],
+   [
     2460,
     2880
    ],
@@ -15124,12 +16073,14 @@
    [
     6780,
     7200
-   ],
-   [
-    8220,
-    8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2192967854",
+   "date": "2026-12-24",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "enrich-16",
@@ -15187,7 +16138,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-60682899",
@@ -15234,7 +16186,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-75645211",
@@ -15314,7 +16267,13 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/75645211",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-75645213",
@@ -15361,7 +16320,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-75744653",
@@ -15444,7 +16404,13 @@
     9360,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/75744653",
+   "date": "2026-06-28",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-80078857",
@@ -15489,7 +16455,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-82677228",
@@ -15565,7 +16532,13 @@
     9300,
     9480
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/82677228",
+   "date": "2026-03-05",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-95836701",
@@ -15612,7 +16585,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-95836704",
@@ -15659,7 +16633,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-95836707",
@@ -15706,7 +16681,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-95836712",
@@ -15753,7 +16729,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-96507385",
@@ -15800,7 +16777,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-216465252",
@@ -15876,7 +16854,13 @@
     9540,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/216465252",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-243510478",
@@ -15923,7 +16907,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-249196692",
@@ -15970,7 +16955,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-249331844",
@@ -16017,7 +17003,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-252156011",
@@ -16064,7 +17051,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-252156017",
@@ -16111,7 +17099,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-252156023",
@@ -16159,7 +17148,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-252333268",
@@ -16233,7 +17223,13 @@
     9180,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/252333268",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-254351764",
@@ -16303,7 +17299,13 @@
     7830,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/254351764",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-254499718",
@@ -16375,7 +17377,13 @@
     7770,
     8340
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/254499718",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-262519061",
@@ -16456,7 +17464,13 @@
     9090,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/262519061",
+   "date": "2026-07-13",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-265783525",
@@ -16528,7 +17542,13 @@
     7740,
     8400
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/265783525",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-269700755",
@@ -16575,7 +17595,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-270470300",
@@ -16622,7 +17643,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-270479921",
@@ -16700,7 +17722,13 @@
     8640,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/270479921",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-271244788",
@@ -16778,7 +17806,13 @@
     8100,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/271244788",
+   "date": "2024-02-09",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-281625008",
@@ -16873,7 +17907,13 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/281625008",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-321524144",
@@ -16921,7 +17961,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-321525535",
@@ -16994,7 +18035,13 @@
     7620,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/321525535",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-321525597",
@@ -17042,7 +18089,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-443380079",
@@ -17130,7 +18178,13 @@
     6840,
     7260
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/443380079",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-448918571",
@@ -17177,7 +18231,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-471790626",
@@ -17267,7 +18322,13 @@
     8250,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/471790626",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-471990205",
@@ -17333,7 +18394,13 @@
     8190,
     8610
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/471990205",
+   "date": "2025-08-19",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-473541107",
@@ -17378,7 +18445,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-506071060",
@@ -17423,7 +18491,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-507002492",
@@ -17468,7 +18537,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-507003385",
@@ -17513,7 +18583,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-518972505",
@@ -17597,7 +18668,13 @@
     9120,
     10050
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/518972505",
+   "date": "2026-04-27",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-528859259",
@@ -17681,7 +18758,13 @@
     9525,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/528859259",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-562634701",
@@ -17747,7 +18830,13 @@
     6840,
     7080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/562634701",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-567859518",
@@ -17792,7 +18881,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-627851836",
@@ -17837,7 +18927,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-627851838",
@@ -17911,7 +19002,13 @@
     9480,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/627851838",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-659634507",
@@ -18007,7 +19104,14 @@
     9540,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/659634507",
+   "date": null,
+   "lu_le": "2026-12-24"
+  },
+  "horaires_a_verifier": true
  },
  {
   "id": "osm-node-864608390",
@@ -18081,7 +19185,13 @@
     9090,
     9780
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/864608390",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1242371161",
@@ -18126,7 +19236,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1291616058",
@@ -18200,7 +19311,13 @@
     9600,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1291616058",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1336704399",
@@ -18270,7 +19387,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1336704399",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1336704419",
@@ -18315,7 +19438,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1366998920",
@@ -18395,7 +19519,13 @@
     9210,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1366998920",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1385676980",
@@ -18440,7 +19570,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1386192298",
@@ -18520,7 +19651,13 @@
     9060,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1386192298",
+   "date": "2025-09-15",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1422045208",
@@ -18599,7 +19736,13 @@
     9180,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1422045208",
+   "date": "2025-08-31",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1425529913",
@@ -18644,7 +19787,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1445056746",
@@ -18689,7 +19833,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1455348654",
@@ -18771,7 +19916,13 @@
     9270,
     9540
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1455348654",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1483238584",
@@ -18849,7 +20000,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1483238584",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1594873721",
@@ -18927,7 +20084,13 @@
     9180,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1594873721",
+   "date": "2023-05-08",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1614257914",
@@ -18972,7 +20135,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1700611792",
@@ -19062,7 +20226,13 @@
     8340,
     8475
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1700611792",
+   "date": "2025-10-13",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1790677738",
@@ -19125,7 +20295,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1790677986",
@@ -19170,7 +20341,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1823019662",
@@ -19240,7 +20412,13 @@
     7620,
     8400
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1823019662",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1837442349",
@@ -19285,7 +20463,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1866962215",
@@ -19330,7 +20509,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1868899994",
@@ -19375,7 +20555,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1871671177",
@@ -19420,7 +20601,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1871671180",
@@ -19465,7 +20647,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-1909722530",
@@ -19510,7 +20693,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2014081278",
@@ -19557,7 +20741,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2014081280",
@@ -19633,7 +20818,13 @@
     6360,
     7200
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2014081280",
+   "date": "2024-10-21",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2017222986",
@@ -19707,7 +20898,13 @@
     9090,
     9780
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2017222986",
+   "date": "2025-02-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2019632297",
@@ -19752,7 +20949,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2066506026",
@@ -19824,7 +21022,13 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2066506026",
+   "date": "2026-04-11",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2077022277",
@@ -19880,7 +21084,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2087100501",
@@ -19925,7 +21130,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2092729905",
@@ -19981,7 +21187,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2092753900",
@@ -20062,7 +21269,13 @@
     9600,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2092753900",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2106987356",
@@ -20138,7 +21351,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2106987356",
+   "date": "2025-10-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2108465475",
@@ -20183,7 +21402,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2108929695",
@@ -20261,7 +21481,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2108929695",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2109818703",
@@ -20306,7 +21532,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2161061379",
@@ -20351,7 +21578,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2183058824",
@@ -20417,7 +21645,13 @@
     6810,
     7260
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2183058824",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2183098964",
@@ -20497,7 +21731,13 @@
     9540,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2183098964",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2183114225",
@@ -20571,7 +21811,13 @@
     8985,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2183114225",
+   "date": "2026-04-26",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2188469214",
@@ -20639,7 +21885,13 @@
     8220,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2188469214",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2194222699",
@@ -20717,7 +21969,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2194222699",
+   "date": "2025-09-19",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2199727993",
@@ -20795,7 +22053,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2199727993",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2204906217",
@@ -20840,7 +22104,13 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2204906217",
+   "date": "2026-04-26",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2204929087",
@@ -20910,7 +22180,13 @@
     7680,
     7980
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2204929087",
+   "date": "2025-11-15",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2205019199",
@@ -20955,7 +22231,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2205112206",
@@ -21002,7 +22279,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2205367137",
@@ -21079,7 +22357,13 @@
     9540,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2205367137",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2222394679",
@@ -21151,7 +22435,13 @@
     8250,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2222394679",
+   "date": "2025-09-18",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2273314756",
@@ -21196,7 +22486,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2273316602",
@@ -21241,7 +22532,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2283833291",
@@ -21321,7 +22613,13 @@
     9960,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2283833291",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2284359913",
@@ -21366,7 +22664,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2297010982",
@@ -21411,7 +22710,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2299537084",
@@ -21456,7 +22756,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2304470768",
@@ -21473,7 +22774,7 @@
    "lat": 45.759708,
    "lng": 4.825881
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo,Su 17:00-22:30; Tu,We,Th,Fr 19:00-22:30; Sa 16:00-22:30",
   "horaires_texte": null,
   "site_web": "https://www.bouiboui.com/",
   "instagram": null,
@@ -21503,7 +22804,42 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    1020,
+    1350
+   ],
+   [
+    2580,
+    2790
+   ],
+   [
+    4020,
+    4230
+   ],
+   [
+    5460,
+    5670
+   ],
+   [
+    6900,
+    7110
+   ],
+   [
+    8160,
+    8550
+   ],
+   [
+    9660,
+    9990
+   ]
+  ],
+  "horaires_source": {
+   "nom": "bouiboui.com",
+   "url": "https://www.bouiboui.com/",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2311064203",
@@ -21548,7 +22884,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2322632624",
@@ -21643,7 +22980,13 @@
     7680,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2322632624",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2356829447",
@@ -21699,7 +23042,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2433758768",
@@ -21746,7 +23090,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2457712087",
@@ -21828,7 +23173,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2457712087",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2457712090",
@@ -21896,7 +23247,13 @@
     8160,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2457712090",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2463494310",
@@ -21962,7 +23319,13 @@
     8040,
     8580
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2463494310",
+   "date": "2026-12-19",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2464984391",
@@ -22007,7 +23370,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2470725721",
@@ -22052,7 +23416,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2470725722",
@@ -22126,7 +23491,13 @@
     9120,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2470725722",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2476288494",
@@ -22171,7 +23542,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2476993826",
@@ -22216,7 +23588,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2476993846",
@@ -22261,7 +23634,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2477064560",
@@ -22308,7 +23682,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2477249065",
@@ -22353,7 +23728,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2483734896",
@@ -22426,7 +23802,13 @@
     7740,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2483734896",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2503341133",
@@ -22504,7 +23886,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2503341133",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2504142128",
@@ -22521,7 +23909,7 @@
    "lat": 45.760186,
    "lng": 4.831649
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Sa 11:00-14:30,18:00-01:00",
   "horaires_texte": null,
   "site_web": "https://la-loge-bar-food-restaurant-lyon.eatbu.com/",
   "instagram": null,
@@ -22551,7 +23939,54 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    2100,
+    2310
+   ],
+   [
+    2520,
+    2940
+   ],
+   [
+    3540,
+    3750
+   ],
+   [
+    3960,
+    4380
+   ],
+   [
+    4980,
+    5190
+   ],
+   [
+    5400,
+    5820
+   ],
+   [
+    6420,
+    6630
+   ],
+   [
+    6840,
+    7260
+   ],
+   [
+    7860,
+    8070
+   ],
+   [
+    8280,
+    8700
+   ]
+  ],
+  "horaires_source": {
+   "nom": "la-loge-bar-food-restaurant-lyon.eatbu.com",
+   "url": "https://la-loge-bar-food-restaurant-lyon.eatbu.com/?lang=fr",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2560866772",
@@ -22623,7 +24058,13 @@
     8250,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2560866772",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2560866778",
@@ -22668,7 +24109,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2598279542",
@@ -22749,7 +24191,13 @@
     8625,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2598279542",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2600475989",
@@ -22794,7 +24242,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2600475994",
@@ -22839,7 +24288,13 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2600475994",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2600858728",
@@ -22915,7 +24370,13 @@
     9690,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2600858728",
+   "date": "2025-08-27",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2600872707",
@@ -22981,7 +24442,13 @@
     8100,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2600872707",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2606763436",
@@ -23028,7 +24495,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2623025621",
@@ -23114,7 +24582,13 @@
     8640,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2623025621",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2663770279",
@@ -23159,7 +24633,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2663770283",
@@ -23228,7 +24703,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2663770283",
+   "date": "2026-02-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2680176141",
@@ -23304,7 +24785,13 @@
     9270,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2680176141",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2684855938",
@@ -23380,7 +24867,13 @@
     8370,
     9000
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2684855938",
+   "date": "2025-04-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2772371166",
@@ -23466,7 +24959,13 @@
     8340,
     8520
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2772371166",
+   "date": "2024-04-17",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2789756733",
@@ -23544,7 +25043,13 @@
     9240,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2789756733",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2900509366",
@@ -23589,7 +25094,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2908480185",
@@ -23667,7 +25173,13 @@
     9540,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2908480185",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2987542168",
@@ -23741,7 +25253,13 @@
     9060,
     9480
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/2987542168",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2987542169",
@@ -23786,7 +25304,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-2995632264",
@@ -23834,7 +25353,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-3027310269",
@@ -23879,7 +25399,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-3070193592",
@@ -23960,7 +25481,13 @@
     9510,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3070193592",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3093797405",
@@ -24026,7 +25553,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3093797405",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3139833302",
@@ -24096,7 +25629,13 @@
     7650,
     8400
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3139833302",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3139885744",
@@ -24173,7 +25712,13 @@
     8280,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3139885744",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3243656263",
@@ -24241,7 +25786,13 @@
     7860,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3243656263",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3243656264",
@@ -24315,7 +25866,13 @@
     9600,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3243656264",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3283380006",
@@ -24402,7 +25959,13 @@
     7800,
     8580
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3283380006",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3287914160",
@@ -24447,7 +26010,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-3437858693",
@@ -24527,7 +26091,13 @@
     9720,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3437858693",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3446956222",
@@ -24616,7 +26186,13 @@
     8370,
     8580
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3446956222",
+   "date": "2026-10-21",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3453557935",
@@ -24694,7 +26270,13 @@
     9060,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3453557935",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3472846044",
@@ -24739,7 +26321,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-3566596893",
@@ -24815,7 +26398,13 @@
     7920,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3566596893",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3586933984",
@@ -24895,7 +26484,13 @@
     9120,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3586933984",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3593853393",
@@ -24963,7 +26558,13 @@
     9360,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3593853393",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3606692514",
@@ -25037,7 +26638,13 @@
     7800,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3606692514",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3628241990",
@@ -25095,7 +26702,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3628241990",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3729195744",
@@ -25140,7 +26753,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-3729195746",
@@ -25218,7 +26832,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3729195746",
+   "date": "2025-10-12",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3803886243",
@@ -25265,7 +26885,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-3820580570",
@@ -25344,7 +26965,13 @@
     9240,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3820580570",
+   "date": "2026-08-14",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-3952947936",
@@ -25389,7 +27016,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-3963755348",
@@ -25447,7 +27075,13 @@
     9360,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/3963755348",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4121087424",
@@ -25522,7 +27156,13 @@
     8280,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4121087424",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4193563757",
@@ -25588,7 +27228,13 @@
     6360,
     7080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4193563757",
+   "date": "2024-01-16",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4310371166",
@@ -25662,7 +27308,13 @@
     9960,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4310371166",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4358669591",
@@ -25728,7 +27380,13 @@
     8190,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4358669591",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4401300223",
@@ -25792,7 +27450,13 @@
     8280,
     8940
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4401300223",
+   "date": "2025-09-19",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4426165594",
@@ -25837,7 +27501,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-4426476928",
@@ -25906,7 +27571,13 @@
     8400,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4426476928",
+   "date": "2024-08-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4518436633",
@@ -25984,7 +27655,13 @@
     9240,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4518436633",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4566577160",
@@ -26080,7 +27757,13 @@
     9660,
     9870
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4566577160",
+   "date": "2026-09-25",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4594662490",
@@ -26146,7 +27829,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4594662490",
+   "date": "2024-12-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4596044593",
@@ -26191,7 +27880,13 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4596044593",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4767263600",
@@ -26261,7 +27956,13 @@
     7920,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4767263600",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4784137436",
@@ -26340,7 +28041,13 @@
     7620,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4784137436",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4792393661",
@@ -26385,7 +28092,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-4822124906",
@@ -26432,7 +28140,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-4823417322",
@@ -26484,7 +28193,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-4825868924",
@@ -26570,7 +28280,13 @@
     8220,
     8610
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4825868924",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-4940584513",
@@ -26656,7 +28372,13 @@
     9330,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4940584513",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5030672724",
@@ -26722,7 +28444,13 @@
     7890,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5030672724",
+   "date": "2024-12-09",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5039727657",
@@ -26767,7 +28495,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-5102608321",
@@ -26841,7 +28570,13 @@
     9210,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5102608321",
+   "date": "2025-03-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5104774383",
@@ -26911,7 +28646,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5104774383",
+   "date": "2025-09-05",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5230020620",
@@ -26989,7 +28730,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5230020620",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5298143155",
@@ -27071,7 +28818,13 @@
     6780,
     7110
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5298143155",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5309712466",
@@ -27141,7 +28894,13 @@
     9540,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5309712466",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5403800843",
@@ -27186,7 +28945,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-5415142499",
@@ -27248,7 +29008,13 @@
     8298,
     8701
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5415142499",
+   "date": "2025-03-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5435506467",
@@ -27293,7 +29059,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-5482408349",
@@ -27371,7 +29138,13 @@
     9180,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5482408349",
+   "date": "2026-09-13",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5512514457",
@@ -27427,7 +29200,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-5536564126",
@@ -27472,7 +29246,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-5598900921",
@@ -27552,7 +29327,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5598900921",
+   "date": "2026-05-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5606383068",
@@ -27622,7 +29403,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5606383068",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5703689695",
@@ -27692,7 +29479,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5703689695",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5752127441",
@@ -27750,7 +29543,13 @@
     6600,
     7080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5752127441",
+   "date": "2025-12-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5868664558",
@@ -27827,7 +29626,13 @@
     9600,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5868664558",
+   "date": "2026-02-23",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5894681285",
@@ -27895,7 +29700,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5894681285",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5973017988",
@@ -27943,7 +29754,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6063396059",
@@ -28011,7 +29823,13 @@
     7680,
     8460
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6063396059",
+   "date": "2023-10-06",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6091582143",
@@ -28056,7 +29874,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6185376347",
@@ -28135,7 +29954,13 @@
     9180,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6185376347",
+   "date": "2025-12-22",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6227571004",
@@ -28211,7 +30036,13 @@
     9720,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6227571004",
+   "date": "2026-02-22",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6232988392",
@@ -28258,7 +30089,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6325693474",
@@ -28336,7 +30168,13 @@
     9480,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6325693474",
+   "date": "2024-12-13",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6352641891",
@@ -28406,7 +30244,13 @@
     7800,
     7920
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6352641891",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6376343018",
@@ -28478,7 +30322,13 @@
     7800,
     8580
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6376343018",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6376365165",
@@ -28523,7 +30373,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6376637433",
@@ -28540,7 +30391,7 @@
    "lat": 45.770487,
    "lng": 4.837167
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Fr 18:30-24:00; Sa 16:30-01:00",
   "horaires_texte": "Ouvert tous les jours à 18h30. Fermé le dimanche.",
   "site_web": "https://speaker-lyon.com/",
   "instagram": "https://www.instagram.com/speakerlyon/",
@@ -28575,7 +30426,34 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    2550,
+    2880
+   ],
+   [
+    3990,
+    4320
+   ],
+   [
+    5430,
+    5760
+   ],
+   [
+    6870,
+    7200
+   ],
+   [
+    8190,
+    8700
+   ]
+  ],
+  "horaires_source": {
+   "nom": "speaker-lyon.com",
+   "url": "https://speaker-lyon.com/",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6407224082",
@@ -28620,7 +30498,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6407257906",
@@ -28665,7 +30544,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6407340022",
@@ -28710,7 +30590,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6434075645",
@@ -28772,7 +30653,13 @@
     8340,
     8820
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6434075645",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6496954833",
@@ -28817,7 +30704,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6561218938",
@@ -28885,7 +30773,13 @@
     8280,
     8580
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6561218938",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6606146949",
@@ -28930,7 +30824,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6710231398",
@@ -28975,7 +30870,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6710231400",
@@ -29020,7 +30916,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6710240387",
@@ -29088,7 +30985,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6710240387",
+   "date": "2026-07-08",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6712449385",
@@ -29133,7 +31036,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6724424885",
@@ -29178,7 +31082,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6781125931",
@@ -29223,7 +31128,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6792062842",
@@ -29297,7 +31203,13 @@
     9120,
     9570
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6792062842",
+   "date": "2023-01-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6855176187",
@@ -29371,7 +31283,13 @@
     9750,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6855176187",
+   "date": "2023-05-29",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6874995535",
@@ -29451,7 +31369,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6874995535",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6874995536",
@@ -29496,7 +31420,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6899471054",
@@ -29543,7 +31468,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6918242550",
@@ -29637,7 +31563,13 @@
     8640,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6918242550",
+   "date": "2026-06-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6920874554",
@@ -29682,7 +31614,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6939926699",
@@ -29756,7 +31689,13 @@
     9300,
     9720
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6939926699",
+   "date": "2023-09-17",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6939998885",
@@ -29801,7 +31740,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6943650786",
@@ -29875,7 +31815,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6943650786",
+   "date": "2026-07-17",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6954907660",
@@ -29920,7 +31866,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-6954907664",
@@ -29998,7 +31945,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6954907664",
+   "date": "2026-01-20",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6954907666",
@@ -30062,7 +32015,13 @@
     8670,
     9000
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6954907666",
+   "date": "2026-01-20",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7002814661",
@@ -30079,7 +32038,7 @@
    "lat": 45.751796,
    "lng": 4.828004
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo 15:00-24:00; Tu-Fr 10:30-01:00; Sa 10:00-01:00; Su 09:00-24:00",
   "horaires_texte": null,
   "site_web": "https://caffebobar.com",
   "instagram": null,
@@ -30109,7 +32068,42 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    900,
+    1440
+   ],
+   [
+    2070,
+    2940
+   ],
+   [
+    3510,
+    4380
+   ],
+   [
+    4950,
+    5820
+   ],
+   [
+    6390,
+    7200
+   ],
+   [
+    7800,
+    8640
+   ],
+   [
+    9180,
+    10080
+   ]
+  ],
+  "horaires_source": {
+   "nom": "caffebobar.com",
+   "url": "https://caffebobar.com",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7006019625",
@@ -30154,7 +32148,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7071592322",
@@ -30230,7 +32225,13 @@
     6900,
     7260
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7071592322",
+   "date": "2025-05-10",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7090377600",
@@ -30308,7 +32309,13 @@
     9480,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7090377600",
+   "date": "2023-09-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7108781625",
@@ -30353,7 +32360,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7115053320",
@@ -30398,7 +32406,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7122675887",
@@ -30472,7 +32481,13 @@
     9330,
     9990
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7122675887",
+   "date": "2022-11-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7154583973",
@@ -30546,7 +32561,13 @@
     9120,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7154583973",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7257778821",
@@ -30622,7 +32643,13 @@
     9360,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7257778821",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7276569684",
@@ -30702,7 +32729,13 @@
     9540,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7276569684",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7276578385",
@@ -30747,7 +32780,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7276578387",
@@ -30792,7 +32826,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7301436176",
@@ -30837,7 +32872,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7301466489",
@@ -30928,7 +32964,13 @@
     6840,
     7140
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7301466489",
+   "date": "2026-03-20",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7302402755",
@@ -30994,7 +33036,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7302402755",
+   "date": "2025-08-09",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7343100457",
@@ -31078,7 +33126,13 @@
     9300,
     9540
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7343100457",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7344124789",
@@ -31125,7 +33179,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7434190912",
@@ -31227,7 +33282,13 @@
     8640,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7434190912",
+   "date": "2025-10-17",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7499062668",
@@ -31272,7 +33333,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7499084965",
@@ -31342,7 +33404,13 @@
     7920,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7499084965",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7499089705",
@@ -31405,7 +33473,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7551752924",
@@ -31475,7 +33544,13 @@
     7740,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7551752924",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7551767594",
@@ -31545,7 +33620,13 @@
     7740,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7551767594",
+   "date": "2025-08-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7551897549",
@@ -31590,7 +33671,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7573415021",
@@ -31658,7 +33740,13 @@
     7650,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7573415021",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7578578794",
@@ -31718,7 +33806,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7589703671",
@@ -31780,7 +33869,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7589703671",
+   "date": "2025-05-02",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7600394864",
@@ -31827,7 +33922,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7600416926",
@@ -31874,7 +33970,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7610278195",
@@ -31919,7 +34016,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7610356827",
@@ -32025,7 +34123,13 @@
     9765,
     10005
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7610356827",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7610501423",
@@ -32070,7 +34174,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7615617419",
@@ -32140,7 +34245,13 @@
     8100,
     8610
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7615617419",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7783349437",
@@ -32198,7 +34309,13 @@
     8280,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7783349437",
+   "date": "2025-03-03",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7795049785",
@@ -32243,7 +34360,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7846611926",
@@ -32330,7 +34448,13 @@
     9120,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7846611926",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7927593809",
@@ -32375,7 +34499,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7958968034",
@@ -32420,7 +34545,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-7987480640",
@@ -32490,7 +34616,13 @@
     6360,
     7260
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7987480640",
+   "date": "2026-10-20",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7997621826",
@@ -32568,7 +34700,13 @@
     6900,
     7080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7997621826",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8098209305",
@@ -32638,7 +34776,13 @@
     8400,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8098209305",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8098237064",
@@ -32683,7 +34827,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8098269136",
@@ -32749,7 +34894,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8098269136",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8098278335",
@@ -32796,7 +34947,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8109003046",
@@ -32871,7 +35023,13 @@
     9300,
     9540
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8109003046",
+   "date": "2026-06-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8109830295",
@@ -32916,7 +35074,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8117522046",
@@ -32961,7 +35120,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8118866901",
@@ -33027,7 +35187,13 @@
     6900,
     7200
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8118866901",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8118943941",
@@ -33074,7 +35240,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8118981840",
@@ -33122,7 +35289,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8118987038",
@@ -33167,7 +35335,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8151049719",
@@ -33212,7 +35381,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8157810109",
@@ -33257,7 +35427,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8158445839",
@@ -33302,7 +35473,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8161996917",
@@ -33347,7 +35519,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8165000119",
@@ -33417,7 +35590,13 @@
     7710,
     8280
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8165000119",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8165540521",
@@ -33462,7 +35641,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8168847025",
@@ -33530,7 +35710,13 @@
     7980,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8168847025",
+   "date": "2026-03-15",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8168847034",
@@ -33575,7 +35761,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8180762817",
@@ -33620,7 +35807,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8197463623",
@@ -33665,7 +35853,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8385091824",
@@ -33710,7 +35899,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8465326531",
@@ -33727,7 +35917,7 @@
    "lat": 45.77086,
    "lng": 4.833065
   },
-  "horaires_osm": null,
+  "horaires_osm": "We 14:00-18:30; Th 14:00-21:00; Fr 17:00-21:00; Sa 17:00-01:00",
   "horaires_texte": null,
   "site_web": "https://chezrosalie.org",
   "instagram": null,
@@ -33757,7 +35947,30 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    3720,
+    3990
+   ],
+   [
+    5160,
+    5580
+   ],
+   [
+    6780,
+    7020
+   ],
+   [
+    8220,
+    8700
+   ]
+  ],
+  "horaires_source": {
+   "nom": "chezrosalie.org",
+   "url": "https://chezrosalie.org",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8600222786",
@@ -33804,7 +36017,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8600278031",
@@ -33878,7 +36092,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8600278031",
+   "date": "2026-03-08",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8615075503",
@@ -33925,7 +36145,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8633108280",
@@ -33970,7 +36191,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8638509921",
@@ -34017,7 +36239,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-8653047538",
@@ -34093,7 +36316,13 @@
     9300,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8653047538",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8653047543",
@@ -34171,7 +36400,13 @@
     9360,
     9480
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8653047543",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8653047557",
@@ -34233,7 +36468,13 @@
     8280,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8653047557",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8662327803",
@@ -34309,7 +36550,13 @@
     8160,
     8520
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/8662327803",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-8671465565",
@@ -34354,7 +36601,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-9428129225",
@@ -34432,7 +36680,14 @@
     8250,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9428129225",
+   "date": null,
+   "lu_le": "2026-12-24"
+  },
+  "horaires_a_verifier": true
  },
  {
   "id": "osm-node-9571812723",
@@ -34479,7 +36734,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-9643262249",
@@ -34524,7 +36780,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-9718251736",
@@ -34617,7 +36874,13 @@
     9600,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9718251736",
+   "date": "2025-09-18",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-9724632746",
@@ -34703,7 +36966,13 @@
     6780,
     7260
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/9724632746",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10056222330",
@@ -34756,7 +37025,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-10082772350",
@@ -34834,7 +37104,13 @@
     9240,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10082772350",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10086749488",
@@ -34953,7 +37229,13 @@
     9780,
     9960
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10086749488",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10126449464",
@@ -35031,7 +37313,13 @@
     9570,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10126449464",
+   "date": "2025-07-13",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10132441471",
@@ -35076,7 +37364,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-10178677295",
@@ -35123,7 +37412,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-10253247609",
@@ -35208,7 +37498,13 @@
     8190,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10253247609",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10276471064",
@@ -35274,7 +37570,13 @@
     9420,
     9750
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10276471064",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10684425059",
@@ -35348,7 +37650,13 @@
     9060,
     9780
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10684425059",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10758807921",
@@ -35412,7 +37720,13 @@
     8400,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10758807921",
+   "date": "2026-03-16",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-10795791548",
@@ -35457,7 +37771,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-10822403731",
@@ -35527,7 +37842,13 @@
     7800,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/10822403731",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11040149893",
@@ -35600,7 +37921,13 @@
     7890,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11040149893",
+   "date": "2025-09-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11090769109",
@@ -35647,7 +37974,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-11176700426",
@@ -35724,7 +38052,13 @@
     8160,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11176700426",
+   "date": "2025-03-09",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11212411784",
@@ -35802,7 +38136,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11212411784",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11228991126",
@@ -35847,7 +38187,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-11248543633",
@@ -35917,7 +38258,13 @@
     9660,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11248543633",
+   "date": "2024-11-30",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11257968973",
@@ -36007,7 +38354,13 @@
     8640,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11257968973",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11362467441",
@@ -36085,7 +38438,13 @@
     9480,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11362467441",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11366310169",
@@ -36130,7 +38489,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-11377664921",
@@ -36178,7 +38538,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-11428238270",
@@ -36256,7 +38617,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11428238270",
+   "date": "2025-04-25",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11722595087",
@@ -36326,7 +38693,13 @@
     8160,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11722595087",
+   "date": "2026-08-05",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-11956709278",
@@ -36371,7 +38744,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-11984298292",
@@ -36433,7 +38807,13 @@
     9600,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/11984298292",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12006559171",
@@ -36478,7 +38858,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12018368828",
@@ -36526,7 +38907,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12036245299",
@@ -36573,7 +38955,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12040202701",
@@ -36618,7 +39001,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12046486225",
@@ -36665,7 +39049,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12136111008",
@@ -36742,7 +39127,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12136111008",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12159391114",
@@ -36787,7 +39178,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12162016260",
@@ -36832,7 +39224,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12260669922",
@@ -36877,7 +39270,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12266037501",
@@ -36922,7 +39316,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12266037502",
@@ -36967,7 +39362,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12270577501",
@@ -37037,7 +39433,13 @@
     7620,
     7800
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12270577501",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12280016297",
@@ -37114,7 +39516,13 @@
     8250,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12280016297",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12297734601",
@@ -37161,7 +39569,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12348686070",
@@ -37241,7 +39650,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12348686070",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12359904185",
@@ -37286,7 +39701,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12390555503",
@@ -37352,7 +39768,13 @@
     8160,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12390555503",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12509519801",
@@ -37397,7 +39819,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12518084725",
@@ -37442,7 +39865,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12518347001",
@@ -37508,7 +39932,13 @@
     6210,
     6660
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12518347001",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12581811001",
@@ -37553,7 +39983,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12587541745",
@@ -37608,7 +40039,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12648369757",
@@ -37680,7 +40112,13 @@
     9690,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12648369757",
+   "date": "2026-11-18",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12733012281",
@@ -37725,7 +40163,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12754643043",
@@ -37811,7 +40250,13 @@
     9180,
     9540
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12754643043",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12948763052",
@@ -37885,7 +40330,13 @@
     9120,
     9420
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12948763052",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-12954211701",
@@ -37930,7 +40381,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12959294550",
@@ -37977,7 +40429,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-12994161098",
@@ -38051,7 +40504,13 @@
     9480,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/12994161098",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13015094288",
@@ -38105,7 +40564,13 @@
     6420,
     6810
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13015094288",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13070389450",
@@ -38150,7 +40615,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-13275803447",
@@ -38195,7 +40661,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-13368990854",
@@ -38261,7 +40728,13 @@
     8280,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13368990854",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13481883263",
@@ -38306,7 +40779,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-13484595895",
@@ -38351,7 +40825,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-13499097102",
@@ -38396,7 +40871,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-13595760726",
@@ -38458,7 +40934,13 @@
     6720,
     7200
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13595760726",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13704282178",
@@ -38525,7 +41007,13 @@
     8160,
     8580
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13704282178",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13716283919",
@@ -38603,7 +41091,13 @@
     9060,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13716283919",
+   "date": "2026-10-11",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13860173426",
@@ -38648,7 +41142,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-13921072654",
@@ -38718,7 +41213,13 @@
     8220,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13921072654",
+   "date": "2026-06-02",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13936411172",
@@ -38765,7 +41266,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-13957783304",
@@ -38845,7 +41347,13 @@
     9660,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13957783304",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-14002615063",
@@ -38860,7 +41368,7 @@
    "lat": 45.763336,
    "lng": 4.827312
   },
-  "horaires_osm": "Mo 16:00-22:30; Tu-Th 18:00-24:00; Fr-Sa 16:00-01:00; Su 16:00-22:30",
+  "horaires_osm": "Mo,Su 16:00-22:30; Tu-Th 18:00-24:00; Fr,Sa 16:00-01:00",
   "horaires_texte": null,
   "site_web": "https://courdesloges.com/fr/bar-lounge-lyon.html",
   "instagram": "https://www.instagram.com/courdesloges/",
@@ -38923,13 +41431,19 @@
    ],
    [
     8160,
-    8640
+    8700
    ],
    [
     9600,
     9990
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-11-23",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-14014914705",
@@ -38974,7 +41488,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-14059082106",
@@ -39044,7 +41559,13 @@
     9240,
     9810
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14059082106",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-14079058036",
@@ -39106,7 +41627,13 @@
     8340,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14079058036",
+   "date": "2026-08-07",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-14116285904",
@@ -39166,7 +41693,13 @@
     8340,
     8700
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14116285904",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-14403213106",
@@ -39242,7 +41775,13 @@
     9300,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14403213106",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-way-82394450",
@@ -39331,7 +41870,13 @@
     9120,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/82394450",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-way-85000005",
@@ -39401,7 +41946,13 @@
     8220,
     8520
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/85000005",
+   "date": "2025-06-07",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-way-125084989",
@@ -39448,7 +41999,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-way-217996220",
@@ -39493,7 +42045,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-way-1003522592",
@@ -39538,7 +42091,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-way-1079744695",
@@ -39583,7 +42137,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-way-1324402653",
@@ -39657,7 +42212,13 @@
     9060,
     9930
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1324402653",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-way-1386677317",
@@ -39721,7 +42282,13 @@
     8220,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1386677317",
+   "date": "2026-05-28",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-way-1386682966",
@@ -39834,7 +42401,13 @@
     9720,
     10020
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/1386682966",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-1802675265",
@@ -39910,7 +42483,13 @@
     9180,
     9780
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1802675265",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-la-maison-mere-mm",
@@ -40001,7 +42580,13 @@
     8370,
     8880
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5387193989",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-st-james",
@@ -40067,7 +42652,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-gourmet-bar-confluence",
@@ -40146,7 +42732,8 @@
   "date_maj": "2026-12-24",
   "tarif_min": 20,
   "tarif_max": 25,
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-rooftop-tetedoie",
@@ -40207,7 +42794,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-way-642665800",
@@ -40225,7 +42813,7 @@
    "lat": 45.734386,
    "lng": 4.816196
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 12:00-14:30,18:45-22:30",
   "horaires_texte": "Toute l'année, tous les jours de 12h à 14h30 et de 18h45 à 22h30. Petit déjeuner de 7h à 10h Bar de 7h à minuit.",
   "site_web": "https://www.mobhotel.com/lyon/",
   "instagram": null,
@@ -40281,7 +42869,70 @@
   "date_maj": "2026-12-24",
   "tarif_min": 7,
   "tarif_max": 21,
-  "ouvertures": null
+  "ouvertures": [
+   [
+    720,
+    870
+   ],
+   [
+    1125,
+    1350
+   ],
+   [
+    2160,
+    2310
+   ],
+   [
+    2565,
+    2790
+   ],
+   [
+    3600,
+    3750
+   ],
+   [
+    4005,
+    4230
+   ],
+   [
+    5040,
+    5190
+   ],
+   [
+    5445,
+    5670
+   ],
+   [
+    6480,
+    6630
+   ],
+   [
+    6885,
+    7110
+   ],
+   [
+    7920,
+    8070
+   ],
+   [
+    8325,
+    8550
+   ],
+   [
+    9360,
+    9510
+   ],
+   [
+    9765,
+    9990
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-12-14",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-6137157711",
@@ -40382,7 +43033,13 @@
     8340,
     8640
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6137157711",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-7523835677",
@@ -40462,7 +43119,13 @@
     7800,
     8340
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/7523835677",
+   "date": "2023-09-14",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-5712979722",
@@ -40480,7 +43143,7 @@
    "lat": 45.762258,
    "lng": 4.835207
   },
-  "horaires_osm": "Tu-Fr 12:00-14:00,18:30-22:00; Sa 12:30-15:30,18:30-22:00",
+  "horaires_osm": "Mo-Fr 12:00-14:00,19:30-22:00",
   "horaires_texte": null,
   "site_web": "https://www.nosch.fr/",
   "instagram": "https://www.instagram.com/noschcantinecomptoir/",
@@ -40527,11 +43190,19 @@
   "tarif_max": 26,
   "ouvertures": [
    [
+    720,
+    840
+   ],
+   [
+    1170,
+    1320
+   ],
+   [
     2160,
     2280
    ],
    [
-    2550,
+    2610,
     2760
    ],
    [
@@ -40539,7 +43210,7 @@
     3720
    ],
    [
-    3990,
+    4050,
     4200
    ],
    [
@@ -40547,7 +43218,7 @@
     5160
    ],
    [
-    5430,
+    5490,
     5640
    ],
    [
@@ -40555,18 +43226,16 @@
     6600
    ],
    [
-    6870,
+    6930,
     7080
-   ],
-   [
-    7950,
-    8130
-   ],
-   [
-    8310,
-    8520
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-11-20",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-jaja-power",
@@ -40613,7 +43282,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-4767263598",
@@ -40691,7 +43361,13 @@
     5280,
     5760
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4767263598",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-13191373101",
@@ -40814,7 +43490,14 @@
     9810,
     9900
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/13191373101",
+   "date": null,
+   "lu_le": "2026-12-24"
+  },
+  "horaires_a_verifier": true
  },
  {
   "id": "osm-saints-vivants",
@@ -40868,7 +43551,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-5146106327",
@@ -40944,7 +43628,13 @@
     9360,
     9465
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/5146106327",
+   "date": null,
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-tic-tac-massena",
@@ -40994,7 +43684,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-la-bibliotheque-cave-experientielle",
@@ -41044,7 +43735,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-le-flan",
@@ -41096,7 +43788,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-le-bosquet",
@@ -41146,7 +43839,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-le-melhor",
@@ -41163,7 +43857,7 @@
    "lat": 45.754416,
    "lng": 4.834354
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Sa 18:00-01:00",
   "horaires_texte": "Du 01/01 au 31/12 du lundi au samedi de 18h à 1h. Fermé le dimanche.",
   "site_web": "https://sofitel.accor.com/hotel/0553/index.fr.shtml",
   "instagram": "https://www.instagram.com/sofitellyon/",
@@ -41207,7 +43901,38 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    1080,
+    1500
+   ],
+   [
+    2520,
+    2940
+   ],
+   [
+    3960,
+    4380
+   ],
+   [
+    5400,
+    5820
+   ],
+   [
+    6840,
+    7260
+   ],
+   [
+    8280,
+    8700
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-03-16",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-node-2969303224",
@@ -41225,7 +43950,7 @@
    "lat": 45.746952,
    "lng": 4.845006
   },
-  "horaires_osm": "24/7",
+  "horaires_osm": "Mo-We 06:30-24:00; Th,Fr 06:30-01:30; Sa 07:00-01:30; Su 07:00-24:00",
   "horaires_texte": null,
   "site_web": "https://fr.mamashelter.com/lyon/",
   "instagram": "https://www.instagram.com/mamashelterlyon/",
@@ -41288,10 +44013,40 @@
   "tarif_max": null,
   "ouvertures": [
    [
-    0,
+    390,
+    1440
+   ],
+   [
+    1830,
+    2880
+   ],
+   [
+    3270,
+    4320
+   ],
+   [
+    4710,
+    5850
+   ],
+   [
+    6150,
+    7200
+   ],
+   [
+    7620,
+    8640
+   ],
+   [
+    9060,
     10080
    ]
-  ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-11-23",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-the-ruck-bar",
@@ -41306,7 +44061,7 @@
    "lat": 45.725793,
    "lng": 4.830502
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 06:30-24:00",
   "horaires_texte": "Toute l'année tous les jours de 6h30 à 0h.",
   "site_web": "https://www.theruckhotel.com/",
   "instagram": "https://www.instagram.com/latelierduruck/",
@@ -41350,7 +44105,42 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    390,
+    1440
+   ],
+   [
+    1830,
+    2880
+   ],
+   [
+    3270,
+    4320
+   ],
+   [
+    4710,
+    5760
+   ],
+   [
+    6150,
+    7200
+   ],
+   [
+    7590,
+    8640
+   ],
+   [
+    9030,
+    10080
+   ]
+  ],
+  "horaires_source": {
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2025-07-01",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "osm-heat",
@@ -41403,7 +44193,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-la-pharmacie",
@@ -41458,7 +44249,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-klima",
@@ -41507,7 +44299,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-selva",
@@ -41558,7 +44351,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-11061758610",
@@ -41614,7 +44408,8 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-accasbel",
@@ -41664,7 +44459,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-le-plouf",
@@ -41716,7 +44512,8 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-le-terrier-du-lapin-blanc",
@@ -41771,6 +44568,7 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": null,
+  "horaires_source": null
  }
 ]

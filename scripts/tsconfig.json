@@ -6,10 +6,12 @@
     "moduleResolution": "bundler",
     "strict": true,
     "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
     "skipLibCheck": true,
     "typeRoots": ["../app/node_modules/@types"],
     "types": ["node"],
     "paths": { "vitest": ["../app/node_modules/vitest"] }
   },
-  "include": ["scrape-events.ts", "agenda"]
+  "include": ["scrape-events.ts", "scrape-lieux.ts", "surveillance.ts", "agenda", "lieux"]
 }

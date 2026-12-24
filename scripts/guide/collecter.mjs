@@ -1,11 +1,11 @@
 // Télécharge les sources ouvertes du guide dans data/sources/ (non versionné).
-// À lancer à la main, une fois par mois au plus : l'instance publique d'Overpass n'est pas faite pour des appels automatiques.
+// Pour une reconstruction complète seulement : la mise à jour de chaque semaine est dans scripts/scrape-lieux.ts.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { RACINE, pause } from "./commun.mjs";
 
 const SRC = `${RACINE}data/sources/`;
 mkdirSync(SRC, { recursive: true });
-const ENTETES = { "User-Agent": "lyon-city-guide/1.0 (monthly manual refresh)" };
+const ENTETES = { "User-Agent": "agenda-collector/1.0" };
 const WFS = (espace, couche) => `https://data.grandlyon.com/geoserver/${espace}/ows?${new URLSearchParams({ SERVICE: "WFS", VERSION: "2.0.0", request: "GetFeature", outputFormat: "application/json", SRSNAME: "EPSG:4326", typename: `${espace}:${couche}` })}`;
 
 const ZONE = 'area["ref:INSEE"~"^(69123|69266)$"]["boundary"="administrative"]->.l;'; // Lyon et Villeurbanne
@@ -35,6 +35,6 @@ await telecharger("lieux.json", WFS("onlylyon-tourisme-et-congres", "apd_apidae.
 await telecharger("arrondissements.json", WFS("metropole-de-lyon", "adr_voie_lieu.adrarrond"));
 // OpenStreetMap (ODbL), une requête à la fois.
 for (const [nom, corps] of Object.entries(REQUETES)) {
-  await telecharger(nom, "https://overpass-api.de/api/interpreter", { method: "POST", body: new URLSearchParams({ data: `[out:json][timeout:80];${ZONE}(${corps});out center tags;` }) });
+  await telecharger(nom, "https://overpass.openstreetmap.fr/api/interpreter", { method: "POST", body: new URLSearchParams({ data: `[out:json][timeout:80];${ZONE}(${corps});out center tags;` }) });
   await pause(8000);
 }

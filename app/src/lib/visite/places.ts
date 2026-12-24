@@ -122,7 +122,8 @@ const TABLE = new Set(["bouchon", "restaurant", "vegetarien"]);
 function rolesOf(r: GuideRecord): Role[] {
   if (themesOf(r)[0] === "fetes") return ["bar"];
   if (r.univers !== "manger") return ["visit"];
-  if (/\bhalles?\b/.test(plain(r.nom))) return ["visit", "meal"];
+  // The halls themselves, not a restaurant that trades inside them.
+  if (r.visite && /\bhalles?\b/.test(plain(r.nom))) return ["visit", "meal"];
   if (TABLE.has(r.genre ?? "")) return ["meal"];
   // Among the selection, a table is somewhere one stays an hour; a chocolate shop or a market is a visit.
   return (r.visite?.duree_min ?? 0) >= 60 && (r.visite?.moments ?? []).includes("midi") ? ["meal"] : ["visit"];

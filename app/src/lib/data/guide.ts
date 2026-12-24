@@ -27,6 +27,8 @@ function toLieu(raw: Raw): Lieu {
     ouvertures: raw.ouvertures ?? null,
     horaires_osm: raw.horaires_osm ?? null,
     horaires_texte: raw.horaires_texte ?? null,
+    horaires_source: raw.horaires_source ?? null,
+    horaires_a_verifier: raw.horaires_a_verifier ?? false,
     site_web: raw.site_web ?? null,
     instagram: raw.instagram ?? null,
     telephone: raw.telephone ?? null,
