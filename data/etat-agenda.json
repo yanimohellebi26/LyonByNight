@@ -1,0 +1,136 @@
+{
+ "genere_le": "2026-12-24T15:57:18.073Z",
+ "total": 768,
+ "sources": [
+  {
+   "id": "crous",
+   "nom": "Crous de Lyon",
+   "page": "https://www.crous-lyon.fr/evenements/",
+   "condition": "Reproduction non lucrative autorisée, images exclues, avec la source et la date de relevé (mentions légales).",
+   "statut": "panne",
+   "nombre": 45,
+   "lu_le": "2026-12-24",
+   "erreur": "réponse 404"
+  },
+  {
+   "id": "associations",
+   "nom": "Associations, relevé à la main",
+   "page": "https://lyon-inky.vercel.app/fr/vie-etudiante",
+   "condition": "Dates vérifiées à la main sur le site de chaque association.",
+   "statut": "ok",
+   "nombre": 4,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "aldil",
+   "nom": "Aldil, logiciels libres",
+   "page": "https://aldil.org/events/",
+   "condition": "Calendrier public proposé à l'abonnement, sans restriction trouvée.",
+   "statut": "ok",
+   "nombre": 11,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "ldlc_asvel",
+   "nom": "LDLC ASVEL",
+   "page": "https://ldlcasvel.com/calendrier/",
+   "condition": "Calendrier public proposé à l'abonnement : affiche, date et salle seulement, source citée.",
+   "statut": "ok",
+   "nombre": 18,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "aaa_lyon",
+   "nom": "AAA Lyon, course à pied",
+   "page": "https://www.aaalyon.fr/evenements",
+   "condition": "Calendrier public proposé à l'abonnement, sans restriction trouvée.",
+   "statut": "ok",
+   "nombre": 1,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "villeurbanne",
+   "nom": "Ville de Villeurbanne",
+   "page": "https://openagenda.com/villeurbanne",
+   "condition": "Licence Ouverte 2.0, source citée.",
+   "statut": "ok",
+   "nombre": 211,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "mediatheques_villeurbanne",
+   "nom": "Médiathèques de Villeurbanne",
+   "page": "https://openagenda.com/agendas/81756682",
+   "condition": "Licence Ouverte 2.0, source citée.",
+   "statut": "ok",
+   "nombre": 107,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "le_rize",
+   "nom": "Le Rize",
+   "page": "https://openagenda.com/agendas/37575494",
+   "condition": "Licence Ouverte 2.0, source citée.",
+   "statut": "ok",
+   "nombre": 46,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "villeurbanne_culture",
+   "nom": "Villeurbanne, agenda culturel",
+   "page": "https://openagenda.com/agendas/1168665",
+   "condition": "Licence Ouverte 2.0, source citée.",
+   "statut": "ok",
+   "nombre": 38,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "cultural_stage",
+   "nom": "Cultural Stage Festival",
+   "page": "https://openagenda.com/agendas/11020791",
+   "condition": "Licence Ouverte 2.0, source citée.",
+   "statut": "ok",
+   "nombre": 27,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "lyon_tech_hub",
+   "nom": "Lyon Tech Hub",
+   "page": "https://www.lyontechhub.org/",
+   "condition": "Calendrier commun public, proposé à l'abonnement.",
+   "statut": "ok",
+   "nombre": 24,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "lyon_fr",
+   "nom": "Ville de Lyon",
+   "page": "https://www.lyon.fr/agenda",
+   "condition": "robots.txt ouvert, aucune clause d'extraction dans les mentions légales.",
+   "statut": "ok",
+   "nombre": 67,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  },
+  {
+   "id": "visiter_lyon",
+   "nom": "ONLYLYON Tourisme",
+   "page": "https://www.visiterlyon.com/sortir/l-agenda/tous-les-evenements",
+   "condition": "robots.txt ouvert, aucune clause d'extraction dans les conditions d'utilisation.",
+   "statut": "ok",
+   "nombre": 423,
+   "lu_le": "2026-12-24",
+   "erreur": null
+  }
+ ]
+}
