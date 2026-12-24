@@ -126,24 +126,6 @@
    "alt_fr": "Façade et stores rouges de Daniel et Denise à la Croix-Rousse",
    "alt_en": "Red awnings of Daniel et Denise in Croix-Rousse"
   },
-  "daniel-et-denise-saint-jean": {
-   "panoramax": {
-    "id": "1d14adff-b899-425c-8bbd-1793229798d4",
-    "date": "2026-02-11",
-    "auteur": "ign_ddc_dtce_fa",
-    "licence": "Licence Ouverte 2.0",
-    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
-    "hd": "https://panoramax.ign.fr/api/pictures/1d14adff-b899-425c-8bbd-1793229798d4/hd.jpg",
-    "source": "https://api.panoramax.xyz/?pic=1d14adff-b899-425c-8bbd-1793229798d4&focus=pic",
-    "azimut": 116,
-    "cible": 247.7,
-    "champ": 80.0,
-    "haut": 8.0,
-    "roulis": 3.0
-   },
-   "alt_fr": "Arches de pierre du restaurant Daniel et Denise Saint-Jean",
-   "alt_en": "Stone arches of the Daniel et Denise Saint-Jean restaurant"
-  },
   "hot-club-de-lyon": {
    "panoramax": {
     "id": "50a9d741-f33d-4cee-a5a8-f08fc661cec0",
@@ -822,24 +804,6 @@
    "alt_fr": "Terrasse de L'Étoile Opéra, sous un store noir",
    "alt_en": "Terrace of L'Étoile Opéra under a black awning"
   },
-  "le-405": {
-   "panoramax": {
-    "id": "e4c025cb-57c8-478b-932e-2a8a8d2d1f52",
-    "date": "2025-09-17",
-    "auteur": "ecartip",
-    "licence": "Licence Ouverte 2.0",
-    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
-    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/e4/c0/25/cb/57c8-478b-932e-2a8a8d2d1f52.jpg",
-    "source": "https://api.panoramax.xyz/?pic=e4c025cb-57c8-478b-932e-2a8a8d2d1f52&focus=pic",
-    "azimut": 349,
-    "cible": 57.6,
-    "champ": 70.0,
-    "haut": 6.0,
-    "roulis": -8.0
-   },
-   "alt_fr": "Store jaune et enseigne du bar à bières Le 405",
-   "alt_en": "Yellow awning and sign of the beer bar Le 405"
-  },
   "king-arthur": {
    "panoramax": {
     "id": "0d7160dc-4e06-479f-983f-4d12b1642d9b",
@@ -875,24 +839,6 @@
    },
    "alt_fr": "Devanture rouge du bar Les Valseuses, avec deux mains peintes",
    "alt_en": "Red front of Les Valseuses, painted with two hands"
-  },
-  "the-star-ferry": {
-   "panoramax": {
-    "id": "02e162f8-2a7e-4476-a9d1-7f0a429b2117",
-    "date": "2023-04-13",
-    "auteur": "grand-lyon",
-    "licence": "Licence Ouverte 2.0",
-    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
-    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/02/e1/62/f8/2a7e-4476-a9d1-7f0a429b2117.jpg",
-    "source": "https://api.panoramax.xyz/?pic=02e162f8-2a7e-4476-a9d1-7f0a429b2117&focus=pic",
-    "azimut": 4,
-    "cible": 280.0,
-    "champ": 65.0,
-    "haut": 2.0,
-    "roulis": 0.0
-   },
-   "alt_fr": "La péniche The Star Ferry amarrée au bord du Rhône",
-   "alt_en": "The Star Ferry barge moored on the Rhône"
   },
   "le-broc-cafe": {
    "panoramax": {
@@ -965,6 +911,510 @@
    },
    "alt_fr": "Vitrine du Dikkenek Café, bar à bières",
    "alt_en": "Window of the Dikkenek Café beer bar"
+  },
+  "lugdunum-theatres-romains-de-lyon": {
+   "commons": "Lyon - Lugdunum - Théatre Romain.jpg",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "Gradins du grand théâtre antique de Fourvière",
+   "alt_en": "Tiers of the great Roman theatre at Fourvière"
+  },
+  "primatiale-cathedrale-saint-jean-baptiste": {
+   "commons": "Lyon Cathedral (52164867184).jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "La cathédrale Saint-Jean au-dessus des toits du Vieux Lyon",
+   "alt_en": "Saint-Jean cathedral above the rooftops of Old Lyon"
+  },
+  "la-place-bellecour": {
+   "commons": "Place Bellecour (Lyon, 2024, version recentrée 2).jpg",
+   "alt_fr": "La place Bellecour et la colline de Fourvière",
+   "alt_en": "Place Bellecour and the Fourvière hill"
+  },
+  "jardin-de-la-grande-cote": {
+   "commons": "Jardin de la Grande Côte @ Croix-Rousse @ Lyon (35584698463).jpg",
+   "alt_fr": "Escaliers du jardin de la Grande-Côte entre les arbres",
+   "alt_en": "Steps between the trees in the Grande-Côte garden"
+  },
+  "la-longue-traboule-54-rue-saint-jean-27-rue-du-b-uf": {
+   "commons": "La longue traboule - Lyon (12).JPG",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Passage voûté éclairé de la longue traboule",
+   "alt_en": "Lit vaulted passage in the long traboule"
+  },
+  "cour-des-voraces": {
+   "commons": "Cour des Voraces - Bas de l'escalier monumental.jpg",
+   "alt_fr": "Escalier monumental de la cour des Voraces",
+   "alt_en": "Monumental staircase of the Cour des Voraces"
+  },
+  "cite-musee-tony-garnier": {
+   "commons": "FR lyon musee-tony-garnier 01.jpg",
+   "cadre": [
+    0.5,
+    0.35
+   ],
+   "alt_fr": "Mur peint du musée urbain Tony Garnier",
+   "alt_en": "Painted wall of the Tony Garnier urban museum"
+  },
+  "cour-8-rue-juiverie-galerie-philibert-delorme": {
+   "commons": "Lyon 5 - Hôtel de Bullioud 02.jpg",
+   "alt_fr": "Galerie de Philibert Delorme dans la cour de l'hôtel de Bullioud",
+   "alt_en": "Philibert Delorme's gallery in the courtyard of the Hôtel de Bullioud"
+  },
+  "centre-nautique-tony-bertrand": {
+   "commons": "Piscine du rhone Bassin ludique 2.jpg",
+   "alt_fr": "Bassins extérieurs du centre nautique au bord du Rhône",
+   "alt_en": "Outdoor pools of the swimming centre beside the Rhône"
+  },
+  "l-ile-barbe": {
+   "commons": "Ile barbe à Lyon.jpg",
+   "alt_fr": "Le clocher roman de l'île Barbe au bord de la Saône, en automne",
+   "alt_en": "The Romanesque bell tower of Île Barbe on the Saône in autumn"
+  },
+  "traboule-passage-thiaffait": {
+   "commons": "Passage Thiaffait (Lyon) - vue en bas de l'escalier.jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Vitrines éclairées du passage Thiaffait",
+   "alt_en": "Lit shop windows in the Passage Thiaffait"
+  },
+  "maison-des-canuts": {
+   "commons": "10. Maison des Canuts - métier à tisser.JPG",
+   "alt_fr": "Tissage de la soie sur un métier à la Maison des Canuts",
+   "alt_en": "Silk being woven on a loom at the Maison des Canuts"
+  },
+  "memorial-national-de-la-prison-de-montluc": {
+   "commons": "Interior National Memorial Prison of Montluc in Lyon France horizontal shot.jpg",
+   "alt_fr": "Couloir et portes de cellules de la prison de Montluc",
+   "alt_en": "Corridor and cell doors in Montluc prison"
+  },
+  "centre-d-histoire-de-la-resistance-et-de-la-deportation-chrd": {
+   "commons": "Centre d'histoire de la résistance et de la déportation (2018).JPG",
+   "cadre": [
+    0.5,
+    0.35
+   ],
+   "alt_fr": "Entrée du Centre d'histoire de la Résistance et de la Déportation",
+   "alt_en": "Entrance of the Resistance and Deportation History Centre"
+  },
+  "place-bellevue": {
+   "commons": "Lyon 1er - Place Bellevue - Vue sur le quartier de La Part-Dieu et les Alpes.jpg",
+   "cadre": [
+    0.5,
+    0.55
+   ],
+   "alt_fr": "Vue sur Lyon et la Part-Dieu depuis la place Bellevue",
+   "alt_en": "View over Lyon and Part-Dieu from Place Bellevue"
+  },
+  "bernachon": {
+   "commons": "Gâteau Le Président en vitrine de chez Bernachon 42 Cours Roosevelt à Lyon (4).jpg",
+   "alt_fr": "Gâteaux Président dans la vitrine de Bernachon",
+   "alt_en": "Président cakes in the Bernachon window"
+  },
+  "lugdunum-musee": {
+   "commons": "Lyon 5e - Musée Lugdunum, amphores à l'entrée.jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Amphores exposées au musée Lugdunum",
+   "alt_en": "Amphorae on display at the Lugdunum museum"
+  },
+  "musees-gadagne-histoire-de-lyon-et-marionnettes": {
+   "commons": "Cour-gadagne Photo Service-communication-Gadagne 2021 (4).jpg",
+   "alt_fr": "Cour Renaissance des musées Gadagne",
+   "alt_en": "Renaissance courtyard of the Gadagne museums"
+  },
+  "marche-de-la-croix-rousse": {
+   "commons": "Lyon-FR-69-Croix Rousse-marché dominical-09.jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Étals sous les platanes au marché de la Croix-Rousse",
+   "alt_en": "Stalls under the plane trees at the Croix-Rousse market"
+  },
+  "quartier-de-la-confluence-et-darse": {
+   "commons": "Pôle de Commerces et de Loisirs de Confluence @ La Confluence @ Lyon (36338029766).jpg",
+   "alt_fr": "La darse et le centre commercial de la Confluence",
+   "alt_en": "The dock and shopping centre at La Confluence"
+  },
+  "zoo-du-parc-de-la-tete-d-or": {
+   "commons": "Lyon, parc Tête d'Or, enclos crocodiles, en 2021.jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Pavillon blanc à arcades du zoo de la Tête d'Or",
+   "alt_en": "White arcaded pavilion at the Tête d'Or zoo"
+  },
+  "grand-parc-miribel-jonage-plages-du-lac-des-eaux-bleues": {
+   "commons": "Miribel - Grand Parc de Miribel-Jonage - Plage du Morlet - Plage et plan d'eau.jpg",
+   "cadre": [
+    0.4,
+    0.5
+   ],
+   "alt_fr": "Plage et pédalos au bord du lac des Eaux bleues",
+   "alt_en": "Beach and pedal boats by the Eaux Bleues lake"
+  },
+  "les-subs": {
+   "commons": "Lyon 1er - Les Subsistances - Esplanade, avec fertilisation de pyramides 01.jpg",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "Bâtiments ocre et grande cour des Subsistances",
+   "alt_en": "Ochre buildings and large courtyard of Les Subsistances"
+  },
+  "jardin-rosa-mir": {
+   "commons": "Lyon 4e - Jardin Rosa Mir, vu d'en haut.jpg",
+   "cadre": [
+    0.5,
+    0.8
+   ],
+   "alt_fr": "Le jardin de coquillages et de pierres de Rosa Mir, vu d'en haut",
+   "alt_en": "The shell and stone garden of Rosa Mir seen from above"
+  },
+  "passage-de-l-argue": {
+   "commons": "20151106 lyon233.jpg",
+   "alt_fr": "Verrière et boutiques rouges du passage de l'Argue",
+   "alt_en": "Glass roof and red shopfronts of the Passage de l'Argue"
+  },
+  "patinoire-charlemagne": {
+   "commons": "Intérieur Patinoire Charlemagne - Lyon II (FR69) - 2024-12-21 - 2.jpg",
+   "alt_fr": "La piste de la patinoire Charlemagne avant un match",
+   "alt_en": "The rink of the Charlemagne arena before a match"
+  },
+  "aquarium-de-lyon": {
+   "commons": "La Mulatière 029.JPG",
+   "alt_fr": "Façade peinte de l'Aquarium de Lyon",
+   "alt_en": "Painted front of the Lyon Aquarium"
+  },
+  "parc-de-gerland-et-skatepark": {
+   "commons": "Parc de Gerland - Skatepark de Lyon (avr 2021).jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Jeunes en patins au skatepark de Gerland",
+   "alt_en": "Young people on skates at the Gerland skatepark"
+  },
+  "parc-blandan": {
+   "commons": "Fort Lamothe Parc Sergent Blandan - Lyon VII (FR69) - 2026-09-02 - 1.jpg",
+   "alt_fr": "Remparts en pierre du fort Lamothe au parc Blandan",
+   "alt_en": "Stone ramparts of Fort Lamothe in Parc Blandan"
+  },
+  "visite-du-groupama-stadium": {
+   "commons": "Groupama Stadium + Muséum 04.jpg",
+   "cadre": [
+    0.4,
+    0.4
+   ],
+   "alt_fr": "Le Groupama Stadium vu depuis son parvis",
+   "alt_en": "Groupama Stadium seen from its forecourt"
+  },
+  "mini-world-lyon": {
+   "commons": "Mini World Lyon - entrée du musée (janvier 2020).jpg",
+   "cadre": [
+    0.5,
+    0.45
+   ],
+   "alt_fr": "Entrée de Mini World Lyon",
+   "alt_en": "Entrance of Mini World Lyon"
+  },
+  "planetarium-de-vaulx-en-velin": {
+   "commons": "Planetarium - Vaulx-en-Velin 2.jpg",
+   "alt_fr": "Façade du Planétarium de Vaulx-en-Velin",
+   "alt_en": "Front of the Vaulx-en-Velin Planetarium"
+  },
+  "cite-medievale-de-perouges": {
+   "commons": "Pérouges, La Galerie de l'Hostellerie.jpg",
+   "alt_fr": "Maison à colombages sur la place de Pérouges",
+   "alt_en": "Half-timbered house on the square in Pérouges"
+  },
+  "vignobles-du-beaujolais-en-excursion-guidee": {
+   "commons": "Beaujolais Wine country.jpg",
+   "alt_fr": "Coteaux de vignes dans le Beaujolais",
+   "alt_en": "Vine-covered hills in Beaujolais"
+  },
+  "welsh-beer-bar": {
+   "panoramax": {
+    "id": "674c59ca-c228-451e-9dae-630f4bd888cf",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/67/4c/59/ca/c228-451e-9dae-630f4bd888cf.jpg",
+    "source": "https://api.panoramax.xyz/?pic=674c59ca-c228-451e-9dae-630f4bd888cf&focus=pic",
+    "azimut": 27,
+    "cible": 338.6,
+    "champ": 80.0,
+    "haut": 3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Arcades en pierre du Welsh Beer Bar",
+   "alt_en": "Stone arches of the Welsh Beer Bar"
+  },
+  "le-court-circuit": {
+   "panoramax": {
+    "id": "c48aaf53-1baa-4ca7-b13b-4bfdf3eaad4b",
+    "date": "2026-09-17",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/c4/8a/af/53/1baa-4ca7-b13b-4bfdf3eaad4b.jpg",
+    "source": "https://api.panoramax.xyz/?pic=c48aaf53-1baa-4ca7-b13b-4bfdf3eaad4b&focus=pic",
+    "azimut": 211,
+    "cible": 38.5,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture rouge et verte du Court-Circuit",
+   "alt_en": "Red and green front of Le Court-Circuit"
+  },
+  "the-antidote-pub": {
+   "panoramax": {
+    "id": "31b8be98-931d-4146-9bfe-9437533f8940",
+    "date": "2025-05-06",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/31/b8/be/98/931d-4146-9bfe-9437533f8940.jpg",
+    "source": "https://api.panoramax.xyz/?pic=31b8be98-931d-4146-9bfe-9437533f8940&focus=pic",
+    "azimut": 190,
+    "cible": 248.2,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Arcades et enseigne du pub The Antidote",
+   "alt_en": "Arches and sign of The Antidote pub"
+  },
+  "kelly-s-pub": {
+   "panoramax": {
+    "id": "4364d53d-f31a-4cd6-bef9-622fdaab6631",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/43/64/d5/3d/f31a-4cd6-bef9-622fdaab6631.jpg",
+    "source": "https://api.panoramax.xyz/?pic=4364d53d-f31a-4cd6-bef9-622fdaab6631&focus=pic",
+    "azimut": 177,
+    "cible": 279.1,
+    "champ": 90.0,
+    "haut": 3.0,
+    "roulis": -5.0
+   },
+   "alt_fr": "Devanture et ardoises du Kelly's Pub",
+   "alt_en": "Front and chalkboards of Kelly's Pub"
+  },
+  "black-forest-society": {
+   "panoramax": {
+    "id": "35323dde-420b-4211-89be-8123b0acd7e5",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/35/32/3d/de/420b-4211-89be-8123b0acd7e5.jpg",
+    "source": "https://api.panoramax.xyz/?pic=35323dde-420b-4211-89be-8123b0acd7e5&focus=pic",
+    "azimut": 266,
+    "cible": 38.8,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture noire et petite terrasse du Black Forest",
+   "alt_en": "Black front and small terrace of Black Forest"
+  },
+  "le-comptoir-des-buvards": {
+   "panoramax": {
+    "id": "cbceb49b-f464-4fbd-a880-4f508b374c44",
+    "date": "2022-01-26",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/cb/ce/b4/9b/f464-4fbd-a880-4f508b374c44.jpg",
+    "source": "https://api.panoramax.xyz/?pic=cbceb49b-f464-4fbd-a880-4f508b374c44&focus=pic",
+    "azimut": 21,
+    "cible": 275.6,
+    "champ": 58.0,
+    "haut": 11.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture bleue du Comptoir des Buvards",
+   "alt_en": "Blue front of Le Comptoir des Buvards"
+  },
+  "the-smoking-dog": {
+   "panoramax": {
+    "id": "85f399de-29aa-4757-9421-667ee080d863",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/85/f3/99/de/29aa-4757-9421-667ee080d863.jpg",
+    "source": "https://api.panoramax.xyz/?pic=85f399de-29aa-4757-9421-667ee080d863&focus=pic",
+    "azimut": 166,
+    "cible": 292.4,
+    "champ": 80.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture rouge du pub The Smoking Dog",
+   "alt_en": "Red front of The Smoking Dog pub"
+  },
+  "elephant-castle": {
+   "panoramax": {
+    "id": "50694689-f6ef-49d2-a0df-3551e8562b05",
+    "date": "2026-06-03",
+    "auteur": "ign_ddc_dtce_fa",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/50694689-f6ef-49d2-a0df-3551e8562b05/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=50694689-f6ef-49d2-a0df-3551e8562b05&focus=pic",
+    "azimut": 321,
+    "cible": 223.9,
+    "champ": 58.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le pub Elephant & Castle à l'angle de la rue",
+   "alt_en": "The Elephant & Castle pub on a street corner"
+  },
+  "le-qu4tre": {
+   "panoramax": {
+    "id": "b10bdde9-2691-42d7-9c2e-d8d5b89b3de6",
+    "date": "2026-03-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/b1/0b/dd/e9/2691-42d7-9c2e-d8d5b89b3de6.jpg",
+    "source": "https://api.panoramax.xyz/?pic=b10bdde9-2691-42d7-9c2e-d8d5b89b3de6&focus=pic",
+    "azimut": 167,
+    "cible": 244.7,
+    "champ": 75.0,
+    "haut": 3.0,
+    "roulis": -6.0
+   },
+   "alt_fr": "Devanture bleue du pub Le Qu4tre",
+   "alt_en": "Blue front of Le Qu4tre pub"
+  },
+  "red-house": {
+   "panoramax": {
+    "id": "aaf85a3b-58f9-401a-9fee-a54a3e94d3a7",
+    "date": "2022-03-14",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/aa/f8/5a/3b/58f9-401a-9fee-a54a3e94d3a7.jpg",
+    "source": "https://api.panoramax.xyz/?pic=aaf85a3b-58f9-401a-9fee-a54a3e94d3a7&focus=pic",
+    "azimut": 182,
+    "cible": 280.6,
+    "champ": 68.0,
+    "haut": 10.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade rouge du bar Red House",
+   "alt_en": "Red front of the Red House bar"
+  },
+  "la-feria": {
+   "panoramax": {
+    "id": "37f2f889-6808-44c8-bdcd-05b620492a27",
+    "date": "2026-07-17",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/37/f2/f8/89/6808-44c8-bdcd-05b620492a27.jpg",
+    "source": "https://api.panoramax.xyz/?pic=37f2f889-6808-44c8-bdcd-05b620492a27&focus=pic",
+    "azimut": 86,
+    "cible": 266.2,
+    "champ": 62.0,
+    "haut": 9.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Stores rouges du bar à tapas La Feria",
+   "alt_en": "Red awnings of the tapas bar La Feria"
+  },
+  "le-grisbi": {
+   "panoramax": {
+    "id": "a6de128a-aa00-4e37-bae8-c0ad5e4fdd3d",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/a6/de/12/8a/aa00-4e37-bae8-c0ad5e4fdd3d.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a6de128a-aa00-4e37-bae8-c0ad5e4fdd3d&focus=pic",
+    "azimut": 69,
+    "cible": 125.2,
+    "champ": 65.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Porte voûtée et enseigne du bar Le Grisbi",
+   "alt_en": "Arched doorway and sign of the bar Le Grisbi"
+  },
+  "pop-and-wine": {
+   "panoramax": {
+    "id": "96b67add-0178-4131-a1d3-3b8a423349cf",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/96/b6/7a/dd/0178-4131-a1d3-3b8a423349cf.jpg",
+    "source": "https://api.panoramax.xyz/?pic=96b67add-0178-4131-a1d3-3b8a423349cf&focus=pic",
+    "azimut": 353,
+    "cible": 216.8,
+    "champ": 85.0,
+    "haut": 5.0,
+    "roulis": -5.0
+   },
+   "alt_fr": "Arcades et store orange de Pop and Wine",
+   "alt_en": "Arches and orange awning of Pop and Wine"
+  },
+  "l-atenium": {
+   "panoramax": {
+    "id": "75d90c9d-ba0d-44ff-8817-313b87ebfff5",
+    "date": "2026-04-15",
+    "auteur": "ign_ddc_dtce_np",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/75d90c9d-ba0d-44ff-8817-313b87ebfff5/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=75d90c9d-ba0d-44ff-8817-313b87ebfff5&focus=pic",
+    "azimut": 127,
+    "cible": 261.0,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 6.0
+   },
+   "alt_fr": "Devanture rouge du bar L'Atenium",
+   "alt_en": "Red front of the bar L'Atenium"
+  },
+  "daniel-et-denise-saint-jean": {
+   "panoramax": {
+    "id": "1d14adff-b899-425c-8bbd-1793229798d4",
+    "date": "2026-02-11",
+    "auteur": "ign_ddc_dtce_fa",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/1d14adff-b899-425c-8bbd-1793229798d4/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1d14adff-b899-425c-8bbd-1793229798d4&focus=pic",
+    "azimut": 116,
+    "cible": 247.7,
+    "champ": 80.0,
+    "haut": 8.0,
+    "roulis": 3.0
+   },
+   "alt_fr": "Arches de pierre du restaurant Daniel et Denise Saint-Jean",
+   "alt_en": "Stone arches of the Daniel et Denise Saint-Jean restaurant"
   }
  },
  "ambiance": {
