@@ -12,8 +12,10 @@ const at = (page: Page, iso: string) => page.clock.setFixedTime(new Date(iso));
 
 test("« Sortir ce soir » opens on the places of tonight", async ({ page, request }) => {
   await page.goto("/fr");
-  await page.locator('main a[href*="tri=soir"]').first().click();
-  await expect(page).toHaveURL(/tri=soir/);
+  await page.locator('main a[href$="/ce-soir"]').first().click();
+  await expect(page).toHaveURL(/\/ce-soir$/);
+  await expect(page.locator("main h1")).toBeVisible();
+  await page.goto("/fr/explorer?univers=sortir&tri=soir");
   await expect(page.getByLabel("Trier")).toHaveValue("soir");
   const { data } = await (await request.get("/api/guide?univers=sortir&tri=soir&limit=5")).json();
   await expect(page.getByTestId("lieu-row").first()).toContainText(data[0].nom);
