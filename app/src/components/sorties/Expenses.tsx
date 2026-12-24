@@ -149,9 +149,7 @@ export function Expenses({ sortie, mine, cle, onChange }: GroupProps) {
             ref={file}
             type="file"
             accept="image/*"
-            className="sr-only"
-            tabIndex={-1}
-            aria-label={t("spend_scan")}
+            hidden
             onChange={(e) => {
               const photo = e.target.files?.[0];
               e.target.value = "";
