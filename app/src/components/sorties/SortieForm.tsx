@@ -14,6 +14,7 @@ import { sortiesApi } from "@/lib/sorties/client";
 import { hasContact, hasLink } from "@/lib/sorties/texte";
 import { LIMITS, type SortieLieu } from "@/lib/sorties/types";
 import type { Evenement } from "@/types";
+import { ClosedNote } from "./ClosedNote";
 import { DayPicker } from "./DayPicker";
 import { EventPicker } from "./EventPicker";
 import { HourPicker } from "./HourPicker";
@@ -252,6 +253,9 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
               </fieldset>
             )}
 
+            {/* The hours of a theatre are those of its desk: an event sets its own. */}
+            {!event && <ClosedNote lieux={places} dates={days} heure={hour} />}
+
             <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
               <div data-field="name">
                 <label htmlFor={`${id}-name`} className={LABEL}>
@@ -314,15 +318,6 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
                 <Link href="/mentions-legales" className="underline underline-offset-2">
                   {t("legal")}
                 </Link>
-              </p>
-              <p className="mt-2 max-w-[60ch] text-muted-foreground">
-                {t.rich("groups_option", {
-                  a: (text) => (
-                    <Link href="/groupes" className="underline underline-offset-2">
-                      {text}
-                    </Link>
-                  ),
-                })}
               </p>
             </div>
           </div>

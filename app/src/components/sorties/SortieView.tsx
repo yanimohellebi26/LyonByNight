@@ -12,6 +12,7 @@ import { sortiesApi } from "@/lib/sorties/client";
 import { decided, type SortiePublique } from "@/lib/sorties/types";
 import { formatHour } from "@/lib/utils/event-time";
 import { AnswerForm } from "./AnswerForm";
+import { ClosedNote } from "./ClosedNote";
 import { Invitation } from "./Invitation";
 import { DecidePanel, ManagePanel } from "./OrganiserPanel";
 import { SharePanel } from "./SharePanel";
@@ -142,6 +143,14 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
     <div className={`flex flex-col ${located.length > 0 ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]" : ""}`}>
       <header className={`night pb-8 pt-7 md:pb-12 md:pt-10 lg:flex lg:min-h-[25rem] lg:flex-col lg:justify-center ${LEFT_EDGE}`}>
         <Invitation {...sortie} date={date} lieu={lieu} />
+        {!sortie.evenement && (
+          <ClosedNote
+            lieux={lieu ? [lieu] : sortie.lieux}
+            dates={date ? [date] : sortie.dates}
+            heure={sortie.heure}
+            className="mt-5"
+          />
+        )}
         {sortie.evenement && (
           <p className="mt-4">
             <Link href={`/evenement/${sortie.evenement.id}`} className="inline-flex min-h-11 items-center underline underline-offset-4">

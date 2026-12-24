@@ -5,7 +5,7 @@ import { parisToday } from "@/lib/calendar/paris";
 import { ambiance } from "@/lib/data/photos";
 import { getLieu } from "@/lib/data/guide";
 import { getEventById } from "@/lib/data/events";
-import { placeOfEvent, resolveLieu } from "@/lib/sorties/lieux";
+import { placeOfEvent, resolveLieu, withHours } from "@/lib/sorties/lieux";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("sortie");
@@ -31,7 +31,7 @@ export default async function SortiePage({ searchParams }: PageProps) {
       cover={(place && getLieu(place.id)?.photo) || ambiance("sortir", "terreaux")}
       from={{
         event: event && { id: event.id, titre: event.titre, date: event.date, heure_debut: event.heure_debut },
-        place,
+        place: place && withHours(place),
       }}
     />
   );

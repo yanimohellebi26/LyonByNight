@@ -9,6 +9,7 @@ import { sortiesApi } from "@/lib/sorties/client";
 import type { Gestion } from "@/lib/sorties/schema";
 import { hasLink } from "@/lib/sorties/texte";
 import { LIMITS, type SortieLieu, type SortiePublique } from "@/lib/sorties/types";
+import { ClosedNote } from "./ClosedNote";
 import { DayPicker } from "./DayPicker";
 import { HourPicker } from "./HourPicker";
 import { PlacePicker, toInput } from "./PlacePicker";
@@ -261,6 +262,7 @@ function Editor({ sortie, today, busy, error, onSave, onCancel }: EditorProps) {
       <fieldset className="min-w-0">
         <legend className={LABEL}>{t("where")}</legend>
         <PlacePicker label={t("where")} value={lieux} onChange={setLieux} />
+        {!sortie.evenement && <ClosedNote lieux={lieux} dates={dates} heure={heure} className="mt-3" />}
       </fieldset>
       <div>
         <label htmlFor={`${id}-note`} className={LABEL}>
