@@ -76,6 +76,19 @@ export default function MentionsLegalesPage() {
             indiquez pas d&apos;informations personnelles. Votre adresse IP est gardée en
             mémoire vive, un jour au plus, pour limiter le nombre de questions.
           </p>
+          <h3 className="mb-2 mt-5 text-2xl" id="sorties">Sorties par lien</h3>
+          <p className="mb-2">
+            Organiser une sortie ou y répondre ne demande ni compte, ni e-mail, ni numéro. Le
+            site enregistre ce que vous écrivez (nom de la sortie, jours, lieux, mot), votre
+            prénom ou surnom, votre réponse et vos votes. Toute personne qui a le lien peut
+            les lire ; la page n&apos;est pas proposée aux moteurs de recherche.
+          </p>
+          <p className="mb-2">
+            Chacun peut retirer sa réponse depuis l&apos;appareil qui l&apos;a donnée, et la
+            personne qui organise peut supprimer la sortie à tout moment. Sinon, tout est
+            effacé automatiquement 30 jours après la dernière date proposée ou retenue. Votre
+            adresse IP est gardée en mémoire vive, un jour au plus, pour limiter les abus.
+          </p>
           <p>
             La géolocalisation est utilisée uniquement dans votre navigateur pour calculer
             les distances.
@@ -99,6 +112,12 @@ export default function MentionsLegalesPage() {
             <li>
               Favoris, recherches récentes et refus d&apos;installer l&apos;application : ils
               restent dans votre navigateur jusqu&apos;à ce que vous les effaciez.
+            </li>
+            <li>
+              <strong>lyon-night-sorties</strong> et <strong>lyon-night-prenom</strong> : les
+              sorties que vous avez créées ou rejointes, avec les clés qui permettent de les
+              modifier, et le dernier prénom saisi. Ils restent dans votre navigateur
+              jusqu&apos;à ce que vous les effaciez.
             </li>
             <li>
               <strong>mapbox.eventData</strong> : identifiant
@@ -162,7 +181,7 @@ export default function MentionsLegalesPage() {
             </li>
             <li>
               <strong>Supabase</strong> — Base de données et
-              connexion : comptes, profils, groupes, votes et événements créés. Voir sa{" "}
+              connexion : comptes, profils, groupes, votes, événements créés et sorties par lien. Voir sa{" "}
               <a
                 href="https://supabase.com/privacy"
                 className="underline underline-offset-2"

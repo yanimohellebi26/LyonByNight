@@ -30,6 +30,8 @@ Bars et clubs de Lyon avec leurs prix, leur musique et leur adresse, l'agenda de
 | 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
 | ⚖️ Comparateur | Jusqu'à 4 établissements face à face, avec le plan et la distance ; la sélection est dans l'adresse |
 | 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions, trajet numéroté avec les distances à vol d'oiseau, à partager |
+| 🔗 Sorties par lien | `/sortie` : un événement, un lieu ou une idée, un ou plusieurs jours, et un lien à envoyer (partage, WhatsApp, QR code). Les invités répondent et votent avec leur prénom, sans compte. La clé de gestion reste sur l'appareil ; tout s'efface 30 jours après la date |
+| 📅 Agenda personnel | Événements et sorties : fichier `.ics`, Google Agenda, Outlook ; abonnement `webcal` pour suivre les changements d'une sortie. Chaque événement a sa page `/evenement/[id]` et son image de partage |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
 | 🌍 i18n | Français (défaut) et anglais via next-intl |
 | 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
@@ -92,7 +94,8 @@ Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se la
 | `DATA_SOURCE` | `json` (défaut, lit `data/*.json`) ou `supabase` |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes et groupes ; requis si `DATA_SOURCE=supabase` |
 | `YELP_API_KEY` | Optionnel : complète les réponses de l'assistant quand peu de lieux locaux correspondent |
-| `SUPABASE_SERVICE_ROLE_KEY` | Scripts `scripts/seed-supabase.ts` et `scripts/run-migrations.ts` uniquement |
+| `SUPABASE_SERVICE_ROLE_KEY` | Côté serveur seulement : sorties par lien (`/sortie`, migration `010_sorties.sql`), mode visiteur, scripts `seed-supabase.ts` et `run-migrations.ts` |
+| `SORTIES_STOCKAGE` | Optionnel : `memoire` garde les sorties en mémoire (développement et tests) |
 
 ---
 
@@ -111,13 +114,17 @@ LyonByNight/
 │   │   │   │   ├── evenements/   # Agenda
 │   │   │   │   ├── comparer/     # Comparateur
 │   │   │   │   ├── soiree/       # Préparer une soirée
+│   │   │   │   ├── sortie/       # Sorties par lien, sans compte
+│   │   │   │   ├── evenement/[id]/ # Page d'un événement
 │   │   │   │   ├── groupes/      # Groupes et votes
 │   │   │   │   └── login/, register/, profil/, mentions-legales/
-│   │   │   └── api/              # lieux, search, events, chat, groups, user-events
+│   │   │   └── api/              # lieux, search, events, sorties, places, chat, groups, user-events
 │   │   ├── components/           # layout, cards, map, chat, filters, soiree, groups…
 │   │   └── lib/
 │   │       ├── chat/             # Modèles de l'assistant, repli, limite par IP
 │   │       ├── rag/              # Recherche des lieux pour l'assistant, et son évaluation
+│   │       ├── sorties/          # Règles et stockage des sorties
+│   │       ├── calendar/         # Dates de Paris, fichiers .ics, liens d'agenda
 │   │       ├── data/             # Accès aux données (JSON ou Supabase)
 │   │       └── utils/            # geo, format, horaires + tests Vitest
 │   ├── e2e/                      # Tests Playwright
@@ -142,7 +149,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 22 fichiers, 289 tests
+# Tests unitaires (Vitest) : 25 fichiers, 334 tests
 npm test
 
 # Mode watch
@@ -169,6 +176,8 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 | `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
 | `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation et cohérence des questions annotées |
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
+| `app/src/lib/sorties/*.test.ts` | Sorties : personne ne modifie la réponse d'un autre, clés jamais lisibles, limites, textes sans lien ni coordonnées, lieux |
+| `app/src/lib/calendar/ics.test.ts` | Fichiers `.ics` : heure de Paris, identifiant stable, échappement, lignes pliées ; liens Google et Outlook |
 | `app/src/app/contrast.test.ts` | Couleurs des deux thèmes : contraste AA de chaque texte, 3:1 pour les éléments graphiques |
 | `lieu-line.test.ts` | Ligne d'un lieu : rue, arrondissement, prix et note selon la langue |
 | `event-time.test.ts` | Agenda par jour et par heure, événements sans heure en fin de journée, date seule dans les données structurées |
@@ -181,7 +190,7 @@ Tests unitaires (`app/src/lib/utils/`, sauf mention) :
 | `i18n-parity.test.ts` | Mêmes clés de traduction en français et en anglais |
 | `prod-readiness.test.ts` | Config Vercel, manifeste PWA, en-têtes de sécurité, `.env.example` |
 
-Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. `app/e2e/soiree.spec.ts` parcourt « Préparer une soirée ». `app/e2e/programme.spec.ts` vérifie la mise en page de 390 à 1440 px (quatre sections au plus sur l'accueil, assistant sur le premier écran, aucun prix coupé ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/smoke.spec.ts`) : redirection vers `/fr`, liste de l'explorateur puis fiche d'un lieu, page des événements, réponse de `/api/lieux`, version anglaise, et sur la carte le panneau de la liste replié puis rouvert par de vrais clics. `app/e2e/soiree.spec.ts` parcourt « Préparer une soirée ». `app/e2e/sorties.spec.ts` crée une sortie, y répond depuis un second navigateur, vote, tranche et télécharge le `.ics`. `app/e2e/programme.spec.ts` vérifie la mise en page de 390 à 1440 px (quatre sections au plus sur l'accueil, assistant sur le premier écran, aucun prix coupé ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/lieux`, en échouant à la moindre erreur de console. Seules les images tierces qui ne se chargent pas (photos de lieux hébergées par les sites sources) sont tolérées : elles sont remplacées par la position du lieu sur le plan et listées dans le rapport.
 
