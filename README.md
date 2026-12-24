@@ -38,7 +38,7 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 | 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
-Le guide compte 625 adresses du soir (`data/lieux.json`, dont 173 citées par au moins un média) et 2267 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux sorties par lien. Les tables des anciens comptes et groupes (migrations 003 à 009) restent en base, sans page qui les utilise.
+Le guide compte 624 adresses du soir (`data/lieux.json`, dont 173 citées par au moins un média) et 2645 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux sorties par lien. Les tables des anciens comptes et groupes (migrations 003 à 009) restent en base, sans page qui les utilise.
 
 ### D'où viennent les données
 
