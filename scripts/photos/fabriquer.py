@@ -42,10 +42,13 @@ def recadrer(im, rapport, cadre=(.5, .5), zoom=1):
 
 def enregistrer(im, chemin, max_ko):
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
-    for q in (80, 74, 68, 62, 56, 50, 44, 38, 33, 28, 24):
-        im.save(chemin, "WEBP", quality=q, method=6)
-        if os.path.getsize(chemin) <= max_ko * 1024:
-            break
+    while True:
+        for q in (80, 74, 68, 62, 56, 50, 44, 38):
+            im.save(chemin, "WEBP", quality=q, method=6)
+            if os.path.getsize(chemin) <= max_ko * 1024:
+                return
+        # Feuillages très détaillés : mieux vaut un peu moins de pixels qu'une image abîmée.
+        im = im.resize((round(im.width * .85), round(im.height * .85)), Image.LANCZOS)
 
 
 def nom_auteur(a):

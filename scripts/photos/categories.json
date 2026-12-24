@@ -326,5 +326,34 @@
   "fete": [
    "Fête des lumières"
   ]
+ },
+ "visite2": {
+  "lugdunum-theatres-romains-de-lyon": [
+   "Théâtre romain de Fourvière"
+  ],
+  "visite-du-groupama-stadium": [
+   "Parc Olympique Lyonnais"
+  ],
+  "grand-parc-miribel-jonage-plages-du-lac-des-eaux-bleues": [
+   "Grand Parc de Miribel-Jonage"
+  ],
+  "jardin-rosa-mir": [
+   "Jardin Rosa Mir"
+  ],
+  "jardin-du-musee-des-beaux-arts": [
+   "Jardin du palais Saint-Pierre"
+  ],
+  "vienne-et-son-theatre-antique": [
+   "Théâtre antique de Vienne (France)",
+   "Roman theatre (Vienne)"
+  ],
+  "cite-medievale-de-perouges": [
+   "Pérouges (Ain)",
+   "Buildings in Pérouges",
+   "Streets in Pérouges"
+  ],
+  "parc-de-la-tete-d-or": [
+   "Lac du Parc de la Tête d'Or"
+  ]
  }
 }

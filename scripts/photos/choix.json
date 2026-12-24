@@ -623,6 +623,348 @@
    "commons": "Lyon 5e - Rue des Trois-Maries (mars 2019).jpg",
    "alt_fr": "La rue des Trois-Maries, où débouche la traboule",
    "alt_en": "Rue des Trois-Maries, where the traboule comes out"
+  },
+  "big-white": {
+   "panoramax": {
+    "id": "cf1b4f45-0d62-452c-9f21-db4caae39a03",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/cf/1b/4f/45/0d62-452c-9f21-db4caae39a03.jpg",
+    "source": "https://api.panoramax.xyz/?pic=cf1b4f45-0d62-452c-9f21-db4caae39a03&focus=pic",
+    "azimut": 90,
+    "cible": 322.2,
+    "champ": 60.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade d'angle jaune et arcades du bar Big White",
+   "alt_en": "Yellow corner building and arches of the Big White bar"
+  },
+  "le-bieristan": {
+   "panoramax": {
+    "id": "8e880467-9d28-4156-873e-c255825fe41a",
+    "date": "2024-01-20",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/8e880467-9d28-4156-873e-c255825fe41a/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=8e880467-9d28-4156-873e-c255825fe41a&focus=pic",
+    "azimut": 178,
+    "cible": 253.1,
+    "champ": 72.0,
+    "haut": 10.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade et grande enseigne du Bieristan",
+   "alt_en": "Front and large sign of Le Bieristan"
+  },
+  "xs-bar": {
+   "panoramax": {
+    "id": "1f1b5113-e3e0-4201-8260-07ca03842881",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/1f/1b/51/13/e3e0-4201-8260-07ca03842881.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1f1b5113-e3e0-4201-8260-07ca03842881&focus=pic",
+    "azimut": 3,
+    "cible": 66.5,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Volets arc-en-ciel au-dessus du XS Bar",
+   "alt_en": "Rainbow shutters above the XS Bar"
+  },
+  "la-chapelle-cafe": {
+   "panoramax": {
+    "id": "90e2d03f-f1e1-418e-8e2f-e1403257f844",
+    "date": "2026-03-03",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/90/e2/d0/3f/f1e1-418e-8e2f-e1403257f844.jpg",
+    "source": "https://api.panoramax.xyz/?pic=90e2d03f-f1e1-418e-8e2f-e1403257f844&focus=pic",
+    "azimut": 301,
+    "cible": 218.4,
+    "champ": 75.0,
+    "haut": 6.0,
+    "roulis": 7.0
+   },
+   "alt_fr": "Façade en pierre de La Chapelle Café",
+   "alt_en": "Stone front of La Chapelle Café"
+  },
+  "johnny-s-kitchen": {
+   "panoramax": {
+    "id": "445833bd-27d8-4b68-be70-f4b92efc6a64",
+    "date": "2022-01-26",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/44/58/33/bd/27d8-4b68-be70-f4b92efc6a64.jpg",
+    "source": "https://api.panoramax.xyz/?pic=445833bd-27d8-4b68-be70-f4b92efc6a64&focus=pic",
+    "azimut": 23,
+    "cible": 259.0,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Banquettes et auvent rouges de Johnny's Kitchen",
+   "alt_en": "Red benches and awning of Johnny's Kitchen"
+  },
+  "johnny-walsh-s": {
+   "panoramax": {
+    "id": "a579fb97-84ce-42e4-9608-4990d2b0c7da",
+    "date": "2025-05-06",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/a5/79/fb/97/84ce-42e4-9608-4990d2b0c7da.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a579fb97-84ce-42e4-9608-4990d2b0c7da&focus=pic",
+    "azimut": 212,
+    "cible": 309.9,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": -4.0
+   },
+   "alt_fr": "Porte et vitrine vertes du pub Johnny Walsh's",
+   "alt_en": "Green door and window of Johnny Walsh's pub"
+  },
+  "paddy-s-corner": {
+   "panoramax": {
+    "id": "e939b6d8-8907-4325-8004-4db6ace798ae",
+    "date": "2026-11-24",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/e9/39/b6/d8/8907-4325-8004-4db6ace798ae.jpg",
+    "source": "https://api.panoramax.xyz/?pic=e939b6d8-8907-4325-8004-4db6ace798ae&focus=pic",
+    "azimut": 225,
+    "cible": 348.7,
+    "champ": 55.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Terrasse et enseigne du pub Paddy's Corner",
+   "alt_en": "Terrace and sign of Paddy's Corner pub"
+  },
+  "contrast": {
+   "panoramax": {
+    "id": "e09e1a28-7112-4ac0-89ce-fd81a9aa6451",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/e0/9e/1a/28/7112-4ac0-89ce-fd81a9aa6451.jpg",
+    "source": "https://api.panoramax.xyz/?pic=e09e1a28-7112-4ac0-89ce-fd81a9aa6451&focus=pic",
+    "azimut": 359,
+    "cible": 238.8,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée vitrée du bar Contrast",
+   "alt_en": "Glass entrance of the bar Contrast"
+  },
+  "the-wallace": {
+   "panoramax": {
+    "id": "df27ca13-d1a9-4287-85cb-04032f9093d4",
+    "date": "2026-06-03",
+    "auteur": "ign_ddc_dtce_fa",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/df27ca13-d1a9-4287-85cb-04032f9093d4/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=df27ca13-d1a9-4287-85cb-04032f9093d4&focus=pic",
+    "azimut": 308,
+    "cible": 262.4,
+    "champ": 40.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le pub The Wallace et ses tables orange en terrasse",
+   "alt_en": "The Wallace pub and its orange terrace tables"
+  },
+  "livestation-diy": {
+   "panoramax": {
+    "id": "a19ab259-1311-454b-9923-6f8ddb4ad7ce",
+    "date": "2021-06-03",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/a1/9a/b2/59/1311-454b-9923-6f8ddb4ad7ce.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a19ab259-1311-454b-9923-6f8ddb4ad7ce&focus=pic",
+    "azimut": 201,
+    "cible": 280.3,
+    "champ": 70.0,
+    "haut": 8.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade de Livestation DIY",
+   "alt_en": "Front of Livestation DIY"
+  },
+  "l-etoile-opera": {
+   "panoramax": {
+    "id": "92530a00-d53f-40c7-96ac-54df7d242eb7",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/92/53/0a/00/d53f-40c7-96ac-54df7d242eb7.jpg",
+    "source": "https://api.panoramax.xyz/?pic=92530a00-d53f-40c7-96ac-54df7d242eb7&focus=pic",
+    "azimut": 261,
+    "cible": 231.4,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Terrasse de L'Étoile Opéra, sous un store noir",
+   "alt_en": "Terrace of L'Étoile Opéra under a black awning"
+  },
+  "le-405": {
+   "panoramax": {
+    "id": "e4c025cb-57c8-478b-932e-2a8a8d2d1f52",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/e4/c0/25/cb/57c8-478b-932e-2a8a8d2d1f52.jpg",
+    "source": "https://api.panoramax.xyz/?pic=e4c025cb-57c8-478b-932e-2a8a8d2d1f52&focus=pic",
+    "azimut": 349,
+    "cible": 57.6,
+    "champ": 70.0,
+    "haut": 6.0,
+    "roulis": -8.0
+   },
+   "alt_fr": "Store jaune et enseigne du bar à bières Le 405",
+   "alt_en": "Yellow awning and sign of the beer bar Le 405"
+  },
+  "king-arthur": {
+   "panoramax": {
+    "id": "0d7160dc-4e06-479f-983f-4d12b1642d9b",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/0d/71/60/dc/4e06-479f-983f-4d12b1642d9b.jpg",
+    "source": "https://api.panoramax.xyz/?pic=0d7160dc-4e06-479f-983f-4d12b1642d9b&focus=pic",
+    "azimut": 353,
+    "cible": 272.1,
+    "champ": 52.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Clients en terrasse devant le pub King Arthur",
+   "alt_en": "Customers outside the King Arthur pub"
+  },
+  "les-valseuses": {
+   "panoramax": {
+    "id": "bb5ee3d3-a7a5-4d78-a296-30a446b6010c",
+    "date": "2022-11-29",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/bb/5e/e3/d3/a7a5-4d78-a296-30a446b6010c.jpg",
+    "source": "https://api.panoramax.xyz/?pic=bb5ee3d3-a7a5-4d78-a296-30a446b6010c&focus=pic",
+    "azimut": 351,
+    "cible": 54.9,
+    "champ": 80.0,
+    "haut": 8.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture rouge du bar Les Valseuses, avec deux mains peintes",
+   "alt_en": "Red front of Les Valseuses, painted with two hands"
+  },
+  "the-star-ferry": {
+   "panoramax": {
+    "id": "02e162f8-2a7e-4476-a9d1-7f0a429b2117",
+    "date": "2023-04-13",
+    "auteur": "grand-lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/02/e1/62/f8/2a7e-4476-a9d1-7f0a429b2117.jpg",
+    "source": "https://api.panoramax.xyz/?pic=02e162f8-2a7e-4476-a9d1-7f0a429b2117&focus=pic",
+    "azimut": 4,
+    "cible": 280.0,
+    "champ": 65.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "La péniche The Star Ferry amarrée au bord du Rhône",
+   "alt_en": "The Star Ferry barge moored on the Rhône"
+  },
+  "le-broc-cafe": {
+   "panoramax": {
+    "id": "68976879-0566-41a7-adac-220fe690b29e",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/68/97/68/79/0566-41a7-adac-220fe690b29e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=68976879-0566-41a7-adac-220fe690b29e&focus=pic",
+    "azimut": 264,
+    "cible": 14.0,
+    "champ": 80.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade rouge et terrasse sous les arbres du Broc'Café",
+   "alt_en": "Red front and tree-shaded terrace of Broc'Café"
+  },
+  "hopper": {
+   "panoramax": {
+    "id": "6bb3472b-a95e-47e8-a69e-23afa008213a",
+    "date": "2026-06-02",
+    "auteur": "ign_ddc_dtce_fa",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/6bb3472b-a95e-47e8-a69e-23afa008213a/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6bb3472b-a95e-47e8-a69e-23afa008213a&focus=pic",
+    "azimut": 288,
+    "cible": 340.0,
+    "champ": 65.0,
+    "haut": 7.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le bar Hopper à l'angle de la rue",
+   "alt_en": "The Hopper bar on a street corner"
+  },
+  "ayers-rock": {
+   "panoramax": {
+    "id": "22362694-64f7-4b80-a328-05ddd8daa477",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/22/36/26/94/64f7-4b80-a328-05ddd8daa477.jpg",
+    "source": "https://api.panoramax.xyz/?pic=22362694-64f7-4b80-a328-05ddd8daa477&focus=pic",
+    "azimut": 96,
+    "cible": 161.2,
+    "champ": 78.0,
+    "haut": 5.0,
+    "roulis": -10.0
+   },
+   "alt_fr": "Entrée en bois et enseigne ronde du bar Ayers Rock",
+   "alt_en": "Wooden doorway and round sign of the Ayers Rock bar"
+  },
+  "dikkenek-cafe": {
+   "panoramax": {
+    "id": "f4573fdf-8594-47b6-908e-4bb7d57631d7",
+    "date": "2026-06-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/f4/57/3f/df/8594-47b6-908e-4bb7d57631d7.jpg",
+    "source": "https://api.panoramax.xyz/?pic=f4573fdf-8594-47b6-908e-4bb7d57631d7&focus=pic",
+    "azimut": 225,
+    "cible": 300.9,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": -10.0
+   },
+   "alt_fr": "Vitrine du Dikkenek Café, bar à bières",
+   "alt_en": "Window of the Dikkenek Café beer bar"
   }
  },
  "ambiance": {
