@@ -136,6 +136,8 @@ function ajouterNuit({ nom, position, o, a, ancien, sirene }) {
   const main = ancien && !ancien.sources.includes("liste4");
   const guides = [...new Map(cit.map((c) => [c.source, { nom: c.source, url: c.url, date: c.date_article ?? null }])).values()];
   const sources = [o && srcOsm(o), a && srcApidae(a), sirene?.etat === "ouvert" && srcSirene(sirene)].filter(Boolean);
+  // Le registre seul dit qu'une entreprise est ouverte, pas que c'est un bar : son activité doit le confirmer.
+  if (!o && !a && !guides.length && sources.length && !/^(56\.30|93\.2|90\.0)/.test(sirene.activite)) return ecartes.push({ nom, raison: "restaurant ou commerce d'après le registre" });
   if (!sources.length && !guides.length) return ecartes.push({ nom, raison: "aucune source ouverte ne le confirme" });
   nuit.push({
     id: ancien?.id ?? `osm-${o?.ref.replace("/", "-") ?? slug(nom)}`, nom, slug: unique(ancien?.slug ?? slug(nom)),
