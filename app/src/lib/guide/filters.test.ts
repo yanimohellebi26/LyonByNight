@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { getGuide } from "@/lib/data/guide";
+import { getGuide, getLieu } from "@/lib/data/guide";
 import { TOGGLES, filterGuide, packPoint, parseFilters, toggleValue, unpackPoint } from "./filters";
+import { ZONES } from "./line";
 import type { Lieu } from "@/types/guide";
 
 const base = getGuide()[0];
@@ -91,7 +92,7 @@ describe("filters on the real guide", () => {
       const known = guide.some((l) => toggleValue(l, key));
       expect(facettes.filtres[key] > 0, key).toBe(known);
     }
-    for (const arr of ["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e"]) {
+    for (const arr of ZONES) {
       expect(facettes.arrondissements[arr], arr).toBeGreaterThan(0);
     }
   });
@@ -109,13 +110,13 @@ describe("filters on the real guide", () => {
   });
 
   it("sends dots that come back whole", () => {
-    const { id, nom, slug, univers, arrondissement, coordonnees, genres } = guide[0];
-    expect(unpackPoint(packPoint(guide[0]))).toEqual({
+    const { id, nom, slug, univers, arrondissement, coordonnees, genres } = guide.find((l) => l.arrondissement)!;
+    expect(unpackPoint(packPoint(getLieu(id)!))).toEqual({
       id,
       nom,
       slug,
       univers,
-      arrondissement,
+      zone: arrondissement,
       coordonnees,
       genre: genres[0],
     });

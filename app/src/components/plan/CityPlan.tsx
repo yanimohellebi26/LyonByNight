@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { DISTRICTS, LABEL_SHIFT, RIVERS, isPlaced, project } from "@/lib/geo/lyon-plan";
+import { DISTRICTS, LABEL_SHIFT, NEIGHBOUR, RIVERS, isOnPlan, project } from "@/lib/geo/lyon-plan";
 import { CITY_BOX, nearest, type PlanBox } from "@/lib/geo/plan-view";
 import type { Coordonnees } from "@/types";
 
@@ -67,7 +67,7 @@ function useSlidingBox(target: PlanBox): PlanBox {
 /** Venues with a position of their own; `rank` is their place in the list given. */
 const place = (venues: readonly PlanVenue[]) =>
   venues.flatMap((v, i) =>
-    isPlaced(v.coordonnees) ? [{ id: v.id, nom: v.nom, rank: i + 1, ...project(v.coordonnees) }] : []
+    isOnPlan(v.coordonnees) ? [{ id: v.id, nom: v.nom, rank: i + 1, ...project(v.coordonnees) }] : []
   );
 
 /** One path for all the dots: zero-length strokes with round caps. */
@@ -116,7 +116,8 @@ export function CityPlan({
     return nearest(all, p.x, p.y, 22 * k);
   }
 
-  const dot = close ? 11 * k : 6.5 * Math.max(k, 0.7);
+  // A few places must be seen as well as a crowd.
+  const dot = (close ? 11 * k : 6.5 * Math.max(k, 0.7)) * (points.length < 60 ? 1.8 : 1);
 
   return (
     <svg
@@ -211,6 +212,24 @@ export function CityPlan({
           );
         })}
 
+      {districts && (districts.counts?.get(NEIGHBOUR.id) ?? 0) > 0 && (
+        <g
+          role="button"
+          tabIndex={0}
+          aria-pressed={districts.selected === NEIGHBOUR.id}
+          aria-label={districts.label(NEIGHBOUR.id)}
+          onClick={() => districts.onToggle(NEIGHBOUR.id)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter" && e.key !== " ") return;
+            e.preventDefault();
+            districts.onToggle(NEIGHBOUR.id);
+          }}
+          className={`group cursor-pointer outline-none ${districts.selected === NEIGHBOUR.id ? "hidden" : ""}`}
+        >
+          <NeighbourName k={k} count={districts.counts?.get(NEIGHBOUR.id)} />
+        </g>
+      )}
+
       <g className="pointer-events-none">
         {route && marks.length > 1 && (
           <path
@@ -237,6 +256,40 @@ export function CityPlan({
         {active && <ActiveName point={active} box={box} k={k} numbered={marks.some((m) => m.id === active.id)} />}
       </g>
     </svg>
+  );
+}
+
+/** Villeurbanne, east of Lyon: a name to click, for want of a drawn limit. */
+export function NeighbourName({ k = 1, count }: { readonly k?: number; readonly count?: number }) {
+  const { cx, cy, w, h, name } = NEIGHBOUR;
+  return (
+    <>
+      <rect
+        x={cx - w / 2}
+        y={cy - h / 2}
+        width={w}
+        height={h}
+        className="fill-transparent stroke-transparent group-hover:stroke-primary group-focus-visible:stroke-primary"
+        strokeWidth={5 * k}
+      />
+      <text
+        x={cx}
+        y={cy}
+        textAnchor="middle"
+        className="fill-foreground stroke-background font-display font-extrabold"
+        strokeWidth={9 * k}
+        strokeLinejoin="round"
+        paintOrder="stroke"
+        fontSize={42 * k}
+      >
+        {name}
+        {count !== undefined && (
+          <tspan x={cx} dy={30 * k} fontSize={30 * k} className="font-sans font-semibold">
+            {count}
+          </tspan>
+        )}
+      </text>
+    </>
   );
 }
 

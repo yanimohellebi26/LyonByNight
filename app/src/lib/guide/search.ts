@@ -4,7 +4,8 @@ import { normalizeText } from "@/lib/search/keywords";
 import type { Lieu } from "@/types/guide";
 
 type Labels = Record<string, string>;
-const labels = (key: "genres" | "univers", id: string) => [fr, en].map((m) => (m[key] as Labels)[id] ?? id).join(" ");
+const labels = (key: "genres" | "univers" | "cuisine", id: string) =>
+  [fr, en].map((m) => (m[key] as Labels)[id] ?? id).join(" ");
 
 const index = new WeakMap<Lieu, { readonly name: string; readonly rest: string }>();
 
@@ -27,8 +28,10 @@ function textOf(lieu: Lieu) {
           lieu.adresse,
           lieu.quartier,
           lieu.arrondissement && `Lyon ${lieu.arrondissement}`,
-          ...lieu.cuisine,
+          ...lieu.cuisine.map((c) => labels("cuisine", c)),
+          lieu.commune,
           ...lieu.musique,
+          ...lieu.ambiance,
           lieu.description,
         ].join(" ")
       ),

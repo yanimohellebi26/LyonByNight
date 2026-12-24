@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CityPlan } from "@/components/plan/CityPlan";
 import { DistrictStamp } from "@/components/plan/DistrictStamp";
-import { isPlaced } from "@/lib/geo/lyon-plan";
+import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { useAssistant } from "./ChatProvider";
 import { cityOf, drinkPrice, streetOf } from "@/lib/utils/lieu-line";
@@ -49,7 +49,7 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
     if (lieux.length > 0) listRef.current?.scrollIntoView({ block: "nearest" });
   }, [lieux]);
 
-  const located = useMemo(() => lieux.filter((l) => isPlaced(l.coordonnees)), [lieux]);
+  const located = useMemo(() => lieux.filter((l) => isOnPlan(l.coordonnees)), [lieux]);
   const box = useMemo(() => boxOfVenues(located, { margin: 60, min: 200 }), [located]);
 
   if (lieux.length === 0) return null;

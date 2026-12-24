@@ -6,7 +6,7 @@ import { CityPlan } from "@/components/plan/CityPlan";
 import { StepDateVibe } from "@/components/soiree/StepDateVibe";
 import { StepSuggestions } from "@/components/soiree/StepSuggestions";
 import { StepSharePlan } from "@/components/soiree/StepSharePlan";
-import { isPlaced } from "@/lib/geo/lyon-plan";
+import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { formatDistance, orderStops, routeLength } from "@/lib/geo/route";
 import { rankByKeywords } from "@/lib/search/keywords";
@@ -82,7 +82,7 @@ export default function SoireePage() {
     () => (step > 0 && venues.length > 0 ? boxOfVenues(venues, { margin: 70, min: 260 }) : undefined),
     [step, venues]
   );
-  const located = venues.filter((v) => isPlaced(v.coordonnees));
+  const located = venues.filter((v) => isOnPlan(v.coordonnees));
   const caption =
     step === 0
       ? vibes.length > 0

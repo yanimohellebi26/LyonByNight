@@ -15,7 +15,7 @@ import { OpenStatusBadge } from "@/components/shared/OpenStatusBadge";
 import { PhotoGallery } from "@/components/shared/PhotoGallery";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { StickyActionBar } from "@/components/shared/StickyActionBar";
-import { isPlaced } from "@/lib/geo/lyon-plan";
+import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { openingHours } from "@/lib/utils/horaires";
@@ -121,7 +121,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
       return km === null ? [] : [{ lieu: l, km }];
     })
     .sort((a, b) => a.km - b.km);
-  const neighbours = isPlaced(rawLieu.coordonnees)
+  const neighbours = isOnPlan(rawLieu.coordonnees)
     ? nearby.filter(({ km }) => km < 1.6).map(({ lieu: l }) => l)
     : loadLieux().filter((l) => l.id !== lieu.id && l.arrondissement === rawLieu.arrondissement);
   const around = neighbours.map(({ id, nom, slug: s, coordonnees }) => ({ id, nom, slug: s, coordonnees }));

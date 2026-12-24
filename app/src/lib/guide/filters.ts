@@ -2,6 +2,7 @@ import { haversineDistance } from "@/lib/utils/geo";
 import { UNIVERS, type Lieu, type LieuListe, type LieuPoint, type Univers } from "@/types/guide";
 import { universOf } from "./genres";
 import { isOpenAt, isOpenLate } from "./hours";
+import { zoneOf } from "./line";
 import { searchScore } from "./search";
 
 /** Yes/no filters, each one a `=1` parameter of the address. */
@@ -24,6 +25,7 @@ export interface GuideFilters {
   readonly wifi: boolean;
   readonly fauteuil: boolean;
   readonly cite: boolean;
+  /** One of ZONES: a district of Lyon, or Villeurbanne. */
   readonly arrondissement: string | null;
   readonly pres: { readonly lat: number; readonly lng: number } | null;
   /** Km around `pres`; no limit when null. */
@@ -104,6 +106,8 @@ export interface GuideResults {
   readonly elargir: Partial<Record<Criterion, number>>;
 }
 
+const names = new Intl.Collator("fr", { sensitivity: "base", numeric: true });
+
 /** How much a place has to show, to rank those no guide sets apart. */
 const richness = (l: Lieu) =>
   [l.ouvertures, l.adresse, l.description, l.site_web, l.instagram, l.telephone, l.genres[1]].filter(Boolean).length;
@@ -132,6 +136,7 @@ export function filterGuide(
   for (const lieu of all) {
     const fails: Criterion[] = [];
     const unknown: Criterion[] = [];
+    const zone = zoneOf(lieu);
     const check = (key: Criterion, value: boolean | null) => {
       if (value === false) fails.push(key);
       else if (value === null) unknown.push(key);
@@ -146,7 +151,7 @@ export function filterGuide(
       );
     const score = f.q ? searchScore(lieu, f.q) : 0;
     if (f.q) check("q", score > 0);
-    if (f.arrondissement) check("arrondissement", lieu.arrondissement === f.arrondissement);
+    if (f.arrondissement) check("arrondissement", zone === f.arrondissement);
     if (f.ouvert) check("ouvert", (f.ouvert === "tard" ? isOpenLate : isOpenAt)(lieu.ouvertures, minute));
     for (const key of TOGGLES) if (f[key]) check(key, toggleValue(lieu, key));
     const distance = f.pres
@@ -158,7 +163,7 @@ export function filterGuide(
     if (misses.length === 1) add(elargir, misses[0]);
     if (misses.every((m) => m === "univers" || m === "genre")) universOf(lieu).forEach((u) => add(univers, u));
     if (misses.every((m) => m === "genre")) lieu.genres.forEach((g) => add(genres, g));
-    if (lieu.arrondissement && misses.every((m) => m === "arrondissement")) add(arrondissements, lieu.arrondissement);
+    if (zone && misses.every((m) => m === "arrondissement")) add(arrondissements, zone);
     if (misses.length === 0) for (const key of TOGGLES) if (toggleValue(lieu, key)) filtres[key]++;
 
     if (fails.length > 0) continue;
@@ -170,7 +175,7 @@ export function filterGuide(
     kept.push({ lieu, distance, score, unknown: unknown.length > 0 });
   }
 
-  const byName = (a: Lieu, b: Lieu) => a.nom.localeCompare(b.nom, "fr", { sensitivity: "base", numeric: true });
+  const byName = (a: Lieu, b: Lieu) => names.compare(a.nom, b.nom);
   kept.sort((a, b) => {
     if (a.unknown !== b.unknown) return a.unknown ? 1 : -1;
     if (sort === "nom") return byName(a.lieu, b.lieu);
@@ -204,12 +209,12 @@ export function toListe(lieu: Lieu, distance?: number): LieuListe {
     genres: lieu.genres,
     adresse: lieu.adresse,
     arrondissement: lieu.arrondissement,
+    commune: lieu.commune,
     coordonnees: lieu.coordonnees,
     ouvertures: lieu.ouvertures,
     prix: lieu.prix,
     gratuit: lieu.gratuit,
     tarif_min: lieu.tarif_min,
-    musique: lieu.musique.slice(0, 3),
     cuisine: lieu.cuisine.slice(0, 3),
     non_verifie: lieu.non_verifie,
     guides: lieu.guides.length,
@@ -224,7 +229,7 @@ export type PackedPoint = readonly [
   nom: string,
   univers: number,
   genre: string,
-  arrondissement: string | null,
+  zone: string | null,
   lat: number,
   lng: number,
 ];
@@ -235,17 +240,17 @@ export const packPoint = (l: Lieu): PackedPoint => [
   l.nom,
   UNIVERS.indexOf(l.univers),
   l.genres[0],
-  l.arrondissement,
+  zoneOf(l),
   l.coordonnees.lat,
   l.coordonnees.lng,
 ];
 
-export const unpackPoint = ([id, slug, nom, u, genre, arrondissement, lat, lng]: PackedPoint): LieuPoint => ({
+export const unpackPoint = ([id, slug, nom, u, genre, zone, lat, lng]: PackedPoint): LieuPoint => ({
   id,
   slug,
   nom,
   univers: UNIVERS[u],
   genre,
-  arrondissement,
+  zone,
   coordonnees: { lat, lng },
 });

@@ -1,5 +1,5 @@
 import type { Coordonnees } from "@/types";
-import { DISTRICTS, isPlaced, project } from "./lyon-plan";
+import { DISTRICTS, NEIGHBOUR, isOnPlan, project } from "./lyon-plan";
 
 /** A window on the drawn plan, in plan units. */
 export interface PlanBox {
@@ -33,13 +33,14 @@ export function boxOfVenues(
   options?: { readonly margin?: number; readonly min?: number }
 ): PlanBox {
   return boxAround(
-    venues.flatMap((v) => (isPlaced(v.coordonnees) ? [project(v.coordonnees)] : [])),
+    venues.flatMap((v) => (isOnPlan(v.coordonnees) ? [project(v.coordonnees)] : [])),
     options
   );
 }
 
 /** The box of one district; the whole city when it is not one of the nine. */
 export function boxOfDistrict(id: string | null): PlanBox {
+  if (id === NEIGHBOUR.id) return { x: 640, y: 180, w: 320, h: 400 };
   const district = DISTRICTS.find((d) => d.id === id);
   if (!district) return CITY_BOX;
   const corners = [...district.d.matchAll(/([\d.]+) ([\d.]+)/g)].map(([, x, y]) => ({ x: Number(x), y: Number(y) }));

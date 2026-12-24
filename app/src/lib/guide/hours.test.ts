@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Ouverture } from "@/types/guide";
-import { isHoliday, isOpenAt, isOpenLate, lyonDate, openStatus, rangesOfDay, weekMinute } from "./hours";
+import { isHoliday, isOpenAt, isOpenLate, lyonDate, openParts, openStatus, rangesOfDay, weekMinute } from "./hours";
 
 const at = (day: number, h: number, m = 0) => day * 1440 + h * 60 + m;
 /** Friday 18:00-03:00 and Sunday 20:00-02:00 */
@@ -52,6 +52,25 @@ describe("opening hours", () => {
     expect(rangesOfDay(bar, 4)).toEqual([[1080, 1620]]);
     expect(rangesOfDay(bar, 5)).toEqual([]);
     expect(rangesOfDay([[0, 10080]], 3)).toEqual([[0, 1440]]);
+  });
+
+  it("draws a night, even the one that crosses the end of the week", () => {
+    expect(openParts(bar, 4, 1080, 1800)).toEqual([{ from: 0, to: 0.75 }]);
+    expect(
+      openParts(
+        [
+          [at(6, 18), at(7, 0)],
+          [0, at(0, 6)],
+        ],
+        6,
+        1080,
+        1800
+      )
+    ).toEqual([
+      { from: 0, to: 0.5 },
+      { from: 0.5, to: 1 },
+    ]);
+    expect(openParts(bar, 1, 1080, 1800)).toEqual([]);
   });
 
   it("knows the French public holidays", () => {

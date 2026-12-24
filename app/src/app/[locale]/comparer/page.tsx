@@ -9,7 +9,7 @@ import { CityPlan } from "@/components/plan/CityPlan";
 import { DistrictStamp } from "@/components/plan/DistrictStamp";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { Link } from "@/i18n/navigation";
-import { isPlaced } from "@/lib/geo/lyon-plan";
+import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { openingHours } from "@/lib/utils/horaires";
@@ -31,9 +31,9 @@ function best(lieux: readonly Lieu[], score: (l: Lieu) => number): ReadonlySet<s
 
 /** What is offered before a name is typed: the best rated, or the neighbours of the first choice. */
 function suggestions(lieux: readonly Lieu[], first: Lieu | undefined): readonly Lieu[] {
-  if (!first || !isPlaced(first.coordonnees)) return lieux;
+  if (!first || !isOnPlan(first.coordonnees)) return lieux;
   return lieux
-    .filter((l) => l.type === first.type && isPlaced(l.coordonnees))
+    .filter((l) => l.type === first.type && isOnPlan(l.coordonnees))
     .sort((a, b) => distanceBetween(first, a)! - distanceBetween(first, b)!);
 }
 

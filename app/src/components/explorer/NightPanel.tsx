@@ -4,16 +4,17 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CityPlan } from "@/components/plan/CityPlan";
+import { useGuidePoints } from "@/hooks/useGuidePoints";
 import { useRouter } from "@/i18n/navigation";
 import { boxOfDistrict } from "@/lib/geo/plan-view";
+import { zoneName } from "@/lib/guide/line";
 import { QUARTIERS } from "@/lib/quartiers";
-import type { Lieu } from "@/types";
 
 interface NightPanelProps {
-  /** Filters of the list, district left out, as /api/lieux takes them. */
+  /** Filters of the list, district left out, as /api/guide takes them. */
   readonly query: string;
   /** Limits the plan to these ids (comma separated), for the favourites. */
-  readonly onlyIds: string | null;
+  readonly ids: string | null;
   readonly district: string | null;
   readonly onDistrict: (district: string | null) => void;
   readonly activeId: string | null;
@@ -24,13 +25,15 @@ interface NightPanelProps {
 const WIDE = "(min-width: 64rem)";
 
 /** The city beside the list: every match lit, a click on a district filters and zooms. */
-export function NightPanel({ query, onlyIds, district, onDistrict, activeId, onActive }: NightPanelProps) {
+export function NightPanel({ query, ids, district, onDistrict, activeId, onActive }: NightPanelProps) {
   const t = useTranslations("explorer");
   const tHome = useTranslations("home");
   const lang = useLocale() === "en" ? "en" : "fr";
   const router = useRouter();
   const [wide, setWide] = useState(false);
-  const [matches, setMatches] = useState<Lieu[]>([]);
+  const { points: shown } = useGuidePoints(
+    wide ? [query, ids !== null && `ids=${ids}`].filter(Boolean).join("&") : null
+  );
 
   useEffect(() => {
     const media = window.matchMedia(WIDE);
@@ -40,24 +43,10 @@ export function NightPanel({ query, onlyIds, district, onDistrict, activeId, onA
     return () => media.removeEventListener("change", update);
   }, []);
 
-  useEffect(() => {
-    if (!wide) return;
-    const controller = new AbortController();
-    fetch(`/api/lieux?${query}${query ? "&" : ""}limit=1000`, { signal: controller.signal })
-      .then((r) => r.json())
-      .then((json) => json.success && setMatches(json.data as Lieu[]))
-      .catch(() => {}); // The list says when it cannot be loaded.
-    return () => controller.abort();
-  }, [query, wide]);
-
-  const shown = useMemo(
-    () => (onlyIds === null ? matches : matches.filter((l) => onlyIds.split(",").includes(l.id))),
-    [matches, onlyIds]
-  );
   const counts = useMemo(() => {
     const byDistrict = new Map<string, number>();
-    for (const { arrondissement } of shown) {
-      if (arrondissement) byDistrict.set(arrondissement, (byDistrict.get(arrondissement) ?? 0) + 1);
+    for (const { zone } of shown) {
+      if (zone) byDistrict.set(zone, (byDistrict.get(zone) ?? 0) + 1);
     }
     return byDistrict;
   }, [shown]);
@@ -83,7 +72,7 @@ export function NightPanel({ query, onlyIds, district, onDistrict, activeId, onA
           districts={{
             selected: district,
             counts,
-            label: (id) => tHome("plan_district", { district: id, count: counts.get(id) ?? 0 }),
+            label: (id) => tHome("plan_district", { district: zoneName(id), count: counts.get(id) ?? 0 }),
             onToggle: (id) => onDistrict(id === district ? null : id),
           }}
           label={tHome("plan_label")}
@@ -108,7 +97,7 @@ export function NightPanel({ query, onlyIds, district, onDistrict, activeId, onA
             ))}
             <div>
               <p className="font-display text-3xl font-extrabold leading-none">
-                {photos.length > 0 ? photos.map((q) => q.name[lang]).join(", ") : `Lyon ${district}`}
+                {photos.length > 0 ? photos.map((q) => q.name[lang]).join(", ") : zoneName(district)}
               </p>
               {photos[0] && <p className="mt-1 text-[0.95rem] text-muted-foreground">{photos[0].description[lang]}</p>}
               <button

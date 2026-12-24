@@ -1,123 +1,77 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
-import { Heart, Moon, Search } from "lucide-react";
+import { Fragment, useCallback, useEffect, useState } from "react";
+import { useTranslations } from "next-intl";
+import { Heart, Map as MapIcon, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { GuideRow, GuideRowSkeletons } from "@/components/cards/GuideRow";
 import { NightPanel } from "@/components/explorer/NightPanel";
-import { QuickFilters } from "@/components/filters/QuickFilters";
+import { GuideFilters } from "@/components/guide/GuideFilters";
+import { PlaceRow, PlaceRowSkeletons } from "@/components/guide/PlaceRow";
+import { EmptyResults, UnknownNote } from "@/components/guide/ResultNotes";
 import { useCompare } from "@/hooks/useCompare";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useFavorites } from "@/hooks/useFavorites";
-import { useFilters } from "@/hooks/useFilters";
-import { translateLieu } from "@/lib/utils/translations";
-import type { Lieu } from "@/types";
+import { useGuideFilters } from "@/hooks/useGuideFilters";
+import type { GuideResults, Sort } from "@/lib/guide/filters";
+import type { LieuListe } from "@/types/guide";
 
 const PAGE_SIZE = 25;
-const NOTES = [3, 4, 4.5] as const;
 
-interface ApiResponse {
-  success: boolean;
-  data: Lieu[];
-  meta: { total: number; page: number; limit: number; pages: number };
+interface Answer {
+  readonly data: readonly LieuListe[];
+  readonly meta: Omit<GuideResults, "lieux"> & {
+    readonly total: number;
+    readonly pages: number;
+    readonly ferie: boolean;
+    readonly guides: boolean;
+  };
 }
 
 const FIELD = "h-11 rounded-sm border border-input bg-card px-3 text-base";
 
-function Toggle({
-  active,
-  onClick,
-  icon: Icon,
-  children,
-}: {
-  readonly active: boolean;
-  readonly onClick: () => void;
-  readonly icon: typeof Moon;
-  readonly children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`flex h-11 items-center gap-2 whitespace-nowrap rounded-sm border px-3 text-base ${
-        active ? "border-signal bg-signal font-semibold text-signal-foreground" : "border-input hover:bg-secondary"
-      }`}
-    >
-      <Icon className="size-4" aria-hidden="true" />
-      {children}
-    </button>
-  );
-}
-
 export default function ExplorerPage() {
-  const t = useTranslations("filters");
-  const tSort = useTranslations("sort");
-  const tCommon = useTranslations("common");
+  const t = useTranslations("guide");
   const tNav = useTranslations("nav");
-  const locale = useLocale();
+  const tCommon = useTranslations("common");
 
-  const { filters, setFilters, clearFilters, activeCount } = useFilters();
+  const state = useGuideFilters();
+  const { params, filters, set, clear, query, active: hasFilter } = state;
   const { compareIds, addToCompare, removeFromCompare, isInCompare, clearCompare } = useCompare();
   const { toggleFavorite, isFavorite, favoriteIds, isHydrated } = useFavorites();
 
-  const [lieux, setLieux] = useState<Lieu[]>([]);
-  const [total, setTotal] = useState(0);
-  const [totalPages, setTotalPages] = useState(1);
+  const [answer, setAnswer] = useState<Answer | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [searchInput, setSearchInput] = useState(filters.q ?? "");
-  const [tonightMode, setTonightMode] = useState(false);
-  const [favoritesMode, setFavoritesMode] = useState(false);
-  const [fetchKey, setFetchKey] = useState(0);
+  const [retries, setRetries] = useState(0);
+  const [searchInput, setSearchInput] = useState(params.q ?? "");
   const [activeId, setActiveId] = useState<string | null>(null);
   const debouncedSearch = useDebounce(searchInput, 300);
-  // Only a list limited to the favourites has to change when one is added.
-  const favoriteKey = favoritesMode && isHydrated ? favoriteIds.join(",") : null;
 
-  /* ── Sync debounced search → URL param ── */
+  // Favourites live in the browser; only a list limited to them has to change when one is added.
+  const onlyFavorites = params.favoris === "1";
+  const ids = onlyFavorites && isHydrated ? favoriteIds.join(",") : null;
+  const listQuery = query();
+  const cityQuery = query(["arrondissement", "tri", "page"]);
+
   useEffect(() => {
-    if (debouncedSearch !== (filters.q ?? "")) {
-      setFilters({ q: debouncedSearch || null, page: "1" });
-    }
+    if (debouncedSearch !== (params.q ?? "")) set({ q: debouncedSearch || null });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
-  /* Everything but the district and the page: the plan shows the matches of the whole city. */
-  const cityQuery = useMemo(() => {
-    const params = new URLSearchParams();
-    if (filters.type) params.set("type", filters.type);
-    if (filters.musique) params.set("musique", filters.musique);
-    if (filters.fourchette) params.set("fourchette", filters.fourchette);
-    if (filters.note_min) params.set("note_min", String(filters.note_min));
-    if (filters.q) params.set("q", filters.q);
-    if (tonightMode) params.set("tonight", "true");
-    return params.toString();
-  }, [filters.type, filters.musique, filters.fourchette, filters.note_min, filters.q, tonightMode]);
-
-  /* ── Fetch data when filters change ── */
   useEffect(() => {
+    if (onlyFavorites && ids === null) return;
     const controller = new AbortController();
 
-    async function fetchLieux() {
+    async function load() {
       setLoading(true);
       setError(false);
-      const params = new URLSearchParams(cityQuery);
-      if (filters.arrondissement) params.set("arrondissement", filters.arrondissement);
-      if (filters.sort) params.set("sort", filters.sort);
-      // Favourites live in the browser: filter the whole list, not one page of it.
-      params.set("page", favoriteKey === null ? filters.page : "1");
-      params.set("limit", favoriteKey === null ? String(PAGE_SIZE) : "1000");
-
+      const search = new URLSearchParams(listQuery);
+      search.set("limit", String(PAGE_SIZE));
+      if (ids !== null) search.set("ids", ids);
       try {
-        const res = await fetch(`/api/lieux?${params}`, { signal: controller.signal });
-        const json: ApiResponse = await res.json();
+        const json = await (await fetch(`/api/guide?${search}`, { signal: controller.signal })).json();
         if (!json.success) throw new Error("api");
-        const kept = favoriteKey === null ? json.data : json.data.filter((l) => favoriteKey.split(",").includes(l.id));
-        setLieux(kept.map((l) => translateLieu(l, locale)));
-        setTotal(favoriteKey === null ? json.meta.total : kept.length);
-        setTotalPages(favoriteKey === null ? json.meta.pages : 1);
+        setAnswer(json as Answer);
         setLoading(false);
       } catch {
         if (controller.signal.aborted) return;
@@ -126,33 +80,39 @@ export default function ExplorerPage() {
       }
     }
 
-    void fetchLieux();
+    void load();
     return () => controller.abort();
-  }, [cityQuery, filters.arrondissement, filters.sort, filters.page, favoriteKey, locale, fetchKey]);
+  }, [listQuery, onlyFavorites, ids, retries]);
 
   const handleCompare = useCallback(
     (id: string) => (isInCompare(id) ? removeFromCompare(id) : addToCompare(id)),
     [isInCompare, removeFromCompare, addToCompare]
   );
 
-  const currentPage = parseInt(filters.page || "1", 10);
-  const goTo = (page: number) => {
-    void setFilters({ page: String(page) });
+  const page = Math.max(1, Number(params.page) || 1);
+  const goTo = (next: number) => {
+    set({ page: next > 1 ? String(next) : null });
     window.scrollTo({ top: 0 });
   };
-
-  const hasFilter = activeCount > 0 || tonightMode || favoritesMode;
   const reset = () => {
-    void clearFilters();
+    clear();
     setSearchInput("");
-    setTonightMode(false);
-    setFavoritesMode(false);
   };
 
+  const meta = answer?.meta;
+  const total = meta?.total ?? 0;
+  // With `inconnus`, the places that do not say come after the others.
+  const known = meta && filters.inconnus ? total - meta.inconnus.total : total;
+  const sorts: readonly Sort[] = [
+    ...(meta?.guides ? (["guides"] as const) : []),
+    ...(filters.pres ? (["distance"] as const) : []),
+    "nom",
+  ];
+
   return (
-    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,38vw)]">
-      <div className="px-4 pb-24 pt-8 md:px-8 md:pt-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))]">
-        <h1 className="mb-6 text-5xl md:text-6xl">{t("page_title")}</h1>
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,36vw)]">
+      <div className="min-w-0 px-4 pb-24 pt-8 md:px-8 md:pt-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))]">
+        <h1 className="mb-6 text-5xl md:text-6xl">{t("title")}</h1>
 
         <div className="mb-4 flex flex-wrap gap-2">
           <div className="relative w-full sm:w-auto sm:min-w-64 sm:flex-1">
@@ -166,55 +126,34 @@ export default function ExplorerPage() {
               className={`${FIELD} w-full pl-9 placeholder:text-muted-foreground`}
             />
           </div>
-          <Toggle
-            active={tonightMode}
-            icon={Moon}
-            onClick={() => {
-              setTonightMode((v) => !v);
-              setFavoritesMode(false);
-              void setFilters({ page: "1" });
-            }}
+          <button
+            type="button"
+            aria-pressed={onlyFavorites}
+            onClick={() => set({ favoris: onlyFavorites ? null : "1" })}
+            className={`flex h-11 items-center gap-2 whitespace-nowrap rounded-sm border px-3 text-base ${
+              onlyFavorites
+                ? "border-signal bg-signal font-semibold text-signal-foreground"
+                : "border-input hover:bg-secondary"
+            }`}
           >
-            {t("open_tonight")}
-          </Toggle>
-          <Toggle
-            active={favoritesMode}
-            icon={Heart}
-            onClick={() => {
-              setFavoritesMode((v) => !v);
-              setTonightMode(false);
-              void setFilters({ page: "1" });
-            }}
+            <Heart className="size-4" aria-hidden="true" />
+            {t("favorites")}
+          </button>
+          <Link
+            href={`/carte?${query(["page", "tri"])}`}
+            className="flex h-11 items-center gap-2 whitespace-nowrap rounded-sm border border-input px-3 text-base hover:bg-secondary"
           >
-            {tNav("favorites")}
-          </Toggle>
+            <MapIcon className="size-4" aria-hidden="true" />
+            {t("on_map")}
+          </Link>
         </div>
 
-        <QuickFilters
-          filters={filters}
-          onFilterChange={(updates) => setFilters({ ...updates, page: "1" })}
-          extraActive={filters.note_min !== null}
-          extra={
-            <select
-              aria-label={t("rating")}
-              value={filters.note_min ?? ""}
-              onChange={(e) => setFilters({ note_min: e.target.value ? Number(e.target.value) : null, page: "1" })}
-              className={`${FIELD} h-10 pr-1`}
-            >
-              <option value="">{t("any_rating")}</option>
-              {NOTES.map((n) => (
-                <option key={n} value={n}>
-                  {t("rating_from", { note: locale === "en" ? String(n) : String(n).replace(".", ",") })}
-                </option>
-              ))}
-            </select>
-          }
-        />
+        <GuideFilters state={state} facettes={meta?.facettes ?? null} districts="phone" />
 
-        <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <p aria-live="polite">
             <span data-testid="result-count" className="font-semibold">
-              {loading ? tCommon("loading") : t("results", { count: total })}
+              {!meta ? tCommon("loading") : t("results", { count: total })}
             </span>
             {hasFilter && (
               <button
@@ -226,78 +165,83 @@ export default function ExplorerPage() {
               </button>
             )}
           </p>
-          <div className="flex gap-2">
-            <select
-              aria-label={tSort("label")}
-              value={filters.sort}
-              onChange={(e) => setFilters({ sort: e.target.value, page: "1" })}
-              className={`${FIELD} h-10 pr-1`}
-            >
-              {(["note", "price", "name"] as const).map((key) => (
-                <option key={key} value={key}>
-                  {tSort(key)}
-                </option>
-              ))}
-            </select>
-          </div>
+          <select
+            aria-label={t("sort")}
+            value={params.tri ?? ""}
+            onChange={(e) => set({ tri: e.target.value || null })}
+            className={`${FIELD} h-10 pr-1`}
+          >
+            {!meta?.guides && <option value="">{t("sort_default")}</option>}
+            {sorts.map((key) => (
+              <option key={key} value={key === "guides" ? "" : key}>
+                {t(`sort_${key}`)}
+              </option>
+            ))}
+          </select>
         </div>
+        {meta?.ferie && <p className="mb-3 border-l-4 border-signal pl-3">{t("holiday")}</p>}
+        {meta && !error && <UnknownNote state={state} results={meta} />}
 
-        {loading && lieux.length === 0 ? (
-          <GuideRowSkeletons />
-        ) : error ? (
+        {error ? (
           <div role="alert" className="border-t-2 border-primary py-8">
             <p className="mb-3">{t("error_loading")}</p>
             <button
               type="button"
-              onClick={() => setFetchKey((k) => k + 1)}
+              onClick={() => setRetries((n) => n + 1)}
               className="min-h-11 rounded-sm bg-primary px-4 font-semibold text-primary-foreground"
             >
               {t("retry")}
             </button>
           </div>
-        ) : lieux.length === 0 ? (
-          <p className="border-t-2 border-primary py-8">
-            {favoritesMode && favoriteIds.length === 0 ? t("no_favorites") : t("no_match")}
-          </p>
+        ) : !answer || !meta ? (
+          <PlaceRowSkeletons />
+        ) : onlyFavorites && favoriteIds.length === 0 ? (
+          <p className="border-t-2 border-primary py-8">{t("no_favorites")}</p>
+        ) : answer.data.length === 0 ? (
+          <EmptyResults state={state} results={meta} />
         ) : (
           <>
             <ul className={`border-t-2 border-primary transition-opacity ${loading ? "opacity-50" : ""}`}>
-              {lieux.map((lieu) => (
-                <GuideRow
-                  key={lieu.id}
-                  lieu={lieu}
-                  onCompare={handleCompare}
-                  isCompared={isInCompare(lieu.id)}
-                  onToggleFavorite={toggleFavorite}
-                  isFavorite={isHydrated && isFavorite(lieu.id)}
-                  active={activeId === lieu.id}
-                  onActive={setActiveId}
-                />
+              {answer.data.map((lieu, i) => (
+                <Fragment key={lieu.id}>
+                  {filters.inconnus && (page - 1) * PAGE_SIZE + i === known && (
+                    <li className="border-b py-3 text-lg font-semibold">{t("unknown_title")}</li>
+                  )}
+                  <PlaceRow
+                    lieu={lieu}
+                    onCompare={handleCompare}
+                    isCompared={isInCompare(lieu.id)}
+                    onToggleFavorite={toggleFavorite}
+                    isFavorite={isHydrated && isFavorite(lieu.id)}
+                    active={activeId === lieu.id}
+                    onActive={setActiveId}
+                  />
+                </Fragment>
               ))}
             </ul>
 
-            {totalPages > 1 && (
-              <nav aria-label={t("pages")} className="mt-6 flex items-center gap-4">
-                <button
-                  type="button"
-                  disabled={currentPage <= 1}
-                  onClick={() => goTo(currentPage - 1)}
-                  className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
-                >
-                  {t("previous")}
-                </button>
-                <button
-                  type="button"
-                  disabled={currentPage >= totalPages}
-                  onClick={() => goTo(currentPage + 1)}
-                  className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
-                >
-                  {t("next")}
-                </button>
+            {meta.pages > 1 && (
+              <nav aria-label={t("pages")} className="mt-6 flex flex-wrap items-center gap-4">
+                {(
+                  [
+                    ["previous", page - 1, page <= 1],
+                    ["next", page + 1, page >= meta.pages],
+                  ] as const
+                ).map(([key, target, disabled]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    disabled={disabled}
+                    onClick={() => goTo(target)}
+                    className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
+                  >
+                    {t(key)}
+                  </button>
+                ))}
                 <p className="text-muted-foreground">
                   {t("showing_range", {
-                    from: (currentPage - 1) * PAGE_SIZE + 1,
-                    to: Math.min(currentPage * PAGE_SIZE, total),
+                    from: (page - 1) * PAGE_SIZE + 1,
+                    to: Math.min(page * PAGE_SIZE, total),
                     total,
                   })}
                 </p>
@@ -309,9 +253,9 @@ export default function ExplorerPage() {
 
       <NightPanel
         query={cityQuery}
-        onlyIds={favoriteKey}
+        ids={onlyFavorites ? (ids ?? "") : null}
         district={filters.arrondissement}
-        onDistrict={(arrondissement) => setFilters({ arrondissement, page: "1" })}
+        onDistrict={(arrondissement) => set({ arrondissement })}
         activeId={activeId}
         onActive={setActiveId}
       />

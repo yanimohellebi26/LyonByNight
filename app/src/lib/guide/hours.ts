@@ -105,3 +105,20 @@ export function isHoliday(iso: string): boolean {
 /** Today's date in Lyon, YYYY-MM-DD. */
 export const lyonDate = (date: Date = new Date()): string =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(date);
+
+/**
+ * What is open between two times of a day (minutes from its midnight, past 1440
+ * for the night after), as shares of that stretch from 0 to 1.
+ */
+export function openParts(
+  hours: readonly Ouverture[],
+  day: number,
+  from: number,
+  to: number
+): readonly { readonly from: number; readonly to: number }[] {
+  const start = day * DAY + from;
+  return hours
+    .flatMap(([a, b]) => [-WEEK, 0, WEEK].map((shift) => [a + shift - start, b + shift - start]))
+    .filter(([a, b]) => b > 0 && a < to - from)
+    .map(([a, b]) => ({ from: Math.max(0, a) / (to - from), to: Math.min(1, b / (to - from)) }));
+}

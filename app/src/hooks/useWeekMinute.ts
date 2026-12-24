@@ -1,0 +1,40 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { isHoliday, lyonDate, weekMinute } from "@/lib/guide/hours";
+
+export interface LyonClock {
+  /** Minutes since Monday 00:00 in Lyon */
+  readonly minute: number;
+  /** A public holiday: the usual hours may not hold. */
+  readonly holiday: boolean;
+}
+
+/* One clock for the page, however many rows read it. */
+let current: LyonClock | null = null;
+let timer: ReturnType<typeof setInterval> | undefined;
+const listeners = new Set<() => void>();
+
+const tick = () => {
+  const minute = weekMinute();
+  if (current?.minute === minute) return;
+  current = { minute, holiday: isHoliday(lyonDate()) };
+  listeners.forEach((notify) => notify());
+};
+
+function subscribe(notify: () => void) {
+  if (listeners.size === 0) timer = setInterval(tick, 15_000);
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+    if (listeners.size === 0) clearInterval(timer);
+  };
+}
+
+const read = () => {
+  if (!current) current = { minute: weekMinute(), holiday: isHoliday(lyonDate()) };
+  return current;
+};
+
+/** The time in Lyon, minute by minute; null on the server, which does not share the visitor's clock. */
+export const useWeekMinute = (): LyonClock | null => useSyncExternalStore(subscribe, read, () => null);

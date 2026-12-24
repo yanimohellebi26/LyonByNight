@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
 import { CityPlan, type PlanVenue } from "@/components/plan/CityPlan";
 import { useRouter } from "@/i18n/navigation";
-import { isPlaced } from "@/lib/geo/lyon-plan";
+import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfDistrict, boxOfVenues } from "@/lib/geo/plan-view";
 
 interface VenuePlanProps {
@@ -20,7 +20,7 @@ export function VenuePlan({ venue, around, district, className = "" }: VenuePlan
   const router = useRouter();
   const [activeId, setActiveId] = useState<string | null>(null);
   const venues = useMemo(() => [venue], [venue]);
-  const placed = isPlaced(venue.coordonnees);
+  const placed = isOnPlan(venue.coordonnees);
   const box = useMemo(
     () => (placed ? boxOfVenues([venue], { min: 230 }) : boxOfDistrict(district)),
     [placed, venue, district]

@@ -1,4 +1,4 @@
-import { DISTRICTS, isPlaced, project } from "@/lib/geo/lyon-plan";
+import { DISTRICTS, isOnPlan, project } from "@/lib/geo/lyon-plan";
 import type { Coordonnees } from "@/types";
 
 interface DistrictStampProps {
@@ -13,7 +13,7 @@ interface DistrictStampProps {
  */
 export function DistrictStamp({ arrondissement, coordonnees, className = "size-20" }: DistrictStampProps) {
   const district = DISTRICTS.find((d) => d.id === arrondissement);
-  const dot = isPlaced(coordonnees) ? project(coordonnees) : null;
+  const dot = isOnPlan(coordonnees) ? project(coordonnees) : null;
 
   return (
     <svg

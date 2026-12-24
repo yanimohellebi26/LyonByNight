@@ -62,6 +62,8 @@ export interface Lieu {
   readonly adresse: string | null;
   /** "1er" to "9e", or null outside Lyon. */
   readonly arrondissement: string | null;
+  /** "Lyon", "Villeurbanne", or null when no source says. */
+  readonly commune: string | null;
   readonly quartier: string | null;
   readonly coordonnees: Coordonnees;
 
@@ -86,6 +88,8 @@ export interface Lieu {
   readonly happy_hours_osm: string | null;
   readonly cuisine: readonly string[];
   readonly musique: readonly string[];
+  /** Short words from the guides that name it, in French. */
+  readonly ambiance: readonly string[];
   readonly description: string | null;
   readonly wikidata: string | null;
 
@@ -108,12 +112,12 @@ export interface LieuListe extends Pick<
   | "genres"
   | "adresse"
   | "arrondissement"
+  | "commune"
   | "coordonnees"
   | "ouvertures"
   | "prix"
   | "gratuit"
   | "tarif_min"
-  | "musique"
   | "cuisine"
   | "non_verifie"
 > {
@@ -124,6 +128,8 @@ export interface LieuListe extends Pick<
 }
 
 /** What a dot on a map needs. */
-export interface LieuPoint extends Pick<Lieu, "id" | "nom" | "slug" | "univers" | "arrondissement" | "coordonnees"> {
+export interface LieuPoint extends Pick<Lieu, "id" | "nom" | "slug" | "univers" | "coordonnees"> {
   readonly genre: string;
+  /** District of Lyon or "villeurbanne", as the filters name them. */
+  readonly zone: string | null;
 }

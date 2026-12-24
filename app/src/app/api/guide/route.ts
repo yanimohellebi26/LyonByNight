@@ -28,6 +28,8 @@ export function GET(request: NextRequest) {
         total: lieux.length,
         page,
         pages: Math.ceil(lieux.length / limit),
+        /** Whether some guide names a place: sorting by guides would mean nothing otherwise. */
+        guides: guide.some((l) => l.guides.length > 0),
         /** The hours are those of an ordinary week. */
         ferie: isHoliday(lyonDate()),
       },

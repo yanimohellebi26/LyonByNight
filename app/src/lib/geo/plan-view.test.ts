@@ -1,5 +1,5 @@
-import { isPlaced } from "./lyon-plan";
 import { describe, expect, it } from "vitest";
+import { isOnPlan, project } from "./lyon-plan";
 import { boxAround, boxOfDistrict, boxOfVenues, CITY_BOX, nearest } from "./plan-view";
 import { distanceBetween, formatDistance, orderStops, routeLength } from "./route";
 import type { LieuType } from "@/types";
@@ -64,11 +64,12 @@ describe("the evening as a route", () => {
   });
 });
 
-describe("venues known only by their district", () => {
-  const centre = { lat: 45.753, lng: 4.828 }; // what the geocoder gives for "Lyon 2e"
-  it("have no position of their own, so no distance either", () => {
-    expect(isPlaced(centre)).toBe(false);
-    expect(isPlaced({ lat: 45.7579, lng: 4.8325 })).toBe(true);
-    expect(distanceBetween({ coordonnees: centre }, { coordonnees: { lat: 45.7579, lng: 4.8325 } })).toBeNull();
+describe("the plan and the town next door", () => {
+  it("shows Villeurbanne, and no window for a place that is not known", () => {
+    const box = boxOfDistrict("villeurbanne");
+    const { x, y } = project({ lat: 45.7672, lng: 4.8801 }); // its town hall
+    expect(x > box.x && x < box.x + box.w && y > box.y && y < box.y + box.h).toBe(true);
+    expect(boxOfDistrict("10e")).toEqual(CITY_BOX);
+    expect(isOnPlan({ lat: 45.9, lng: 4.8 })).toBe(false);
   });
 });
