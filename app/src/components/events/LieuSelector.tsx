@@ -35,10 +35,7 @@ export function LieuSelector({
 
   // Search venues as user types
   useEffect(() => {
-    if (query.length < 2 || selectedId) {
-      setResults([]);
-      return;
-    }
+    if (query.length < 2 || selectedId) return;
 
     const controller = new AbortController();
     const timer = setTimeout(async () => {
@@ -82,6 +79,7 @@ export function LieuSelector({
   }, []);
 
   function handleSelectVenue(lieu: LieuOption) {
+    setResults([]);
     setQuery(lieu.nom);
     setOpen(false);
     setIsCustom(false);
@@ -96,6 +94,7 @@ export function LieuSelector({
   }
 
   function handleClear() {
+    setResults([]);
     setQuery("");
     setIsCustom(false);
     setCustomAdresse("");
@@ -112,6 +111,7 @@ export function LieuSelector({
           value={query}
           onChange={(e) => {
             setQuery(e.target.value);
+            if (e.target.value.length < 2) setResults([]);
             if (selectedId) onSelect(null);
           }}
           placeholder={t("lieu_placeholder")}

@@ -1,65 +1,67 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 const STORAGE_KEY = "lyon-night-guide-favorites";
+const NONE: readonly string[] = [];
 
-function loadFavorites(): string[] {
-  if (typeof window === "undefined") return [];
+/* One list for the whole page: a heart ticked in one place shows everywhere. */
+let ids: readonly string[] | null = null;
+const listeners = new Set<() => void>();
+
+function load(): readonly string[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) ? parsed : [];
+    const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(parsed) ? parsed : NONE;
   } catch {
-    return [];
+    return NONE;
   }
 }
 
-function saveFavorites(ids: string[]): void {
+const read = () => (ids ??= load());
+
+function write(next: readonly string[]) {
+  ids = next;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(ids));
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch {
-    // localStorage full or unavailable — silently ignore
+    // Storage full or unavailable: kept for this visit only.
   }
+  listeners.forEach((notify) => notify());
 }
+
+/** Another tab changed the list. */
+function handleStorage(e: StorageEvent) {
+  if (e.key !== STORAGE_KEY && e.key !== null) return;
+  ids = load();
+  listeners.forEach((notify) => notify());
+}
+
+function subscribe(notify: () => void) {
+  if (listeners.size === 0) window.addEventListener("storage", handleStorage);
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+    if (listeners.size === 0) window.removeEventListener("storage", handleStorage);
+  };
+}
+
+const never = () => () => {};
 
 export function useFavorites() {
-  const [favoriteIds, setFavoriteIds] = useState<string[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
-
-  // Load from localStorage after mount to avoid hydration mismatch
-  useEffect(() => {
-    setFavoriteIds(loadFavorites());
-    setIsHydrated(true);
-  }, []);
-
-  const toggleFavorite = useCallback((id: string) => {
-    setFavoriteIds((prev) => {
-      const next = prev.includes(id)
-        ? prev.filter((fid) => fid !== id)
-        : [...prev, id];
-      saveFavorites(next);
-      return next;
-    });
-  }, []);
-
-  const isFavorite = useCallback(
-    (id: string) => favoriteIds.includes(id),
-    [favoriteIds]
+  const favoriteIds = useSyncExternalStore(subscribe, read, () => NONE);
+  const isHydrated = useSyncExternalStore(
+    never,
+    () => true,
+    () => false
   );
 
-  const clearFavorites = useCallback(() => {
-    setFavoriteIds([]);
-    saveFavorites([]);
+  const toggleFavorite = useCallback((id: string) => {
+    const current = read();
+    write(current.includes(id) ? current.filter((fid) => fid !== id) : [...current, id]);
   }, []);
+  const isFavorite = useCallback((id: string) => favoriteIds.includes(id), [favoriteIds]);
+  const clearFavorites = useCallback(() => write([]), []);
 
-  return {
-    favoriteIds,
-    toggleFavorite,
-    isFavorite,
-    clearFavorites,
-    count: favoriteIds.length,
-    isHydrated,
-  };
+  return { favoriteIds, toggleFavorite, isFavorite, clearFavorites, count: favoriteIds.length, isHydrated };
 }

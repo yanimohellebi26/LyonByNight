@@ -148,7 +148,7 @@ export default function CreateEventPage() {
                     : "border-border text-muted-foreground hover:bg-accent"
                 }`}
               >
-                {tEvents(`type_${t_type === "soiree_theme" ? "soiree" : t_type}_single` as any)}
+                {tEvents(`type_${t_type === "soiree_theme" ? "soiree" : t_type}_single`)}
               </button>
             ))}
           </div>

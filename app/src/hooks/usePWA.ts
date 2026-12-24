@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
 interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
@@ -9,27 +9,32 @@ interface BeforeInstallPromptEvent extends Event {
 
 const DISMISSED_KEY = "pwa-install-dismissed";
 
+const never = () => () => {};
+
+/** Opened from the home screen, not in a browser tab */
+const isStandalone = () =>
+  window.matchMedia("(display-mode: standalone)").matches ||
+  ("standalone" in navigator && (navigator as { standalone?: boolean }).standalone === true);
+
+function wasDismissed(): boolean {
+  try {
+    return localStorage.getItem(DISMISSED_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
+
 export function usePWA() {
-  const [deferredPrompt, setDeferredPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-  const [isInstalled, setIsInstalled] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const standalone = useSyncExternalStore(never, isStandalone, () => false);
+  const dismissedBefore = useSyncExternalStore(never, wasDismissed, () => false);
+  const [installedNow, setIsInstalled] = useState(false);
+  const [dismissedNow, setIsDismissed] = useState(false);
+  const isInstalled = standalone || installedNow;
+  const isDismissed = dismissedBefore || dismissedNow;
 
   useEffect(() => {
-    // Check if already installed
-    const isStandalone =
-      window.matchMedia("(display-mode: standalone)").matches ||
-      ("standalone" in navigator && (navigator as { standalone?: boolean }).standalone === true);
-
-    if (isStandalone) {
-      setIsInstalled(true);
-      return;
-    }
-
-    // Check if user previously dismissed
-    if (localStorage.getItem(DISMISSED_KEY)) {
-      setIsDismissed(true);
-    }
+    if (standalone) return;
 
     function handlePrompt(e: Event) {
       e.preventDefault();
@@ -48,7 +53,7 @@ export function usePWA() {
       window.removeEventListener("beforeinstallprompt", handlePrompt);
       window.removeEventListener("appinstalled", handleInstalled);
     };
-  }, []);
+  }, [standalone]);
 
   const canInstall = !!deferredPrompt && !isInstalled && !isDismissed;
 
@@ -67,10 +72,7 @@ export function usePWA() {
     localStorage.setItem(DISMISSED_KEY, "1");
   }, []);
 
-  const isIOS =
-    typeof navigator !== "undefined" &&
-    !isDismissed &&
-    /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const isIOS = typeof navigator !== "undefined" && !isDismissed && /iPad|iPhone|iPod/.test(navigator.userAgent);
 
   return { canInstall, isInstalled, isIOS, promptInstall, dismiss };
 }

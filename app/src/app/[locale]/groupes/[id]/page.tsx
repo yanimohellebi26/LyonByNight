@@ -6,7 +6,6 @@ import { useRouter, useParams } from "next/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { Button } from "@/components/ui/button";
 import {
-  Users,
   Copy,
   Check,
   Loader2,
@@ -295,6 +294,7 @@ export default function GroupDetailPage() {
                       {ge.event && (
                         <div className="flex gap-3">
                           {ge.event.image && (
+                            // eslint-disable-next-line @next/next/no-img-element -- any host: events come from many sites
                             <img
                               src={ge.event.image}
                               alt=""

@@ -39,9 +39,9 @@ export function ShareToGroupButton({ evenementId, userEventId }: ShareToGroupBut
     return () => document.removeEventListener("mousedown", handleClick);
   }, [open]);
 
-  // Load groups when opened
-  useEffect(() => {
-    if (!open || groups.length > 0) return;
+  function toggleMenu() {
+    setOpen(!open);
+    if (open || loading || groups.length > 0) return;
 
     setLoading(true);
     fetch("/api/groups")
@@ -49,8 +49,9 @@ export function ShareToGroupButton({ evenementId, userEventId }: ShareToGroupBut
       .then((json) => {
         if (json.success) setGroups(json.data);
       })
+      .catch(() => {}) // Offline: the menu says there is no group.
       .finally(() => setLoading(false));
-  }, [open, groups.length]);
+  }
 
   async function handleShare(groupId: string) {
     const body: Record<string, string> = {};
@@ -78,7 +79,7 @@ export function ShareToGroupButton({ evenementId, userEventId }: ShareToGroupBut
   return (
     <div className="relative" ref={menuRef}>
       <button
-        onClick={() => setOpen(!open)}
+        onClick={toggleMenu}
         className="flex items-center gap-1 text-sm text-muted-foreground hover:text-primary transition-colors"
         title={t("share_event_to_group")}
       >
