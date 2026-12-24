@@ -57,7 +57,7 @@ export const urlOsm = (ref: string) => `https://www.openstreetmap.org/${ref}`;
 export const TOURISME = { nom: "ONLYLYON Tourisme", url: "https://data.grandlyon.com" };
 export const PISCINES = {
   nom: "Métropole de Lyon",
-  url: "https://data.grandlyon.com/portail/fr/jeux-de-donnees/piscines-metropole-lyon-point-interet",
+  url: "https://data.grandlyon.com",
 };
 
 /** Hours of every source that gives some, in order of preference. */

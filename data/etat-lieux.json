@@ -1,7 +1,7 @@
 {
- "genere_le": "2026-12-24T16:57:40.390Z",
- "total": 2892,
- "avec_horaires": 1664,
+ "genere_le": "2026-12-24T17:56:54.257Z",
+ "total": 3269,
+ "avec_horaires": 1873,
  "sources": [
   {
    "id": "osm",
@@ -9,7 +9,7 @@
    "page": "https://www.openstreetmap.org/copyright",
    "condition": "Licence ODbL, lu par les serveurs Overpass d'OpenStreetMap France ou de Private.coffee, ouverts à tout projet.",
    "statut": "ok",
-   "nombre": 6838,
+   "nombre": 6839,
    "lu_le": "2026-12-24",
    "erreur": null,
    "pannes_de_suite": 0
@@ -27,11 +27,11 @@
   },
   {
    "id": "metropole",
-   "nom": "Métropole de Lyon, arrondissements et piscines",
+   "nom": "Métropole de Lyon, arrondissements, piscines et parcs",
    "page": "https://data.grandlyon.com",
    "condition": "Licence Ouverte 2.0.",
    "statut": "ok",
-   "nombre": 32,
+   "nombre": 185,
    "lu_le": "2026-12-24",
    "erreur": null,
    "pannes_de_suite": 0
@@ -42,7 +42,7 @@
    "page": "https://annuaire-entreprises.data.gouv.fr",
    "condition": "Données publiques, Licence Ouverte 2.0.",
    "statut": "ok",
-   "nombre": 377,
+   "nombre": 424,
    "lu_le": "2026-12-24",
    "erreur": null,
    "pannes_de_suite": 0

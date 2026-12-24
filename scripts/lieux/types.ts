@@ -60,6 +60,7 @@ export interface LieuTourisme {
     readonly datemaj: string;
     readonly theme: readonly string[];
     readonly type?: string;
+    readonly insee?: string;
     readonly ouvertureenclair?: string | null;
     readonly descrcourtfr?: string | null;
     readonly contact?: readonly Record<string, string>[];
@@ -70,7 +71,9 @@ export interface LieuTourisme {
   };
 }
 
+/** A pool or a park of the Métropole, with its hours. */
 export interface Piscine {
+  readonly genre: "piscine" | "parc";
   readonly nom: string;
   readonly position: Position;
   readonly horaires: string;

@@ -279,7 +279,7 @@ npm run scrape-lieux -- --essai    # compte rendu sans rien écrire
 |--------|----------------|-----------|
 | OpenStreetMap, par les serveurs Overpass d'OpenStreetMap France ou de Private.coffee | Nouveaux lieux, horaires, contact, fermetures | ODbL |
 | ONLYLYON Tourisme (data.grandlyon.com) | Nouveaux lieux, horaires écrits en français (`lieux/horaires-fr.ts`), contact | Licence Ouverte 2.0 |
-| Métropole de Lyon | Horaires des piscines, contours des arrondissements | Licence Ouverte 2.0 |
+| Métropole de Lyon | Horaires des piscines et des parcs de Villeurbanne, contours des arrondissements | Licence Ouverte 2.0 |
 | Répertoire SIRENE | Établissements fermés, un quart des commerces chaque semaine | Licence Ouverte 2.0 |
 | Site officiel du lieu | Horaires, quand aucune autre source n'en donne : schema.org, sinon un tableau de jours et d'heures sans ambiguïté | `robots.txt` et réserve de fouille (`tdm-reservation`) respectés, une page à la fois, relu une fois par mois |
 
@@ -299,7 +299,9 @@ npm run scrape-lieux -- --essai    # compte rendu sans rien écrire
 | Ville de Villeurbanne, médiathèques, Le Rize, agenda culturel, Cultural Stage | OpenAgenda | Licence Ouverte 2.0 |
 | Lyon Tech Hub, Aldil, LDLC ASVEL, AAA Lyon | ICS | Calendriers publics proposés à l'abonnement |
 | Ville de Lyon, ONLYLYON Tourisme | HTML et JSON-LD | `robots.txt` ouvert, aucune clause contre l'extraction trouvée le 24/12/2026 |
-| Associations | `data/associations.json` | Dates relevées à la main |
+| La Rayonne | HTML | Reprise non commerciale autorisée par ses mentions légales, nom, source et lien cités |
+| Le Petit Salon, La Clef de Voûte, Paddy's Corner | schema.org | Programme publié par le lieu lui-même, `robots.txt` ouvert, aucune clause contre la reprise trouvée le 24/12/2026 |
+| Associations | `data/associations.json` | Rendez-vous réguliers relevés à la main, calculés sur huit semaines, hors jours fériés |
 
 Le relevé complet des sources étudiées, avec leurs conditions, est dans `data/sources/sources-agenda.json`. Pour en ajouter une : lire ses conditions et son `robots.txt`, écrire un module qui expose `id`, `nom`, `page`, `condition` et `lire()`, l'inscrire dans `sources/index.ts`, ajouter un extrait et un test.
 

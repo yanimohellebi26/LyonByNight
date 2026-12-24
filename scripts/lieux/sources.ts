@@ -139,7 +139,20 @@ export async function lirePiscines(): Promise<Piscine[]> {
     const [lng, lat] = geometry.coordinates as number[];
     // The layer only keeps closures ("closed", or a list of holidays) for pools it does not follow any more.
     if (!/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/.test(p.horaires.replace(/closed[^;]*/g, ""))) return [];
-    return [{ nom: p.nom, position: { lat, lng }, horaires: p.horaires, date: p.datemaj.slice(0, 10) }];
+    return [{ genre: "piscine" as const, nom: p.nom, position: { lat, lng }, horaires: p.horaires, date: p.datemaj.slice(0, 10) }];
+  });
+}
+
+/** The parks whose town gives hours: only Villeurbanne does today, for the whole town and as of 2022. */
+export async function lireParcs(): Promise<Piscine[]> {
+  const { features } = await json<Geo<{ nom?: string; horaires?: string; last_update_fme?: string }>>(
+    WFS("metropole-de-lyon", "com_donnees_communales.comparcjardin_1_0_0")
+  );
+  return features.flatMap(({ properties: p, geometry }) => {
+    const contour = (geometry?.coordinates as number[][][][] | undefined)?.[0]?.[0];
+    if (!p.nom || !p.horaires || !p.last_update_fme || geometry?.type !== "MultiPolygon" || !contour?.length) return [];
+    const moyenne = (i: 0 | 1) => contour.reduce((n, c) => n + c[i], 0) / contour.length;
+    return [{ genre: "parc" as const, nom: p.nom, position: { lat: moyenne(1), lng: moyenne(0) }, horaires: p.horaires, date: p.last_update_fme.slice(0, 10) }];
   });
 }
 

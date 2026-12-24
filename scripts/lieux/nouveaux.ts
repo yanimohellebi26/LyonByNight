@@ -17,22 +17,37 @@ import { TOURISME, urlOsm } from "./deriver";
 import type { Polygones } from "./sources";
 import type { ElementOsm, Fiche, LieuTourisme } from "./types";
 
+/** Shops and tables come and go: one that nobody has touched on the map for that long is not added. */
+const ANCIENNETE_MAX = 5 * 365 * 86_400_000;
+const COMMERCES = /^(manger|shopping|loisirs)$/;
+const oublie = (o: ElementOsm, aujourdhui: string) => o.modifie !== null && Date.parse(aujourdhui) - Date.parse(o.modifie) > ANCIENNETE_MAX;
+
 export type Rang = { readonly soir: true } | { readonly soir: false; readonly univers: string; readonly genre: string };
 
 /** Where an element of the map belongs in the guide, or null when it does not. */
 export function rangOsm(o: ElementOsm, polygones: Polygones): Rang | null {
   if (estBar(o.t)) return o.nom ? { soir: true } : null;
-  if (/^(no|private)$/.test(o.t.access ?? "") || !arrondissementDe(polygones, o.position)) return null;
+  // The query stops at the limits of Lyon and Villeurbanne: both are in the guide.
+  if (/^(no|private)$/.test(o.t.access ?? "") || !polygones.length) return null;
   const u = UNIVERS_OSM.find(([, , test]) => (test as (t: ElementOsm["t"]) => boolean)(o.t)) as [string, string] | undefined;
   if (!u || !(o.nom || u[1] in SANS_NOM)) return null;
   if (/^(chocolatier|boulangerie|librairie|friperie|glacier)$/.test(u[1]) && !o.t.opening_hours) return null;
   return { soir: false, univers: u[0], genre: u[1] };
 }
 
+const VILLEURBANNE = "69266";
+const aVilleurbanne = (a: LieuTourisme) => a.p.insee === VILLEURBANNE || a.p.address?.postalCode === "69100";
+
 export function rangTourisme(a: LieuTourisme, polygones: Polygones): Rang | null {
   const u = APIDAE_UNIVERS(a.p) as [string, string] | null;
-  if (!u || a.p.theme.every((t) => t === "Nocturne") || !arrondissementDe(polygones, a.position)) return null;
+  if (!u || a.p.theme.every((t) => t === "Nocturne") || !(arrondissementDe(polygones, a.position) || aVilleurbanne(a))) return null;
   return { soir: false, univers: u[0], genre: u[1] };
+}
+
+/** Same, for a place about to be added: what was kept before stays. */
+export function rangNouveau(o: ElementOsm, polygones: Polygones, aujourdhui: string): Rang | null {
+  const rang = rangOsm(o, polygones);
+  return rang && (rang.soir || COMMERCES.test(rang.univers)) && oublie(o, aujourdhui) ? null : rang;
 }
 
 export const nomDe = (o: ElementOsm, rang: Rang): string => o.nom || SANS_NOM[(rang as { genre: keyof typeof SANS_NOM }).genre];
@@ -55,8 +70,11 @@ export function creer(
 ): Fiche {
   const position = (o ?? a)!.position;
   const t = o?.t ?? {};
-  const adresse = ((o && adresseOsm(t)) ?? (a && adresseApidae(a.p)) ?? null) as string | null;
   const arrondissement = arrondissementDe(polygones, position) as string | null;
+  const commune = arrondissement ? "Lyon" : "Villeurbanne";
+  const lue = ((o && adresseOsm(t)) ?? (a && adresseApidae(a.p)) ?? null) as string | null;
+  // Without a town on the map, the address says Lyon.
+  const adresse = (!arrondissement && lue?.replace(/, (69100 )?(Lyon|Villeurbanne)$/i, ", 69100 Villeurbanne")) || lue;
   const base = slug(nom) || "lieu";
   let s = base;
   for (let n = 2; pris.has(s); n++) s = `${base}-${n}`;
@@ -65,15 +83,14 @@ export function creer(
   const commun = {
     adresse,
     arrondissement,
-    // The query stops at the limits of Lyon and Villeurbanne.
-    commune: arrondissement ? "Lyon" : o ? "Villeurbanne" : null,
+    commune,
     coordonnees: { lat: +position.lat.toFixed(6), lng: +position.lng.toFixed(6) },
     horaires_osm: null,
     horaires_texte: null,
     site_web: null,
     instagram: null,
     telephone: null,
-    google_maps: maps(nom, adresse),
+    google_maps: maps(nom, adresse ?? commune),
     acces_fauteuil: null,
   };
   const fin = {

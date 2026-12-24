@@ -182,6 +182,17 @@ describe("mettreAJour", () => {
     expect(mettreAJour({ ...guide(), fermes: [ferme] }, lectures([element(1, BAR), nouveau]), JOUR).bilan.nouveaux).toEqual([]);
   });
 
+  it("ajoute Villeurbanne, sans les commerces oubliés sur la carte", () => {
+    const la = { position: { lat: 45.77, lng: 4.92 } };
+    const r = mettreAJour(guide(), lectures([
+      element(1, BAR),
+      element(2, { name: "Parc Test", leisure: "park", "addr:housenumber": "1", "addr:street": "Rue Test" }, { ...la, modifie: "2015-01-01" }),
+      element(3, { name: "Fournil", shop: "bakery", opening_hours: "Mo-Sa 07:00-19:00" }, { position: { lat: 45.775, lng: 4.92 }, modifie: "2015-01-01" }),
+    ], { piscines: [{ genre: "parc", nom: "Parc Test", position: la.position, horaires: "Oct-Mar 08:00-19:00; Apr-Sep 08:00-22:00", date: "2022-06-07" }] }), JOUR);
+    expect(r.jour).toMatchObject([{ nom: "Parc Test", adresse: "1 Rue Test, 69100 Villeurbanne", commune: "Villeurbanne", arrondissement: null, genre: "parc", horaires_source: { nom: "Métropole de Lyon", date: "2022-06-07" } }]);
+    expect(r.jour[0].ouvertures?.[0]).toEqual([480, 1140]);
+  });
+
   it("retrouve un lieu redessiné sous un autre numéro", () => {
     const r = mettreAJour(guide(), lectures([element(9, BAR, { position: { lat: 45.7701, lng: 4.83 } })]), JOUR);
     expect(r.bilan.nouveaux).toEqual([]);

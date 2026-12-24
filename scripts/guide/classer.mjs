@@ -154,7 +154,7 @@ export const UNIVERS_OSM = [
   ["manger", "restaurant", (t) => t.amenity === "restaurant" && vegetarien(t)],
   ["manger", "restauration-rapide", (t) => t.amenity === "fast_food" && vegetarien(t)],
   ["manger", "cafe", (t) => t.amenity === "cafe" && vegetarien(t)],
-  ["shopping", "friperie", (t) => t.shop === "second_hand"],
+  ["shopping", "friperie", (t) => t.shop === "second_hand" && !/cash/i.test(t.name ?? "")],
   ["shopping", "librairie", (t) => t.shop === "books"],
 ];
 export const SANS_NOM = {

@@ -1,1 +1,15 @@
-[]
+[
+ {
+  "id": "node-6943618299",
+  "slug": "cite-internationale-de-la-gastronomie",
+  "nom": "Cité Internationale de la Gastronomie",
+  "raison": "signalé fermé définitivement par ONLYLYON Tourisme",
+  "source": "ONLYLYON Tourisme",
+  "url": "https://data.grandlyon.com",
+  "refs": [
+   "node/6943618299",
+   "apidae-SITRA2_PCU_4873460"
+  ],
+  "date": "2026-12-24"
+ }
+]

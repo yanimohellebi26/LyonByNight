@@ -18,7 +18,7 @@ import { sansAutreHoraires } from "./lieux/deriver";
 import { mettreAJour, refus, type Bilan, type Lectures } from "./lieux/maj";
 import { aVerifier, etat as etatSirene } from "./lieux/sirene";
 import { lireSite, siteOfficiel } from "./lieux/sites";
-import { adresseProche, chercherSirene, lireArrondissements, lireOsm, lirePiscines, lireTourisme, relireOsm } from "./lieux/sources";
+import { adresseProche, chercherSirene, lireArrondissements, lireOsm, lireParcs, lirePiscines, lireTourisme, relireOsm } from "./lieux/sources";
 import type { ARelire, EtatLieux, Ferme, Fiche, LectureSite, Suivi, SuiviLieux } from "./lieux/types";
 
 const donnees = (nom: string) => new URL(`../data/${nom}`, import.meta.url);
@@ -48,7 +48,7 @@ function ecrireSuivi({ vus, fiches }: SuiviLieux): void {
 const SOURCES = {
   osm: ["OpenStreetMap", "https://www.openstreetmap.org/copyright", "Licence ODbL, lu par les serveurs Overpass d'OpenStreetMap France ou de Private.coffee, ouverts à tout projet."],
   tourisme: ["ONLYLYON Tourisme", "https://data.grandlyon.com", "Licence Ouverte 2.0."],
-  metropole: ["Métropole de Lyon, arrondissements et piscines", "https://data.grandlyon.com", "Licence Ouverte 2.0."],
+  metropole: ["Métropole de Lyon, arrondissements, piscines et parcs", "https://data.grandlyon.com", "Licence Ouverte 2.0."],
   sirene: ["Répertoire SIRENE", "https://annuaire-entreprises.data.gouv.fr", "Données publiques, Licence Ouverte 2.0."],
   sites: ["Sites officiels des lieux", "https://schema.org/openingHours", "Horaires seulement, robots.txt et réserves de fouille respectés, relus une fois par mois."],
 } as const;
@@ -109,7 +109,7 @@ async function main() {
       (l) => l.osm.size
     ),
     source("tourisme", lireTourisme, (l) => l.size),
-    source("metropole", async () => ({ polygones: await lireArrondissements(), piscines: await lirePiscines() }), (l) => l.polygones.length + l.piscines.length),
+    source("metropole", async () => ({ polygones: await lireArrondissements(), piscines: [...(await lirePiscines()), ...(await lireParcs())] }), (l) => l.polygones.length + l.piscines.length),
     source("sirene", () => lireSirene(aVerifier(fiches, suivi.fiches), aujourdhui), (l) => l.size),
   ]);
 

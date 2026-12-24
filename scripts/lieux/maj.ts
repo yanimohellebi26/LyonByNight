@@ -5,12 +5,12 @@
  * Two rules hold everything else: a value changed by a person is never
  * replaced, and a source that did not answer changes nothing.
  */
-import { metres } from "../guide/commun.mjs";
+import { metres, ressemblance } from "../guide/commun.mjs";
 import { dateSource } from "../guide/classer.mjs";
 import { champs, garderOsm, garderTourisme, horaires } from "./deriver";
 import { verdict } from "./fermetures";
 import { normaliserOsm, semaine } from "./horaires";
-import { creer, dejaLa, nomDe, rangOsm, rangTourisme } from "./nouveaux";
+import { creer, dejaLa, nomDe, rangNouveau, rangTourisme } from "./nouveaux";
 import type { Polygones } from "./sources";
 import type { ARelire, ElementOsm, Ferme, Fiche, LectureSite, LieuTourisme, Piscine, Suivi, SuiviLieux } from "./types";
 
@@ -127,7 +127,7 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
   if (lu.polygones && lu.osm) {
     for (const o of lu.osm.values()) {
       if (vus.has(o.ref) || lies.has(o.ref) || refsFermes.has(o.ref)) continue;
-      const rang = rangOsm(o, lu.polygones);
+      const rang = rangNouveau(o, lu.polygones, aujourdhui);
       if (!rang) continue;
       vus.add(o.ref);
       const nom = nomDe(o, rang);
@@ -194,7 +194,7 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
     // An element that became something else no longer describes this place.
     if (element && !(v && /changé de nature|s'appelle/.test(v.motif))) s.osm = garderOsm(element);
     if (lieu) s.tourisme = garderTourisme(lieu);
-    if (lu.piscines && f.genre === "piscine") {
+    if (lu.piscines && (f.genre === "piscine" || f.genre === "parc")) {
       const p = piscineDe(f, lu.piscines);
       if (p) s.piscine = { horaires: normaliserOsm(p.horaires)!, date: p.date };
       else delete s.piscine;
@@ -223,9 +223,11 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
   };
 }
 
-/** One pool for one record: the nearest within 150 m, if no other pool is about as near. */
+/** A park by its name, since squares touch each other. A pool by its place, since names vary:  the nearest within 150 m, if no other pool is about as near. */
 function piscineDe(f: Fiche, piscines: readonly Piscine[]): Piscine | null {
-  const [a, b] = piscines.map((p) => ({ p, d: metres(f.coordonnees, p.position) as number })).sort((x, y) => x.d - y.d);
+  if (f.genre === "parc")
+    return piscines.find((p) => p.genre === "parc" && metres(f.coordonnees, p.position) < 300 && ressemblance(f.nom, p.nom) > 0.72) ?? null;
+  const [a, b] = piscines.filter((p) => p.genre === "piscine").map((p) => ({ p, d: metres(f.coordonnees, p.position) as number })).sort((x, y) => x.d - y.d);
   return a && a.d < 150 && (!b || b.d > a.d + 100) ? a.p : null;
 }
 
