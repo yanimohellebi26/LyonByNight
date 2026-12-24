@@ -62,6 +62,12 @@ def nom_auteur(a):
 def main():
     C = json.load(open(os.path.join(ICI, "choix.json")))
     refaire = set(sys.argv[1:])
+    connues = {x["slug"] for x in fiches()}
+    attente = [s for s in C["lieux"] if s not in connues]  # fiches d'une autre branche : faites après la fusion
+    for s in attente:
+        del C["lieux"][s]
+    if attente:
+        print("sans fiche ici, à refaire après la fusion :", *attente)
     titres = sorted({"File:" + c["commons"] for g in C.values() for c in g.values() if "commons" in c})
     infos = {}
     for n in range(0, len(titres), 50):
