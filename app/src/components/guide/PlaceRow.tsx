@@ -17,6 +17,8 @@ interface PlaceRowProps {
   readonly onToggleFavorite?: (id: string) => void;
   readonly isFavorite?: boolean;
   readonly active?: boolean;
+  /** The small plan beside the name: of no use where all the rows are in the same streets */
+  readonly plan?: boolean;
   readonly onActive?: (id: string | null) => void;
 }
 
@@ -29,6 +31,7 @@ export function PlaceRow({
   isFavorite,
   active,
   onActive,
+  plan = true,
 }: PlaceRowProps) {
   const t = useTranslations("guide");
   const locale = useLocale();
@@ -48,15 +51,19 @@ export function PlaceRow({
       onMouseLeave={onActive && (() => onActive(null))}
       onFocus={onActive && (() => onActive(lieu.id))}
       onBlur={onActive && (() => onActive(null))}
-      className={`group relative grid grid-cols-[4.5rem_minmax(0,1fr)_auto] gap-x-3 border-b py-3 transition-colors sm:grid-cols-[6rem_minmax(0,1fr)_13rem] sm:gap-x-5 ${
-        active ? "bg-card" : "hover:bg-card"
-      }`}
+      className={`group relative grid gap-x-3 border-b py-3 transition-colors sm:gap-x-5 ${
+        plan
+          ? "grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:grid-cols-[6rem_minmax(0,1fr)_13rem]"
+          : "grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,1fr)_13rem]"
+      } ${active ? "bg-card" : "hover:bg-card"}`}
     >
-      <DistrictStamp
-        arrondissement={lieu.arrondissement}
-        coordonnees={lieu.coordonnees}
-        className="size-[4.5rem] sm:size-24"
-      />
+      {plan && (
+        <DistrictStamp
+          arrondissement={lieu.arrondissement}
+          coordonnees={lieu.coordonnees}
+          className="size-[4.5rem] sm:size-24"
+        />
+      )}
 
       <div className="min-w-0">
         <h3 className="font-display text-[1.75rem] font-extrabold leading-none sm:text-[2.1rem]">

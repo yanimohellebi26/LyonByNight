@@ -366,7 +366,7 @@
   "footer": {
     "disclaimer": "Hours and prices are indicative: check with the place before you go.",
     "legal": "Legal notice",
-    "photo_credits": "District photos, cropped and halftoned, from Wikimedia Commons:",
+    "photo_credits": "District photos, cropped, from Wikimedia Commons:",
     "plan_credits": "Plan of Lyon: IGN Admin Express, © OpenStreetMap contributors.",
     "compare": "Compare places",
     "evening": "Plan an evening",
@@ -759,7 +759,7 @@
   "visiter": {
     "title": "Visit Lyon",
     "meta_description": "A route through Lyon for a day, a weekend or a week, built on what you like: checked opening hours, a map, student prices, yours to keep and share without an account.",
-    "intro": "Three answers, one route on the map. Everything can be changed.",
+    "intro": "Say how long you are staying, what you like and at what pace. You can then change any stop.",
     "intro_presets": "See ready-made routes",
     "q_duration": "How long are you staying?",
     "duration_jour": "1 day",

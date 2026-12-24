@@ -649,7 +649,14 @@ for (const f of [...nuit, ...jour]) {
   effacer();
 }
 
+// Horaires datés de la source officielle (ONLYLYON), plus récents que ceux d'OpenStreetMap, non datés.
+const HORAIRES_DATES = {
+  "le-sucre-club": { osm: "Fr,Sa 23:00-05:00, Su 18:00-24:00", jusquau: "2027-04-05" },
+};
+
 for (const f of [...nuit, ...jour]) {
+  const date = HORAIRES_DATES[f.slug];
+  if (date) f.horaires_osm = date.jusquau >= AUJOURDHUI ? date.osm : null;
   f.ouvertures = plages(f.horaires_osm);
   for (const s of f.sources) delete s.barOsm;
 }

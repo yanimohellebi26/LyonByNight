@@ -3691,7 +3691,7 @@
    "lat": 45.736643,
    "lng": 4.81501
   },
-  "horaires_osm": "Fr 18:30-01:00, Sa 23:00-05:00, Su 16:00-23:00",
+  "horaires_osm": "Fr,Sa 23:00-05:00, Su 18:00-24:00",
   "horaires_texte": null,
   "site_web": "http://www.le-sucre.eu/",
   "instagram": "https://www.instagram.com/lesucrelyon/",
@@ -3814,16 +3814,16 @@
   "gratuit": false,
   "ouvertures": [
    [
-    6870,
-    7260
+    7140,
+    7500
    ],
    [
     8580,
     8940
    ],
    [
-    9600,
-    10020
+    9720,
+    10080
    ]
   ]
  },

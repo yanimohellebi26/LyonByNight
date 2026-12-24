@@ -23,6 +23,12 @@ describe("a selection from the map", () => {
     expect(days[0].every((s) => s.locked)).toBe(true);
   });
 
+  it("ends with the club, never starts with it", () => {
+    const ids = ["le-sucre-club", "the-monkey-club", "les-subs", "parc-blandan"].map(idOf);
+    const { days } = tripOf(withChosen(loadPlaces("fr"), ids, "fr"), ids);
+    expect(days[0].at(-1)?.id).toBe(idOf("le-sucre-club"));
+  });
+
   it("shares eight places over two days", () => {
     const ids = loadPlaces("fr")
       .slice(0, 8)

@@ -1,6 +1,6 @@
 # Lyon Night Guide
 
-Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, sport, parcs, lieux pour étudier, l'agenda de la semaine et un assistant qui répond aux questions. L'interface reprend le programme de quartier imprimé en deux encres : bleu pour lire, rouge pour « ici », « maintenant » et « choisi ».
+Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, sport, parcs, lieux pour étudier, l'agenda de la semaine et un assistant qui répond aux questions. L'interface tient en deux couleurs : bleu pour lire, rouge pour « ici », « maintenant » et « choisi ».
 
 **Démo en ligne : [lyon-inky.vercel.app](https://lyon-inky.vercel.app)** (aucune installation, aucun compte requis)
 
@@ -151,7 +151,6 @@ LyonByNight/
 │   ├── etat-agenda.json          # Compte rendu de la dernière collecte, par source
 │   ├── associations.json         # Associations et rendez-vous réguliers, relevés à la main
 │   ├── premiere-liste.json       # Première liste saisie à la main, réduite à ce qui reste utilisable
-│   └── quartiers/                # Photos de quartiers avant tramage (Wikimedia Commons)
 ├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)
 ├── supabase/migrations/          # Schéma SQL
 └── docs/screenshots/             # Captures du README
@@ -167,7 +166,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 34 fichiers, 443 tests
+# Tests unitaires (Vitest) : 34 fichiers, 444 tests
 npm test
 
 # Mode watch
@@ -247,7 +246,6 @@ Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
 |--------|------|
 | `guide/collecter.mjs` puis `guide/construire.mjs` (`npm run guide:collecter`, `guide:construire`) | Collecte des bases publiques, puis réunion des doublons et écriture de `data/lieux.json`, `data/adresses.json` et `data/redirections.json` |
 | `scrape-events.ts`, `agenda/` | Agenda des événements, voir ci-dessous |
-| `halftone-quartiers.mjs` (à lancer avec `node`) | Trame de points des photos de quartiers, une version par thème |
 | `run-migrations.ts` | Migrations SQL de Supabase |
 
 ```bash

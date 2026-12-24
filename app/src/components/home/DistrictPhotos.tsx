@@ -3,7 +3,7 @@ import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { QUARTIERS } from "@/lib/quartiers";
 
-/** The six district photographs, printed as a dot screen: one version per theme. */
+/** The six district photographs. */
 export function DistrictPhotos() {
   const lang = useLocale() === "en" ? "en" : "fr";
 
@@ -13,16 +13,13 @@ export function DistrictPhotos() {
         <li key={q.id}>
           <Link href={`/explorer?arrondissement=${q.arrondissement}`} className="group block">
             <span className="relative block aspect-[3/2]">
-              {(["jour", "nuit"] as const).map((theme) => (
-                <Image
-                  key={theme}
-                  src={`/images/quartiers/${q.id}-${theme}.webp`}
-                  alt={q.alt[lang]}
-                  fill
-                  unoptimized // resampling again would blur the dots
-                  className={`object-cover ${theme === "jour" ? "dark:hidden" : "hidden dark:block"}`}
-                />
-              ))}
+              <Image
+                src={`/images/quartiers/${q.id}.webp`}
+                alt={q.alt[lang]}
+                fill
+                sizes="(min-width: 768px) 33vw, 50vw"
+                className="object-cover"
+              />
             </span>
             <span className="mt-2 block font-display text-[1.75rem] font-extrabold leading-none decoration-signal decoration-[3px] underline-offset-4 group-hover:underline">
               {q.name[lang]}

@@ -73,8 +73,8 @@ export default function MentionsLegalesPage() {
             licence MIT.
           </p>
           <p className="mt-2">
-            Les photos de quartiers viennent de Wikimedia Commons. Elles ont été recadrées, puis converties en trame de
-            points ; ces versions gardent la licence de chaque photo, citée avec son auteur en bas de page. Le plan de
+            Les photos de quartiers viennent de Wikimedia Commons. Elles ont été recadrées et gardent
+            chacune leur licence, citée avec l&apos;auteur en bas de page. Le plan de
             Lyon est dessiné à partir des limites d&apos;arrondissements de l&apos;IGN (Admin Express) et des cours
             d&apos;eau d&apos;OpenStreetMap (licence ODbL).
           </p>

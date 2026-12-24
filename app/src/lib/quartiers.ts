@@ -1,5 +1,5 @@
-/** Photographs of the districts, all from Wikimedia Commons, cut to 960 x 640 and
- * printed as a dot screen by scripts/halftone-quartiers.mjs (<id>-jour.webp, <id>-nuit.webp). */
+/** Photographs of the districts, all from Wikimedia Commons, cut to 960 x 640
+ * (public/images/quartiers/<id>.webp). */
 export interface Quartier {
   readonly id: string;
   readonly name: { readonly fr: string; readonly en: string };

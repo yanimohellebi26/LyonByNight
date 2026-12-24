@@ -1,5 +1,5 @@
 import type { Coordonnees } from "@/types";
-import { advance, clockOf, dayContext, dayCount, entryPrice, isView, CLUB_FROM, DINNER, LUNCH, type Clock } from "./schedule";
+import { advance, clockOf, dayContext, dayCount, entryPrice, isView, scheduleDay, CLUB_FROM, DINNER, LUNCH, type Clock } from "./schedule";
 import { legBetween } from "./travel";
 import { metersBetween } from "./zones";
 import type { Choices, DayContext, Pace, Place, Role, Stop, Theme, TimedStop } from "./types";
@@ -301,6 +301,17 @@ function insertAt(ids: readonly string[], place: Place, byId: ReadonlyMap<string
   return [...ids.slice(0, best), place.id, ...ids.slice(best)];
 }
 
+/** Where a place the search could not seat spoils the day the least: fewest closed doors, then the earliest end. */
+function insertInTime(ids: readonly string[], place: Place, byId: ReadonlyMap<string, Place>, day: DayContext): string[] {
+  const orders = Array.from({ length: ids.length + 1 }, (_, i) => [...ids.slice(0, i), place.id, ...ids.slice(i)]);
+  const cost = (order: readonly string[]) => {
+    const stops = scheduleDay(order.map((id) => byId.get(id)!), day);
+    const closed = stops.filter((s) => s.issues.includes("closed") || s.issues.includes("short")).length;
+    return closed * 10_000 + stops.at(-1)!.end;
+  };
+  return orders.map((order) => ({ order, cost: cost(order) })).reduce((a, b) => (b.cost < a.cost ? b : a)).order;
+}
+
 export function generateTrip(places: readonly Place[], choices: Choices, held: Held = NOTHING): Stop[][] {
   const days = dayCount(choices);
   const byId = new Map(places.map((p) => [p.id, p]));
@@ -373,7 +384,7 @@ export function reorderDay(places: readonly Place[], ids: readonly string[], cho
   });
   const byId = new Map(mine.map((p) => [p.id, p]));
   let out = stops.map((s) => s.place.id);
-  for (const p of mine) if (!out.includes(p.id)) out = insertAt(out, p, byId, day.from);
+  for (const p of mine) if (!out.includes(p.id)) out = insertInTime(out, p, byId, day);
   return out;
 }
 

@@ -87,7 +87,7 @@ export function NightPanel({ query, ids, district, onDistrict, activeId, onActiv
             {photos.slice(0, 1).map((q) => (
               <span key={q.id} className="relative block aspect-[3/2] w-40 shrink-0">
                 <Image
-                  src={`/images/quartiers/${q.id}-nuit.webp`}
+                  src={`/images/quartiers/${q.id}.webp`}
                   alt={q.alt[lang]}
                   fill
                   unoptimized

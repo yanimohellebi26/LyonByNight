@@ -390,7 +390,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
                   </h2>
                   <ul className="border-t-2 border-primary">
                     {places.map(({ lieu: l, distance }) => (
-                      <PlaceRow key={l.id} lieu={toListe(l, distance)} />
+                      <PlaceRow key={l.id} lieu={toListe(l, distance)} plan={false} />
                     ))}
                   </ul>
                 </section>

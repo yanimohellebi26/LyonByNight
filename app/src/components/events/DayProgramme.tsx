@@ -36,9 +36,9 @@ export function DayProgramme({ day, near }: DayProgrammeProps) {
         {slots.map(({ hour, events }) => (
           <div
             key={hour}
-            className="grid grid-cols-[5.5rem_minmax(0,1fr)] items-baseline gap-x-4 sm:grid-cols-[8rem_minmax(0,1fr)]"
+            className="mt-2 items-baseline gap-x-4 sm:mt-0 sm:grid sm:grid-cols-[8rem_minmax(0,1fr)]"
           >
-            <p className="font-display text-4xl font-extrabold leading-none sm:text-5xl">{formatHour(hour!, locale)}</p>
+            <p className="font-display text-3xl font-extrabold leading-none sm:text-5xl">{formatHour(hour!, locale)}</p>
             <ul>
               {events.map((event) => (
                 <EventLine key={event.id} event={event} />

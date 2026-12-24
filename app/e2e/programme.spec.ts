@@ -137,12 +137,12 @@ test("the night theme is kept from one page and one language to the next", async
 for (const viewport of [SIZES[0], SIZES[3]]) {
   test(`an answer leads to the map, ${viewport.width} px wide`, async ({ page, request }) => {
     await page.setViewportSize(viewport);
-    const { data } = await (await request.get("/api/guide/the-soda-club")).json();
+    const { data } = await (await request.get("/api/guide/the-monkey-club")).json();
     const { id } = data;
     const events = [
       { type: "start" },
       { type: "text-start", id: "0" },
-      { type: "text-delta", id: "0", delta: `Voici un bar.\n\n[id:${id}] **The Soda Club** : cocktails *maison*.` },
+      { type: "text-delta", id: "0", delta: `Voici un bar.\n\n[id:${id}] **The Monkey Club** : cocktails *maison*.` },
       { type: "text-end", id: "0" },
       { type: "finish" },
     ];
@@ -155,11 +155,11 @@ for (const viewport of [SIZES[0], SIZES[3]]) {
     await page.goto("/fr");
     await page.getByTestId("ask-box").getByRole("listitem").first().getByRole("button").click();
     const panel = page.getByTestId("chat-panel");
-    await expect(panel).toContainText("The Soda Club : cocktails maison.");
+    await expect(panel).toContainText("The Monkey Club : cocktails maison.");
     const link = panel.getByRole("link", { name: "Voir sur la carte" });
     await expect(link).toBeInViewport({ ratio: 1 });
     await link.click();
-    await expect(page).toHaveURL(/carte\?lieu=the-soda-club/);
+    await expect(page).toHaveURL(/carte\?lieu=the-monkey-club/);
     // Beside the map on a wide screen, out of its way on a phone
     await expect(panel).toHaveCount(viewport.width >= 1100 ? 1 : 0);
   });

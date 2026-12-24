@@ -366,7 +366,7 @@
   "footer": {
     "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",
     "legal": "Mentions légales",
-    "photo_credits": "Photos de quartiers recadrées et tramées, Wikimedia Commons :",
+    "photo_credits": "Photos de quartiers recadrées, Wikimedia Commons :",
     "plan_credits": "Plan de Lyon : IGN Admin Express, © contributeurs OpenStreetMap.",
     "compare": "Comparer des adresses",
     "evening": "Préparer une soirée",
@@ -759,7 +759,7 @@
   "visiter": {
     "title": "Visiter Lyon",
     "meta_description": "Un parcours dans Lyon pour un jour, un week-end ou une semaine, selon vos envies : horaires vérifiés, plan, prix étudiant, à garder et à partager sans compte.",
-    "intro": "Trois réponses, un parcours sur le plan. Tout se modifie.",
+    "intro": "Indiquez votre durée, vos envies et votre rythme. Vous pouvez ensuite changer chaque étape.",
     "intro_presets": "Voir les parcours prêts",
     "q_duration": "Combien de temps restez-vous ?",
     "duration_jour": "1 jour",

@@ -136,7 +136,7 @@ export default async function HomePage() {
             <h2 className="mb-5 text-4xl md:text-5xl">{t(key)}</h2>
             <ul className="border-t-2 border-primary">
               {places.map((lieu) => (
-                <PlaceRow key={lieu.id} lieu={lieu} />
+                <PlaceRow key={lieu.id} lieu={lieu} plan={false} />
               ))}
             </ul>
             <p className="mt-3">
