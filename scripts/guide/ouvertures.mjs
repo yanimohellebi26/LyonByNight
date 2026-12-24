@@ -4,15 +4,45 @@ import OpeningHours from "opening_hours";
 process.env.TZ = "Europe/Paris";
 
 const LIEU = { lat: 45.76, lon: 4.84, address: { country_code: "fr", state: "Auvergne-Rhône-Alpes" } };
-const LUNDI = new Date(2027, 0, 11); // semaine sans jour férié ni vacances scolaires
-const minutes = (d) => Math.round((d - LUNDI) / 60000);
+const LUNDI = new Date(2027, 0, 11); // semaine sans jour férié ni vacances scolaires, celle de construire.mjs
+const JOUR = 86400000;
+
+/** Minutes depuis le lundi 0 h, à l'heure affichée : un changement d'heure dans la semaine ne décale rien. */
+const depuis = (lundi) => (d) =>
+  Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(lundi.getFullYear(), lundi.getMonth(), lundi.getDate())) / JOUR) * 1440 +
+  d.getHours() * 60 + d.getMinutes();
+
+/** Dimanche de Pâques (algorithme de Meeus). */
+function paques(annee) {
+  const a = annee % 19, b = Math.floor(annee / 100), c = annee % 100;
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const m = Math.floor((a + 11 * h + 22 * l) / 451);
+  const n = h + l - 7 * m + 114;
+  return new Date(annee, Math.floor(n / 31) - 1, (n % 31) + 1);
+}
+const cleJour = (d) => `${d.getMonth() + 1}-${d.getDate()}`;
+const plus = (d, jours) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + jours);
+const estFerie = (d) => {
+  const p = paques(d.getFullYear());
+  return ["1-1", "5-1", "5-8", "7-14", "8-15", "11-1", "11-11", "12-25", ...[1, 39, 50].map((n) => cleJour(plus(p, n)))].includes(cleJour(d));
+};
+
+/** Le lundi de la semaine en cours, ou de la première qui suit sans jour férié. */
+export function semaineOrdinaire(date) {
+  const [a, m, j] = date.split("-").map(Number);
+  let lundi = new Date(a, m - 1, j);
+  lundi = plus(lundi, -((lundi.getDay() + 6) % 7));
+  while ([0, 1, 2, 3, 4, 5, 6].some((n) => estFerie(plus(lundi, n)))) lundi = plus(lundi, 7);
+  return lundi;
+}
 
 /** [[début, fin], …] en minutes depuis le lundi 0 h, ou null si les horaires sont absents ou illisibles. */
-export function plages(texte) {
+export function plages(texte, lundi = LUNDI) {
   if (!texte) return null;
   try {
-    const fin = new Date(LUNDI.getTime() + 7 * 86400000);
-    const l = new OpeningHours(texte, LIEU, { locale: "fr" }).getOpenIntervals(LUNDI, fin)
+    const minutes = depuis(lundi);
+    const l = new OpeningHours(texte, LIEU, { locale: "fr" }).getOpenIntervals(lundi, plus(lundi, 7))
       .filter(([, , incertain]) => !incertain)
       .map(([a, b]) => [minutes(a), minutes(b)]);
     return l.length ? l : null;

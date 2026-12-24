@@ -96,6 +96,7 @@ export async function collecter(entree: Entree): Promise<Resultat> {
           nombre: evenements.filter((e) => e.liens?.some((l: LienEvenement) => l.source === id)).length,
           lu_le: erreur ? (avant?.lu_le ?? null) : aujourdhui,
           erreur,
+          pannes_de_suite: erreur ? (avant?.pannes_de_suite ?? 0) + 1 : 0,
         };
       }),
     },

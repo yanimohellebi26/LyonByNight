@@ -7,6 +7,8 @@ type Raw = Partial<Lieu> &
   Pick<Lieu, "id" | "nom" | "slug" | "coordonnees" | "google_maps" | "sources" | "date_maj"> & {
     readonly type?: "bar" | "club";
     readonly genre?: string;
+    /** Has dishes without meat, says OpenStreetMap. */
+    readonly vegetarien?: boolean | null;
   };
 
 let tarifs: ReadonlyMap<string, Tarif> | null = null;
@@ -23,10 +25,11 @@ function tarifDe(slug: string): Tarif | undefined {
 /** The two files say the same things in slightly different ways; the site sees one kind of place. */
 function toLieu(raw: Raw): Lieu {
   const evening = raw.univers === undefined;
-  const genres = raw.genres ?? (raw.genre ? [raw.genre] : []);
+  // "Vegetarian options" says something of a restaurant, it is not a kind of restaurant: it comes after the kind.
+  const genres = raw.genres ?? [...(raw.genre ? [raw.genre] : []), ...(raw.vegetarien ? ["vegetarien"] : [])];
+  const plainBar = evening && !genres.some((g) => /^(pub|club|strip-club)$/.test(g));
   const photo = photoForList(raw.slug);
   const tarif = tarifDe(raw.slug);
-  const plainBar = evening && !genres.some((g) => g === "pub" || g === "club");
   return {
     id: raw.id,
     nom: raw.nom,
@@ -42,6 +45,8 @@ function toLieu(raw: Raw): Lieu {
     ouvertures: raw.ouvertures ?? null,
     horaires_osm: raw.horaires_osm ?? null,
     horaires_texte: raw.horaires_texte ?? null,
+    horaires_source: raw.horaires_source ?? null,
+    horaires_a_verifier: raw.horaires_a_verifier ?? false,
     site_web: raw.site_web ?? null,
     instagram: raw.instagram ?? null,
     telephone: raw.telephone ?? null,

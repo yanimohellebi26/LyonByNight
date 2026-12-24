@@ -39,6 +39,15 @@ describe("the guide", () => {
     const wrong = guide.filter((l) => l.ouvertures?.some(([from, to]) => !(from >= 0 && from < 10080 && to > from)));
     expect(wrong.map((l) => l.slug)).toEqual([]);
   });
+
+  it("says who gives the hours, and when they were read", () => {
+    const wrong = guide.filter(
+      ({ horaires_osm, horaires_source: s }) =>
+        !!horaires_osm !== !!s || (s && !(s.nom && /^https?:/.test(s.url) && /^\d{4}-\d\d-\d\d$/.test(s.lu_le)))
+    );
+    expect(wrong.map((l) => l.slug)).toEqual([]);
+    expect(guide.filter((l) => l.ouvertures && !l.horaires_osm).map((l) => l.slug)).toEqual([]);
+  });
 });
 
 describe("one record for one place", () => {

@@ -43,6 +43,14 @@ export interface Tarif {
   readonly happy_hours?: readonly HappyHour[];
 }
 
+/** Who gives the opening hours, and when they were read there. */
+export interface HorairesSource extends Source {
+  /** Day the hours were last found there, or last seen to change. `date` is the one the source itself gives. */
+  readonly lu_le: string;
+  /** Checked by hand, and valid until that day. */
+  readonly jusquau?: string;
+}
+
 export interface Bilingue {
   readonly fr: string | null;
   readonly en: string | null;
@@ -94,6 +102,9 @@ export interface Lieu {
   readonly ouvertures: readonly Ouverture[] | null;
   readonly horaires_osm: string | null;
   readonly horaires_texte: string | null;
+  readonly horaires_source: HorairesSource | null;
+  /** Two sources disagree, and no date tells which is right. */
+  readonly horaires_a_verifier: boolean;
 
   readonly site_web: string | null;
   readonly instagram: string | null;
@@ -123,7 +134,8 @@ export interface Lieu {
   readonly guides: readonly Source[];
   readonly sources: readonly Source[];
   readonly visite: Visite | null;
-  readonly date_maj: string;
+  /** Day of the most recent source that speaks of the place, null when none is dated. */
+  readonly date_maj: string | null;
 }
 
 /** What a line of a list shows. */

@@ -88,6 +88,8 @@ export interface Evenement {
   /** First and last day of what runs without a session list, such as an exhibition */
   readonly du?: string;
   readonly au?: string;
+  /** A meeting held every week, or on given weeks of the month. 1 = Monday to 7 = Sunday. */
+  readonly regulier?: { readonly frequence: "semaine" | "mois"; readonly jours: readonly number[] };
   /** Every source that announces it, `source` and `url` first */
   readonly liens?: readonly LienEvenement[];
 }

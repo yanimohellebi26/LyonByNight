@@ -29,6 +29,11 @@ jobs:
           cache: npm
           cache-dependency-path: app/package-lock.json
 
+      # The tests of scripts/ read opening hours with the collector's own install.
+      - name: Install the collector
+        working-directory: .
+        run: npm ci
+
       - name: Install dependencies
         run: npm ci
 

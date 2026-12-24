@@ -7,9 +7,10 @@ import { lireIcs } from "./lecteurs/ics";
 import { lireJsonLd } from "./lecteurs/json-ld";
 import { lireOpenAgenda } from "./lecteurs/openagenda";
 import { lireOuvertures } from "./lecteurs/ouvertures";
-import { lireAssociations } from "./sources/associations";
+import { datesRegulieres, lireAssociations } from "./sources/associations";
 import { crous } from "./sources/crous";
 import * as lyonFr from "./sources/lyon-fr";
+import { clefDeVoute, liensPaddy, lireRayonne, petitSalon } from "./sources/soirees";
 import * as visiterLyon from "./sources/visiter-lyon";
 import type { Contexte } from "./types";
 
@@ -178,18 +179,76 @@ describe("pages", () => {
 });
 
 describe("associations", () => {
-  it("gives the agenda announced dates only, never a weekly meeting", () => {
+  it("gives the agenda the announced dates, and the regular ones whose rhythm is stated", () => {
     const quoi = { fr: "Concert de printemps", en: "" };
     const base = {
       id: "x", nom: "Chœur Test", theme: "culture", description: quoi, ouvert_a_tous: true, site: null, instagram: null,
       source: "https://exemple.org", verifie_le: "2026-12-24",
     } as const;
     const lus = lireAssociations([
-      { ...base, rendez_vous: [{ quoi, dates: ["2027-04-02"], gratuit: true }, { quoi, jours: [2], frequence: "semaine" }] },
-    ]);
+      { ...base, rendez_vous: [{ quoi, dates: ["2027-04-02"], gratuit: true }, { quoi, jours: [2] }] },
+    ], "2027-01-28");
     expect(lus.map((e) => [e.titre, e.seances, e.prix])).toEqual([
       ["Concert de printemps, Chœur Test", [{ date: "2027-04-02", heure_debut: "", heure_fin: undefined }], "Gratuit"],
     ]);
+
+    // Every Tuesday, until the holidays of February 13th; none in between, then it starts again.
+    const mardi = { quoi: { fr: "Répétition", en: "" }, jours: [2], frequence: "semaine" } as const;
+    const [regulier] = lireAssociations([{ ...base, rendez_vous: [mardi] }], "2027-01-28");
+    expect(regulier).toMatchObject({ titre: "Répétition, Chœur Test", url: "https://exemple.org", regulier: { frequence: "semaine", jours: [2] } });
+    expect(regulier.seances?.map((x) => x.date)).toEqual(["2027-02-02", "2027-02-09", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-23"]);
+    expect(datesRegulieres({ ...mardi, frequence: "mois", semaines: [1] }, "2027-01-28")).toEqual(["2027-02-02", "2027-03-02"]);
+    // A site that asks for an agreement is not relayed.
+    expect(lireAssociations([{ ...base, source: "https://www.mjcjeanmace.com/", rendez_vous: [mardi] }], "2027-01-28")).toEqual([]);
+  });
+});
+
+describe("nights out", () => {
+  const pages = (parUrl: Record<string, string>): Client => ({
+    texte: async (url) => parUrl[url] ?? Promise.reject(new Error(url)),
+    json: async () => Promise.reject(new Error("json")),
+  });
+  const ld = (o: object) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", ...o })}</script>`;
+  const nuit = "https://www.lpslyon.fr/programmation/une-nuit/";
+  const club = pages({
+    "https://www.lpslyon.fr/programmation/": ld({ "@type": "ItemList", itemListElement: [{ "@type": "ListItem", position: 1, url: nuit, name: "UNE NUIT" }] }),
+    [nuit]: ld({
+      "@type": "MusicEvent", name: "UNE NUIT", startDate: "2026-12-26T23:30:00+01:00", endDate: "2026-12-27T06:30:00+01:00",
+      location: { name: "Le Petit Salon", address: { streetAddress: "3 rue de Cronstadt", postalCode: "69007", addressLocality: "Lyon" } },
+    }),
+  });
+
+  it("reads the club's own programme, a page per night, within the budget", async () => {
+    const [lu] = await petitSalon.lire({ ...contexte(club), fiches: { restantes: 5 } });
+    expect(lu).toMatchObject({ titre: "UNE NUIT", type: "dj_set", url: nuit, lu_le: "2026-12-24", seances: [{ date: "2026-12-26", heure_debut: "23:30", heure_fin: "06:30" }] });
+    expect(await petitSalon.lire(contexte(club))).toEqual([]);
+  });
+
+  it("takes the time out of the titles of the jazz club", async () => {
+    const page = ld({ "@type": "Event", name: "17h30 – THE SESSION", url: "https://www.laclefdevoute.fr/x/", startDate: "2027-01-08T17:30:00+01:00" });
+    const lus = await clefDeVoute.lire(contexte(pages({ "https://www.laclefdevoute.fr/concerts-de-jazz-a-lyon/": page })));
+    expect(lus).toMatchObject([{ titre: "THE SESSION", type: "concert", seances: [{ date: "2027-01-08", heure_debut: "17:30" }] }]);
+  });
+
+  it("finds the year the hall never writes, and tells a club night from a concert and a market", () => {
+    const carte = (titre: string, jour: string, heures: string) =>
+      `<div class="evenement-card"><div class="evenement-card-tax"><a>Musique</a></div><a href="https://larayonne.org/e/" class="evenement-card-title">${titre}</a><div class="evenement-card-date">${jour}</div><div class="evenement-card-horaire">${heures}</div></div>`;
+    const html =
+      carte("[NIGHT CLUB] NYE", "jeu. 31 décembre", "22h > 10h") +
+      carte("[NIGHT CLUB] 23:59", "du ven. 19 février au sam. 20 février", "23h30 > 05h") +
+      carte("ORDEN OGAN", "mer. 20 janvier", "à partir de 18h") +
+      carte("VINYL POP MARKET #9", "dim. 31 janvier", "10h > 18h");
+    expect(lireRayonne(html, "2026-12-24").map((e) => [e.titre, e.type, e.seances?.[0]])).toEqual([
+      ["NYE", "dj_set", { date: "2026-12-31", heure_debut: "22:00", heure_fin: "10:00" }],
+      ["23:59", "dj_set", { date: "2027-02-19", heure_debut: "23:30", heure_fin: "05:00" }],
+      ["ORDEN OGAN", "concert", { date: "2027-01-20", heure_debut: "18:00" }],
+      ["VINYL POP MARKET #9", undefined, { date: "2027-01-31", heure_debut: "10:00", heure_fin: "18:00" }],
+    ]);
+  });
+
+  it("leaves out the matches a pub shows on its screens", () => {
+    const html = `<ul><li class="match-feed-item"><a href="/fr/events/lou">LOU</a></li></ul><article class="event-card"><a href="/fr/events/quiz">Quiz</a></article>`;
+    expect(liensPaddy(html)).toEqual(["https://paddyscorner.com/fr/events/quiz"]);
   });
 });
 

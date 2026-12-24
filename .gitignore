@@ -29,6 +29,8 @@ data/*.json
 !data/pratique.json
 !data/temps-forts.json
 !data/etat-agenda.json
+!data/etat-lieux.json
+!data/fermes.json
 !data/events.json
 !data/photos.json
 !data/ambiance.json

@@ -74,6 +74,35 @@
   ]
  },
  {
+  "id": "the-after-shopping-session-7739fe",
+  "titre": "THE AFTER SHOPPING SESSION",
+  "description": "",
+  "date": "2026-12-24",
+  "heure_debut": "17:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/17h30-the-after-shopping-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/17h30-the-after-shopping-session/"
+   }
+  ],
+  "heure_fin": "19:00"
+ },
+ {
   "id": "le-divan-soiree-reveillon-noel-e600c1",
   "titre": "Le Divan - soirée Réveillon Noel",
   "description": "",
@@ -104,6 +133,76 @@
     "lu_le": "2026-12-24"
    }
   ]
+ },
+ {
+  "id": "the-before-dinner-session-d9e1ce",
+  "titre": "THE BEFORE DINNER SESSION",
+  "description": "",
+  "date": "2026-12-24",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/"
+   }
+  ],
+  "heure_fin": "20:30",
+  "seances": [
+   {
+    "date": "2026-12-24",
+    "heure_debut": "19:00",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2026-12-31",
+    "heure_debut": "20:30",
+    "heure_fin": "22:00"
+   }
+  ]
+ },
+ {
+  "id": "christmas-with-friends-6c2d65",
+  "titre": "CHRISTMAS WITH FRIENDS",
+  "description": "",
+  "date": "2026-12-24",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-christmas-with-friends/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-christmas-with-friends/"
+   }
+  ],
+  "heure_fin": "23:30"
  },
  {
   "id": "direction-donjon-b63745",
@@ -348,6 +447,37 @@
   ]
  },
  {
+  "id": "heliodore-perrot-ec4603",
+  "titre": "HELIODORE PERROT",
+  "description": "",
+  "date": "2026-12-26",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/heliodore-perrot-5/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/heliodore-perrot-5/"
+   }
+  ],
+  "heure_fin": "23:30"
+ },
+ {
   "id": "ldlc-asvel-dijon-betclic-elite-7740a3",
   "titre": "LDLC ASVEL – Dijon (Betclic Élite)",
   "description": "",
@@ -368,6 +498,64 @@
    {
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
+   }
+  ]
+ },
+ {
+  "id": "thomas-blaisel-68d940",
+  "titre": "THOMAS BLAISEL",
+  "description": "",
+  "date": "2026-12-26",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/thomas-blaisel-11/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/thomas-blaisel-11/"
+   }
+  ],
+  "heure_fin": "23:30"
+ },
+ {
+  "id": "this-is-rave-sunt-p-h-oe-n-i-x-114ded",
+  "titre": "THIS IS RAVE : SUNT, P H OE N I X",
+  "description": "",
+  "date": "2026-12-26",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-rave-sunt-vtek/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-rave-sunt-vtek/",
+    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -593,6 +781,88 @@
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-machine-de-turing",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "cleobule-perrot-a6e53a",
+  "titre": "CLEOBULE PERROT",
+  "description": "",
+  "date": "2026-12-27",
+  "heure_debut": "19:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/cleobule-perrot-13/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/cleobule-perrot-13/"
+   }
+  ],
+  "heure_fin": "22:30",
+  "seances": [
+   {
+    "date": "2026-12-27",
+    "heure_debut": "19:30",
+    "heure_fin": "22:30"
+   },
+   {
+    "date": "2027-01-03",
+    "heure_debut": "19:30",
+    "heure_fin": "22:30"
+   }
+  ]
+ },
+ {
+  "id": "milo-volson-fournier-951fc3",
+  "titre": "MILO VOLSON FOURNIER",
+  "description": "",
+  "date": "2026-12-27",
+  "heure_debut": "19:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/milo-volson-fournier-20/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/milo-volson-fournier-20/"
+   }
+  ],
+  "heure_fin": "22:30",
+  "seances": [
+   {
+    "date": "2026-12-27",
+    "heure_debut": "19:30",
+    "heure_fin": "22:30"
+   },
+   {
+    "date": "2027-01-03",
+    "heure_debut": "19:30",
+    "heure_fin": "22:30"
    }
   ]
  },
@@ -876,13 +1146,13 @@
   ],
   "prix_entree": "14 à 22 €",
   "gratuit": false,
-  "lieu_id": "l4-139",
+  "lieu_id": "apidae-sitraLOI116446",
   "lieu_nom": "Le Complexe",
   "adresse": "7 rue des Capucins, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.769152,
-   "lng": 4.832854
+   "lat": 45.769139,
+   "lng": 4.832865
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-grand-cri-d-amour",
@@ -1373,6 +1643,76 @@
   "heure_fin": "22:00"
  },
  {
+  "id": "jam-du-mercredi-fcb693",
+  "titre": "JAM du MERCREDI",
+  "description": "",
+  "date": "2026-12-30",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-mercredi-18/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-mercredi-18/"
+   }
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "heure_fin": "23:30",
+  "seances": [
+   {
+    "date": "2026-12-30",
+    "heure_debut": "20:30",
+    "heure_fin": "23:30"
+   },
+   {
+    "date": "2027-01-06",
+    "heure_debut": "20:30",
+    "heure_fin": "23:30"
+   }
+  ]
+ },
+ {
+  "id": "new-orleans-stomp-94969f",
+  "titre": "NEW ORLEANS STOMP",
+  "description": "",
+  "date": "2026-12-30",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/new-orleans-stomp/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/new-orleans-stomp/"
+   }
+  ],
+  "heure_fin": "23:30"
+ },
+ {
   "id": "nouvel-an-a-prague-d5bd22",
   "titre": "Nouvel An à Prague",
   "description": "",
@@ -1385,7 +1725,7 @@
   ],
   "prix_entree": "14 à 74 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -1450,6 +1790,35 @@
     "url": "https://openagenda.com/villeurbanne/events/1479090_les-cabarets-utopiques-et-fantasques-du-theatrum-mundi-3641971"
    }
   ]
+ },
+ {
+  "id": "the-sunset-session-6765f3",
+  "titre": "THE SUNSET SESSION",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "17:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/17h30-the-sunset-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/17h30-the-sunset-session/"
+   }
+  ],
+  "heure_fin": "19:00"
  },
  {
   "id": "jeremie-reners-86d894",
@@ -1687,6 +2056,35 @@
   ]
  },
  {
+  "id": "the-twilight-session-506de0",
+  "titre": "THE TWILIGHT SESSION",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h00-the-twilight-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h00-the-twilight-session/"
+   }
+  ],
+  "heure_fin": "20:30"
+ },
+ {
   "id": "le-grand-soir-de-l-annee-cdd74b",
   "titre": "Le Grand Soir de l'Année",
   "description": "",
@@ -1731,8 +2129,8 @@
   "adresse": "26 rue Lanterne, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.765645,
-   "lng": 4.831985
+   "lat": 45.765641,
+   "lng": 4.831986
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reveillon-de-la-saint-sylvestre-au-hot-club",
@@ -1740,6 +2138,86 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reveillon-de-la-saint-sylvestre-au-hot-club",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "23-59-nye-12h-marathon-w-ueberrest-kichta-rekkt-ccb78b",
+  "titre": "23:59 – NYE – 12H MARATHON w/ UEBERREST, KICHTA, REKKT & MORE",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "22:00",
+  "heure_fin": "10:00",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/2359-nye-12h-marathon-w-ueberrest-kichta-rekkt-more/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/2359-nye-12h-marathon-w-ueberrest-kichta-rekkt-more/"
+   }
+  ]
+ },
+ {
+  "id": "bal-swing-jazz-live-the-midnight-session-4971d4",
+  "titre": "BAL SWING – JAZZ LIVE – THE MIDNIGHT SESSION",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "22:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/22h00-the-midnight-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/22h00-the-midnight-session/"
+   }
+  ],
+  "heure_fin": "23:30"
+ },
+ {
+  "id": "this-is-2027-owenruga-no2t-more-db3af6",
+  "titre": "THIS IS 2027 : OWENRUGA, NO2T & MORE",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "23:59",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-2027-owenruga-no2t-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-2027-owenruga-no2t-more/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -2005,6 +2483,64 @@
   ]
  },
  {
+  "id": "karim-addadi-8eaf9b",
+  "titre": "KARIM ADDADI",
+  "description": "",
+  "date": "2027-01-02",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/karim-addadi-11/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/karim-addadi-11/"
+   }
+  ],
+  "heure_fin": "23:30"
+ },
+ {
+  "id": "milo-volson-fournier-109ce8",
+  "titre": "MILO VOLSON FOURNIER",
+  "description": "",
+  "date": "2027-01-02",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/milo-volson-fournier-18/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/milo-volson-fournier-18/"
+   }
+  ],
+  "heure_fin": "23:30"
+ },
+ {
   "id": "bluebell-cabaret-d44353",
   "titre": "Bluebell Cabaret",
   "description": "",
@@ -2062,6 +2598,37 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/fetes/club-mezigue-b2b-binary-digit",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "this-is-rave-escur-mauve-more-2b5da5",
+  "titre": "THIS IS RAVE : ESCURØ, MAUVE & MORE",
+  "description": "",
+  "date": "2027-01-02",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-rave-escuro-mauve-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-rave-escuro-mauve-more/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -2523,6 +3090,368 @@
   "heure_fin": "13:30"
  },
  {
+  "id": "footing-du-lundi-club-insa-athletisme-9bf578",
+  "titre": "Footing du lundi, Club INSA Athlétisme",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "18:20",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Station Vélo'v de la piscine universitaire, la Doua",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": "18:20"
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": "18:20"
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": "18:20"
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": "18:20"
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": "18:20"
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": "18:20"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    1
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/club-insa-athletisme",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/club-insa-athletisme"
+   }
+  ]
+ },
+ {
+  "id": "seances-du-soir-pimento-running-club-lyon-e2a145",
+  "titre": "Séances du soir, Pimento Running Club Lyon",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "19:15",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "prix_entree": "15 €",
+  "gratuit": false,
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-06",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-07",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-13",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-20",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-27",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-02-03",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-02-10",
+    "heure_debut": "19:15"
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": "19:15"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    1,
+    3,
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
+  "id": "denivele-ou-fractionne-lyon-running-crew-d8a372",
+  "titre": "Dénivelé ou fractionné, Lyon Running Crew",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "19:30",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Place des Célestins ou Guillotière",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": "19:30"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    1
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
+  "id": "repetition-orchestre-symphonique-des-grandes-eco-dacfc1",
+  "titre": "Répétition, Orchestre symphonique des grandes écoles de Lyon (OSGEL)",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "20:00",
+  "heure_fin": "22:15",
+  "type": "concert",
+  "categories": [
+   "culture",
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "ENS de Lyon, site Monod",
+  "adresse": "46 allée d'Italie, 69007 Lyon",
+  "zone": "7e",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": "20:00",
+    "heure_fin": "22:15"
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": "20:00",
+    "heure_fin": "22:15"
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": "20:00",
+    "heure_fin": "22:15"
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": "20:00",
+    "heure_fin": "22:15"
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": "20:00",
+    "heure_fin": "22:15"
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": "20:00",
+    "heure_fin": "22:15"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    1
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/lorchestre-symphonique-des-grandes-ecoles-de-lyon-osgel",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/lorchestre-symphonique-des-grandes-ecoles-de-lyon-osgel"
+   }
+  ]
+ },
+ {
+  "id": "rencontre-au-local-lundi-exit-896928",
+  "titre": "Rencontre au local (lundi), Exit",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "20:30",
+  "type": "scientific",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": "20:30"
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": "20:30"
+   }
+  ],
+  "regulier": {
+   "frequence": "mois",
+   "jours": [
+    1
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/exit",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/exit"
+   }
+  ]
+ },
+ {
+  "id": "distribution-alimentaire-lundi-linkee-lyon-61457c",
+  "titre": "Distribution alimentaire (lundi), Linkee Lyon",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "",
+  "type": "autre",
+  "categories": [],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Heat",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    1
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/linkee",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/linkee"
+   }
+  ]
+ },
+ {
   "id": "fetez-la-nouvelle-annee-a-l-hotel-de-ville-9d69ce",
   "titre": "Fêtez la nouvelle année à l'hôtel de ville !",
   "description": "",
@@ -2538,6 +3467,160 @@
     "source": "lyon_fr",
     "url": "https://www.lyon.fr/evenement/animation/fetez-la-nouvelle-annee-lhotel-de-ville",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "mise-en-scene-de-pieces-troupe-theatrale-de-l-in-ff1e6d",
+  "titre": "Mise en scène de pièces, Troupe Théâtrale de l'INSA",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "",
+  "type": "autre",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-07",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    1,
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/troupe-theatrale-de-linsa",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/troupe-theatrale-de-linsa"
+   }
+  ]
+ },
+ {
+  "id": "permanence-jeux-cluji-club-jeux-imaginaire-956336",
+  "titre": "Permanence jeux, CLUJI – Club Jeux & Imaginaire",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "",
+  "type": "autre",
+  "categories": [],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-08",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-15",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-22",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-29",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-05",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-12",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    1,
+    5
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/cluji",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/cluji"
    }
   ]
  },
@@ -2632,6 +3715,759 @@
   "heure_fin": "13:30"
  },
  {
+  "id": "entrainement-encadre-lyon-ultra-run-e0bd89",
+  "titre": "Entraînement encadré, Lyon Ultra Run",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "19:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "prix_entree": "60 €",
+  "gratuit": false,
+  "lieu_id": "",
+  "lieu_nom": "Chalet de la Sarra",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
+  "id": "lindy-hop-intermediaires-gon-a-swing-6b0571",
+  "titre": "Lindy hop, intermédiaires, Gon'a Swing",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "19:00",
+  "heure_fin": "20:00",
+  "type": "autre",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Espace Rancy Part-Dieu",
+  "adresse": "1 rue Desaix, 69003 Lyon",
+  "zone": "3e",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "19:00",
+    "heure_fin": "20:00"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "19:00",
+    "heure_fin": "20:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "19:00",
+    "heure_fin": "20:00"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "19:00",
+    "heure_fin": "20:00"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "19:00",
+    "heure_fin": "20:00"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "19:00",
+    "heure_fin": "20:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.gonaswing.fr/nos-cours",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.gonaswing.fr/nos-cours"
+   }
+  ]
+ },
+ {
+  "id": "permanence-ouverte-laboratoire-ouvert-lyonnais-l-19f226",
+  "titre": "Permanence ouverte, Laboratoire Ouvert Lyonnais (LOL)",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "19:00",
+  "type": "autre",
+  "categories": [
+   "tech"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Local du LOL",
+  "adresse": "7 place Louis Chazette, 69001 Lyon",
+  "zone": "1er",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://labolyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://labolyon.fr/"
+   }
+  ]
+ },
+ {
+  "id": "soiree-jeux-de-societe-moi-j-m-en-fous-je-triche-b54734",
+  "titre": "Soirée jeux de société, Moi j'm'en fous je triche",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "19:00",
+  "type": "soiree_theme",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "10 €",
+  "gratuit": false,
+  "lieu_id": "",
+  "adresse": "8 rue René Leynaud, 69001 Lyon",
+  "zone": "1er",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-06",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-07",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-08",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-13",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-15",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-20",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-22",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-27",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-29",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-03",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-05",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-10",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-12",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2,
+    3,
+    4,
+    5
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.debitdejeux.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.debitdejeux.fr/"
+   }
+  ]
+ },
+ {
+  "id": "trail-urbain-courir-a-lyon-027e5b",
+  "titre": "Trail urbain, Courir à Lyon",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "19:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Boutique Distance",
+  "adresse": "1 rue de la Platière, 69001 Lyon",
+  "zone": "1er",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.couriralyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.couriralyon.fr/"
+   }
+  ]
+ },
+ {
+  "id": "vitesse-cotes-et-renforcement-aaa-lyon-8158f5",
+  "titre": "Vitesse, côtes et renforcement, AAA Lyon",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "19:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Parc de la Tête d'Or, allée des Ébats",
+  "adresse": "69006 Lyon",
+  "zone": "6e",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.aaalyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.aaalyon.fr/"
+   }
+  ]
+ },
+ {
+  "id": "lindy-hop-debutants-gon-a-swing-424d8f",
+  "titre": "Lindy hop, débutants, Gon'a Swing",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "20:00",
+  "heure_fin": "21:00",
+  "type": "autre",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Espace Rancy Part-Dieu",
+  "adresse": "1 rue Desaix, 69003 Lyon",
+  "zone": "3e",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "20:00",
+    "heure_fin": "21:00"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "20:00",
+    "heure_fin": "21:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "20:00",
+    "heure_fin": "21:00"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "20:00",
+    "heure_fin": "21:00"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "20:00",
+    "heure_fin": "21:00"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "20:00",
+    "heure_fin": "21:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.gonaswing.fr/nos-cours",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.gonaswing.fr/nos-cours"
+   }
+  ]
+ },
+ {
+  "id": "paddy-s-pubquiz-1dcc49",
+  "titre": "Paddy's Pubquiz",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "20:30",
+  "type": "quiz",
+  "categories": [
+   "soiree"
+  ],
+  "lieu_id": "l3-97",
+  "lieu_nom": "Paddy's Corner",
+  "adresse": "4 Rue de la Terrasse, 69004 Lyon",
+  "zone": "4e",
+  "coordonnees": {
+   "lat": 45.774723,
+   "lng": 4.83066
+  },
+  "source": "paddys_corner",
+  "url": "https://paddyscorner.com/fr/events/paddy-s-pubquiz-371",
+  "liens": [
+   {
+    "source": "paddys_corner",
+    "url": "https://paddyscorner.com/fr/events/paddy-s-pubquiz-371",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:00",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "20:30",
+    "heure_fin": "22:00"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "20:30",
+    "heure_fin": "22:00"
+   }
+  ]
+ },
+ {
+  "id": "distribution-alimentaire-mardi-linkee-lyon-fd95ea",
+  "titre": "Distribution alimentaire (mardi), Linkee Lyon",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "",
+  "type": "autre",
+  "categories": [],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Maison des étudiants",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/linkee",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/linkee"
+   }
+  ]
+ },
+ {
+  "id": "entrainement-d-improvisation-troupe-theatrale-de-62f834",
+  "titre": "Entraînement d'improvisation, Troupe Théâtrale de l'INSA",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "",
+  "type": "theater",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/troupe-theatrale-de-linsa",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/troupe-theatrale-de-linsa"
+   }
+  ]
+ },
+ {
+  "id": "entrainement-contresens-d1da67",
+  "titre": "Entraînement, contresens.",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
+  "id": "entrainement-lyon-mountain-trail-cb3dd5",
+  "titre": "Entraînement, Lyon Mountain Trail",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Parc de la Tête d'Or ou pentes de Lyon",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-07",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    2,
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
   "id": "les-sisters-a-mini-world-98f3a7",
   "titre": "Les Sisters à Mini World",
   "description": "",
@@ -2643,10 +4479,14 @@
   ],
   "prix_entree": "10,90 à 54 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "apidae-mini-world-lyon",
   "lieu_nom": "Mini World Lyon",
   "adresse": "3 avenue de Bohlen, 69120 Vaulx-en-Velin",
   "zone": "metropole",
+  "coordonnees": {
+   "lat": 45.764788,
+   "lng": 4.923236
+  },
   "du": "2027-01-05",
   "au": "2027-01-15",
   "source": "visiter_lyon",
@@ -2932,7 +4772,7 @@
   ],
   "prix_entree": "10 à 18 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -3089,6 +4929,113 @@
   ]
  },
  {
+  "id": "piste-aaa-lyon-ea80d9",
+  "titre": "Piste, AAA Lyon",
+  "description": "",
+  "date": "2027-01-06",
+  "heure_debut": "18:30",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Parc de Gerland",
+  "adresse": "69007 Lyon",
+  "zone": "7e",
+  "seances": [
+   {
+    "date": "2027-01-06",
+    "heure_debut": "18:30"
+   },
+   {
+    "date": "2027-01-13",
+    "heure_debut": "18:30"
+   },
+   {
+    "date": "2027-01-20",
+    "heure_debut": "18:30"
+   },
+   {
+    "date": "2027-01-27",
+    "heure_debut": "18:30"
+   },
+   {
+    "date": "2027-02-03",
+    "heure_debut": "18:30"
+   },
+   {
+    "date": "2027-02-10",
+    "heure_debut": "18:30"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    3
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.aaalyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.aaalyon.fr/"
+   }
+  ]
+ },
+ {
+  "id": "run-social-lyon-running-crew-27b30a",
+  "titre": "Run social, Lyon Running Crew",
+  "description": "",
+  "date": "2027-01-06",
+  "heure_debut": "19:30",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-06",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-01-13",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-01-20",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-01-27",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-02-03",
+    "heure_debut": "19:30"
+   },
+   {
+    "date": "2027-02-10",
+    "heure_debut": "19:30"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    3
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
   "id": "toi-toi-le-quiz-d7af98",
   "titre": "Toï-Toï le Quiz",
   "description": "",
@@ -3171,6 +5118,33 @@
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/agents-doubles",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "marc-cabrera-0b68eb",
+  "titre": "MARC CABRERA",
+  "description": "",
+  "date": "2027-01-06",
+  "heure_debut": "20:30",
+  "heure_fin": "23:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/marc-cabrera-14/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/marc-cabrera-14/"
    }
   ]
  },
@@ -3371,6 +5345,63 @@
   "heure_fin": "13:30"
  },
  {
+  "id": "course-et-fitness-jeudi-courir-a-lyon-f48199",
+  "titre": "Course et fitness (jeudi), Courir à Lyon",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "19:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Parc de la Tête d'Or",
+  "adresse": "69006 Lyon",
+  "zone": "6e",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.couriralyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.couriralyon.fr/"
+   }
+  ]
+ },
+ {
   "id": "jeudi-du-graphisme-des-souvenirs-de-vacances-int-53b86b",
   "titre": "Jeudi du graphisme : Des souvenirs de vacances interactifs",
   "description": "",
@@ -3401,6 +5432,329 @@
    }
   ],
   "heure_fin": "21:00"
+ },
+ {
+  "id": "sortie-du-jeudi-muule-outdoor-club-lyon-3a3636",
+  "titre": "Sortie du jeudi, Muule Outdoor Club Lyon",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "19:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Boutique Muule",
+  "adresse": "23 quai Saint-Antoine, 69002 Lyon",
+  "zone": "2e",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
+  "id": "vitesse-aaa-lyon-64e7b5",
+  "titre": "Vitesse, AAA Lyon",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "19:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Parc de Parilly, parking sud",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": "19:00"
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": "19:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.aaalyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.aaalyon.fr/"
+   }
+  ]
+ },
+ {
+  "id": "cours-de-west-coast-swing-mafia-du-swing-784955",
+  "titre": "Cours de West Coast Swing, Mafia du Swing",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "19:30",
+  "heure_fin": "20:30",
+  "type": "workshop",
+  "categories": [
+   "culture"
+  ],
+  "prix_entree": "295 €",
+  "gratuit": false,
+  "lieu_id": "",
+  "adresse": "184 rue Marcel Mérieux, 69007 Lyon",
+  "zone": "7e",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.mafiaduswing.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.mafiaduswing.fr/"
+   }
+  ]
+ },
+ {
+  "id": "jam-du-jeudi-a545e4",
+  "titre": "JAM du JEUDI",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "20:30",
+  "heure_fin": "23:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-jeudi-26/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-jeudi-26/"
+   }
+  ]
+ },
+ {
+  "id": "karim-addadi-b4f682",
+  "titre": "KARIM ADDADI",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/karim-addadi-12/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/karim-addadi-12/"
+   }
+  ],
+  "heure_fin": "23:30",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": "20:30",
+    "heure_fin": "23:30"
+   },
+   {
+    "date": "2027-01-09",
+    "heure_debut": "20:30",
+    "heure_fin": "23:30"
+   }
+  ]
+ },
+ {
+  "id": "max-flo-live-545bbb",
+  "titre": "Max & Flo LIVE",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "20:30",
+  "heure_fin": "23:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-97",
+  "lieu_nom": "Paddy's Corner",
+  "adresse": "4 Rue de la Terrasse, 69004 Lyon",
+  "zone": "4e",
+  "coordonnees": {
+   "lat": 45.774723,
+   "lng": 4.83066
+  },
+  "source": "paddys_corner",
+  "url": "https://paddyscorner.com/fr/events/max-flo-live",
+  "liens": [
+   {
+    "source": "paddys_corner",
+    "url": "https://paddyscorner.com/fr/events/max-flo-live",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "atelier-de-danse-fuzyon-centre-lgbti-lyon-f23ea2",
+  "titre": "Atelier de danse FuZyon, Centre LGBTI+ Lyon",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "",
+  "type": "theater",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.centrelgbtilyon.org/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.centrelgbtilyon.org/"
+   }
+  ]
  },
  {
   "id": "gisele-halimi-l-avocate-insoumise-d5fd0b",
@@ -3463,6 +5817,112 @@
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/expositions/l-hivernal-de-lyon",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "repetition-a-voix-et-a-vapeur-678f88",
+  "titre": "Répétition, À Voix et à Vapeur",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "",
+  "type": "autre",
+  "categories": [],
+  "lieu_id": "",
+  "lieu_nom": "Jean Macé",
+  "adresse": "69007 Lyon",
+  "zone": "7e",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.avoixetavapeur.org/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.avoixetavapeur.org/"
+   }
+  ]
+ },
+ {
+  "id": "seance-artistique-la-patte-6027db",
+  "titre": "Séance artistique, La Patte",
+  "description": "",
+  "date": "2027-01-07",
+  "heure_debut": "",
+  "type": "autre",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Maison des étudiants",
+  "seances": [
+   {
+    "date": "2027-01-07",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-14",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-21",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-28",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-04",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-11",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    4
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/la-patte",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/la-patte"
    }
   ]
  },
@@ -3661,6 +6121,107 @@
   ]
  },
  {
+  "id": "cedric-perrot-vibe-session-538e9f",
+  "titre": "CEDRIC PERROT VIBE SESSION",
+  "description": "",
+  "date": "2027-01-08",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/cedric-perrot-vibe-session-19/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/cedric-perrot-vibe-session-19/"
+   }
+  ],
+  "heure_fin": "23:30",
+  "seances": [
+   {
+    "date": "2027-01-08",
+    "heure_debut": "20:30",
+    "heure_fin": "23:30"
+   },
+   {
+    "date": "2027-01-09",
+    "heure_debut": "20:30",
+    "heure_fin": "23:30"
+   }
+  ]
+ },
+ {
+  "id": "stephane-vincenza-5a3bd8",
+  "titre": "STEPHANE VINCENZA",
+  "description": "",
+  "date": "2027-01-08",
+  "heure_debut": "20:30",
+  "heure_fin": "23:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/stephane-vincenza-19/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/stephane-vincenza-19/"
+   }
+  ]
+ },
+ {
+  "id": "23-59-paracek-the-jakob-sister-jeff-bisous-more-642f3b",
+  "titre": "23:59 : PARAÇEK, THE JAKOB SISTER, JEFF BISOUS & MORE",
+  "description": "",
+  "date": "2027-01-08",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "22,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/2359-paracek-the-jakob-sister-jeff-bisous-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/2359-paracek-the-jakob-sister-jeff-bisous-more/",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
   "id": "salon-de-l-etudiant-303693",
   "titre": "Salon de l'étudiant",
   "description": "",
@@ -3725,6 +6286,108 @@
     "date": "2027-03-06",
     "heure_debut": "09:00",
     "heure_fin": "16:00"
+   }
+  ]
+ },
+ {
+  "id": "entrainement-du-samedi-aaa-lyon-00403e",
+  "titre": "Entraînement du samedi, AAA Lyon",
+  "description": "",
+  "date": "2027-01-09",
+  "heure_debut": "09:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "Parc de Parilly",
+  "seances": [
+   {
+    "date": "2027-01-09",
+    "heure_debut": "09:00"
+   },
+   {
+    "date": "2027-01-16",
+    "heure_debut": "09:00"
+   },
+   {
+    "date": "2027-01-23",
+    "heure_debut": "09:00"
+   },
+   {
+    "date": "2027-01-30",
+    "heure_debut": "09:00"
+   },
+   {
+    "date": "2027-02-06",
+    "heure_debut": "09:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    6
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.aaalyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.aaalyon.fr/"
+   }
+  ]
+ },
+ {
+  "id": "fractionne-courir-a-lyon-9216f3",
+  "titre": "Fractionné, Courir à Lyon",
+  "description": "",
+  "date": "2027-01-09",
+  "heure_debut": "10:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "UFR STAPS, campus de la Doua",
+  "adresse": "69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "seances": [
+   {
+    "date": "2027-01-09",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-01-16",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-01-23",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-01-30",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-02-06",
+    "heure_debut": "10:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    6
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.couriralyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.couriralyon.fr/"
    }
   ]
  },
@@ -4307,6 +6970,77 @@
   ]
  },
  {
+  "id": "jeux-de-societe-moi-j-m-en-fous-je-triche-fb8f34",
+  "titre": "Jeux de société, Moi j'm'en fous je triche",
+  "description": "",
+  "date": "2027-01-09",
+  "heure_debut": "15:00",
+  "type": "autre",
+  "categories": [],
+  "prix_entree": "10 €",
+  "gratuit": false,
+  "lieu_id": "",
+  "adresse": "8 rue René Leynaud, 69001 Lyon",
+  "zone": "1er",
+  "seances": [
+   {
+    "date": "2027-01-09",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-01-10",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-01-16",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-01-17",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-01-23",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-01-24",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-01-30",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-01-31",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-02-06",
+    "heure_debut": "15:00"
+   },
+   {
+    "date": "2027-02-07",
+    "heure_debut": "15:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    6,
+    7
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.debitdejeux.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.debitdejeux.fr/"
+   }
+  ]
+ },
+ {
   "id": "concert-ravel-tchaikovski-63d263",
   "titre": "Concert Ravel -Tchaïkovski",
   "description": "",
@@ -4319,7 +7053,7 @@
   ],
   "prix_entree": "5 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -4396,6 +7130,37 @@
   ]
  },
  {
+  "id": "this-is-disco-vyktor-nova-more-814fb0",
+  "titre": "THIS IS DISCO : VYKTOR NOVA & MORE",
+  "description": "",
+  "date": "2027-01-09",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-disco-vyktor-nova-more-3/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-disco-vyktor-nova-more-3/",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
   "id": "bestiaire-nuits-de-la-lecture-ed4029",
   "titre": "Bestiaire [Nuits de la lecture]",
   "description": "",
@@ -4455,6 +7220,59 @@
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/sports-et-jeux/cours-de-yoga-au-chalet-du-parc",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "course-du-samedi-food-runners-club-lyon-968ee9",
+  "titre": "Course du samedi, Food Runners Club Lyon",
+  "description": "",
+  "date": "2027-01-09",
+  "heure_debut": "",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Parc de la Tête d'Or, porte des Enfants du Rhône",
+  "adresse": "69006 Lyon",
+  "zone": "6e",
+  "seances": [
+   {
+    "date": "2027-01-09",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-16",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-23",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-01-30",
+    "heure_debut": ""
+   },
+   {
+    "date": "2027-02-06",
+    "heure_debut": ""
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    6
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
    }
   ]
  },
@@ -4577,6 +7395,59 @@
   ]
  },
  {
+  "id": "course-et-fitness-dimanche-courir-a-lyon-ad8e8e",
+  "titre": "Course et fitness (dimanche), Courir à Lyon",
+  "description": "",
+  "date": "2027-01-10",
+  "heure_debut": "10:00",
+  "type": "sport",
+  "categories": [
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Parc de la Tête d'Or",
+  "adresse": "69006 Lyon",
+  "zone": "6e",
+  "seances": [
+   {
+    "date": "2027-01-10",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-01-17",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-01-24",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-01-31",
+    "heure_debut": "10:00"
+   },
+   {
+    "date": "2027-02-07",
+    "heure_debut": "10:00"
+   }
+  ],
+  "regulier": {
+   "frequence": "semaine",
+   "jours": [
+    7
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.couriralyon.fr/",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.couriralyon.fr/"
+   }
+  ]
+ },
+ {
   "id": "avant-premiere-les-profs-3-a2a311",
   "titre": "Avant-Première Les Profs 3",
   "description": "",
@@ -4620,7 +7491,7 @@
   ],
   "prix_entree": "10 à 54 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -4694,6 +7565,87 @@
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/mariza",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "once-upon-a-time-david-bowie-c5d382",
+  "titre": "Once Upon a time – David Bowie",
+  "description": "",
+  "date": "2027-01-10",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/12833-2/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/12833-2/"
+   }
+  ]
+ },
+ {
+  "id": "les-dimanches-du-swing-manouche-2e78ae",
+  "titre": "LES DIMANCHES DU SWING MANOUCHE",
+  "description": "",
+  "date": "2027-01-10",
+  "heure_debut": "19:30",
+  "heure_fin": "22:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/les-dimanches-du-swing-manouche-5/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/les-dimanches-du-swing-manouche-5/"
+   }
+  ]
+ },
+ {
+  "id": "vincent-perier-94adc4",
+  "titre": "VINCENT PERIER",
+  "description": "",
+  "date": "2027-01-10",
+  "heure_debut": "19:30",
+  "heure_fin": "22:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Les Grandes Voûtes",
+  "adresse": "27 rue burdeau, 69001 LYON",
+  "zone": "1er",
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/vincent-perier-12/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/vincent-perier-12/"
    }
   ]
  },
@@ -5837,7 +8789,7 @@
   ],
   "prix_entree": "10 à 44 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -5976,13 +8928,13 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "osm-les-subs",
+  "lieu_id": "apidae-sitraLOI748552",
   "lieu_nom": "Les SUBS",
   "adresse": "8 bis quai Saint Vincent, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.767952,
-   "lng": 4.816746
+   "lat": 45.767944,
+   "lng": 4.817952
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/debout-public",
@@ -6537,13 +9489,13 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "osm-les-subs",
+  "lieu_id": "apidae-sitraLOI748552",
   "lieu_nom": "Les SUBS",
   "adresse": "8 bis quai Saint Vincent, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.767952,
-   "lng": 4.816746
+   "lat": 45.767944,
+   "lng": 4.817952
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/hell-is-empty",
@@ -6551,6 +9503,36 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/hell-is-empty",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "l-instant-musical-951559",
+  "titre": "l'Instant Musical",
+  "description": "",
+  "date": "2027-01-14",
+  "heure_debut": "20:30",
+  "heure_fin": "23:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-97",
+  "lieu_nom": "Paddy's Corner",
+  "adresse": "4 Rue de la Terrasse, 69004 Lyon",
+  "zone": "4e",
+  "coordonnees": {
+   "lat": 45.774723,
+   "lng": 4.83066
+  },
+  "source": "paddys_corner",
+  "url": "https://paddyscorner.com/fr/events/l-instant-musical-jan-2027",
+  "liens": [
+   {
+    "source": "paddys_corner",
+    "url": "https://paddyscorner.com/fr/events/l-instant-musical-jan-2027",
     "lu_le": "2026-12-24"
    }
   ]
@@ -6568,13 +9550,13 @@
   ],
   "prix_entree": "25 €",
   "gratuit": false,
-  "lieu_id": "l4-139",
+  "lieu_id": "apidae-sitraLOI116446",
   "lieu_nom": "Le Complexe",
   "adresse": "7 rue des Capucins, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.769152,
-   "lng": 4.832854
+   "lat": 45.769139,
+   "lng": 4.832865
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/soiree-stand-up-chloe-drouet-ameziane",
@@ -7112,6 +10094,37 @@
   ]
  },
  {
+  "id": "encore-davyboi-paralich-zadix-more-a4504f",
+  "titre": "ENCORE : DAVYBOI, PARALICH, ZADIX & MORE",
+  "description": "",
+  "date": "2027-01-15",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "17,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/encore-davyboi-paralich-zadix-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/encore-davyboi-paralich-zadix-more/",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
   "id": "florent-pagny-c98a90",
   "titre": "Florent Pagny",
   "description": "",
@@ -7533,6 +10546,29 @@
   ]
  },
  {
+  "id": "comeback-kid-haywire-whispers-speedway-6d324e",
+  "titre": "COMEBACK KID + HAYWIRE + WHISPERS + SPEEDWAY",
+  "description": "",
+  "date": "2027-01-16",
+  "heure_debut": "18:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/comeback-kid-haywire-whispers-speedway/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/comeback-kid-haywire-whispers-speedway/"
+   }
+  ]
+ },
+ {
   "id": "noel-ethiopien-ca408f",
   "titre": "Noël éthiopien",
   "description": "",
@@ -7715,6 +10751,37 @@
   ]
  },
  {
+  "id": "this-is-rave-eder-krn-more-fef593",
+  "titre": "THIS IS RAVE : EDER, KRN & MORE",
+  "description": "",
+  "date": "2027-01-16",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-rave-eder-krn-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-rave-eder-krn-more/",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
   "id": "des-faits-comme-defis-dbb986",
   "titre": "Des faits comme défis",
   "description": "",
@@ -7820,13 +10887,13 @@
   ],
   "prix_entree": "25 €",
   "gratuit": false,
-  "lieu_id": "l4-139",
+  "lieu_id": "apidae-sitraLOI116446",
   "lieu_nom": "Le Complexe",
   "adresse": "7 rue des Capucins, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.769152,
-   "lng": 4.832854
+   "lat": 45.769139,
+   "lng": 4.832865
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/into-the-black",
@@ -7924,7 +10991,7 @@
   ],
   "prix_entree": "33 à 53 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -8522,6 +11589,29 @@
   "heure_fin": "16:30"
  },
  {
+  "id": "orden-ogan-77d39e",
+  "titre": "ORDEN OGAN",
+  "description": "",
+  "date": "2027-01-20",
+  "heure_debut": "18:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/orden-ogan/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/orden-ogan/"
+   }
+  ]
+ },
+ {
   "id": "laws-lyon-aws-user-group-b9a794",
   "titre": "LAWS :: Lyon AWS User Group",
   "description": "",
@@ -8751,6 +11841,32 @@
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/arthur-gomez-dans-please-stand-up",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "rencontre-au-local-mercredi-exit-afccd4",
+  "titre": "Rencontre au local (mercredi), Exit",
+  "description": "",
+  "date": "2027-01-20",
+  "heure_debut": "20:30",
+  "type": "scientific",
+  "categories": [
+   "culture"
+  ],
+  "lieu_id": "",
+  "regulier": {
+   "frequence": "mois",
+   "jours": [
+    3
+   ]
+  },
+  "source": "associations",
+  "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/exit",
+  "liens": [
+   {
+    "source": "associations",
+    "url": "https://www.lyoncampus.com/s-impliquer/annuaire-des-associations-etudiantes/detail/exit"
    }
   ]
  },
@@ -9498,7 +12614,7 @@
   ],
   "prix_entree": "10 à 54 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -9726,6 +12842,30 @@
   ]
  },
  {
+  "id": "vulves-assassines-poesie-zero-citron-sucre-b18691",
+  "titre": "VULVES ASSASSINES & POÉSIE ZÉRO + CITRON SUCRÉ",
+  "description": "",
+  "date": "2027-01-22",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "culture"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/vulves-assassines-poesie-zero-citron-sucre/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/vulves-assassines-poesie-zero-citron-sucre/"
+   }
+  ]
+ },
+ {
   "id": "lucas-debargue-e028c8",
   "titre": "Lucas Debargue",
   "description": "",
@@ -9738,7 +12878,7 @@
   ],
   "prix_entree": "10 à 44 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -9855,6 +12995,37 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/a-l-ombre-des-choses",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "juicy-eargasm-god-lola-cerise-area-ne-more-61e41e",
+  "titre": "JUICY : EARGASM GOD, LOLA CERISE, AREA ØNE & MORE",
+  "description": "",
+  "date": "2027-01-22",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "15,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/juicy-eargasm-god-lola-cerise-area-one-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/juicy-eargasm-god-lola-cerise-area-one-more/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -10582,6 +13753,61 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/on-est-tous-le-con-d-un-autre-enfin-y-en-a-qui-ont-de-l-avance",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "disco-rai-fe52ba",
+  "titre": "DISCO RAÏ",
+  "description": "",
+  "date": "2027-01-23",
+  "heure_debut": "23:00",
+  "heure_fin": "05:00",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/night-club-disco-rai/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/night-club-disco-rai/"
+   }
+  ]
+ },
+ {
+  "id": "this-is-rave-papa-sucre-mc-jul-more-dea555",
+  "titre": "THIS IS RAVE : PAPA SUCRE, MC JUL & MORE",
+  "description": "",
+  "date": "2027-01-23",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-rave-papa-sucre-mc-jul-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-rave-papa-sucre-mc-jul-more/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -11605,13 +14831,13 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "osm-les-subs",
+  "lieu_id": "apidae-sitraLOI748552",
   "lieu_nom": "Les SUBS",
   "adresse": "8 bis quai Saint Vincent, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.767952,
-   "lng": 4.816746
+   "lat": 45.767944,
+   "lng": 4.817952
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/marc",
@@ -11739,7 +14965,7 @@
   ],
   "prix_entree": "10 à 54 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -11787,13 +15013,13 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "osm-les-subs",
+  "lieu_id": "apidae-sitraLOI748552",
   "lieu_nom": "Les SUBS",
   "adresse": "8 bis quai Saint Vincent, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.767952,
-   "lng": 4.816746
+   "lat": 45.767944,
+   "lng": 4.817952
   },
   "source": "visiter_lyon",
   "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/non-noyees",
@@ -11961,7 +15187,7 @@
   ],
   "prix_entree": "17,50 à 35 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -12088,6 +15314,61 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-cadre-noir",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "encore-sant-s-blnk-kickheart-e7f62f",
+  "titre": "ENCORE : SANTØS, BLNK, KICKHEART",
+  "description": "",
+  "date": "2027-01-29",
+  "heure_debut": "23:30",
+  "heure_fin": "05:00",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/night-club-encore-santos-blnk-kickheart/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/night-club-encore-santos-blnk-kickheart/"
+   }
+  ]
+ },
+ {
+  "id": "monochromi-22-cera-khin-botl-night-owl-dsprnc-mo-31e94b",
+  "titre": "MONOCHROMI #22 : CERA KHIN, BOTL, NIGHT OWL, DSPRNC & MORE",
+  "description": "",
+  "date": "2027-01-29",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "14,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/monochromi-22-cera-khin-botl-night-owl-dsprnc-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/monochromi-22-cera-khin-botl-night-owl-dsprnc-more/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -12392,6 +15673,30 @@
   ]
  },
  {
+  "id": "10-ans-de-physical-tool-75dfef",
+  "titre": "10 ANS DE PHYSICAL TOOL",
+  "description": "",
+  "date": "2027-01-30",
+  "heure_debut": "17:00",
+  "heure_fin": "05:00",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/10-ans-physical-tool/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/10-ans-physical-tool/"
+   }
+  ]
+ },
+ {
   "id": "l-enfer-c-est-belle-mere-8c3ccd",
   "titre": "L'enfer c'est belle-mère",
   "description": "",
@@ -12475,6 +15780,37 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/nogender-oversize-10-years-outside-binary",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "xlr-th-en-greggio-tome-evy-joy-more-b7380e",
+  "titre": "XLR : TH;EN, GREGGIO, TOMË, EVY JOY & MORE",
+  "description": "",
+  "date": "2027-01-30",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "15,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/xlr-then-greggio-tome-evy-joy-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/xlr-then-greggio-tome-evy-joy-more/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -12575,6 +15911,28 @@
   ]
  },
  {
+  "id": "vinyl-pop-market-9-722f29",
+  "titre": "VINYL POP MARKET #9",
+  "description": "",
+  "date": "2027-01-31",
+  "heure_debut": "10:00",
+  "heure_fin": "18:00",
+  "type": "autre",
+  "categories": [],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/vinyl-pop-market-9/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/vinyl-pop-market-9/"
+   }
+  ]
+ },
+ {
   "id": "animation-cookeat-le-mystere-des-legumineuses-c4547a",
   "titre": "Animation Cookeat – Le mystère des légumineuses",
   "description": "",
@@ -12652,7 +16010,7 @@
   ],
   "prix_entree": "17,50 à 35 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -14471,7 +17829,7 @@
   ],
   "prix_entree": "19 à 74 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -14620,6 +17978,37 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/alexis-hk",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "this-is-rave-y2k-edition-dj-salle-defaite-bst-mo-319a22",
+  "titre": "THIS IS RAVE (Y2K EDITION) : DJ SALLE DÉFAITE, BST & MORE",
+  "description": "",
+  "date": "2027-02-05",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-rave-y2k-edition-dj-salle-defaite-bst-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-rave-y2k-edition-dj-salle-defaite-bst-more/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -14920,6 +18309,29 @@
   ]
  },
  {
+  "id": "ouaga-sur-rhone-alif-naaba-jahkasa-1b3e92",
+  "titre": "OUAGA SUR RHÔNE : ALIF NAABA + JAHKASA",
+  "description": "",
+  "date": "2027-02-06",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/ouaga-sur-rhone-alif-naaba-jahkasa/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/ouaga-sur-rhone-alif-naaba-jahkasa/"
+   }
+  ]
+ },
+ {
   "id": "escale-musicale-musique-classique-arabo-ottomane-fa4a3d",
   "titre": "Escale musicale - musique classique arabo-ottomane",
   "description": "",
@@ -14987,6 +18399,37 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-musiques-de-john-williams-et-hans-zimmer-concert-symphonique",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "23-59-vendex-coil-kickheart-meya-more-d4c724",
+  "titre": "23:59 : VENDEX, COIL, KICKHEART, MEYA & MORE",
+  "description": "",
+  "date": "2027-02-06",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "17,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/vendex-coil-kickheart-meya-r2-monochromi-take-over/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/vendex-coil-kickheart-meya-r2-monochromi-take-over/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -15150,6 +18593,29 @@
    {
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
+   }
+  ]
+ },
+ {
+  "id": "whitechapel-sylosis-200-stab-wounds-tribal-gaze-ffdfba",
+  "titre": "WHITECHAPEL + SYLOSIS + 200 STAB WOUNDS + TRIBAL GAZE",
+  "description": "",
+  "date": "2027-02-07",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/whitechapel-sylosis-200-stab-wounds-tribal-gaze/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/whitechapel-sylosis-200-stab-wounds-tribal-gaze/"
    }
   ]
  },
@@ -15343,13 +18809,13 @@
   ],
   "prix_entree": "5 à 19 €",
   "gratuit": false,
-  "lieu_id": "osm-les-subs",
+  "lieu_id": "apidae-sitraLOI748552",
   "lieu_nom": "Les SUBS",
   "adresse": "8 bis quai Saint Vincent, 69001 Lyon",
   "zone": "1er",
   "coordonnees": {
-   "lat": 45.767952,
-   "lng": 4.816746
+   "lat": 45.767944,
+   "lng": 4.817952
   },
   "seances": [
    {
@@ -15690,7 +19156,7 @@
   ],
   "prix_entree": "10 à 54 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -16362,6 +19828,29 @@
   "heure_fin": "14:12"
  },
  {
+  "id": "the-rasmus-8b2bbd",
+  "titre": "THE RASMUS",
+  "description": "",
+  "date": "2027-02-12",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/the-rasmus/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/the-rasmus/"
+   }
+  ]
+ },
+ {
   "id": "choeur-a-cappella-ac1cfc",
   "titre": "Chœur a cappella",
   "description": "",
@@ -16918,6 +20407,61 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/une-voix-six-cordes-de-claude-a-nougaro",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "sauce-piquante-x-la-rayonne-97d35a",
+  "titre": "SAUCE PIQUANTE x LA RAYONNE",
+  "description": "",
+  "date": "2027-02-13",
+  "heure_debut": "23:00",
+  "heure_fin": "05:00",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/sauce-piquante-x-la-rayonne/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/sauce-piquante-x-la-rayonne/"
+   }
+  ]
+ },
+ {
+  "id": "this-is-hit-machine-no2t-vyktor-nova-more-659610",
+  "titre": "THIS IS HIT MACHINE : NO2T, VYKTOR NOVA & MORE",
+  "description": "",
+  "date": "2027-02-13",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "11,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/this-is-hit-machine-no2t-vyktor-nova-more-3/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/this-is-hit-machine-no2t-vyktor-nova-more-3/",
     "lu_le": "2026-12-24"
    }
   ]
@@ -17578,6 +21122,29 @@
   "heure_fin": "15:15"
  },
  {
+  "id": "sleeping-with-sirens-ce2b04",
+  "titre": "SLEEPING WITH SIRENS",
+  "description": "",
+  "date": "2027-02-18",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/sleeping-with-sirens/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/sleeping-with-sirens/"
+   }
+  ]
+ },
+ {
   "id": "tableaux-d-une-exposition-e6e279",
   "titre": "Tableaux d’une exposition",
   "description": "",
@@ -17590,7 +21157,7 @@
   ],
   "prix_entree": "10 à 54 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -17741,7 +21308,7 @@
   ],
   "prix_entree": "12 à 17 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -17790,6 +21357,30 @@
    }
   ],
   "heure_fin": "21:00"
+ },
+ {
+  "id": "23-59-b-ery-doruksen-kalace-kitts-10b2a9",
+  "titre": "23:59 – BØĘRY, DORUKSEN KALACË & KITTS",
+  "description": "",
+  "date": "2027-02-19",
+  "heure_debut": "23:30",
+  "heure_fin": "05:00",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/night-club-2359-boery-doruksen-kalace-kitts/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/night-club-2359-boery-doruksen-kalace-kitts/"
+   }
+  ]
  },
  {
   "id": "fleurs-de-villes-femmes-2ed4f9",
@@ -17989,7 +21580,7 @@
   ],
   "prix_entree": "12 à 17 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium de Lyon - Orchestre national de Lyon (ONL)",
   "adresse": "Place Charles de Gaulle 149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -18218,6 +21809,29 @@
     "date": "2027-04-17",
     "heure_debut": "15:00",
     "heure_fin": "17:00"
+   }
+  ]
+ },
+ {
+  "id": "tribute-to-naaman-34b172",
+  "titre": "TRIBUTE TO NAÂMAN",
+  "description": "",
+  "date": "2027-02-24",
+  "heure_debut": "20:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/tribute-to-naaman/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/tribute-to-naaman/"
    }
   ]
  },
@@ -18730,6 +22344,29 @@
     "source": "lyon_fr",
     "url": "https://www.lyon.fr/evenement/animation/vogue-dhiver-de-la-confluence",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "cult-of-luna-bruit-youth-code-00d5a2",
+  "titre": "CULT OF LUNA + BRUIT ≤ + YOUTH CODE",
+  "description": "",
+  "date": "2027-03-01",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/cult-of-luna_la-rayonne_metal/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/cult-of-luna_la-rayonne_metal/"
    }
   ]
  },
@@ -19507,6 +23144,29 @@
   "heure_fin": "13:30"
  },
  {
+  "id": "flora-fishbach-a9d102",
+  "titre": "FLORA FISHBACH",
+  "description": "",
+  "date": "2027-03-05",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/flora-fishbach/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/flora-fishbach/"
+   }
+  ]
+ },
+ {
   "id": "doleances-la-fable-de-l-ecoute-5ae8e1",
   "titre": "Doléances, la fable de l’écoute",
   "description": "",
@@ -19986,6 +23646,29 @@
    }
   ],
   "heure_fin": "13:30"
+ },
+ {
+  "id": "k-maro-461d52",
+  "titre": "K.MARO",
+  "description": "",
+  "date": "2027-03-09",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/kmaro/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/kmaro/"
+   }
+  ]
  },
  {
   "id": "jeune-ballet-du-cnsmd-56f49d",
@@ -20500,6 +24183,29 @@
   "heure_fin": "14:12"
  },
  {
+  "id": "kalash-criminel-a5b89a",
+  "titre": "KALASH CRIMINEL",
+  "description": "",
+  "date": "2027-03-12",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/kalash-criminel/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/kalash-criminel/"
+   }
+  ]
+ },
+ {
   "id": "concert-decouverte-5-785491",
   "titre": "Concert découverte #5",
   "description": "",
@@ -20869,6 +24575,29 @@
    }
   ],
   "heure_fin": "13:30"
+ },
+ {
+  "id": "michael-schenker-7826c7",
+  "titre": "MICHAEL SCHENKER",
+  "description": "",
+  "date": "2027-03-16",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/michael-schenker/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/michael-schenker/"
+   }
+  ]
  },
  {
   "id": "soiree-de-cloture-escape-game-sauve-qui-p-e-peps-e239fb",
@@ -21324,6 +25053,30 @@
   ]
  },
  {
+  "id": "nuit-incolore-faf4a8",
+  "titre": "NUIT INCOLORE",
+  "description": "",
+  "date": "2027-03-18",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/nuit-incolore-2/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/nuit-incolore-2/"
+   }
+  ]
+ },
+ {
   "id": "advienne-que-pourra-058744",
   "titre": "ADVIENNE QUE POURRA",
   "description": "",
@@ -21526,6 +25279,29 @@
    }
   ],
   "heure_fin": "13:30"
+ },
+ {
+  "id": "the-pineapple-thief-370c28",
+  "titre": "THE PINEAPPLE THIEF",
+  "description": "",
+  "date": "2027-03-19",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/the-pineapple-thief-2/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/the-pineapple-thief-2/"
+   }
+  ]
  },
  {
   "id": "ldlc-asvel-virtus-bologna-euroleague-235711",
@@ -21911,6 +25687,29 @@
    {
     "source": "villeurbanne",
     "url": "https://openagenda.com/villeurbanne/events/40514203_soiree-electroacoustique"
+   }
+  ]
+ },
+ {
+  "id": "pat-kalla-le-super-mojo-31c4f2",
+  "titre": "PAT KALLA & LE SUPER MOJO",
+  "description": "",
+  "date": "2027-03-20",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/pat-kalla-le-super-mojo/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/pat-kalla-le-super-mojo/"
    }
   ]
  },
@@ -22771,6 +26570,29 @@
   "heure_fin": "20:30"
  },
  {
+  "id": "kalandra-cb46c3",
+  "titre": "KALANDRA",
+  "description": "",
+  "date": "2027-03-25",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/kalandra/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/kalandra/"
+   }
+  ]
+ },
+ {
   "id": "ldlc-asvel-paris-basketball-euroleague-271fe8",
   "titre": "LDLC ASVEL – Paris Basketball (EuroLeague)",
   "description": "",
@@ -22910,6 +26732,37 @@
   "heure_fin": "20:20"
  },
  {
+  "id": "zoo-corp-vladimir-cauchemar-tess-kamu-shyko-more-cbaa86",
+  "titre": "ZOO CORP : VLADIMIR CAUCHEMAR, TESS KAMU, SHYKO & MORE",
+  "description": "",
+  "date": "2027-03-26",
+  "heure_debut": "23:30",
+  "heure_fin": "06:30",
+  "type": "dj_set",
+  "categories": [
+   "soiree"
+  ],
+  "prix_entree": "19,39 €",
+  "gratuit": false,
+  "lieu_id": "l3-71",
+  "lieu_nom": "Le Petit Salon",
+  "adresse": "3 rue de Cronstadt, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.740817,
+   "lng": 4.848825
+  },
+  "source": "petit_salon",
+  "url": "https://www.lpslyon.fr/programmation/vladimir-cauchemar-tess-kamu-shyko-more/",
+  "liens": [
+   {
+    "source": "petit_salon",
+    "url": "https://www.lpslyon.fr/programmation/vladimir-cauchemar-tess-kamu-shyko-more/",
+    "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
   "id": "enlivrez-vous-special-polar-quais-du-polar-9d8854",
   "titre": "Enlivrez-vous spécial polar [quais du polar]",
   "description": "",
@@ -22940,6 +26793,29 @@
    }
   ],
   "heure_fin": "11:30"
+ },
+ {
+  "id": "feldup-54272b",
+  "titre": "FELDUP",
+  "description": "",
+  "date": "2027-03-27",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/feldup-2/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/feldup-2/"
+   }
+  ]
  },
  {
   "id": "escale-musicale-solstice-quatuor-vocal-et-percus-18f042",
@@ -23311,6 +27187,29 @@
   "heure_fin": "16:30"
  },
  {
+  "id": "h-jeunecrack-da7af0",
+  "titre": "H JEUNECRACK",
+  "description": "",
+  "date": "2027-03-31",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/h-jeunecrack-2/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/h-jeunecrack-2/"
+   }
+  ]
+ },
+ {
   "id": "soiree-arc-jeune-ballet-97526a",
   "titre": "SOIRÉE ARC – JEUNE BALLET",
   "description": "",
@@ -23483,6 +27382,29 @@
   ]
  },
  {
+  "id": "chapelier-fou-0adee7",
+  "titre": "CHAPELIER FOU",
+  "description": "",
+  "date": "2027-04-01",
+  "heure_debut": "20:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/chapelier-fou/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/chapelier-fou/"
+   }
+  ]
+ },
+ {
   "id": "david-dawson-katerina-andreou-ballet-de-l-opera-624638",
   "titre": "David Dawson / Katerina Andreou - Ballet de l’Opéra de Lyon",
   "description": "",
@@ -23630,6 +27552,29 @@
    }
   ],
   "heure_fin": "20:00"
+ },
+ {
+  "id": "les-garcons-bouchers-carnivore-tour-1905fc",
+  "titre": "LES GARÇONS BOUCHERS » CARNIVORE TOUR »",
+  "description": "",
+  "date": "2027-04-02",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/les-garcons-bouchers-tchao-francois/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/les-garcons-bouchers-tchao-francois/"
+   }
+  ]
  },
  {
   "id": "une-meme-scene-jeune-ballet-cf118f",
@@ -24002,6 +27947,29 @@
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/pyykki-lost-in-laundryland"
+   }
+  ]
+ },
+ {
+  "id": "me-gustas-tu-tribute-to-manu-chao-37de57",
+  "titre": "ME GUSTAS TU (TRIBUTE TO MANU CHAO)",
+  "description": "",
+  "date": "2027-04-04",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/me-gustas-tu-tribute-to-manu-chao/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/me-gustas-tu-tribute-to-manu-chao/"
    }
   ]
  },
@@ -24583,6 +28551,29 @@
   ]
  },
  {
+  "id": "jordan-rakei-e09752",
+  "titre": "JORDAN RAKEI",
+  "description": "",
+  "date": "2027-04-09",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/jordan-rakei/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/jordan-rakei/"
+   }
+  ]
+ },
+ {
   "id": "concert-decouverte-6-f9e928",
   "titre": "Concert découverte #6",
   "description": "",
@@ -24684,7 +28675,7 @@
   ],
   "prix_entree": "12 à 17 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -24938,6 +28929,52 @@
   ]
  },
  {
+  "id": "timar-6f5075",
+  "titre": "TIMAR",
+  "description": "",
+  "date": "2027-04-16",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/timar/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/timar/"
+   }
+  ]
+ },
+ {
+  "id": "p-l-l-dacde3",
+  "titre": "P.L.L",
+  "description": "",
+  "date": "2027-04-17",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/p-l-l/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/p-l-l/"
+   }
+  ]
+ },
+ {
   "id": "cine-vacances-la-colline-aux-cailloux-95aefc",
   "titre": "CINÉ vacances : La colline aux cailloux",
   "description": "",
@@ -24963,6 +29000,52 @@
    {
     "source": "le_rize",
     "url": "https://openagenda.com/le-rize-villeurbanne/events/42760225_cine-vacances-la-colline-aux-cailloux"
+   }
+  ]
+ },
+ {
+  "id": "patrice-227a8f",
+  "titre": "PATRICE",
+  "description": "",
+  "date": "2027-04-21",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/patrice/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/patrice/"
+   }
+  ]
+ },
+ {
+  "id": "carbonne-99ae2d",
+  "titre": "CARBONNE",
+  "description": "",
+  "date": "2027-04-22",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/carbonne-2/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/carbonne-2/"
    }
   ]
  },
@@ -24996,6 +29079,52 @@
    {
     "source": "associations",
     "url": "https://mixitconf.org"
+   }
+  ]
+ },
+ {
+  "id": "assassin-f16561",
+  "titre": "ASSASSIN",
+  "description": "",
+  "date": "2027-04-23",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/assasin/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/assasin/"
+   }
+  ]
+ },
+ {
+  "id": "revocation-defeated-sanity-gorod-carnosus-0a5565",
+  "titre": "REVOCATION + DEFEATED SANITY + GOROD + CARNOSUS",
+  "description": "",
+  "date": "2027-04-25",
+  "heure_debut": "18:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/revocation-defeated-sanity-gorod-carnosus/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/revocation-defeated-sanity-gorod-carnosus/"
    }
   ]
  },
@@ -25312,6 +29441,29 @@
   ]
  },
  {
+  "id": "clinton-fearon-567bea",
+  "titre": "CLINTON FEARON",
+  "description": "",
+  "date": "2027-05-21",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/clinton-fearon/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/clinton-fearon/"
+   }
+  ]
+ },
+ {
   "id": "spectacle-le-livre-de-k-au-tnp-41b6ee",
   "titre": "Spectacle « Le Livre de K » au TNP",
   "description": "",
@@ -25549,6 +29701,29 @@
   ]
  },
  {
+  "id": "anouck-f60966",
+  "titre": "ANOUCK",
+  "description": "",
+  "date": "2027-05-25",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/anouck/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/anouck/"
+   }
+  ]
+ },
+ {
   "id": "spectacles-en-audiodescription-a-la-maison-de-la-5b582a",
   "titre": "Spectacles en audiodescription à la Maison de la Danse",
   "description": "",
@@ -25650,7 +29825,7 @@
   ],
   "prix_entree": "8 à 19 €",
   "gratuit": false,
-  "lieu_id": "apidae-sitraLOI838534",
+  "lieu_id": "apidae-sitraPCU838537",
   "lieu_nom": "Auditorium - Orchestre national de Lyon",
   "adresse": "149 rue Garibaldi, 69003 Lyon",
   "zone": "3e",
@@ -26106,6 +30281,29 @@
   ]
  },
  {
+  "id": "beartooth-fit-for-a-king-currents-gideon-b59873",
+  "titre": "BEARTOOTH + FIT FOR A KING + CURRENTS + GIDEON",
+  "description": "",
+  "date": "2027-06-28",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/beartooth/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/beartooth/"
+   }
+  ]
+ },
+ {
   "id": "cto-de-lyon-apero-de-fin-de-saison-5a2026",
   "titre": "CTO de Lyon - Apéro de fin de saison",
   "description": "",
@@ -26124,6 +30322,75 @@
    {
     "source": "lyon_tech_hub",
     "url": "https://www.lyontechhub.org/"
+   }
+  ]
+ },
+ {
+  "id": "eisbrecher-aesthetic-perfection-1ere-partie-3251e3",
+  "titre": "EISBRECHER + AESTHETIC PERFECTION (1ère partie)",
+  "description": "",
+  "date": "2027-09-18",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/eisbrecher/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/eisbrecher/"
+   }
+  ]
+ },
+ {
+  "id": "skald-9b501c",
+  "titre": "SKÁLD",
+  "description": "",
+  "date": "2027-10-28",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/skald/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/skald/"
+   }
+  ]
+ },
+ {
+  "id": "septicflesh-old-man-s-child-hellripper-3598de",
+  "titre": "SEPTICFLESH + OLD MAN’S CHILD + HELLRIPPER",
+  "description": "",
+  "date": "2027-10-30",
+  "heure_debut": "20:00",
+  "type": "concert",
+  "categories": [
+   "concert"
+  ],
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/septicflesh-old-mans-child-hellripper/",
+  "liens": [
+   {
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/septicflesh-old-mans-child-hellripper/"
    }
   ]
  },

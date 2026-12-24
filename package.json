@@ -9,7 +9,9 @@
     "test": "npm --prefix app run test",
     "guide:collecter": "node scripts/guide/collecter.mjs",
     "guide:construire": "node scripts/guide/construire.mjs",
-    "scrape-events": "tsx scripts/scrape-events.ts"
+    "scrape-events": "tsx scripts/scrape-events.ts",
+    "scrape-lieux": "tsx scripts/scrape-lieux.ts",
+    "surveillance": "tsx scripts/surveillance.ts"
   },
   "devDependencies": {
     "cheerio": "^1.2.0",

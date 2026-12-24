@@ -35,10 +35,11 @@ function ecrire(nom: string, contenu: unknown): void {
 
 async function main() {
   const maintenant = new Date();
+  const precedents = lire<Evenement[]>("events.json", []);
   const { evenements, etat } = await collecter({
     sources: SOURCES,
     client: creerClient(),
-    precedents: lire<Evenement[]>("events.json", []),
+    precedents,
     etatPrecedent: lire<EtatAgenda | null>("etat-agenda.json", null),
     guide: [...lire<LieuGuide[]>("lieux.json", []), ...lire<LieuGuide[]>("adresses.json", [])],
     aujourdhui: lyonDateTime(maintenant).date,
@@ -50,8 +51,12 @@ async function main() {
   console.log(rapport);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, rapport);
 
-  if (tropDePannes(etat, SOURCES)) throw new Error("Trop de sources en panne : rien n'est écrit.");
   if (process.argv.includes("--essai")) return;
+  if (tropDePannes(etat, SOURCES)) {
+    // The state is written all the same: it counts the failures in a row.
+    ecrire("etat-agenda.json", { ...etat, total: precedents.length });
+    throw new Error("Trop de sources en panne : l'agenda reste tel quel.");
+  }
   ecrire("events.json", evenements);
   ecrire("etat-agenda.json", etat);
 }
