@@ -34,7 +34,7 @@ for (const viewport of SIZES) {
           .count(),
       ).toBeLessThanOrEqual(6);
       const entries = page.getByTestId("home-entries").getByRole("link");
-      await expect(entries).toHaveCount(5);
+      await expect(entries).toHaveCount(6);
       await expect(entries.last()).toBeInViewport({ ratio: 1 });
       // Five pages at most in the navigation, and the assistant one tap away.
       const nav = page.locator("nav:visible").filter({ has: page.getByRole("link", { name: "Agenda", exact: true }) });
@@ -50,6 +50,8 @@ for (const viewport of SIZES) {
         "/fr/evenements",
         "/fr/comparer",
         "/fr/soiree",
+        "/fr/ce-soir",
+        "/fr/rencontrer",
         "/fr/lieu/le-mos-maker-of-stories",
       ]) {
         await page.goto(path);

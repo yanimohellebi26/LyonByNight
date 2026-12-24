@@ -211,12 +211,8 @@ export function describeQuery(query: PlaceQuery): string {
   return parts.length > 0 ? parts.join(" ; ") : "aucun";
 }
 
-function priceText({ prix, gratuit, tarif_min, tarif_max, non_verifie }: Lieu): string | null {
-  const drinks = [
-    prix.pinte && `pinte ${euros(prix.pinte, "fr")}`,
-    prix.cocktail && `cocktail ${euros(prix.cocktail, "fr")}`,
-  ].filter(Boolean);
-  if (drinks.length > 0) return `${drinks.join(", ")}${non_verifie.includes("prix") ? " (indicatif)" : ""}`;
+function priceText({ tarif, gratuit, tarif_min, tarif_max }: Lieu): string | null {
+  if (tarif?.pinte) return `pinte ${euros(tarif.pinte, "fr")} (relevé le ${tarif.releve_le})`;
   if (gratuit) return "gratuit";
   const fees = [tarif_min, tarif_max].filter((n): n is number => n !== null).sort((a, b) => a - b);
   return fees.length > 0 ? `tarif ${[...new Set(fees)].map((n) => euros(n, "fr")).join(" à ")}` : null;

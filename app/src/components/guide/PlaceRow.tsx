@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { formatDistance } from "@/lib/geo/route";
 import { duration, placeLine } from "@/lib/guide/line";
 import type { LieuListe } from "@/types/guide";
+import { DrinkFacts } from "./DrinkFacts";
 import { HoursBar, OpenState } from "./Hours";
 import { PlacePicture } from "./PlacePicture";
 import { useLabels } from "./useLabels";
@@ -39,7 +40,7 @@ export function PlaceRow({
   const why = lieu.visite?.pourquoi[locale === "en" ? "en" : "fr"];
   const details = [
     lieu.visite?.duree_min && duration(lieu.visite.duree_min),
-    labels.price(lieu),
+    !lieu.tarif && labels.price(lieu),
     lieu.guides > 0 && t("cited", { count: lieu.guides }),
     lieu.distance !== undefined && t("away", { distance: formatDistance(lieu.distance, locale) }),
   ].filter(Boolean);
@@ -80,6 +81,11 @@ export function PlaceRow({
         <p className="text-[0.95rem] text-muted-foreground">{placeLine(lieu)}</p>
         {why && <p className="my-1 max-w-[52ch]">{why}</p>}
         {details.length > 0 && <p className="text-[0.95rem] font-semibold">{details.join(", ")}</p>}
+        {lieu.tarif && (
+          <div className="text-[0.95rem]">
+            <DrinkFacts tarif={lieu.tarif} />
+          </div>
+        )}
         <p className="text-[0.95rem] sm:hidden">
           <OpenState lieu={lieu} />
         </p>

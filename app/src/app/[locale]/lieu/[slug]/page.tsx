@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { LieuEvents } from "@/components/cards/LieuEvents";
 import { GoogleRating } from "@/components/guide/GoogleRating";
+import { DrinkFacts } from "@/components/guide/DrinkFacts";
 import { HoursWeek, OpenState } from "@/components/guide/Hours";
 import { PlaceRow } from "@/components/guide/PlaceRow";
 import { LieuMapSection } from "@/components/map/LieuMapSection";
@@ -18,7 +19,7 @@ import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
-import { duration, euros, latestSource, placeLine, weekday, zoneOf } from "@/lib/guide/line";
+import { duration, euros, latestSource, placeLine, zoneOf } from "@/lib/guide/line";
 import { directionsTo, reportUrl } from "@/lib/guide/links";
 import type { Lieu, Source } from "@/types/guide";
 
@@ -91,12 +92,6 @@ function dateText(date: string | null, locale: string): string | null {
   }).format(Date.UTC(year, month - 1, day || 1));
 }
 
-/** "Mo-Fr 17:00-20:00" with the days of the language. */
-function happyHours(text: string, locale: string): string {
-  const days = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
-  return text.replace(/\b(Mo|Tu|We|Th|Fr|Sa|Su)\b/g, (d) => weekday(days.indexOf(d), locale, "short").replace(".", ""));
-}
-
 function SourceList({ items, locale }: { readonly items: readonly Source[]; readonly locale: string }) {
   return (
     <ul>
@@ -121,7 +116,6 @@ export default async function LieuPage({ params }: LieuPageProps) {
   if (slug !== lieu.slug) permanentRedirect(`/${locale}/lieu/${lieu.slug}`);
 
   const t = await getTranslations("lieu");
-  const tGuide = await getTranslations("guide");
   const lang = locale === "en" ? "en" : "fr";
   const kind = await kindOf(lieu);
   const place = placeLine(lieu);
@@ -135,7 +129,6 @@ export default async function LieuPage({ params }: LieuPageProps) {
       <span className="block text-sm font-normal text-muted-foreground">{t("indicative")}</span>
     );
   const yesNo = (value: boolean | null) => value !== null && t(value ? "yes" : "no");
-  const { pinte, cocktail } = lieu.prix;
   const [low, high] = [lieu.tarif_min, lieu.tarif_max].filter((n) => n !== null).sort((a, b) => a - b);
   const visite = lieu.visite;
   const latest = dateText(latestSource(lieu), locale);
@@ -155,20 +148,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const studentFee = visite?.tarif_etudiant_eur ?? null;
 
   const facts: readonly (readonly [string, React.ReactNode])[] = [
-    [
-      t("price"),
-      (pinte || cocktail) && (
-        <>
-          {[
-            pinte && tGuide("price_pint", { price: euros(pinte, locale) }),
-            cocktail && tGuide("price_cocktail", { price: euros(cocktail, locale) }),
-          ]
-            .filter(Boolean)
-            .join(", ")}
-          {indicative("prix")}
-        </>
-      ),
-    ],
+    [t("drinks"), lieu.tarif && <DrinkFacts tarif={lieu.tarif} sources />],
     [t("visit_time"), visite?.duree_min && duration(visite.duree_min)],
     [
       t("fee"),
@@ -197,7 +177,6 @@ export default async function LieuPage({ params }: LieuPageProps) {
     [t("season"), french(visite?.saison)],
     [t("closures"), french(visite?.fermetures)],
     [t("transport"), french(visite?.transport)],
-    [t("happy_hours"), lieu.happy_hours_osm && happyHours(lieu.happy_hours_osm, locale)],
     [
       t("music"),
       lieu.musique.length > 0 && (

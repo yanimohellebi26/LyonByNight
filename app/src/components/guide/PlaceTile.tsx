@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { formatDistance } from "@/lib/geo/route";
 import { duration, placeLine } from "@/lib/guide/line";
 import type { LieuListe } from "@/types/guide";
+import { DrinkFacts } from "./DrinkFacts";
 import { OpenState } from "./Hours";
 import { PlacePicture } from "./PlacePicture";
 import { useLabels } from "./useLabels";
@@ -19,6 +20,8 @@ interface PlaceTileProps {
   readonly active?: boolean;
   readonly onActive?: (id: string | null) => void;
   readonly sizes?: string;
+  /** Said in place of the opening state, on nights when ordinary hours may not hold. */
+  readonly state?: React.ReactNode;
 }
 
 const ROUND = "grid size-10 place-items-center rounded-full shadow-[0_1px_4px_rgb(0_0_0/0.3)] transition-colors";
@@ -33,6 +36,7 @@ export function PlaceTile({
   active,
   onActive,
   sizes = "(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 92vw",
+  state,
 }: PlaceTileProps) {
   const t = useTranslations("guide");
   const locale = useLocale();
@@ -40,7 +44,7 @@ export function PlaceTile({
   const why = lieu.visite?.pourquoi[locale === "en" ? "en" : "fr"];
   const facts = [
     lieu.visite?.duree_min && duration(lieu.visite.duree_min),
-    labels.price(lieu),
+    !lieu.tarif && labels.price(lieu),
     lieu.guides > 0 && t("cited", { count: lieu.guides }),
     lieu.distance !== undefined && t("away", { distance: formatDistance(lieu.distance, locale) }),
   ].filter(Boolean);
@@ -94,7 +98,8 @@ export function PlaceTile({
         <p className="text-[0.95rem] text-muted-foreground">{placeLine(lieu)}</p>
         {why && <p className="mt-2 text-[0.95rem] leading-snug">{why}</p>}
         <div className="mt-auto pt-2 text-[0.95rem]">
-          <OpenState lieu={lieu} />
+          {state ?? <OpenState lieu={lieu} />}
+          {lieu.tarif && <DrinkFacts tarif={lieu.tarif} />}
           {facts.length > 0 && <p className="font-semibold">{facts.join(", ")}</p>}
         </div>
       </div>

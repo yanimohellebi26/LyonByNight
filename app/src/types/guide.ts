@@ -24,6 +24,25 @@ export interface Source {
   readonly date: string | null;
 }
 
+/** An offer on drinks at set hours. */
+export interface HappyHour {
+  /** 1 = Monday to 7 = Sunday; absent when the source does not say which days. */
+  readonly jours?: readonly number[];
+  readonly de: string;
+  readonly a: string;
+  /** Cheapest pint during these hours */
+  readonly pinte?: number;
+}
+
+/** data/tarifs-verifies.json: what a bar charges, read on the page cited, on the day given. */
+export interface Tarif {
+  readonly releve_le: string;
+  readonly sources: readonly Source[];
+  /** Cheapest pint (50 cl, draught) outside the happy hour */
+  readonly pinte?: number;
+  readonly happy_hours?: readonly HappyHour[];
+}
+
 export interface Bilingue {
   readonly fr: string | null;
   readonly en: string | null;
@@ -90,6 +109,7 @@ export interface Lieu {
   readonly tarif_max: number | null;
   readonly prix: { readonly pinte: number | null; readonly cocktail: number | null };
   readonly happy_hours_osm: string | null;
+  readonly tarif?: Tarif;
   readonly cuisine: readonly string[];
   readonly musique: readonly string[];
   /** Short words from the guides that name it, in French. */
@@ -140,6 +160,7 @@ export interface LieuListe extends Pick<
   | "coordonnees"
   | "ouvertures"
   | "prix"
+  | "tarif"
   | "gratuit"
   | "tarif_min"
   | "cuisine"

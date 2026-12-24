@@ -1,0 +1,1058 @@
+[
+ {
+  "slug": "alternatibar",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.actionjusticeclimatlyon.fr/alternatibar",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     4,
+     5,
+     6
+    ],
+    "de": "18:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "baragones",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://baragones.fr/la-carte/",
+    "date": null
+   }
+  ],
+  "pinte": 7.5
+ },
+ {
+  "slug": "barapol",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://barapol.fr/fr/services",
+    "date": null
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/7551767594",
+    "date": "2025-08-04"
+   }
+  ],
+  "pinte": 7,
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "de": "17:00",
+    "a": "19:30",
+    "pinte": 5
+   }
+  ]
+ },
+ {
+  "slug": "berzingue",
+  "releve_le": "2024-07-04",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/728647873",
+    "date": "2024-07-04"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "21:00"
+   }
+  ]
+ },
+ {
+  "slug": "bhv",
+  "releve_le": "2026-04-27",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/518972505",
+    "date": "2026-04-27"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "21:00"
+   }
+  ]
+ },
+ {
+  "slug": "blonde-ou-brune",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.boblyon.fr/",
+    "date": null
+   }
+  ],
+  "pinte": 6,
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00",
+    "pinte": 5
+   }
+  ]
+ },
+ {
+  "slug": "brasserie-de-l-amour",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.brasseriedelamour.fr/les-bieres",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "cafe-du-7e-art",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.restaurant-cafe-du-7eme-art-lyon.fr/la-carte-cafe-du-7eme-art-restaurant-lyon",
+    "date": null
+   }
+  ],
+  "pinte": 5
+ },
+ {
+  "slug": "caffe-bobar",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://caffebobar.com/menu",
+    "date": null
+   }
+  ],
+  "pinte": 5
+ },
+ {
+  "slug": "chenavard",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://chenavard.fr/bar-cocktail-tapas-vin/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "de": "17:30",
+    "a": "21:30",
+    "pinte": 5
+   }
+  ]
+ },
+ {
+  "slug": "conflutime",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://conflutime.fr/boisson/",
+    "date": null
+   }
+  ],
+  "pinte": 5,
+  "happy_hours": [
+   {
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "dam-s-pub",
+  "releve_le": "2026-06-22",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/1386224243",
+    "date": "2026-06-22"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "des-bulles-sous-le-plafond",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.desbullessousleplafond-restaurant-lyon.fr/Le-bar-des-bulles-sous-le-plafond-restaurant-bar-terrasse-lyon-gerland",
+    "date": null
+   }
+  ],
+  "pinte": 5.5,
+  "happy_hours": [
+   {
+    "de": "17:00",
+    "a": "19:00",
+    "pinte": 5
+   }
+  ]
+ },
+ {
+  "slug": "elephant-castle",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.elephantandcastlepub.fr/happy-hour/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "16:00",
+    "a": "19:00",
+    "pinte": 6
+   }
+  ]
+ },
+ {
+  "slug": "espace-gerson",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.espacegerson.com/bar-et-restauration",
+    "date": null
+   }
+  ],
+  "pinte": 6.5
+ },
+ {
+  "slug": "falcone-le-bar",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://lebar.restaurantfalcone.com/details-happy+hour+a+lyon+2+5+heures+pour+profiter+du+falcone+bar-450",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "de": "16:00",
+    "a": "21:00"
+   }
+  ]
+ },
+ {
+  "slug": "flan-ruin-pub",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://flanruinpub.fr/wp-content/uploads/2026/09/A3_FLANIGANS_CARTE-BOISSON_2025.pdf",
+    "date": null
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/75637333",
+    "date": "2025-12-12"
+   }
+  ],
+  "pinte": 7,
+  "happy_hours": [
+   {
+    "jours": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "de": "18:00",
+    "a": "20:00",
+    "pinte": 5.5
+   }
+  ]
+ },
+ {
+  "slug": "gloria",
+  "releve_le": "2026-07-17",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/6943650786",
+    "date": "2026-07-17"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "house-of-bears",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.house-of-bears.fr/la-carte/",
+    "date": null
+   }
+  ],
+  "pinte": 5
+ },
+ {
+  "slug": "james-beer-house",
+  "releve_le": "2023-03-25",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/216465252",
+    "date": "2023-03-25"
+   }
+  ],
+  "happy_hours": [
+   {
+    "de": "17:00",
+    "a": "21:00"
+   }
+  ]
+ },
+ {
+  "slug": "johnny-s-kitchen",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.johnnyskitchenlyon.com/drinks-menu",
+    "date": null
+   }
+  ],
+  "pinte": 5.9
+ },
+ {
+  "slug": "kaffee-berlin-2",
+  "releve_le": "2024-12-06",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/4940584513",
+    "date": "2024-12-06"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "de": "16:00",
+    "a": "20:00"
+   },
+   {
+    "jours": [
+     6,
+     7
+    ],
+    "de": "16:00",
+    "a": "19:00"
+   }
+  ]
+ },
+ {
+  "slug": "king-arthur",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.kingarthur.fr/happy-hour/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "16:00",
+    "a": "20:00",
+    "pinte": 6
+   }
+  ]
+ },
+ {
+  "slug": "l-ane-sans-queue",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.anesansqueue.fr/index.php/bieres/",
+    "date": null
+   }
+  ],
+  "pinte": 6.5
+ },
+ {
+  "slug": "la-baradis",
+  "releve_le": "2025-12-12",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/7257778821",
+    "date": "2025-12-12"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "la-marquise",
+  "releve_le": "2024-03-26",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/690603960",
+    "date": "2024-03-26"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "16:00",
+    "a": "19:00"
+   }
+  ]
+ },
+ {
+  "slug": "le-mos-maker-of-stories",
+  "releve_le": "2024-05-13",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/243510439",
+    "date": "2024-05-13"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "de": "16:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "le-tank",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://tank-lyon.fr/fr/services",
+    "date": null
+   }
+  ],
+  "pinte": 5.5,
+  "happy_hours": [
+   {
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "le-traquenard",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://letraquenard.com/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "les-berthom",
+  "releve_le": "2026-12-03",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2092753900",
+    "date": "2026-12-03"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "les-berthom-vieux-lyon",
+  "releve_le": "2026-12-08",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/659634507",
+    "date": "2026-12-08"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     2,
+     3,
+     4,
+     5,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "loop-s-pub",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.loopspub.com/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "mama-shelter",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://fr.mamashelter.com/lyon/",
+    "date": null
+   }
+  ],
+  "pinte": 8
+ },
+ {
+  "slug": "milord-circus",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://milord-circus.fr/notre-carte/",
+    "date": null
+   }
+  ],
+  "pinte": 6.8
+ },
+ {
+  "slug": "mimo",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://mimolyon.com/",
+    "date": null
+   }
+  ],
+  "pinte": 6
+ },
+ {
+  "slug": "modulo",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.restaurant-modulo.fr/menus-carte/",
+    "date": null
+   }
+  ],
+  "pinte": 7.5
+ },
+ {
+  "slug": "ninkasi",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.ninkasi.fr/lieux/ninkasi-cordeliers/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "ninkasi-gorge-de-loup",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.ninkasi.fr/lieux/ninkasi-vaise/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "ninkasi-gratte-ciel",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.ninkasi.fr/lieux/ninkasi-gratte-ciel/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "ninkasi-la-doua",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.ninkasi.fr/lieux/ninkasi-la-doua/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "ninkasi-la-soie",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.ninkasi.fr/lieux/ninkasi-la-soie/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "ninkasi-sans-souci",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://www.ninkasi.fr/lieux/ninkasi-sans-souci/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "pep-s-public-house",
+  "releve_le": "2023-05-04",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/5871205186",
+    "date": "2023-05-04"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "16:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "skybar",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://skybarlyon.com/",
+    "date": null
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "de": "16:00",
+    "a": "19:00",
+    "pinte": 6
+   }
+  ]
+ },
+ {
+  "slug": "tee-time",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://itsteetime.golf/boire-et-manger/",
+    "date": null
+   }
+  ],
+  "pinte": 7,
+  "happy_hours": [
+   {
+    "de": "16:00",
+    "a": "20:00",
+    "pinte": 6
+   }
+  ]
+ },
+ {
+  "slug": "the-star-ferry",
+  "releve_le": "2024-03-26",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2092711145",
+    "date": "2024-03-26"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "de": "17:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "trokson",
+  "releve_le": "2023-03-25",
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2030128839",
+    "date": "2023-03-25"
+   }
+  ],
+  "happy_hours": [
+   {
+    "jours": [
+     2,
+     3,
+     4,
+     5,
+     6
+    ],
+    "de": "18:00",
+    "a": "20:00"
+   }
+  ]
+ },
+ {
+  "slug": "welsh-beer-bar",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://welshbeerbar.fr/carte-du-bar/",
+    "date": null
+   }
+  ],
+  "pinte": 6
+ },
+ {
+  "slug": "xs-bar",
+  "releve_le": "2026-12-24",
+  "sources": [
+   {
+    "nom": "Carte ou site du bar",
+    "url": "https://xs-bar.fr/menu.php",
+    "date": null
+   }
+  ],
+  "pinte": 6,
+  "happy_hours": [
+   {
+    "jours": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "de": "15:00",
+    "a": "19:00",
+    "pinte": 3.5
+   }
+  ]
+ }
+]

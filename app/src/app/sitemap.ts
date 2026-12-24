@@ -8,7 +8,9 @@ const SITE = "https://lyon-inky.vercel.app";
 const PAGES = [
   ["", 1],
   ["/explorer", 0.9],
+  ["/ce-soir", 0.9],
   ["/evenements", 0.9],
+  ["/rencontrer", 0.7],
   ["/visiter", 0.9],
   ["/carte", 0.8],
   ["/sortie", 0.6],

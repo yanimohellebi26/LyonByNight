@@ -68,8 +68,8 @@ export default function MentionsLegalesPage() {
           <p>
             La base obtenue est elle-même disponible sous licence ODbL dans le dépôt du projet. Chaque fiche cite ses
             sources avec leur date, ainsi que les médias qui recommandent le lieu : seuls leur nom et le lien vers
-            l&apos;article sont repris. Les prix marqués « indicatif » viennent d&apos;une liste plus ancienne et
-            n&apos;ont pas été vérifiés depuis. Le site n&apos;enregistre ni note ni avis. Quand une fiche a une photo,
+            l&apos;article sont repris. Les prix des pintes et les happy hours sont relevés à la main sur la
+            carte du bar ou dans OpenStreetMap, avec leur date. Le site n&apos;enregistre ni note ni avis. Quand une fiche a une photo,
             celle-ci est sous licence libre et son auteur est cité sur la page des{" "}
             <Link href="/photos" className="underline underline-offset-2">
               crédits

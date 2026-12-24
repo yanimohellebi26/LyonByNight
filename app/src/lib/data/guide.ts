@@ -1,7 +1,7 @@
 import { readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { photoForList } from "./photos";
-import type { Lieu } from "@/types/guide";
+import type { Lieu, Tarif } from "@/types/guide";
 
 type Raw = Partial<Lieu> &
   Pick<Lieu, "id" | "nom" | "slug" | "coordonnees" | "google_maps" | "sources" | "date_maj"> & {
@@ -9,11 +9,23 @@ type Raw = Partial<Lieu> &
     readonly genre?: string;
   };
 
+let tarifs: ReadonlyMap<string, Tarif> | null = null;
+/** Drinks prices read on a cited page (data/tarifs-verifies.json). */
+function tarifDe(slug: string): Tarif | undefined {
+  tarifs ??= new Map(
+    (JSON.parse(readFileSync(getDataFilePath("tarifs-verifies.json"), "utf-8")) as (Tarif & { slug: string })[]).map(
+      ({ slug: s, ...tarif }) => [s, tarif] as const,
+    ),
+  );
+  return tarifs.get(slug);
+}
+
 /** The two files say the same things in slightly different ways; the site sees one kind of place. */
 function toLieu(raw: Raw): Lieu {
   const evening = raw.univers === undefined;
   const genres = raw.genres ?? (raw.genre ? [raw.genre] : []);
   const photo = photoForList(raw.slug);
+  const tarif = tarifDe(raw.slug);
   const plainBar = evening && !genres.some((g) => g === "pub" || g === "club");
   return {
     id: raw.id,
@@ -41,14 +53,16 @@ function toLieu(raw: Raw): Lieu {
     gratuit: raw.gratuit ?? null,
     tarif_min: raw.tarif_min ?? null,
     tarif_max: raw.tarif_max ?? null,
-    prix: raw.prix ?? { pinte: null, cocktail: null },
+    // The prices of the first list have no source and no date: they are not shown any more.
+    prix: { pinte: tarif?.pinte ?? null, cocktail: null },
+    ...(tarif && { tarif }),
     happy_hours_osm: raw.happy_hours_osm ?? null,
     cuisine: raw.cuisine ?? [],
     musique: raw.musique ?? [],
     ambiance: raw.ambiance ?? [],
     description: raw.description ?? null,
     wikidata: raw.wikidata ?? null,
-    non_verifie: raw.non_verifie ?? [],
+    non_verifie: (raw.non_verifie ?? []).filter((field) => field !== "prix"),
     guides: raw.guides ?? [],
     sources: raw.sources,
     visite: raw.visite ?? null,
