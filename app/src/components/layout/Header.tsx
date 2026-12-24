@@ -53,6 +53,7 @@ export function Header() {
     ["/explorer", t("explore")],
     ["/carte", t("map")],
     ["/evenements", t("agenda")],
+    ["/sortie", t("outing")],
     ["/comparer", t("compare")],
     ["/soiree", t("plan_evening")],
   ] as const;
@@ -74,7 +75,7 @@ export function Header() {
               aria-current={pathname === href ? "page" : undefined}
               className={`flex items-center whitespace-nowrap border-b-4 px-1.5 pt-1 font-semibold lg:px-3.5 ${
                 pathname === href ? "border-signal" : "border-transparent hover:border-border"
-              } ${href === "/soiree" ? "hidden lg:flex" : ""}`}
+              } ${href === "/soiree" ? "hidden xl:flex" : href === "/comparer" ? "hidden lg:flex" : ""}`}
             >
               {label}
             </Link>

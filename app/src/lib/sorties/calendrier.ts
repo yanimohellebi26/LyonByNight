@@ -5,6 +5,9 @@ import { decided, type SortieLieu, type SortiePublique } from "./types";
 /** Part of every UID: it must not change if the site moves to another address. */
 const UID_DOMAIN = "lyon-inky.vercel.app";
 
+/** Several sources only give the city: that is not a place to meet. */
+export const isCityName = (nom: string): boolean => /^lyon$/i.test(nom.trim());
+
 const placeText = (lieu: Pick<SortieLieu, "nom" | "adresse"> | null) =>
   lieu && [lieu.nom, lieu.adresse].filter(Boolean).join(", ");
 

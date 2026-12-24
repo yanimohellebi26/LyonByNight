@@ -32,6 +32,18 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "s-maxage=60, stale-while-revalidate=300" },
         ],
       },
+      // Outings are private to whoever holds the link: never in a shared cache.
+      {
+        source: "/api/sorties/:path*",
+        headers: [
+          { key: "Cache-Control", value: "private, no-store" },
+          { key: "X-Robots-Tag", value: "noindex, nofollow" },
+        ],
+      },
+      {
+        source: "/:locale/sortie/:code",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/:path*",
         headers: [

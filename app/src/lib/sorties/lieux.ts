@@ -5,6 +5,7 @@ import { getLieuById } from "@/lib/data/lieux";
 import { normalizeText } from "@/lib/search/keywords";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import type { Coordonnees, Evenement } from "@/types";
+import { isCityName } from "./calendrier";
 import { GENRES } from "./genres";
 import type { LieuInput } from "./schema";
 import type { SortieLieu } from "./types";
@@ -34,9 +35,6 @@ interface Entry {
 export interface LieuTrouve extends SortieLieu {
   readonly genre: string;
 }
-
-/** Several sources only give the city: that is not a place to meet. */
-export const isCityOnly = (nom: string): boolean => /^lyon$/i.test(nom.trim());
 
 /** Letters and digits only: "Musée des Confluences, Lyon 2e" → "musee des confluences" */
 const plain = (text: string) =>
@@ -107,7 +105,7 @@ const EVENT_PREFIX = "ev:";
 /** Where an event takes place: the guide's own record when the name is the same, else the name alone. */
 export async function placeOfEvent(event: Pick<Evenement, "id" | "lieu_id" | "lieu_nom">): Promise<SortieLieu | null> {
   const nom = event.lieu_nom?.trim();
-  if (!nom || isCityOnly(nom)) return null;
+  if (!nom || isCityName(nom)) return null;
   const { byId, byName } = load();
   const known = byId.get(event.lieu_id) ?? byName.get(plain(nom));
   if (known) return toLieu(known);

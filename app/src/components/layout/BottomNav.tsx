@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { CalendarDays, GitCompareArrows, List, Map, MessageCircleQuestion } from "lucide-react";
+import { CalendarDays, List, Map, MessageCircleQuestion, Users } from "lucide-react";
 import { useAssistant } from "@/components/chat/ChatProvider";
 import { Link, usePathname } from "@/i18n/navigation";
 
@@ -12,7 +12,7 @@ export function BottomNav() {
   const pathname = usePathname();
   const { open } = useAssistant();
 
-  const item = (href: "/explorer" | "/carte" | "/evenements" | "/comparer", label: string, Icon: typeof Map) => (
+  const item = (href: "/explorer" | "/carte" | "/evenements" | "/sortie", label: string, Icon: typeof Map) => (
     <Link
       href={href}
       aria-current={pathname === href ? "page" : undefined}
@@ -32,7 +32,7 @@ export function BottomNav() {
         {t("chat")}
       </button>
       {item("/evenements", t("agenda"), CalendarDays)}
-      {item("/comparer", t("compare"), GitCompareArrows)}
+      {item("/sortie", t("outing"), Users)}
     </nav>
   );
 }

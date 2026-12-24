@@ -85,7 +85,10 @@ export async function readSortie(store: SortieStore, code: string): Promise<Sort
   return toPublic(sortie, participants);
 }
 
-/** Returns the two secrets: this is the only time they are readable. */
+/**
+ * Returns the organiser's key: this is the only time it is readable. It also
+ * opens their own answer, so that the management link works alone on another device.
+ */
 export async function createSortie(store: SortieStore, input: unknown) {
   const { titre, mot, prenom, heure, dates, lieux, evenement } = parse(creationSchema, input);
   checkDates(dates);
@@ -95,7 +98,7 @@ export async function createSortie(store: SortieStore, input: unknown) {
 
   const code = newCode();
   const cle = newKey();
-  const participant = { id: randomUUID(), cle: newKey() };
+  const participantId = randomUUID();
   await store.create(
     {
       code,
@@ -103,7 +106,7 @@ export async function createSortie(store: SortieStore, input: unknown) {
       titre,
       mot,
       organisateur: prenom,
-      organisateurId: participant.id,
+      organisateurId: participantId,
       evenement: event && { id: event.id, titre: event.titre },
       heure,
       dates,
@@ -116,15 +119,15 @@ export async function createSortie(store: SortieStore, input: unknown) {
       modifieLe: new Date().toISOString(),
     },
     {
-      id: participant.id,
-      cleHash: hashKey(participant.cle),
+      id: participantId,
+      cleHash: hashKey(cle),
       prenom,
       reponse: "oui",
       // What the organiser proposes suits them.
       votes: { dates, lieux: places.map((l) => l.id) },
     }
   );
-  return { code, cle, participant };
+  return { code, cle };
 }
 
 function requireOrganiser(sortie: SortieRow, key: string | null) {

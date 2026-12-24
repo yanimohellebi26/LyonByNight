@@ -1,28 +1,13 @@
 "use client";
 
-import { ExternalLink } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { AddToCalendar } from "@/components/events/AddToCalendar";
 import { ShareToGroupButton } from "@/components/groups/ShareToGroupButton";
 import { Link } from "@/i18n/navigation";
 import { describe } from "@/lib/utils/lieu-line";
 import { formatHour, toAgenda } from "@/lib/utils/event-time";
+import { EVENT_TYPE_LABELS } from "@/lib/utils/event-types";
 import type { Evenement } from "@/types";
-
-const TYPE_LABELS: Record<string, string> = {
-  concert: "type_concert_single",
-  dj_set: "type_dj_set_single",
-  soiree_theme: "type_soiree_single",
-  quiz: "type_quiz_single",
-  cultural: "type_cultural_single",
-  student: "type_student_single",
-  erasmus: "type_erasmus_single",
-  scientific: "type_scientific_single",
-  theater: "type_theater_single",
-  festival: "type_festival_single",
-  expo: "type_expo_single",
-  workshop: "type_workshop_single",
-  sport: "type_sport_single",
-};
 
 interface EventLineProps {
   readonly event: Evenement;
@@ -38,22 +23,15 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
     <li className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3 ${className}`}>
       <div className="min-w-0">
         <h3 className="font-display text-[1.6rem] font-extrabold leading-[1.05]">
-          {event.url ? (
-            <a
-              href={event.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="decoration-signal decoration-[3px] underline-offset-4 hover:underline"
-            >
-              {event.titre}
-              <ExternalLink className="ml-1.5 inline size-4 align-baseline text-muted-foreground" aria-label={t("view_original")} />
-            </a>
-          ) : (
-            event.titre
-          )}
+          <Link
+            href={`/evenement/${encodeURIComponent(event.id)}`}
+            className="decoration-signal decoration-[3px] underline-offset-4 hover:underline"
+          >
+            {event.titre}
+          </Link>
         </h3>
         <p className="mt-0.5 text-[0.95rem] text-muted-foreground">
-          {t(TYPE_LABELS[event.type] ?? "type_other_single")}
+          {t(EVENT_TYPE_LABELS[event.type] ?? "type_other_single")}
           {venue && (
             <>
               {", "}
@@ -72,8 +50,9 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
           <p className="mt-1 line-clamp-2 max-w-[65ch] text-[0.95rem]">{describe(event.description)}</p>
         )}
       </div>
-      <div className="flex items-start gap-3 text-right">
-        {event.prix_entree && <span className="font-semibold">{event.prix_entree}</span>}
+      <div className="-my-1.5 flex items-start gap-1 text-right">
+        {event.prix_entree && <span className="mr-1 py-2 font-semibold">{event.prix_entree}</span>}
+        <AddToCalendar event={event} compact />
         <ShareToGroupButton
           evenementId={event.source !== "user" ? event._supabase_id : undefined}
           userEventId={event.source === "user" ? event._supabase_id : undefined}

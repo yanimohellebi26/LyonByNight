@@ -68,10 +68,11 @@ describe("creating an outing", () => {
   });
 
   it("keeps only hashes, and shows neither keys nor hashes", async () => {
-    const { code, cle, participant } = await create();
+    const { code, cle } = await create();
+    const tom = (await answer(store, code, { prenom: "Tom", reponse: "oui" })).participant;
     const stored = JSON.stringify(await store.get(code));
     const shown = JSON.stringify(await readSortie(store, code));
-    for (const secret of [cle, participant.cle]) {
+    for (const secret of [cle, tom.cle]) {
       expect(stored).not.toContain(secret);
       expect(shown).not.toContain(secret);
       expect(stored).toContain(hashKey(secret));
@@ -133,8 +134,9 @@ describe("answering", () => {
   it("a key of one outing opens nothing in another", async () => {
     const first = await create();
     const second = await create();
+    const tom = (await answer(store, first.code, { prenom: "Tom", reponse: "oui" })).participant;
     await refused(manageSortie(store, second.code, first.cle, { close: true }), "cle");
-    await refused(changeAnswer(store, second.code, first.participant.id, first.participant.cle, { reponse: "non" }), "introuvable");
+    await refused(changeAnswer(store, second.code, tom.id, tom.cle, { reponse: "non" }), "introuvable");
   });
 
   it("refuses a name already there, whatever its case", async () => {
@@ -152,20 +154,22 @@ describe("answering", () => {
   });
 
   it("the organiser or the person can take an answer away, never the organiser's own", async () => {
-    const { code, cle, participant } = await create();
+    const { code, cle } = await create();
+    const { organisateurId } = await readSortie(store, code);
     const tom = (await answer(store, code, { prenom: "Tom", reponse: "oui" })).participant;
     const lea = (await answer(store, code, { prenom: "Léa", reponse: "oui" })).participant;
     await removeAnswer(store, code, tom.id, tom.cle);
     await removeAnswer(store, code, lea.id, cle);
-    await refused(removeAnswer(store, code, participant.id, cle), "invalide");
+    await refused(removeAnswer(store, code, organisateurId, cle), "invalide");
     expect((await readSortie(store, code)).participants).toHaveLength(1);
   });
 });
 
 describe("managing", () => {
   it("needs the organiser's key: a participant's does not do", async () => {
-    const { code, cle, participant } = await create();
-    for (const key of [null, "", newKey(), participant.cle]) {
+    const { code, cle } = await create();
+    const tom = (await answer(store, code, { prenom: "Tom", reponse: "oui" })).participant;
+    for (const key of [null, "", newKey(), tom.cle]) {
       await refused(manageSortie(store, code, key, { titre: "Piraté" }), "cle");
       await refused(deleteSortie(store, code, key), "cle");
       await refused(checkOrganiser(store, code, key), "cle");
@@ -198,10 +202,12 @@ describe("managing", () => {
   });
 
   it("closed, refuses answers until it opens again", async () => {
-    const { code, cle, participant } = await create();
+    const { code, cle } = await create();
+    const { organisateurId } = await readSortie(store, code);
+    await expect(changeAnswer(store, code, organisateurId, cle, { reponse: "peut-etre" })).resolves.toBeTruthy();
     await manageSortie(store, code, cle, { close: true });
     await refused(answer(store, code, { prenom: "Tom", reponse: "oui" }), "close");
-    await refused(changeAnswer(store, code, participant.id, participant.cle, { reponse: "non" }), "close");
+    await refused(changeAnswer(store, code, organisateurId, cle, { reponse: "non" }), "close");
     await manageSortie(store, code, cle, { close: false });
     await expect(answer(store, code, { prenom: "Tom", reponse: "oui" })).resolves.toBeTruthy();
   });
