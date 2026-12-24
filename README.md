@@ -238,13 +238,13 @@ npm start
 3. Renseigner les variables d'environnement dans le dashboard Vercel
 4. Vercel détecte automatiquement Next.js — pas de config supplémentaire
 
-La démo en ligne est construite depuis la branche `main` (branche de production du projet Vercel). Le développement se fait sur `master`.
+La démo en ligne est construite depuis la branche `master` (branche de production du projet Vercel). Un push sur `main` seul ne produit qu'un aperçu.
 
-La collecte automatique (`.github/workflows/collecte.yml`) part de `main`, donc du code déjà en ligne : elle n'y ajoute qu'un commit de données, après les tests et le build, puis fusionne ce commit dans `master`. Elle ne publie jamais de code. Pour mettre du code en ligne :
+La collecte automatique (`.github/workflows/collecte.yml`) part de `main` : elle n'y ajoute qu'un commit de données, après les tests et le build, puis fusionne ce commit dans `master`, ce qui met le site à jour. Elle ne publie jamais de code. Pour mettre du code en ligne, pousser le même commit sur les deux branches :
 
 ```bash
 git pull origin master             # contient déjà les données de main
-git push origin master:main        # refusé si main a avancé entre-temps
+git push origin master master:main # refusé si main a avancé entre-temps
 ```
 
 ---
