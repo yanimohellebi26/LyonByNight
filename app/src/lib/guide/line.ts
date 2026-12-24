@@ -57,3 +57,7 @@ export const weekday = (day: number, locale: string, style: "long" | "short" = "
 
 /** Only in these parts of the guide is the evening what matters. */
 export const isEvening = (lieu: Pick<Lieu, "univers">) => lieu.univers === "sortir";
+
+/** The day of the most recent source that gives one, YYYY-MM-DD; null when none does. */
+export const latestSource = (lieu: Pick<Lieu, "sources">): string | null =>
+  lieu.sources.reduce<string | null>((last, { date }) => (date && (!last || date > last) ? date : last), null);

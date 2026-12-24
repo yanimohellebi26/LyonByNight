@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getGuide } from "@/lib/data/guide";
+import { latestSource } from "@/lib/guide/line";
 
 const SITE = "https://lyon-inky.vercel.app";
 
@@ -26,9 +27,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority,
       alternates: both(path),
     })),
-    ...getGuide().map(({ slug, date_maj, visite, guides }) => ({
+    ...getGuide().map(({ slug, sources, visite, guides }) => ({
       url: `${SITE}/fr/lieu/${slug}`,
-      lastModified: new Date(date_maj),
+      // The day the file was built says nothing of the place: its last dated source does.
+      lastModified: latestSource({ sources }) ?? undefined,
       changeFrequency: "monthly" as const,
       priority: visite || guides.length > 1 ? 0.7 : 0.5,
       alternates: both(`/lieu/${slug}`),

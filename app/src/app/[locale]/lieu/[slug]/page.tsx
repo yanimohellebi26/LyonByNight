@@ -18,7 +18,7 @@ import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
-import { duration, euros, placeLine, weekday, zoneOf } from "@/lib/guide/line";
+import { duration, euros, latestSource, placeLine, weekday, zoneOf } from "@/lib/guide/line";
 import { directionsTo, reportUrl } from "@/lib/guide/links";
 import type { Lieu, Source } from "@/types/guide";
 
@@ -138,6 +138,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const { pinte, cocktail } = lieu.prix;
   const [low, high] = [lieu.tarif_min, lieu.tarif_max].filter((n) => n !== null).sort((a, b) => a - b);
   const visite = lieu.visite;
+  const latest = dateText(latestSource(lieu), locale);
 
   const french = (text: string | null | undefined) => text && <span lang="fr">{text}</span>;
   const fee =
@@ -385,7 +386,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
                 locale={locale}
               />
               <p className="mt-3 text-[0.95rem]">
-                {t("updated", { date: dateText(lieu.date_maj, locale) ?? "" })}{" "}
+                {latest ? t("latest_source", { date: latest }) : t("latest_source_unknown")}{" "}
                 <a
                   href={reportUrl(lieu, locale)}
                   target="_blank"
