@@ -1,0 +1,84 @@
+{
+ "events": [
+  {
+   "title": "Freesport Yoga",
+   "url": "https://www.crous-lyon.fr/evenement/freesport-yoga/2026-12-26/",
+   "all_day": false,
+   "start_date": "2026-12-26 10:30:00",
+   "end_date": "2026-12-26 12:30:00",
+   "cost": "",
+   "description": "<p>Cours gratuits tous les samedis.</p>",
+   "categories": [
+    {
+     "name": "Activités sportives"
+    }
+   ],
+   "venue": {
+    "venue": "Résidence Françoise Barré-Sinoussi",
+    "address": "15 rue Guillaume Paradin",
+    "city": "Lyon",
+    "zip": "69008"
+   }
+  },
+  {
+   "title": "Freesport Yoga",
+   "url": "https://www.crous-lyon.fr/evenement/freesport-yoga/2027-01-02/",
+   "all_day": false,
+   "start_date": "2027-01-02 10:30:00",
+   "end_date": "2027-01-02 12:30:00",
+   "cost": "",
+   "description": "<p>Cours gratuits tous les samedis.</p>",
+   "categories": [
+    {
+     "name": "Activités sportives"
+    }
+   ],
+   "venue": {
+    "venue": "Résidence Françoise Barré-Sinoussi",
+    "address": "15 rue Guillaume Paradin",
+    "city": "Lyon",
+    "zip": "69008"
+   }
+  },
+  {
+   "title": "Animation Cookeat à Roanne &#8211; Décrypte les étiquettes alimentaires",
+   "url": "https://www.crous-lyon.fr/evenement/animation-cookeat-a-roanne-decrypte-les-etiquettes-alimentaires/",
+   "all_day": false,
+   "start_date": "2027-01-14 11:30:00",
+   "end_date": "2027-01-14 13:30:00",
+   "cost": "",
+   "description": "",
+   "categories": [
+    {
+     "name": "Alimentation"
+    }
+   ],
+   "venue": {
+    "venue": "Centre Hospitalier de Roanne",
+    "address": "28 Rue de Charlieu",
+    "city": "Roanne",
+    "zip": "42300"
+   }
+  },
+  {
+   "title": "Animation Cookeat à Lyon &#8211; Décrypte les étiquettes alimentaires",
+   "url": "https://www.crous-lyon.fr/evenement/animation-cookeat-a-lyon-decrypte-les-etiquettes-alimentaires-7/",
+   "all_day": false,
+   "start_date": "2027-01-12 11:30:00",
+   "end_date": "2027-01-12 13:30:00",
+   "cost": "",
+   "description": "",
+   "categories": [
+    {
+     "name": "Alimentation"
+    }
+   ],
+   "venue": {
+    "venue": "CNSMD Lyon",
+    "address": "3 Quai Chauveau",
+    "city": "69009 Lyon",
+    "zip": null
+   }
+  }
+ ]
+}

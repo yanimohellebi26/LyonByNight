@@ -1,6 +1,7 @@
 # dependencies
 node_modules/
 package-lock.json
+!/package-lock.json
 
 # env files
 .env
@@ -26,6 +27,7 @@ data/*.json
 !data/associations.json
 !data/pratique.json
 !data/events.json
+!data/etat-agenda.json
 
 # misc
 *.log

@@ -13,6 +13,7 @@ export default defineConfig({
       "@": resolve(__dirname, "./src"),
       // The scraper sits outside app/ and has its own install; its tests use this one.
       cheerio: resolve(__dirname, "node_modules/cheerio"),
+      "ical.js": resolve(__dirname, "node_modules/ical.js"),
     },
   },
 });
