@@ -413,7 +413,324 @@
    },
    "alt_fr": "Terrasse et store vert de Yaafa",
    "alt_en": "Terrace and green awning of Yaafa"
+  },
+  "basilique-notre-dame-de-fourviere": {
+   "commons": "Basilique Notre-Dame de Fourvière du sud.jpg",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "La basilique de Fourvière dans la lumière du soir",
+   "alt_en": "Fourvière basilica in evening light"
+  },
+  "halles-de-lyon-paul-bocuse": {
+   "commons": "Image de Lyon 3e en mai 2017 (4).JPG",
+   "alt_fr": "Allée et étals des Halles de Lyon Paul Bocuse",
+   "alt_en": "An aisle of food stalls in the Halles de Lyon Paul Bocuse"
+  },
+  "musee-lumiere": {
+   "commons": "Lyon 08 - Institut Lumière.JPG",
+   "cadre": [
+    0.5,
+    0.3
+   ],
+   "alt_fr": "La villa Lumière, qui abrite le musée",
+   "alt_en": "The Villa Lumière, home of the museum"
+  },
+  "berges-du-rhone": {
+   "commons": "Lyon 7e - Avenue Leclerc - Vue sur le quai vers le nord, et le viaduc de Perrache.jpg",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "Platanes d'automne et promenade au bord du Rhône",
+   "alt_en": "Autumn plane trees along the Rhône promenade"
+  },
+  "le-sucre-club": {
+   "commons": "La Confluence @ Lyon (35574612003).jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Les silos de La Sucrière, le bâtiment dont Le Sucre occupe le toit",
+   "alt_en": "The silos of La Sucrière, the building with Le Sucre on its roof"
+  },
+  "les-muses-de-l-opera": {
+   "commons": "010. Photo prise depuis les toits de la Basilique Notre-Dame de Fourvière.JPG",
+   "cadre": [
+    0.7,
+    0.3
+   ],
+   "zoom": 1.6,
+   "alt_fr": "Le toit arrondi de l'Opéra de Lyon, où se trouve le bar",
+   "alt_en": "The curved roof of the Lyon Opera House, home of the bar"
+  },
+  "musee-des-confluences": {
+   "commons": "Lyon - Musée des Confluences (49525806051).jpg",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "Le musée des Confluences au bord du Rhône",
+   "alt_en": "The Musée des Confluences beside the Rhône"
+  },
+  "musee-des-beaux-arts": {
+   "commons": "Avant du musée des Beaux-Arts (Lyon, 2026).jpg",
+   "alt_fr": "La façade du musée des Beaux-Arts, place des Terreaux",
+   "alt_en": "The Musée des Beaux-Arts on Place des Terreaux"
+  },
+  "le-grand-hotel-dieu": {
+   "commons": "Lyon (52164665586).jpg",
+   "alt_fr": "La longue façade du Grand Hôtel-Dieu sur le Rhône",
+   "alt_en": "The long front of the Grand Hôtel-Dieu on the Rhône"
+  },
+  "esplanade-de-fourviere": {
+   "commons": "Lyon - panoramio (62).jpg",
+   "alt_fr": "L'allée ombragée de l'esplanade de Fourvière",
+   "alt_en": "The shaded walk of the Fourvière esplanade"
+  },
+  "parc-de-la-tete-d-or": {
+   "commons": "General view - Parc de la Tête d'Or - DSC05262.jpg",
+   "alt_fr": "Pelouses et grands arbres du parc de la Tête d'Or",
+   "alt_en": "Lawns and tall trees in Parc de la Tête d'Or"
+  },
+  "place-des-terreaux-et-fontaine-bartholdi": {
+   "commons": "Place des Terreaux (Lyon, 2025).jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "La place des Terreaux et l'hôtel de ville, la nuit",
+   "alt_en": "Place des Terreaux and the city hall at night"
+  },
+  "la-commune": {
+   "commons": "La Commune (Lyon) - Allée.jpg",
+   "alt_fr": "Les comptoirs de La Commune",
+   "alt_en": "Food counters at La Commune"
+  },
+  "amphitheatre-des-trois-gaules": {
+   "commons": "03. Amphithéatre des Trois Gaules.JPG",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Les vestiges de l'amphithéâtre des Trois Gaules",
+   "alt_en": "Remains of the Amphitheatre of the Three Gauls"
+  },
+  "musee-cinema-et-miniature": {
+   "commons": "Quartier Saint Jean 014.jpg",
+   "alt_fr": "Vitrine du musée Cinéma et Miniature",
+   "alt_en": "Window of the Musée Cinéma et Miniature"
+  },
+  "brasserie-georges": {
+   "commons": "Brasserie Georges - Lyon II (FR69) - 2026-03-07 - 2.jpg",
+   "alt_fr": "La façade de la Brasserie Georges",
+   "alt_en": "The front of Brasserie Georges"
+  },
+  "opera-de-lyon": {
+   "commons": "Place de la Comédie (Lyon, 2025).jpg",
+   "cadre": [
+    0.5,
+    0.7
+   ],
+   "alt_fr": "L'Opéra de Lyon, place de la Comédie",
+   "alt_en": "The Lyon Opera House on Place de la Comédie"
+  },
+  "jardin-des-chartreux": {
+   "commons": "Jardin des Chartreux 1.JPG",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Une allée du jardin des Chartreux",
+   "alt_en": "A path in the Jardin des Chartreux"
+  },
+  "jardin-botanique": {
+   "commons": "Grandes serres du Parc de la Tête d'Or - 3.JPG",
+   "alt_fr": "Les grandes serres du jardin botanique",
+   "alt_en": "The large greenhouses of the botanical garden"
+  },
+  "jardin-des-curiosites-jardin-de-montreal": {
+   "commons": "Jardin des Curiosités 1.jpg",
+   "cadre": [
+    0.5,
+    0.3
+   ],
+   "alt_fr": "Le jardin des Curiosités et la vue sur Lyon",
+   "alt_en": "The Jardin des Curiosités and its view of Lyon"
+  },
+  "puces-du-canal": {
+   "commons": "Villeurbanne - Les Puces du Canal - Entrée.jpg",
+   "cadre": [
+    0.5,
+    0.3
+   ],
+   "alt_fr": "L'entrée des Puces du Canal",
+   "alt_en": "The entrance of the Puces du Canal flea market"
+  },
+  "le-transbordeur": {
+   "commons": "Transbordeur (Lyon).JPG",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Le bâtiment du Transbordeur",
+   "alt_en": "The Transbordeur building"
+  },
+  "celest-bar-restaurant": {
+   "commons": "Bar Restaurant Celest Tour Part-Dieu.jpg",
+   "alt_fr": "La salle du Celest et ses grandes baies vitrées",
+   "alt_en": "The Celest dining room and its tall windows"
+  },
+  "maison-no-rooftop": {
+   "commons": "Maison Nô.jpg",
+   "alt_fr": "La façade de l'hôtel Maison Nô",
+   "alt_en": "The front of the Maison Nô hotel"
+  },
+  "musee-soieries-brochier": {
+   "commons": "Machine à tisser Jacquard. Musée de la soie.jpg",
+   "alt_fr": "Un métier à tisser Jacquard au musée des Soieries Brochier",
+   "alt_en": "A Jacquard loom in the Musée des Soieries Brochier"
+  },
+  "musee-d-art-contemporain-maclyon": {
+   "commons": "General view - Parc de la Tête d'Or - DSC05248.jpg",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "Le musée d'Art contemporain vu du parc",
+   "alt_en": "The museum of contemporary art seen from the park"
+  },
+  "daniel-et-denise": {
+   "commons": "Restaurant Daniel et Denise à Lyon (avril 2019) - 2.jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Le restaurant Daniel et Denise, à l'angle de la rue de Créqui",
+   "alt_en": "Daniel et Denise on the corner of Rue de Créqui"
+  },
+  "climb-up-lyon-gerland": {
+   "commons": "Lyon 7e - Rue Lortet, salle d'escalade.jpg",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "Le bâtiment peint de la salle d'escalade Climb Up",
+   "alt_en": "The painted building of the Climb Up gym"
+  },
+  "traboule-27-saint-jean-6-rue-des-trois-maries": {
+   "commons": "Lyon 5e - Rue des Trois-Maries (mars 2019).jpg",
+   "alt_fr": "La rue des Trois-Maries, où débouche la traboule",
+   "alt_en": "Rue des Trois-Maries, where the traboule comes out"
   }
  },
- "ambiance": {}
+ "ambiance": {
+  "hero-nuit": {
+   "commons": "Lyon Blue Hour (52151428962).jpg",
+   "cadre": [
+    0.5,
+    0.45
+   ],
+   "alt_fr": "La basilique de Fourvière éclairée au-dessus du Vieux Lyon, à l'heure bleue",
+   "alt_en": "Fourvière basilica lit up above Vieux Lyon at blue hour"
+  },
+  "hero-jour": {
+   "commons": "La Part Dieu @ Viewpoint @ Basilique Notre Dame de Fourvière @ Lyon (35581223223).jpg",
+   "cadre": [
+    0.5,
+    0.7
+   ],
+   "alt_fr": "Les toits de la Presqu'île et les tours de la Part-Dieu vus de Fourvière",
+   "alt_en": "Presqu'île rooftops and the Part-Dieu towers seen from Fourvière"
+  },
+  "hero-gens": {
+   "commons": "Lyon Most Guillotiere 1.jpg",
+   "cadre": [
+    0.5,
+    0.95
+   ],
+   "alt_fr": "Des promeneurs et des cyclistes sur les berges du Rhône, à la Guillotière",
+   "alt_en": "People walking and cycling on the Rhône riverside at La Guillotière"
+  },
+  "hero-quais": {
+   "commons": "Lyon - Vue crépuscule de l'Hôtel-Dieu (avr 2022).jpg",
+   "cadre": [
+    0.5,
+    0.7
+   ],
+   "alt_fr": "L'Hôtel-Dieu éclairé au bord du Rhône, au crépuscule",
+   "alt_en": "The Hôtel-Dieu lit up beside the Rhône at dusk"
+  },
+  "sortir": {
+   "commons": "Rue Mercière (Lyon) 006.jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Terrasses éclairées de la rue Mercière à la tombée de la nuit",
+   "alt_en": "Lit terraces on Rue Mercière at nightfall"
+  },
+  "manger": {
+   "commons": "France - Lyon - panoramio (8).jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Tables à nappes à carreaux devant des bouchons lyonnais",
+   "alt_en": "Checked tablecloths outside traditional Lyon bouchons"
+  },
+  "culture": {
+   "commons": "The Musée des Confluences from the Rhône, 2025.jpg",
+   "alt_fr": "Le musée des Confluences vu du Rhône",
+   "alt_en": "The Musée des Confluences seen from the Rhône"
+  },
+  "patrimoine": {
+   "commons": "Lyon Rooftops (166515623).jpeg",
+   "alt_fr": "Les toits de tuiles du Vieux Lyon et la cathédrale Saint-Jean",
+   "alt_en": "Tiled roofs of Vieux Lyon and Saint-Jean cathedral"
+  },
+  "sport": {
+   "commons": "Lyon 1er - Coureurs Run in Lyon quai Saint-Vincent 1 (mars 2025).jpg",
+   "cadre": [
+    0.5,
+    0.6
+   ],
+   "alt_fr": "Des coureurs sur les quais de Saône",
+   "alt_en": "Runners along the Saône"
+  },
+  "nature": {
+   "commons": "General view - Parc de la Tête d'Or - DSC05224.jpg",
+   "alt_fr": "Un bras d'eau sous les arbres du parc de la Tête d'Or",
+   "alt_en": "Water under the trees in Parc de la Tête d'Or"
+  },
+  "loisirs": {
+   "commons": "Lyon 04 - Vogue des Marrons - Place du Gros-Caillou (nuit).jpg",
+   "alt_fr": "Un manège lumineux à la vogue de la Croix-Rousse, la nuit",
+   "alt_en": "A lit-up ride at the Croix-Rousse funfair at night"
+  },
+  "etudier": {
+   "commons": "Bibliothèque municipale de Lyon 2e.jpg",
+   "alt_fr": "Rayons et tables d'une bibliothèque municipale de Lyon",
+   "alt_en": "Shelves and tables in a Lyon public library"
+  },
+  "shopping": {
+   "commons": "Illuminations de Noël (Lyon, 2025, 11).jpg",
+   "cadre": [
+    0.5,
+    0.7
+   ],
+   "alt_fr": "La rue commerçante sous les illuminations de Noël",
+   "alt_en": "A shopping street under Christmas lights"
+  },
+  "etudiante": {
+   "commons": "Lyon quai Rhône Raspail.JPG",
+   "cadre": [
+    0.5,
+    0.4
+   ],
+   "alt_fr": "Des gens assis sur les gradins au bord du Rhône, au soleil",
+   "alt_en": "People sitting on the sunny steps beside the Rhône"
+  }
+ }
 }

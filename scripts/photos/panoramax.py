@@ -54,7 +54,7 @@ def eclaircir(im, cible=112):
     return Image.fromarray((a * 255).clip(0, 255).astype(np.uint8))
 
 
-def vues_proches(lat, lng, rayon=25, combien=5):
+def vues_proches(lat, lng, rayon=25, combien=int(os.environ.get("VUES", 5))):
     dla, dln = rayon / 111320, rayon / 111320 / math.cos(math.radians(lat))
     url = f"https://api.panoramax.xyz/api/search?bbox={lng-dln:.6f},{lat-dla:.6f},{lng+dln:.6f},{lat+dla:.6f}&limit=200"
     cle = os.path.join(CACHE, "px-" + hashlib.sha1(url.encode()).hexdigest() + ".json")

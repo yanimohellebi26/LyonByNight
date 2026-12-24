@@ -42,10 +42,18 @@ def recadrer(im, rapport, cadre=(.5, .5), zoom=1):
 
 def enregistrer(im, chemin, max_ko):
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
-    for q in (80, 74, 68, 62, 56, 50, 44, 38):
+    for q in (80, 74, 68, 62, 56, 50, 44, 38, 33, 28, 24):
         im.save(chemin, "WEBP", quality=q, method=6)
         if os.path.getsize(chemin) <= max_ko * 1024:
             break
+
+
+def nom_auteur(a):
+    """Garde le nom : certains auteurs ajoutent un texte entier dans ce champ."""
+    if "Xavier Caré" in a:
+        return "Xavier Caré / Wikimedia Commons"  # crédit demandé par l'auteur
+    a = re.sub(r"^(This picture belongs to|User:)\s*", "", a)
+    return re.split(r" \. | Please | from [A-Z]", a)[0].strip(" .") or a
 
 
 def main():
@@ -76,7 +84,7 @@ def main():
                         im = recadrer(source_commons(i, L * c.get("zoom", 1)), L / H, c.get("cadre", (.5, .5)), c.get("zoom", 1))
                         if im.width > L:
                             im = im.resize((L, H), Image.LANCZOS)
-                    credit = dict(titre=re.sub(r"\.\w{3,4}$", "", i["titre"]), auteur=i["auteur"], licence=i["licence"],
+                    credit = dict(titre=re.sub(r"\.\w{3,4}$", "", i["titre"]), auteur=nom_auteur(i["auteur"]), licence=i["licence"],
                                   licence_url=i["licence_url"] or "https://creativecommons.org/publicdomain/mark/1.0/",
                                   source=i["source"], origine="commons")
                 else:
