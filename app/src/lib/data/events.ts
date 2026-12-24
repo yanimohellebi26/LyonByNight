@@ -31,7 +31,7 @@ const placeKey = (name: string) =>
 /** The agenda names its venues in its own words: the events of a place are those with the same words. */
 export function isAt(event: Pick<Evenement, "lieu_id" | "lieu_nom">, lieu: Pick<Lieu, "id" | "nom">): boolean {
   const key = placeKey(lieu.nom);
-  return event.lieu_id === lieu.id || (key !== "" && key === placeKey(event.lieu_nom ?? ""));
+  return (event.lieu_id !== "" && getLieu(event.lieu_id)?.id === lieu.id) || (key !== "" && key === placeKey(event.lieu_nom ?? ""));
 }
 
 // ── Supabase row → Evenement transformer ──────────────────────

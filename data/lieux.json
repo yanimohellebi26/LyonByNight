@@ -7,23 +7,28 @@
   "genres": [
    "cocktails"
   ],
-  "adresse": "5 Quai Jean Moulin, 69001 Lyon",
+  "adresse": "19 Rue Royale, Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.767142,
-   "lng": 4.838316
+   "lat": 45.770981,
+   "lng": 4.837337
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Sa 18:00-01:00",
   "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Fant%C3%B4me+de+l%27Op%C3%A9ra+5+Quai+Jean+Moulin%2C+69001+Lyon",
+  "site_web": "http://www.lefantomedelopera.fr/",
+  "instagram": "https://www.instagram.com/unfantomealyon/",
+  "telephone": "+33437920388",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Fant%C3%B4me+de+l%27Op%C3%A9ra+19+Rue+Royale%2C+Lyon",
   "acces_fauteuil": null,
   "quartier": "Opéra / Terreaux",
-  "description": null,
-  "ambiance": [],
+  "description": "Feutré et intimiste, spécialisé dans les cocktails, le Fantôme vous séduira avec sa large gamme d’alcools et spiritueux d'exception, ainsi qu'avec ses assiettes.",
+  "ambiance": [
+   "speakeasy",
+   "années 20",
+   "années folles",
+   "tamisé"
+  ],
   "terrasse": null,
   "wifi": null,
   "manger": null,
@@ -52,9 +57,34 @@
     "nom": "Lyon Capitale",
     "url": "https://www.lyoncapitale.fr/actualite/douze-bars-lyonnais-parmi-les-100-meilleurs-de-france",
     "date": "2026-05"
+   },
+   {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-10-des-meilleurs-bars-a-cocktails-de-lyon/",
+    "date": "2026-01"
+   },
+   {
+    "nom": "Paris Zigzag",
+    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
+    "date": "2026-05"
+   },
+   {
+    "nom": "Lyon Secret",
+    "url": "https://lyonsecret.com/bar-speakeasy/",
+    "date": "2025-01"
    }
   ],
   "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/5116858721",
+    "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2025-01-09"
+   },
    {
     "nom": "ONLYLYON Tourisme",
     "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs",
@@ -62,7 +92,28 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    2520,
+    2940
+   ],
+   [
+    3960,
+    4380
+   ],
+   [
+    5400,
+    5820
+   ],
+   [
+    6840,
+    7260
+   ],
+   [
+    8280,
+    8700
+   ]
+  ]
  },
  {
   "id": "l3-3",
@@ -77,7 +128,7 @@
   "commune": "Lyon",
   "coordonnees": {
    "lat": 45.769572,
-   "lng": 4.829692
+   "lng": 4.82968
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -709,24 +760,25 @@
   "type": "bar",
   "genres": [
    "cocktails",
-   "concert"
+   "concert",
+   "salle"
   ],
-  "adresse": "1 Rue Puits Gaillot, 69001 Lyon",
+  "adresse": "1 Place Chardonnet, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.7676,
-   "lng": 4.8344
+   "lat": 45.770881,
+   "lng": 4.834358
   },
   "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
+  "horaires_texte": "Ouvert du mer. au sam.de 21h à 1h et le dim. de 17h à 20h. Fermé du 1er juil. au 31 août.",
+  "site_web": "http://www.laclefdevoute.fr",
   "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Clef+de+Vo%C3%BBte+1+Rue+Puits+Gaillot%2C+69001+Lyon",
+  "telephone": "04 78 28 51 95",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Clef+de+Vo%C3%BBte+1+Place+Chardonnet%2C+69001+Lyon",
   "acces_fauteuil": null,
   "quartier": "Presqu'île",
-  "description": null,
+  "description": "Situé dans les pentes de la Croix-Rousse, ce Jazz Club est un lieu incontournable des soirées Jazz à Lyon et vous offre un cadre exceptionnel.",
   "ambiance": [
    "jazz",
    "jam"
@@ -760,8 +812,15 @@
     "date": null
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2024-09-16"
+   }
+  ],
   "date_maj": "2026-12-24",
+  "tarif_max": 10,
   "ouvertures": null
  },
  {
@@ -857,7 +916,7 @@
   "horaires_osm": "Th-Su 19:00-00:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://bardebonsecours",
+  "instagram": "https://www.instagram.com/bardebonsecours/",
   "telephone": "+33 4 72 40 99 77",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Bar+de+Bon-Secours+12+Rue+du+Boeuf%2C+69005+Lyon",
   "acces_fauteuil": null,
@@ -943,7 +1002,7 @@
   "horaires_osm": "Mo 18:00-00:30; Tu-Sa 17:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://pineappleroomlyon",
+  "instagram": "https://www.instagram.com/pineappleroomlyon/",
   "telephone": "+33 9 74 64 10 34",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Pineapple+Room+21+Rue+Juliette+R%C3%A9camier%2C+Lyon",
   "acces_fauteuil": true,
@@ -1039,7 +1098,7 @@
   "horaires_osm": "Mo-Tu 18:00-00:00; We-Sa 18:00-01:00",
   "horaires_texte": null,
   "site_web": "https://www.pompettelyon.com/",
-  "instagram": "https://pompette_lyon",
+  "instagram": "https://www.instagram.com/pompette_lyon/",
   "telephone": "+33487372154",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Pompette+12+Rue+du+Palais+Grillet%2C+Lyon",
   "acces_fauteuil": null,
@@ -1246,7 +1305,8 @@
   "slug": "maison-no-rooftop",
   "type": "bar",
   "genres": [
-   "rooftop"
+   "rooftop",
+   "vue"
   ],
   "adresse": "11 rue du Bât d'Argent, 69001 Lyon",
   "arrondissement": "1er",
@@ -1255,8 +1315,8 @@
    "lat": 45.766248,
    "lng": 4.835504
   },
-  "horaires_osm": null,
-  "horaires_texte": "Du 01/01 au 31/12 le mardi, mercredi, jeudi, vendredi et samedi de 22h30 à 1h.",
+  "horaires_osm": "Tu-Sa 16:00-25:00; Su-Mo 17:00-24:00",
+  "horaires_texte": null,
   "site_web": "http://www.maisonno.com/",
   "instagram": null,
   "telephone": "04 81 13 21 91",
@@ -1288,10 +1348,72 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2026-04-18"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/nocturne/bon-plan/les-rooftops-de-lyon",
+    "date": "2026-12-24"
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "gratuit": false,
+  "visite": {
+   "priorite": 3,
+   "duree_min": 75,
+   "moments": [
+    "soir",
+    "nuit"
+   ],
+   "interieur": false,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 130 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/nocturne/bon-plan/les-rooftops-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Toit-terrasse d'hôtel au-dessus des rues entre Terreaux et Cordeliers.",
+    "en": "Hotel rooftop terrace above the streets between Terreaux and Cordeliers."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    1020,
+    1440
+   ],
+   [
+    2400,
+    2940
+   ],
+   [
+    3840,
+    4380
+   ],
+   [
+    5280,
+    5820
+   ],
+   [
+    6720,
+    7260
+   ],
+   [
+    8160,
+    8640
+   ],
+   [
+    9660,
+    10080
+   ]
+  ]
  },
  {
   "id": "l3-23",
@@ -2082,6 +2204,276 @@
   ]
  },
  {
+  "id": "l3-44",
+  "nom": "Skull",
+  "slug": "skull",
+  "type": "bar",
+  "genres": [
+   "bieres"
+  ],
+  "adresse": "229 Grande Rue de la Guillotière, 69007 Lyon",
+  "arrondissement": "7e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.748441,
+   "lng": 4.855131
+  },
+  "horaires_osm": "Tu,We 17:00-24:00; Th-Sa 17:00-01:00",
+  "horaires_texte": null,
+  "site_web": "https://www.skull-lyon.com",
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Skull+229+Grande+Rue+de+la+Guilloti%C3%A8re%2C+69007+Lyon",
+  "acces_fauteuil": null,
+  "quartier": null,
+  "description": null,
+  "ambiance": [
+   "steampunk"
+  ],
+  "terrasse": null,
+  "wifi": null,
+  "manger": null,
+  "cuisine": [],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": 6,
+   "cocktail": 10
+  },
+  "musique": [
+   "rock",
+   "metal",
+   "steampunk"
+  ],
+  "non_verifie": [
+   "musique",
+   "prix"
+  ],
+  "guides": [
+   {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-des-bars-et-cafes-les-plus-insolites-de-lyon/",
+    "date": "2024-06"
+   }
+  ],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/8822458669",
+    "date": "2026-08-02"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "ouvertures": [
+   [
+    2460,
+    2880
+   ],
+   [
+    3900,
+    4320
+   ],
+   [
+    5340,
+    5820
+   ],
+   [
+    6780,
+    7260
+   ],
+   [
+    8220,
+    8700
+   ]
+  ]
+ },
+ {
+  "id": "l3-45",
+  "nom": "Milord Circus",
+  "slug": "milord-circus",
+  "type": "bar",
+  "genres": [
+   "bieres",
+   "concert"
+  ],
+  "adresse": "23 Rue de Saint-Cyr, Lyon",
+  "arrondissement": "9e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.778791,
+   "lng": 4.80711
+  },
+  "horaires_osm": "Mo-Sa 09:00-01:00; Su 09:00-16:00",
+  "horaires_texte": null,
+  "site_web": "https://milord-circus.fr/",
+  "instagram": "https://www.instagram.com/milordcircus/",
+  "telephone": "+33 4 72 48 75 97",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Milord+Circus+23+Rue+de+Saint-Cyr%2C+Lyon",
+  "acces_fauteuil": null,
+  "quartier": null,
+  "description": null,
+  "ambiance": [
+   "cirque",
+   "bières artisanales",
+   "concerts"
+  ],
+  "terrasse": true,
+  "wifi": null,
+  "manger": null,
+  "cuisine": [],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": 6,
+   "cocktail": 10
+  },
+  "musique": [
+   "variée",
+   "festive"
+  ],
+  "non_verifie": [
+   "musique",
+   "prix"
+  ],
+  "guides": [
+   {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-des-bars-et-cafes-les-plus-insolites-de-lyon/",
+    "date": "2024-06"
+   }
+  ],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/9571622403",
+    "date": null
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "ouvertures": [
+   [
+    540,
+    1500
+   ],
+   [
+    1980,
+    2940
+   ],
+   [
+    3420,
+    4380
+   ],
+   [
+    4860,
+    5820
+   ],
+   [
+    6300,
+    7260
+   ],
+   [
+    7740,
+    8640
+   ],
+   [
+    9180,
+    9600
+   ]
+  ]
+ },
+ {
+  "id": "l3-46",
+  "nom": "Wanderlust Lyon",
+  "slug": "le-wanderlust",
+  "type": "bar",
+  "genres": [
+   "cocktails",
+   "bieres",
+   "karaoke"
+  ],
+  "adresse": "5 Cours De Verdun Gensoul, 69002 Lyon 2eme Arrondissement",
+  "arrondissement": "2e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.750853,
+   "lng": 4.824676
+  },
+  "horaires_osm": "Tu-We 17:00-23:00; Th-Fr 17:00-24:00; Sa 00:00-01:00, 17:00-24:00; Su 00:00-01:00",
+  "horaires_texte": null,
+  "site_web": "https://www.wanderlust-lyon.com/",
+  "instagram": null,
+  "telephone": "+33 4 87 38 95 07",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Wanderlust+Lyon+5+Cours+De+Verdun+Gensoul%2C+69002+Lyon+2eme+Arrondissement",
+  "acces_fauteuil": null,
+  "quartier": null,
+  "description": null,
+  "ambiance": [
+   "voyage",
+   "karaoké",
+   "blind-test",
+   "coloré",
+   "convivial"
+  ],
+  "terrasse": null,
+  "wifi": null,
+  "manger": null,
+  "cuisine": [],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": null,
+   "cocktail": 10
+  },
+  "musique": [
+   "world",
+   "chill",
+   "reggae"
+  ],
+  "non_verifie": [
+   "musique",
+   "prix"
+  ],
+  "guides": [
+   {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-10-des-bars-privatisables-de-lyon/",
+    "date": "2025-10"
+   },
+   {
+    "nom": "Lyon Secret",
+    "url": "https://lyonsecret.com/meilleurs-bars-a-cocktails-de-lyon/",
+    "date": "2024-01"
+   }
+  ],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/11366310369",
+    "date": null
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "ouvertures": [
+   [
+    2460,
+    2820
+   ],
+   [
+    3900,
+    4260
+   ],
+   [
+    5340,
+    5760
+   ],
+   [
+    6780,
+    7260
+   ],
+   [
+    8220,
+    8700
+   ]
+  ]
+ },
+ {
   "id": "l3-47",
   "nom": "Les Arpenteurs",
   "slug": "les-arpenteurs",
@@ -2191,26 +2583,26 @@
  },
  {
   "id": "l3-48",
-  "nom": "Le Meltdown",
+  "nom": "Meltdown Lyon",
   "slug": "le-meltdown",
   "type": "bar",
   "genres": [
    "bieres",
    "jeux"
   ],
-  "adresse": "1 Rue Puits Gaillot, 69001 Lyon",
+  "adresse": "32 Rue des Tables Claudiennes, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.7676,
-   "lng": 4.8344
+   "lat": 45.771027,
+   "lng": 4.835095
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Sa 18:00-01:00; Su 15:00-23:00",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "https://lyon.meltdown.bar/",
   "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Meltdown+1+Rue+Puits+Gaillot%2C+69001+Lyon",
+  "telephone": "+33635260324",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Meltdown+Lyon+32+Rue+des+Tables+Claudiennes%2C+69001+Lyon",
   "acces_fauteuil": null,
   "quartier": "Presqu'île",
   "description": null,
@@ -2220,7 +2612,7 @@
    "gamer"
   ],
   "terrasse": null,
-  "wifi": null,
+  "wifi": true,
   "manger": null,
   "cuisine": [],
   "happy_hours_osm": null,
@@ -2248,9 +2640,44 @@
     "date": "2021-10"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/4747925321",
+    "date": "2025-10-31"
+   }
+  ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    1080,
+    1500
+   ],
+   [
+    2520,
+    2940
+   ],
+   [
+    3960,
+    4380
+   ],
+   [
+    5400,
+    5820
+   ],
+   [
+    6840,
+    7260
+   ],
+   [
+    8280,
+    8640
+   ],
+   [
+    9540,
+    10020
+   ]
+  ]
  },
  {
   "id": "l3-50",
@@ -2338,27 +2765,28 @@
  },
  {
   "id": "l3-51",
-  "nom": "Livestation DIY",
+  "nom": "LiveStation DIY",
   "slug": "livestation-diy",
   "type": "bar",
   "genres": [
+   "lgbt",
    "bieres",
-   "lgbt"
+   "concert"
   ],
-  "adresse": "14 Place Gabriel Péri, 69007 Lyon",
+  "adresse": "14 Rue de Bonald, Lyon",
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.755323,
-   "lng": 4.842822
+   "lat": 45.753191,
+   "lng": 4.83992
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Fr 08:00-01:00; Sa 17:00-01:00; Su 11:45-01:00",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "https://livestationdiy.com/",
   "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Livestation+DIY+14+Place+Gabriel+P%C3%A9ri%2C+69007+Lyon",
-  "acces_fauteuil": null,
+  "telephone": "+33 4 26 01 87 39",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=LiveStation+DIY+14+Rue+de+Bonald%2C+Lyon",
+  "acces_fauteuil": true,
   "quartier": "Guillotière",
   "description": null,
   "ambiance": [
@@ -2367,10 +2795,13 @@
    "inclusif",
    "tapas"
   ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
+  "terrasse": false,
+  "wifi": true,
+  "manger": true,
+  "cuisine": [
+   "breakfast",
+   "french"
+  ],
   "happy_hours_osm": null,
   "prix": {
    "pinte": 5,
@@ -2397,9 +2828,140 @@
     "date": "2026-04"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2183058825",
+    "date": "2026-03-27"
+   }
+  ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    0,
+    60
+   ],
+   [
+    480,
+    1500
+   ],
+   [
+    1920,
+    2940
+   ],
+   [
+    3360,
+    4380
+   ],
+   [
+    4800,
+    5820
+   ],
+   [
+    6240,
+    7200
+   ],
+   [
+    8220,
+    8640
+   ],
+   [
+    9345,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "l3-53",
+  "nom": "Le Court-Circuit",
+  "slug": "le-court-circuit",
+  "type": "bar",
+  "genres": [
+   "pub",
+   "bieres",
+   "concert"
+  ],
+  "adresse": "13 Rue Jangot, Lyon",
+  "arrondissement": "7e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.751636,
+   "lng": 4.843267
+  },
+  "horaires_osm": "Mo-Fr 10:00-01:00; Sa 16:00-01:00",
+  "horaires_texte": null,
+  "site_web": "https://www.le-court-circuit.fr/",
+  "instagram": null,
+  "telephone": "+33 9 54 36 61 29",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Court-Circuit+13+Rue+Jangot%2C+Lyon",
+  "acces_fauteuil": null,
+  "quartier": "Guillotière",
+  "description": null,
+  "ambiance": [
+   "pétanque",
+   "concerts"
+  ],
+  "terrasse": null,
+  "wifi": true,
+  "manger": true,
+  "cuisine": [
+   "french",
+   "tapas"
+  ],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": 5,
+   "cocktail": null
+  },
+  "musique": [
+   "chill",
+   "variée"
+  ],
+  "non_verifie": [
+   "musique",
+   "prix"
+  ],
+  "guides": [
+   {
+    "nom": "Vanupied",
+    "url": "https://www.vanupied.com/lyon/bar-cafe-salon-de-the-a-lyon/pub-crawl-bieres-a-lyon.html",
+    "date": "2026-03"
+   }
+  ],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/1825539647",
+    "date": "2026-07-09"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "ouvertures": [
+   [
+    600,
+    1500
+   ],
+   [
+    2040,
+    2940
+   ],
+   [
+    3480,
+    4380
+   ],
+   [
+    4920,
+    5820
+   ],
+   [
+    6360,
+    7200
+   ],
+   [
+    8160,
+    8700
+   ]
+  ]
  },
  {
   "id": "l3-54",
@@ -2492,19 +3054,19 @@
    "concert",
    "peniche"
   ],
-  "adresse": "2 Quai Victor Augagneur, 69003 Lyon",
+  "adresse": "20 Quai Victor Augagneur, 69003 Lyon",
   "arrondissement": "3e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.762028,
-   "lng": 4.841058
+   "lat": 45.758977,
+   "lng": 4.840036
   },
-  "horaires_osm": null,
+  "horaires_osm": "Su-We 14:00-01:00; Th-Sa 14:00-05:00",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "http://www.marquise.net",
   "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Marquise+2+Quai+Victor+Augagneur%2C+69003+Lyon",
+  "telephone": "+33472619292",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Marquise+20+Quai+Victor+Augagneur%2C+69003+Lyon",
   "acces_fauteuil": null,
   "quartier": "Berges du Rhône",
   "description": null,
@@ -2518,7 +3080,7 @@
   "wifi": null,
   "manger": null,
   "cuisine": [],
-  "happy_hours_osm": null,
+  "happy_hours_osm": "Mo-Su 16:00-19:00",
   "prix": {
    "pinte": 5,
    "cocktail": 8
@@ -2550,9 +3112,48 @@
     "date": "2024-11"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/690603960",
+    "date": "2023-10-28"
+   }
+  ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    0,
+    60
+   ],
+   [
+    840,
+    1500
+   ],
+   [
+    2280,
+    2940
+   ],
+   [
+    3720,
+    4320
+   ],
+   [
+    5160,
+    6060
+   ],
+   [
+    6600,
+    7500
+   ],
+   [
+    8040,
+    8940
+   ],
+   [
+    9480,
+    10080
+   ]
+  ]
  },
  {
   "id": "l3-56",
@@ -2566,16 +3167,16 @@
   "arrondissement": "2e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.736715,
-   "lng": 4.814564
+   "lat": 45.737868,
+   "lng": 4.815094
   },
-  "horaires_osm": null,
+  "horaires_osm": "Th-Su 21:00-04:00, We 20:00-00:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
-  "telephone": null,
+  "telephone": "+33984362821",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=P%C3%A9niche+Loupika+47+Quai+Rambaud%2C+69002+Lyon",
-  "acces_fauteuil": null,
+  "acces_fauteuil": true,
   "quartier": "Confluence",
   "description": null,
   "ambiance": [
@@ -2624,36 +3225,74 @@
     "date": null
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/372660775",
+    "date": null
+   }
+  ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    0,
+    240
+   ],
+   [
+    4080,
+    4320
+   ],
+   [
+    5580,
+    6000
+   ],
+   [
+    7020,
+    7440
+   ],
+   [
+    8460,
+    8880
+   ],
+   [
+    9900,
+    10080
+   ]
+  ]
  },
  {
-  "id": "l3-60",
-  "nom": "Ayers Rock Boat",
-  "slug": "ayers-rock-boat",
+  "id": "l3-59",
+  "nom": "La Barge",
+  "slug": "la-barge",
   "type": "bar",
   "genres": [
+   "cocktails",
    "peniche"
   ],
-  "adresse": "Berges du Rhône, Lyon",
-  "arrondissement": "3e",
+  "adresse": "15 Quai Général Sarrail, 69006 Lyon",
+  "arrondissement": "6e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.757874,
-   "lng": 4.840014
+   "lat": 45.76458,
+   "lng": 4.840766
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Fr 15:00-24:30; Sa 11:00-00:30; Su 11:00-22:00; Oct 15-Feb 15 Off",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "https://labarge-lyon.fr",
   "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Ayers+Rock+Boat+Berges+du+Rh%C3%B4ne%2C+Lyon",
+  "telephone": "+33627021538",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Barge+15+Quai+G%C3%A9n%C3%A9ral+Sarrail%2C+69006+Lyon",
   "acces_fauteuil": null,
   "quartier": "Berges du Rhône",
   "description": null,
-  "ambiance": [],
-  "terrasse": null,
+  "ambiance": [
+   "plantes",
+   "exotique",
+   "cocktails",
+   "terrasse",
+   "tapas"
+  ],
+  "terrasse": true,
   "wifi": null,
   "manger": null,
   "cuisine": [],
@@ -2663,10 +3302,8 @@
    "cocktail": 9
   },
   "musique": [
-   "rock",
-   "electro",
-   "concerts live",
-   "DJ sets"
+   "chill",
+   "variée"
   ],
   "non_verifie": [
    "musique",
@@ -2674,12 +3311,28 @@
   ],
   "guides": [
    {
-    "nom": "Capitaine Study (guide étudiant)",
-    "url": "https://www.capitainestudy.fr/articles/top-10-meilleurs-bars-pour-les-etudiants-a-lyon/",
-    "date": "2022-05"
+    "nom": "Le Bonbon Lyon",
+    "url": "https://lebonbon.fr/lyon/les-tops-food-et-drink/plus-belles-terrasses-lyon/",
+    "date": "2026-07"
+   },
+   {
+    "nom": "Lyon Secret",
+    "url": "https://lyonsecret.com/terrasses-lyon/",
+    "date": "2026-08"
+   },
+   {
+    "nom": "This is Lyon",
+    "url": "https://thisislyon.fr/food-and-drink/drink/aperos-and-terraces-in-lyon/",
+    "date": "2021-07"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2356855440",
+    "date": null
+   }
+  ],
   "date_maj": "2026-12-24",
   "ouvertures": null
  },
@@ -2939,64 +3592,6 @@
   "ouvertures": null
  },
  {
-  "id": "l3-66",
-  "nom": "Chupa Bar",
-  "slug": "chupa-bar",
-  "type": "bar",
-  "genres": [
-   "lgbt"
-  ],
-  "adresse": "1 Rue Puits Gaillot, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.7676,
-   "lng": 4.8344
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Chupa+Bar+1+Rue+Puits+Gaillot%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": "Presqu'île",
-  "description": null,
-  "ambiance": [
-   "disco",
-   "seventies"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": 5,
-   "cocktail": 9
-  },
-  "musique": [
-   "pop",
-   "disco",
-   "années 70",
-   "dance"
-  ],
-  "non_verifie": [
-   "musique",
-   "prix"
-  ],
-  "guides": [
-   {
-    "nom": "Queer in the World",
-    "url": "https://queerintheworld.com/gay-lyon-france-travel-guide/",
-    "date": "2026-12"
-   }
-  ],
-  "sources": [],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
   "id": "l3-67",
   "nom": "La Chapelle Café",
   "slug": "la-chapelle-cafe",
@@ -3086,7 +3681,8 @@
   "genres": [
    "club",
    "lgbt",
-   "rooftop"
+   "rooftop",
+   "salle"
   ],
   "adresse": "50 quai Rambaud, 69002 Lyon",
   "arrondissement": "2e",
@@ -3315,7 +3911,8 @@
   "slug": "le-petit-salon",
   "type": "club",
   "genres": [
-   "club"
+   "club",
+   "salle"
   ],
   "adresse": "3 rue de Cronstadt, 69007 Lyon",
   "arrondissement": "7e",
@@ -3416,19 +4013,19 @@
   "genres": [
    "club"
   ],
-  "adresse": "30 Rue Sergent Blandan, 69001 Lyon",
+  "adresse": "3 Rue Terme, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76877,
-   "lng": 4.830009
+   "lat": 45.769513,
+   "lng": 4.831343
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Terminal+Club+30+Rue+Sergent+Blandan%2C+69001+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Terminal+Club+3+Rue+Terme%2C+69001+Lyon",
   "acces_fauteuil": null,
   "quartier": "Presqu'île",
   "description": null,
@@ -3475,29 +4072,33 @@
  },
  {
   "id": "l3-76",
-  "nom": "La Maison",
+  "nom": "La Maison (Club)",
   "slug": "la-maison",
   "type": "club",
   "genres": [
    "club"
   ],
-  "adresse": "49 Avenue Berthelot, 69007 Lyon",
+  "adresse": "4 Rue Jonas Salk, 69007 Lyon",
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.746,
-   "lng": 4.84
+   "lat": 45.73129,
+   "lng": 4.823003
   },
-  "horaires_osm": null,
+  "horaires_osm": "Th-Sa 23:00-04:00",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "https://lamaisonrestaurant.fr/bar-club/",
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Maison+49+Avenue+Berthelot%2C+69007+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Maison+%28Club%29+4+Rue+Jonas+Salk%2C+69007+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
-  "ambiance": [],
+  "ambiance": [
+   "disco",
+   "house",
+   "chic"
+  ],
   "terrasse": null,
   "wifi": null,
   "manger": null,
@@ -3518,14 +4119,38 @@
   ],
   "guides": [
    {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-spots/boites-de-nuit-lyon-notre-selection-des-meilleurs-clubs-ou-sortir/",
+    "date": "2022-11"
+   },
+   {
     "nom": "Plare",
     "url": "https://www.plare.fr/top-des-bars-clubs-et-pubs-nocturnes-de-lyon/",
     "date": "2022-06"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/11192705358",
+    "date": null
+   }
+  ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    5700,
+    6000
+   ],
+   [
+    7140,
+    7440
+   ],
+   [
+    8580,
+    8880
+   ]
+  ]
  },
  {
   "id": "l3-77",
@@ -3539,8 +4164,8 @@
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.728037,
-   "lng": 4.830578
+   "lat": 45.728138,
+   "lng": 4.830534
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -3759,19 +4384,19 @@
   "genres": [
    "club"
   ],
-  "adresse": "65-73 Rue du Bourbonnais, 69009 Lyon",
+  "adresse": "73 Rue du Bourbonnais, 69009 Lyon",
   "arrondissement": "9e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.774317,
-   "lng": 4.804363
+   "lat": 45.773584,
+   "lng": 4.797064
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Sound+Factory+65-73+Rue+du+Bourbonnais%2C+69009+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Sound+Factory+73+Rue+du+Bourbonnais%2C+69009+Lyon",
   "acces_fauteuil": null,
   "quartier": "Gorge de Loup",
   "description": null,
@@ -4368,19 +4993,19 @@
   "genres": [
    "pub"
   ],
-  "adresse": "57 Rue Saint Georges, 69005 Lyon",
+  "adresse": "108 Rue Saint Georges, 69005 Lyon",
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.756447,
-   "lng": 4.824299
+   "lat": 45.755934,
+   "lng": 4.824084
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=The+Antidote+Pub+57+Rue+Saint+Georges%2C+69005+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=The+Antidote+Pub+108+Rue+Saint+Georges%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": "Vieux Lyon / Saint-Georges",
   "description": null,
@@ -4918,102 +5543,6 @@
   ]
  },
  {
-  "id": "l1-wanderlustlyon",
-  "nom": "Wanderlust Lyon",
-  "slug": "wanderlust-lyon",
-  "type": "bar",
-  "genres": [
-   "cocktails",
-   "karaoke"
-  ],
-  "adresse": "5 Cours De Verdun Gensoul, 69002 Lyon 2eme Arrondissement",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.750853,
-   "lng": 4.824676
-  },
-  "horaires_osm": "Tu-We 17:00-23:00; Th-Fr 17:00-24:00; Sa 00:00-01:00, 17:00-24:00; Su 00:00-01:00",
-  "horaires_texte": null,
-  "site_web": "https://www.wanderlust-lyon.com/",
-  "instagram": null,
-  "telephone": "+33 4 87 38 95 07",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Wanderlust+Lyon+5+Cours+De+Verdun+Gensoul%2C+69002+Lyon+2eme+Arrondissement",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "voyage",
-   "karaoké",
-   "blind-test",
-   "coloré",
-   "convivial"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [
-   "généraliste",
-   "bar festif"
-  ],
-  "non_verifie": [
-   "musique"
-  ],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-10-des-bars-privatisables-de-lyon/",
-    "date": "2025-10"
-   },
-   {
-    "nom": "Lyon Secret",
-    "url": "https://lyonsecret.com/meilleurs-bars-a-cocktails-de-lyon/",
-    "date": "2024-01"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/11366310369",
-    "date": null
-   },
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88359502700011",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    2460,
-    2820
-   ],
-   [
-    3900,
-    4260
-   ],
-   [
-    5340,
-    5760
-   ],
-   [
-    6780,
-    7260
-   ],
-   [
-    8220,
-    8700
-   ]
-  ]
- },
- {
   "id": "l1-coquelicotbar",
   "nom": "Coquelicot bar",
   "slug": "coquelicot-bar",
@@ -5031,7 +5560,7 @@
   "horaires_osm": "We-Su 16:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://www.instagram.com/coquelicotbar",
+  "instagram": "https://www.instagram.com/coquelicotbar/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Coquelicot+bar+21+Rue+Louis+Pasteur%2C+Lyon",
   "acces_fauteuil": true,
@@ -5241,7 +5770,8 @@
   "type": "bar",
   "genres": [
    "cocktails",
-   "peniche"
+   "peniche",
+   "restaurant"
   ],
   "adresse": "15 Quai du Général Sarrail, 69006 Lyon",
   "arrondissement": "6e",
@@ -5253,12 +5783,12 @@
   "horaires_osm": "Mo-Fr 12:00-01:00, Sa,Su 10:00-01:00",
   "horaires_texte": null,
   "site_web": "https://restaurant-modulo.fr",
-  "instagram": null,
+  "instagram": "https://www.instagram.com/modulo_restaurant/",
   "telephone": "+33 4 78 60 14 37",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Modulo+15+Quai+du+G%C3%A9n%C3%A9ral+Sarrail%2C+69006+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Amarrée sur les berges du Rhône, cette magnifique péniche bar-restaurant est propice à la réception de tout événement, même professionnels.",
   "ambiance": [
    "restaurant"
   ],
@@ -5297,9 +5827,16 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/2356855482",
     "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-12-03"
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 15,
+  "tarif_max": 15,
   "ouvertures": [
    [
     0,
@@ -5885,7 +6422,7 @@
   "horaires_osm": "Tu-Sa 18:00-03:00",
   "horaires_texte": null,
   "site_web": "http://overcraftcafe.com",
-  "instagram": "https://overcraft.cafe",
+  "instagram": "https://www.instagram.com/overcraft.cafe/",
   "telephone": "+33974735564",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Overcraft+Caf%C3%A9+4+Rue+de+la+Baleine%2C+Lyon",
   "acces_fauteuil": true,
@@ -5955,7 +6492,7 @@
   "slug": "shrubbery",
   "type": "bar",
   "genres": [],
-  "adresse": "17 Rue d'Inkermann, 69100 Lyon",
+  "adresse": "17 Rue d'Inkermann, 69100 Villeurbanne",
   "arrondissement": null,
   "commune": "Villeurbanne",
   "coordonnees": {
@@ -5967,7 +6504,7 @@
   "site_web": "https://leshrubbery.fr",
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Shrubbery+17+Rue+d%27Inkermann%2C+69100+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Shrubbery+17+Rue+d%27Inkermann%2C+69100+Villeurbanne",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -6642,24 +7179,25 @@
   "slug": "hot-club-de-lyon",
   "type": "bar",
   "genres": [
-   "concert"
+   "concert",
+   "salle"
   ],
   "adresse": "26 Rue Lanterne, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.765645,
-   "lng": 4.831985
+   "lat": 45.765641,
+   "lng": 4.831986
   },
   "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
+  "horaires_texte": "Toute l'année. Fermetures exceptionnelles les 1er janvier et 25 décembre.",
+  "site_web": "http://www.hotclubjazzlyon.com",
+  "instagram": "https://www.instagram.com/hotclubdelyon/",
+  "telephone": "04 78 39 54 74",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Hot+Club+de+Lyon+26+Rue+Lanterne%2C+69001+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Le Hot Club de Lyon, plus ancien club de jazz en activité en Europe, vous accueille dans sa cave voûtée au cœur de la presqu’île.",
   "ambiance": [
    "jazz"
   ],
@@ -6695,6 +7233,11 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/lieux-de-spectacle",
     "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2025-03-18"
    }
   ],
   "date_maj": "2026-12-24",
@@ -6744,11 +7287,11 @@
    "lat": 45.762789,
    "lng": 4.828889
   },
-  "horaires_osm": null,
+  "horaires_osm": "We 18:30-23:59; Th-Fr 00:00-01:00, 18:30-23:59; Sa 00:00-03:00, 18:30-23:59; Su 00:00-03:00",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "https://www.privateaser.com/lieu/40689-big-easy",
   "instagram": null,
-  "telephone": null,
+  "telephone": "+33 6 18 37 95 69",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Big+Easy+17+Quai+Romain+Rolland%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
@@ -6787,10 +7330,48 @@
     "nom": "Répertoire SIRENE",
     "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93129608100025",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/8098270240",
+    "date": null
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    3990,
+    4319
+   ],
+   [
+    4320,
+    4380
+   ],
+   [
+    5430,
+    5759
+   ],
+   [
+    5760,
+    5820
+   ],
+   [
+    6870,
+    7199
+   ],
+   [
+    7200,
+    7380
+   ],
+   [
+    8310,
+    8639
+   ],
+   [
+    8640,
+    8820
+   ]
+  ]
  },
  {
   "id": "l1-houseofbears",
@@ -7209,73 +7790,6 @@
   ]
  },
  {
-  "id": "l1-lamaisonm",
-  "nom": "La Maison M",
-  "slug": "la-maison-m",
-  "type": "bar",
-  "genres": [],
-  "adresse": "21 Place Gabriel Rambaud, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.768512,
-   "lng": 4.830008
-  },
-  "horaires_osm": "We-Sa 19:30-04:00",
-  "horaires_texte": null,
-  "site_web": "http://mmlyon.com/",
-  "instagram": null,
-  "telephone": "+33 4 72008767",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Maison+M+21+Place+Gabriel+Rambaud%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [
-   "généraliste",
-   "club"
-  ],
-  "non_verifie": [
-   "musique"
-  ],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/5387193989",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    4050,
-    4560
-   ],
-   [
-    5490,
-    6000
-   ],
-   [
-    6930,
-    7440
-   ],
-   [
-    8370,
-    8880
-   ]
-  ]
- },
- {
   "id": "l1-barrioclub",
   "nom": "Barrio Club",
   "slug": "barrio-club",
@@ -7353,67 +7867,6 @@
     8880
    ]
   ]
- },
- {
-  "id": "l2-terminalclub",
-  "nom": "Terminal Club",
-  "slug": "terminal-club",
-  "type": "club",
-  "genres": [
-   "club"
-  ],
-  "adresse": "1 Rue Puits Gaillot, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.7676,
-   "lng": 4.8344
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Terminal+Club+1+Rue+Puits+Gaillot%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "techno",
-   "house",
-   "underground"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [
-   "Techno brute",
-   "Underground"
-  ],
-  "non_verifie": [
-   "musique"
-  ],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-spots/boites-de-nuit-lyon-notre-selection-des-meilleurs-clubs-ou-sortir/",
-    "date": "2022-11"
-   },
-   {
-    "nom": "INSEEC (guide étudiant)",
-    "url": "https://www.inseec.com/guides/guide-etudiant/ou-sortir-quand-on-est-etudiant-a-lyon-bars-culture-gastronomie-sport-et-nature-au-fil-du-rhone/",
-    "date": "2025-12"
-   }
-  ],
-  "sources": [],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
  },
  {
   "id": "l2-flanruinpub",
@@ -7503,6 +7956,206 @@
   ]
  },
  {
+  "id": "l2-laferia",
+  "nom": "La Feria (Lyon)",
+  "slug": "la-feria",
+  "type": "club",
+  "genres": [
+   "club"
+  ],
+  "adresse": "13 Quai Romain Rolland, 69005 Lyon 5eme Arrondissement",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.763532,
+   "lng": 4.828905
+  },
+  "horaires_osm": "Su-Th 18:00-05:00, Fr,Sa 18:00-06:00",
+  "horaires_texte": null,
+  "site_web": "https://laferialyon.fr/le-bar/",
+  "instagram": null,
+  "telephone": "+33 6 33 97 03 00",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Feria+%28Lyon%29+13+Quai+Romain+Rolland%2C+69005+Lyon+5eme+Arrondissement",
+  "acces_fauteuil": null,
+  "quartier": null,
+  "description": null,
+  "ambiance": [
+   "danse"
+  ],
+  "terrasse": true,
+  "wifi": true,
+  "manger": null,
+  "cuisine": [],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": 5,
+   "cocktail": null
+  },
+  "musique": [
+   "Latino",
+   "Reggaeton"
+  ],
+  "non_verifie": [
+   "musique",
+   "prix"
+  ],
+  "guides": [
+   {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-10-des-bars-privatisables-de-lyon/",
+    "date": "2025-10"
+   }
+  ],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/4224086193",
+    "date": "2026-11-17"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "ouvertures": [
+   [
+    0,
+    300
+   ],
+   [
+    1080,
+    1740
+   ],
+   [
+    2520,
+    3180
+   ],
+   [
+    3960,
+    4620
+   ],
+   [
+    5400,
+    6060
+   ],
+   [
+    6840,
+    7560
+   ],
+   [
+    8280,
+    9000
+   ],
+   [
+    9720,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "l2-cabanacafe",
+  "nom": "Cabana Café",
+  "slug": "cabana-cafe",
+  "type": "club",
+  "genres": [
+   "club"
+  ],
+  "adresse": "30 Rue De L'annonciade, 69001 Lyon 1er Arrondissement",
+  "arrondissement": "1er",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.76972,
+   "lng": 4.828949
+  },
+  "horaires_osm": "Tu 18:30-23:59; We 00:00-02:00, 18:30-23:59; Th-Sa 00:00-04:00, 18:30-23:59; Su 00:00-04:00",
+  "horaires_texte": null,
+  "site_web": "https://www.privateaser.com/lieu/43618-cabana-cafe",
+  "instagram": "https://www.instagram.com/cabanacafelyon/",
+  "telephone": "+33 4 78 28 85 26",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Cabana+Caf%C3%A9+30+Rue+De+L%27annonciade%2C+69001+Lyon+1er+Arrondissement",
+  "acces_fauteuil": null,
+  "quartier": null,
+  "description": "Cabana Café vous accueille dans un décor typique latino. De nombreux cocktails sont proposés ainsi que des cours de danse latine !",
+  "ambiance": [],
+  "terrasse": false,
+  "wifi": null,
+  "manger": true,
+  "cuisine": [
+   "latino",
+   "venezuelian"
+  ],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": null,
+   "cocktail": null
+  },
+  "musique": [
+   "Latino",
+   "Reggaeton"
+  ],
+  "non_verifie": [
+   "musique"
+  ],
+  "guides": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/5859940650",
+    "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-04-30"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs?page=2",
+    "date": null
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "ouvertures": [
+   [
+    2550,
+    2879
+   ],
+   [
+    2880,
+    3000
+   ],
+   [
+    3990,
+    4319
+   ],
+   [
+    4320,
+    4560
+   ],
+   [
+    5430,
+    5759
+   ],
+   [
+    5760,
+    6000
+   ],
+   [
+    6870,
+    7199
+   ],
+   [
+    7200,
+    7440
+   ],
+   [
+    8310,
+    8639
+   ],
+   [
+    8640,
+    8880
+   ]
+  ]
+ },
+ {
   "id": "l2-lebarberousse",
   "nom": "Le Barberousse",
   "slug": "le-barberousse",
@@ -7575,29 +8228,29 @@
   ]
  },
  {
-  "id": "l2-thesodaclub",
-  "nom": "The Soda Club",
-  "slug": "the-soda-club",
-  "type": "bar",
+  "id": "l2-lookbar",
+  "nom": "Look Bar",
+  "slug": "look-bar",
+  "type": "club",
   "genres": [
-   "cocktails"
+   "club"
   ],
-  "adresse": "6 Rue de l'Antiquaille, 69005 Lyon",
+  "adresse": "2 rue du Palais de Justice, 69005 Lyon",
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.759,
-   "lng": 4.821
+   "lat": 45.762283,
+   "lng": 4.828556
   },
   "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=The+Soda+Club+6+Rue+de+l%27Antiquaille%2C+69005+Lyon",
+  "horaires_texte": "Toute l'année tous les jours de 18h30 à 4h. Fermeture exceptionnelle le 1er mai.",
+  "site_web": "https://look-bar-lyon.business.site/",
+  "instagram": "https://www.instagram.com/lookbarlyon/",
+  "telephone": "+33 4 78 37 38 94",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Look+Bar+2+rue+du+Palais+de+Justice%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Venez découvrir ce lieu hors du temps ! Un mélange de tous les styles vous y attend de l’étudiant au quinquagénaire !",
   "ambiance": [],
   "terrasse": null,
   "wifi": null,
@@ -7605,28 +8258,35 @@
   "cuisine": [],
   "happy_hours_osm": null,
   "prix": {
-   "pinte": null,
+   "pinte": 6,
    "cocktail": null
   },
   "musique": [
+   "Vinyles",
    "Rétro"
   ],
   "non_verifie": [
-   "musique"
+   "musique",
+   "prix"
   ],
-  "guides": [
+  "guides": [],
+  "sources": [
    {
-    "nom": "French Bar Awards",
-    "url": "https://frenchbarawards.fr/meilleurs-bars-france-2026-top-100/",
-    "date": "2026-08"
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/4607996706",
+    "date": null
    },
    {
-    "nom": "Lyon Capitale",
-    "url": "https://www.lyoncapitale.fr/actualite/douze-bars-lyonnais-parmi-les-100-meilleurs-de-france",
-    "date": "2026-05"
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-03-05"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs",
+    "date": null
    }
   ],
-  "sources": [],
   "date_maj": "2026-12-24",
   "ouvertures": null
  },
@@ -7636,26 +8296,34 @@
   "slug": "big-white",
   "type": "bar",
   "genres": [
+   "cocktails",
+   "bieres",
    "etudiant"
   ],
-  "adresse": "6 Rue de l'Antiquaille, 69005 Lyon",
+  "adresse": "22 Rue Lainerie, 69005 Lyon",
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.759,
-   "lng": 4.821
+   "lat": 45.764645,
+   "lng": 4.828101
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Sa 17:00-01:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Big+White+6+Rue+de+l%27Antiquaille%2C+69005+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Big+White+22+Rue+Lainerie%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
-  "ambiance": [],
-  "terrasse": null,
+  "ambiance": [
+   "bières",
+   "cocktails",
+   "surf",
+   "billard",
+   "baby-foot"
+  ],
+  "terrasse": false,
   "wifi": null,
   "manger": null,
   "cuisine": [],
@@ -7673,66 +8341,56 @@
   ],
   "guides": [
    {
-    "nom": "Capitaine Study (guide étudiant)",
-    "url": "https://www.capitainestudy.fr/articles/top-10-meilleurs-bars-pour-les-etudiants-a-lyon/",
-    "date": "2022-05"
-   }
-  ],
-  "sources": [],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
-  "id": "l2-bostoncafe",
-  "nom": "Boston Café",
-  "slug": "boston-cafe",
-  "type": "bar",
-  "genres": [
-   "etudiant"
-  ],
-  "adresse": "1 Rue Puits Gaillot, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.7676,
-   "lng": 4.8344
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Boston+Caf%C3%A9+1+Rue+Puits+Gaillot%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": 3,
-   "cocktail": null
-  },
-  "musique": [
-   "Généraliste"
-  ],
-  "non_verifie": [
-   "musique",
-   "prix"
-  ],
-  "guides": [
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/ou-boire-les-pintes-les-moins-cheres/",
+    "date": "2020-03"
+   },
+   {
+    "nom": "Paris Zigzag",
+    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
+    "date": "2026-05"
+   },
+   {
+    "nom": "This is Lyon",
+    "url": "https://thisislyon.fr/food-and-drink/drink/aperos-and-terraces-in-lyon/",
+    "date": "2021-07"
+   },
    {
     "nom": "Capitaine Study (guide étudiant)",
     "url": "https://www.capitainestudy.fr/articles/top-10-meilleurs-bars-pour-les-etudiants-a-lyon/",
     "date": "2022-05"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2477064566",
+    "date": "2025-03-12"
+   }
+  ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    2460,
+    2940
+   ],
+   [
+    3900,
+    4380
+   ],
+   [
+    5340,
+    5820
+   ],
+   [
+    6780,
+    7260
+   ],
+   [
+    8220,
+    8700
+   ]
+  ]
  },
  {
   "id": "l4-1",
@@ -7830,7 +8488,8 @@
   "type": "bar",
   "genres": [
    "pub",
-   "bieres"
+   "bieres",
+   "restaurant"
   ],
   "adresse": "2 rue Octavio Mey, 69005 Lyon",
   "arrondissement": "5e",
@@ -7889,7 +8548,7 @@
    {
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
-    "date": "2025-01-13"
+    "date": "2025-07-09"
    },
    {
     "nom": "ONLYLYON Tourisme",
@@ -7898,6 +8557,8 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 8,
+  "tarif_max": 20,
   "ouvertures": [
    [
     0,
@@ -8177,51 +8838,6 @@
     10080
    ]
   ]
- },
- {
-  "id": "l4-113",
-  "nom": "Les Berthom",
-  "slug": "les-berthom",
-  "type": "bar",
-  "genres": [],
-  "adresse": "24 rue Pizay, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.767185,
-   "lng": 4.836604
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Berthom+24+rue+Pizay%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51906094100027",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
  },
  {
   "id": "l4-119",
@@ -8626,7 +9242,7 @@
   "genres": [
    "pub"
   ],
-  "adresse": "2 rue de la Loge, 69005 Lyon",
+  "adresse": "2 Rue de la Loge, 69005 Lyon",
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
@@ -8638,7 +9254,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=The+Fleming%27s+2+rue+de+la+Loge%2C+69005+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=The+Fleming%27s+2+Rue+de+la+Loge%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -9094,7 +9710,7 @@
   "genres": [
    "etudiant"
   ],
-  "adresse": "2 Petite rue Monplaisir, 69008 Lyon",
+  "adresse": "2 Petite Rue de Monplaisir, 69008 Lyon",
   "arrondissement": "8e",
   "commune": "Lyon",
   "coordonnees": {
@@ -9106,7 +9722,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Red+House+2+Petite+rue+Monplaisir%2C+69008+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Red+House+2+Petite+Rue+de+Monplaisir%2C+69008+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -9288,110 +9904,6 @@
   ],
   "date_maj": "2026-12-24",
   "ouvertures": null
- },
- {
-  "id": "l4-7",
-  "nom": "Le Garage",
-  "slug": "le-garage",
-  "type": "bar",
-  "genres": [],
-  "adresse": "67 Avenue Maréchal de Saxe, Lyon",
-  "arrondissement": "3e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.761899,
-   "lng": 4.845514
-  },
-  "horaires_osm": "Mo-Fr 12:00-14:00,19:00-22:30; Sa 19:00-22:30; Su 11:30-15:00",
-  "horaires_texte": null,
-  "site_web": "https://www.legaragerestaurant.fr",
-  "instagram": "https://www.instagram.com/legaragelyon/",
-  "telephone": "+33472612981",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Garage+67+Avenue+Mar%C3%A9chal+de+Saxe%2C+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Un bar d'hôtel rénové à l'ambiance feutrée, niché dans un ancien garage automobile des années 30. A la carte : des cocktails et vins de qualité, et des espaces confortables pour travailler ou se ressourcer.",
-  "ambiance": [],
-  "terrasse": false,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/8342548332",
-    "date": "2025-06-03"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2025-07-09"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    720,
-    840
-   ],
-   [
-    1140,
-    1350
-   ],
-   [
-    2160,
-    2280
-   ],
-   [
-    2580,
-    2790
-   ],
-   [
-    3600,
-    3720
-   ],
-   [
-    4020,
-    4230
-   ],
-   [
-    5040,
-    5160
-   ],
-   [
-    5460,
-    5670
-   ],
-   [
-    6480,
-    6600
-   ],
-   [
-    6900,
-    7110
-   ],
-   [
-    8340,
-    8550
-   ],
-   [
-    9330,
-    9540
-   ]
-  ]
  },
  {
   "id": "l4-13",
@@ -9589,51 +10101,6 @@
   ]
  },
  {
-  "id": "l4-85",
-  "nom": "Le Gnome et Rhône",
-  "slug": "le-gnome-et-rhone",
-  "type": "bar",
-  "genres": [],
-  "adresse": "157 avenue du Maréchal de Saxe, 69003 Lyon",
-  "arrondissement": "3e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.758,
-   "lng": 4.85
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Gnome+et+Rh%C3%B4ne+157+avenue+du+Mar%C3%A9chal+de+Saxe%2C+69003+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82131547000012",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
   "id": "l4-97",
   "nom": "À la Maison",
   "slug": "a-la-maison",
@@ -9702,7 +10169,7 @@
   "horaires_osm": "Mo-Sa 17:00-24:00; Su 17:00-23:30",
   "horaires_texte": "Du 01/01 au 31/12, du lundi au samedi de 17h à 0h. Le dimanche de 17h à 23h30. Jours féries comptent comme des jours de week-end.",
   "site_web": "https://www.celest-bar-restaurant.com/bar/",
-  "instagram": "https://www.instagram.com/radissonblulyon/?hl=fr",
+  "instagram": "https://www.instagram.com/radissonblulyon/",
   "telephone": "04 78 63 55 00",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Celest+Bar+%26+Restaurant+129+rue+Servient%2C+69003+Lyon",
   "acces_fauteuil": null,
@@ -9811,7 +10278,7 @@
   "genres": [
    "pub"
   ],
-  "adresse": "1 Rue d'Algérie, 69001 Lyon",
+  "adresse": "1 rue d'Algérie, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
@@ -9823,7 +10290,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Voxx+1+Rue+d%27Alg%C3%A9rie%2C+69001+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Voxx+1+rue+d%27Alg%C3%A9rie%2C+69001+Lyon",
   "acces_fauteuil": true,
   "quartier": null,
   "description": null,
@@ -9939,79 +10406,24 @@
   "ouvertures": null
  },
  {
-  "id": "l4-139",
-  "nom": "Le Complexe",
-  "slug": "le-complexe-du-rire",
-  "type": "bar",
-  "genres": [],
-  "adresse": "7 rue des Capucins, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.769152,
-   "lng": 4.832854
-  },
-  "horaires_osm": null,
-  "horaires_texte": "Du 01/01 au 31/12 le lundi et mercredi de 14h à 22h. Le mardi de 9h à 12h et de 14h à 22h. Le jeudi et vendredi de 14h à 22h30. Le samedi de 16h30 à 23h30. Fermetures exceptionnelles les 1er mai, 15 août et 25 décembre.",
-  "site_web": "https://www.complexelyon.com",
-  "instagram": "https://www.instagram.com/lecomplexe.lyon/",
-  "telephone": "+33 4 78 27 23 59",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Complexe+7+rue+des+Capucins%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Le Complexe, c'est l'endroit convivial où se retrouver en famille ou entre amis. Échappez vous de la vie quotidienne dans l'une des deux salles du café-théâtre des pentes de la Croix-Rousse, dédié à la comédie !",
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/4449608523",
-    "date": "2026-02-08"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-10-19"
-   },
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41396927000011",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
   "id": "l4-145",
   "nom": "Le Mondrian",
   "slug": "le-mondrian",
   "type": "bar",
   "genres": [],
-  "adresse": "1 quai Claude Bernard, 69007 Lyon",
+  "adresse": "1 Quai Claude Bernard, 69007 Lyon",
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.75445,
-   "lng": 4.839613
+   "lat": 45.754459,
+   "lng": 4.839603
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Mondrian+1+quai+Claude+Bernard%2C+69007+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Mondrian+1+Quai+Claude+Bernard%2C+69007+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -10199,7 +10611,8 @@
   "slug": "cafe-terroir",
   "type": "bar",
   "genres": [
-   "vins"
+   "vins",
+   "restaurant"
   ],
   "adresse": "14 rue d'Amboise, 69002 Lyon",
   "arrondissement": "2e",
@@ -10216,7 +10629,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Terroir+14+rue+d%27Amboise%2C+69002+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Café Terroir est une table gastronomique de tradition française qui se caractérise par son ambiance décontractée et intimiste, la qualité des produits qui y sont servis, la singularité de la carte des vins et le service…",
   "ambiance": [],
   "terrasse": null,
   "wifi": null,
@@ -10246,9 +10659,16 @@
     "nom": "Répertoire SIRENE",
     "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81156670200015",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-11-20"
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 9,
+  "tarif_max": 90,
   "ouvertures": [
    [
     2160,
@@ -10551,7 +10971,8 @@
   "slug": "le-periscope",
   "type": "bar",
   "genres": [
-   "concert"
+   "concert",
+   "salle"
   ],
   "adresse": "13 rue Delandine, 69002 Lyon",
   "arrondissement": "2e",
@@ -10561,14 +10982,14 @@
    "lng": 4.827566
   },
   "horaires_osm": null,
-  "horaires_texte": null,
+  "horaires_texte": "Toute l'année tous les jours.",
   "site_web": "https://www.periscope-lyon.com/",
   "instagram": null,
   "telephone": "+33 4 78 38 89 29",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+P%C3%A9riscope+13+rue+Delandine%2C+69002+Lyon",
   "acces_fauteuil": true,
   "quartier": null,
-  "description": null,
+  "description": "Le Périscope est un lieu de vie dédié à la création et à la diffusion des musiques libres.",
   "ambiance": [
    "jazz"
   ],
@@ -10605,6 +11026,11 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/6875303994",
     "date": "2026-06-04"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2025-09-17"
    }
   ],
   "date_maj": "2026-12-24",
@@ -10731,7 +11157,7 @@
   "horaires_osm": "Fr-Sa 11:30-14:00, 17:00-01:00; Mo 17:00-23:00; Tu-Th 11:30-14:00, 17:00-00:00; Su 14:30-23:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://bettysbarlyon",
+  "instagram": "https://www.instagram.com/bettysbarlyon/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Betty%E2%80%99s+Bar+4+rue+Mourguet%2C+69005+Lyon",
   "acces_fauteuil": null,
@@ -10997,7 +11423,7 @@
   "slug": "casa-jaguar",
   "type": "bar",
   "genres": [],
-  "adresse": "157 rue Cuvier, 69006 Lyon",
+  "adresse": "157 Rue Cuvier, 69006 Lyon",
   "arrondissement": "6e",
   "commune": "Lyon",
   "coordonnees": {
@@ -11009,7 +11435,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Casa+Jaguar+157+rue+Cuvier%2C+69006+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Casa+Jaguar+157+Rue+Cuvier%2C+69006+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -11159,56 +11585,6 @@
     "date": null
    }
   ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
-  "id": "l4-149",
-  "nom": "Le Melhor",
-  "slug": "le-melhor",
-  "type": "bar",
-  "genres": [
-   "rooftop"
-  ],
-  "adresse": "Sofitel Lyon Bellecour, 20 quai Gailleton, 69002 Lyon",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.753,
-   "lng": 4.828
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Melhor+Sofitel+Lyon+Bellecour%2C+20+quai+Gailleton%2C+69002+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "feutré",
-   "vue"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Génération Voyage",
-    "url": "https://generationvoyage.fr/rooftops-lyon/",
-    "date": "2025-04"
-   }
-  ],
-  "sources": [],
   "date_maj": "2026-12-24",
   "ouvertures": null
  },
@@ -11497,7 +11873,7 @@
   "slug": "hell-s-kitchen",
   "type": "bar",
   "genres": [],
-  "adresse": "4 Rue Désirée, 69001 Lyon",
+  "adresse": "4 rue Désirée, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
@@ -11509,7 +11885,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Hell%27s+Kitchen+4+Rue+D%C3%A9sir%C3%A9e%2C+69001+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Hell%27s+Kitchen+4+rue+D%C3%A9sir%C3%A9e%2C+69001+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -11651,7 +12027,7 @@
   "slug": "le-cartel",
   "type": "bar",
   "genres": [],
-  "adresse": "7 Rue Gutenberg, 69003 Lyon",
+  "adresse": "5 rue De L'Épée, 69003 Lyon",
   "arrondissement": "3e",
   "commune": "Lyon",
   "coordonnees": {
@@ -11663,7 +12039,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Cartel+7+Rue+Gutenberg%2C+69003+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Cartel+5+rue+De+L%27%C3%89p%C3%A9e%2C+69003+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -11706,7 +12082,7 @@
   "horaires_osm": "Tu-We 10:00-23:00; Th-Fr 10:00-01:00; Sa 14:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://lesemplelyon",
+  "instagram": "https://www.instagram.com/lesemplelyon/",
   "telephone": "+33 6 12 89 15 89",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Semple+2+quai+Claude+Bernard%2C+69007+Lyon",
   "acces_fauteuil": null,
@@ -11892,7 +12268,8 @@
   "slug": "les-assembleurs",
   "type": "bar",
   "genres": [
-   "vins"
+   "vins",
+   "restaurant"
   ],
   "adresse": "12 rue Mazenod, 69003 Lyon",
   "arrondissement": "3e",
@@ -11903,13 +12280,13 @@
   },
   "horaires_osm": "Mo-Fr 08:00-24:00, Sa 10:00-24:00",
   "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
+  "site_web": "http://www.lesassembleurs.fr/",
+  "instagram": "https://www.instagram.com/lesassembleurs_prefecture/",
+  "telephone": "04 81 10 93 19",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Assembleurs+12+rue+Mazenod%2C+69003+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Les Assembleurs, c’est un super bar à vin, mais pas que ! La cuisine se veut généreuse et authentique, les bières sont sélectionnées avec soin et l'équipe est ravie de pouvoir partager avec vous sa passion.",
   "ambiance": [
    "tireuse"
   ],
@@ -11931,6 +12308,11 @@
     "nom": "Winalist",
     "url": "https://www.winalist.fr/blog/france/vignoble-de-la-vallee-du-rhone/bar-a-vin-lyon",
     "date": "2026-09"
+   },
+   {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/bars-vin-lyon-meilleurs/",
+    "date": "2026-10"
    }
   ],
   "sources": [
@@ -11943,9 +12325,16 @@
     "nom": "Répertoire SIRENE",
     "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84860374200018",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-11-23"
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 16,
+  "tarif_max": 16,
   "ouvertures": [
    [
     480,
@@ -12233,19 +12622,19 @@
   "genres": [
    "vins"
   ],
-  "adresse": "15 rue Montesquieu, 69007 Lyon",
+  "adresse": "15 Rue Montesquieu, 69007 Lyon",
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.753702,
-   "lng": 4.840655
+   "lat": 45.753704,
+   "lng": 4.840645
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Aromo+15+rue+Montesquieu%2C+69007+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Aromo+15+Rue+Montesquieu%2C+69007+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -12331,7 +12720,7 @@
   "genres": [
    "concert"
   ],
-  "adresse": "11 quai Pierre Scize, 69009 Lyon",
+  "adresse": "11 Quai Pierre Scize, 69009 Lyon",
   "arrondissement": "9e",
   "commune": "Lyon",
   "coordonnees": {
@@ -12343,7 +12732,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Little+Jam+11+quai+Pierre+Scize%2C+69009+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Little+Jam+11+Quai+Pierre+Scize%2C+69009+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -12677,7 +13066,7 @@
   "genres": [
    "bieres"
   ],
-  "adresse": "15 quai Romain Rolland, 69005 Lyon",
+  "adresse": "15 Quai Romain Rolland, 69005 Lyon",
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
@@ -12689,7 +13078,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Fleurs+du+Malt+-+Le+Bar+15+quai+Romain+Rolland%2C+69005+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Fleurs+du+Malt+-+Le+Bar+15+Quai+Romain+Rolland%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -12724,19 +13113,19 @@
   "genres": [
    "bieres"
   ],
-  "adresse": "30 avenue Berthelot, 69007 Lyon",
+  "adresse": "30 Avenue Berthelot, 69007 Lyon",
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.746459,
-   "lng": 4.837592
+   "lat": 45.746473,
+   "lng": 4.837588
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Kolok+30+avenue+Berthelot%2C+69007+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Kolok+30+Avenue+Berthelot%2C+69007+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -12864,24 +13253,25 @@
   "slug": "ninkasi-gerland",
   "type": "bar",
   "genres": [
-   "concert"
+   "concert",
+   "salle"
   ],
-  "adresse": "267 rue Marcel Mérieux, 69007 Lyon",
+  "adresse": "267 Rue Marcel Mérieux, 69007 Lyon",
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.728037,
-   "lng": 4.830578
+   "lat": 45.728138,
+   "lng": 4.830534
   },
   "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
+  "horaires_texte": "Toute l'année. Fermeture exceptionnelle le 1er mai. Toute l'année Ouverture le lundi, mardi, mercredi et jeudi de 10h45 à 1h. Le vendredi et samedi de 10h45 à 4h. Le dimanche de 10h45 à 0h. Fermeture exceptionnelle le 1er mai. Happy Hours de 17h à 20h.",
+  "site_web": "http://www.ninkasi.fr",
   "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Ninkasi+Gerland+267+rue+Marcel+M%C3%A9rieux%2C+69007+Lyon",
+  "telephone": "04 72 76 89 00",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Ninkasi+Gerland+267+Rue+Marcel+M%C3%A9rieux%2C+69007+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Ce qui fait l'originalité du Ninkasi Gerland ? C'est son esprit d'ouverture bien sûr qui s'illustre notamment par la diversité de ses espaces largement pensés pour satisfaire toutes les envies de détente ou de…",
   "ambiance": [],
   "terrasse": null,
   "wifi": null,
@@ -12906,6 +13296,11 @@
     "nom": "Répertoire SIRENE",
     "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41091384200010",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2024-09-24"
    }
   ],
   "date_maj": "2026-12-24",
@@ -12916,7 +13311,9 @@
   "nom": "Barabaar",
   "slug": "barabaar",
   "type": "bar",
-  "genres": [],
+  "genres": [
+   "bieres"
+  ],
   "adresse": "4 boulevard des Brotteaux, 69006 Lyon",
   "arrondissement": "6e",
   "commune": "Lyon",
@@ -12945,7 +13342,13 @@
   },
   "musique": [],
   "non_verifie": [],
-  "guides": [],
+  "guides": [
+   {
+    "nom": "Paris Zigzag",
+    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
+    "date": "2026-05"
+   }
+  ],
   "sources": [
    {
     "nom": "OpenStreetMap",
@@ -13196,6 +13599,90 @@
   ],
   "date_maj": "2026-12-24",
   "ouvertures": null
+ },
+ {
+  "id": "l4-399",
+  "nom": "Ninkasi Gorge de Loup",
+  "slug": "ninkasi-gorge-de-loup",
+  "type": "bar",
+  "genres": [
+   "pub",
+   "bieres"
+  ],
+  "adresse": "26 Rue Sergent Michel Berthet, 69009 Lyon",
+  "arrondissement": "9e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.771406,
+   "lng": 4.805275
+  },
+  "horaires_osm": "Mo-Th 10:30-24:00; Fr-Su 00:00-01:00,10:30-24:00",
+  "horaires_texte": null,
+  "site_web": "https://www.ninkasi.fr/lieux/ninkasi-vaise/",
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Ninkasi+Gorge+de+Loup+26+Rue+Sergent+Michel+Berthet%2C+69009+Lyon",
+  "acces_fauteuil": null,
+  "quartier": null,
+  "description": null,
+  "ambiance": [],
+  "terrasse": true,
+  "wifi": true,
+  "manger": true,
+  "cuisine": [
+   "burger"
+  ],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": null,
+   "cocktail": null
+  },
+  "musique": [],
+  "non_verifie": [],
+  "guides": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2463494308",
+    "date": null
+   },
+   {
+    "nom": "Répertoire SIRENE",
+    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41091384200119",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "ouvertures": [
+   [
+    630,
+    1440
+   ],
+   [
+    2070,
+    2880
+   ],
+   [
+    3510,
+    4320
+   ],
+   [
+    4950,
+    5820
+   ],
+   [
+    6390,
+    7260
+   ],
+   [
+    7830,
+    8700
+   ],
+   [
+    9270,
+    10080
+   ]
+  ]
  },
  {
   "id": "l4-400",
@@ -13516,19 +14003,19 @@
   "slug": "le-platinium",
   "type": "bar",
   "genres": [],
-  "adresse": "10 rue Mulet, 69001 Lyon",
+  "adresse": "10 Rue Mulet, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.765691,
-   "lng": 4.835333
+   "lat": 45.765692,
+   "lng": 4.835345
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Platinium+10+rue+Mulet%2C+69001+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Platinium+10+Rue+Mulet%2C+69001+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -13606,7 +14093,7 @@
   "slug": "la-plateforme",
   "type": "bar",
   "genres": [],
-  "adresse": "4 quai Victor Augagneur, 69003 Lyon",
+  "adresse": "4 Quai Victor Augagneur, 69003 Lyon",
   "arrondissement": "3e",
   "commune": "Lyon",
   "coordonnees": {
@@ -13618,7 +14105,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Plateforme+4+quai+Victor+Augagneur%2C+69003+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Plateforme+4+Quai+Victor+Augagneur%2C+69003+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -13858,7 +14345,7 @@
   "slug": "l-access",
   "type": "bar",
   "genres": [],
-  "adresse": "102 quai Pierre-Scize, 69005 Lyon",
+  "adresse": "102 Quai Pierre Scize, 69005 Lyon",
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
@@ -13870,7 +14357,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Access+102+quai+Pierre-Scize%2C+69005+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Access+102+Quai+Pierre+Scize%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -13979,19 +14466,19 @@
   "slug": "le-new-hollywood",
   "type": "bar",
   "genres": [],
-  "adresse": "6 rue Henri Barbusse, 69008 Lyon",
+  "adresse": "6 Rue Henri Barbusse, 69008 Lyon",
   "arrondissement": "8e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.731196,
-   "lng": 4.858884
+   "lat": 45.731212,
+   "lng": 4.858949
   },
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+New+Hollywood+6+rue+Henri+Barbusse%2C+69008+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+New+Hollywood+6+Rue+Henri+Barbusse%2C+69008+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -14028,8 +14515,8 @@
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.748436,
-   "lng": 4.841913
+   "lat": 45.74844,
+   "lng": 4.841911
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -14073,8 +14560,8 @@
   "arrondissement": "9e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.770986,
-   "lng": 4.811553
+   "lat": 45.77104,
+   "lng": 4.811761
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -14403,7 +14890,7 @@
   "horaires_osm": "Mo-Sa 09:30-19:30",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://loenothequedelyon",
+  "instagram": "https://www.instagram.com/loenothequedelyon/",
   "telephone": "+33 472539681",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Oenoth%C3%A8que+de+Lyon+3+Rue+Marc+Bloch%2C+69007+Lyon",
   "acces_fauteuil": null,
@@ -14656,8 +15143,8 @@
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.747596,
-   "lng": 4.838656
+   "lat": 45.747598,
+   "lng": 4.838659
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -15022,7 +15509,7 @@
   "horaires_osm": "Tu-Su 16:00-01:00; Su 11:00-14:00",
   "horaires_texte": null,
   "site_web": "https://lareleve-lyon.fr",
-  "instagram": "https://lareleve.lyon",
+  "instagram": "https://www.instagram.com/lareleve.lyon/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Rel%C3%A8ve+5+Rue+Octavio+Mey%2C+69005+Lyon",
   "acces_fauteuil": null,
@@ -16143,7 +16630,7 @@
   "slug": "bibi",
   "type": "bar",
   "genres": [],
-  "adresse": "127 Rue de Sèze, 69006 Lyon",
+  "adresse": "127 Rue De Sèze, 69006 Lyon 6eme Arrondissement",
   "arrondissement": "6e",
   "commune": "Lyon",
   "coordonnees": {
@@ -16155,7 +16642,7 @@
   "site_web": "https://www.privateaser.com/lieu/1692-le-biniou",
   "instagram": null,
   "telephone": "+33 9 74 64 00 47",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Bibi+127+Rue+de+S%C3%A8ze%2C+69006+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Bibi+127+Rue+De+S%C3%A8ze%2C+69006+Lyon+6eme+Arrondissement",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -17046,7 +17533,7 @@
   "horaires_osm": "Mo-Su 08:00-23:30",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://bhv_lyon",
+  "instagram": "https://www.instagram.com/bhv_lyon/",
   "telephone": "+33478301980",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=BHV+15+Place+Louis+Pradel%2C+Lyon",
   "acces_fauteuil": true,
@@ -17445,7 +17932,7 @@
   "horaires_osm": "Tu 17:00-24:00, We,Th 17:00-01:00, Fr 17:00-02:00, Sa 15:00-02:00, Su 15:00-23:00",
   "horaires_texte": null,
   "site_web": "https://www.lesberthom.com/les-bars/lyon-vieux-lyon",
-  "instagram": "https://www.instagram.com/berthomvieuxlyon",
+  "instagram": "https://www.instagram.com/berthomvieuxlyon/",
   "telephone": "+33 9 74 73 57 24",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Berthom+Vieux+Lyon+2+place+Ennemond+Fousseret%2C+69005+Lyon",
   "acces_fauteuil": null,
@@ -17519,108 +18006,6 @@
    [
     9540,
     10020
-   ]
-  ]
- },
- {
-  "id": "osm-node-690603960",
-  "nom": "La Marquise",
-  "slug": "la-marquise-2",
-  "type": "bar",
-  "genres": [
-   "concert",
-   "peniche"
-  ],
-  "adresse": null,
-  "arrondissement": "3e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.758977,
-   "lng": 4.840036
-  },
-  "horaires_osm": "Su-We 14:00-01:00; Th-Sa 14:00-05:00",
-  "horaires_texte": null,
-  "site_web": "http://www.marquise.net",
-  "instagram": null,
-  "telephone": "+33472619292",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Marquise+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "électro",
-   "concerts",
-   "terrasse",
-   "DJ"
-  ],
-  "terrasse": true,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": "Mo-Su 16:00-19:00",
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Lyon Secret",
-    "url": "https://lyonsecret.com/en/peniches-lyon-en/",
-    "date": "2025-05"
-   },
-   {
-    "nom": "This is Lyon",
-    "url": "https://thisislyon.fr/food-and-drink/drink/aperos-and-terraces-in-lyon/",
-    "date": "2021-07"
-   },
-   {
-    "nom": "Vanupied",
-    "url": "https://www.vanupied.com/lyon/sortir-lyon/la-marquise-peniche-club-a-lyon-guillotiere.html",
-    "date": "2024-11"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/690603960",
-    "date": "2023-10-28"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    0,
-    60
-   ],
-   [
-    840,
-    1500
-   ],
-   [
-    2280,
-    2940
-   ],
-   [
-    3720,
-    4320
-   ],
-   [
-    5160,
-    6060
-   ],
-   [
-    6600,
-    7500
-   ],
-   [
-    8040,
-    8940
-   ],
-   [
-    9480,
-    10080
    ]
   ]
  },
@@ -18858,92 +19243,6 @@
   ]
  },
  {
-  "id": "osm-node-1825539647",
-  "nom": "Le Court-Circuit",
-  "slug": "le-court-circuit",
-  "type": "bar",
-  "genres": [
-   "pub",
-   "bieres",
-   "concert"
-  ],
-  "adresse": "13 Rue Jangot, Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.751636,
-   "lng": 4.843267
-  },
-  "horaires_osm": "Mo-Fr 10:00-01:00; Sa 16:00-01:00",
-  "horaires_texte": null,
-  "site_web": "https://www.le-court-circuit.fr/",
-  "instagram": null,
-  "telephone": "+33 9 54 36 61 29",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Court-Circuit+13+Rue+Jangot%2C+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "pétanque",
-   "concerts"
-  ],
-  "terrasse": null,
-  "wifi": true,
-  "manger": true,
-  "cuisine": [
-   "french",
-   "tapas"
-  ],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Vanupied",
-    "url": "https://www.vanupied.com/lyon/bar-cafe-salon-de-the-a-lyon/pub-crawl-bieres-a-lyon.html",
-    "date": "2026-03"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/1825539647",
-    "date": "2026-07-09"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    600,
-    1500
-   ],
-   [
-    2040,
-    2940
-   ],
-   [
-    3480,
-    4380
-   ],
-   [
-    4920,
-    5820
-   ],
-   [
-    6360,
-    7200
-   ],
-   [
-    8160,
-    8700
-   ]
-  ]
- },
- {
   "id": "osm-node-1837442349",
   "nom": "Le Cusset",
   "slug": "le-cusset",
@@ -19687,7 +19986,7 @@
  {
   "id": "osm-node-2092753900",
   "nom": "Les Berthom Lyon Opéra",
-  "slug": "les-berthom-lyon-opera",
+  "slug": "les-berthom",
   "type": "bar",
   "genres": [
    "pub"
@@ -19702,7 +20001,7 @@
   "horaires_osm": "Mo,Tu 17:00-23:00; We,Th 17:00-01:00; Fr 17:00-02:00; Sa 16:00-02:00; Su 16:00-23:00",
   "horaires_texte": null,
   "site_web": "https://www.lesberthom.com/les-bars/lyon-opera",
-  "instagram": "https://www.instagram.com/lesberthomlyonopera",
+  "instagram": "https://www.instagram.com/lesberthomlyonopera/",
   "telephone": "+33 9 74 73 57 12",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Berthom+Lyon+Op%C3%A9ra+24+rue+Pizay%2C+69001+Lyon",
   "acces_fauteuil": false,
@@ -19726,6 +20025,11 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/2092753900",
     "date": null
+   },
+   {
+    "nom": "Répertoire SIRENE",
+    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/51906094100027",
+    "date": "2026-12-24"
    }
   ],
   "date_maj": "2026-12-24",
@@ -19897,7 +20201,7 @@
   "horaires_osm": "Su-We 16:00-03:00; Th-Sa 16:00-05:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://plouf_bateaumousse",
+  "instagram": "https://www.instagram.com/plouf_bateaumousse/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Plouf+Bateau+Mouse+Lyon",
   "acces_fauteuil": null,
@@ -20131,7 +20435,7 @@
   "horaires_osm": "Mo-Fr 08:00-01:00; Sa-Su 15:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://www.instagram.com/le_commerce_07",
+  "instagram": "https://www.instagram.com/le_commerce_07/",
   "telephone": "+33 4 28 29 89 20",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Commerce+53+Rue+de+Marseille%2C+69007+Lyon",
   "acces_fauteuil": null,
@@ -21249,10 +21553,11 @@
  {
   "id": "osm-node-2322632624",
   "nom": "Les Assembleurs",
-  "slug": "les-assembleurs-2",
+  "slug": "les-assembleurs-garibaldi",
   "type": "bar",
   "genres": [
-   "vins"
+   "vins",
+   "restaurant"
   ],
   "adresse": "144 Cours Gambetta, 69007 Lyon",
   "arrondissement": "7e",
@@ -21263,13 +21568,13 @@
   },
   "horaires_osm": "Mo-Sa 08:00-24:00",
   "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
+  "site_web": "http://www.lesassembleurs.fr/",
+  "instagram": "https://www.instagram.com/lesassembleurs_garibaldi/",
+  "telephone": "09 82 34 13 47",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Assembleurs+144+Cours+Gambetta%2C+69007+Lyon",
   "acces_fauteuil": true,
   "quartier": null,
-  "description": null,
+  "description": "Les Assembleurs, c’est un super bar à vin, mais pas que ! La cuisine se veut généreuse et authentique, les bières sont sélectionnées avec soin et l'équipe est ravie de pouvoir partager avec vous sa passion.",
   "ambiance": [
    "tireuse"
   ],
@@ -21291,6 +21596,11 @@
     "nom": "Winalist",
     "url": "https://www.winalist.fr/blog/france/vignoble-de-la-vallee-du-rhone/bar-a-vin-lyon",
     "date": "2026-09"
+   },
+   {
+    "nom": "Le Bonbon Lyon",
+    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/bars-vin-lyon-meilleurs/",
+    "date": "2026-10"
    }
   ],
   "sources": [
@@ -21298,9 +21608,16 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/2322632624",
     "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-11-23"
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 16,
+  "tarif_max": 16,
   "ouvertures": [
    [
     480,
@@ -21379,76 +21696,6 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/2356829447",
     "date": "2025-10-15"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
-  "id": "osm-node-2356855440",
-  "nom": "La Barge",
-  "slug": "la-barge",
-  "type": "bar",
-  "genres": [
-   "cocktails",
-   "peniche"
-  ],
-  "adresse": null,
-  "arrondissement": "6e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.76458,
-   "lng": 4.840766
-  },
-  "horaires_osm": "Mo-Fr 15:00-24:30; Sa 11:00-00:30; Su 11:00-22:00; Oct 15-Feb 15 Off",
-  "horaires_texte": null,
-  "site_web": "https://labarge-lyon.fr",
-  "instagram": null,
-  "telephone": "+33627021538",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Barge+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "plantes",
-   "exotique",
-   "cocktails",
-   "terrasse",
-   "tapas"
-  ],
-  "terrasse": true,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://lebonbon.fr/lyon/les-tops-food-et-drink/plus-belles-terrasses-lyon/",
-    "date": "2026-07"
-   },
-   {
-    "nom": "Lyon Secret",
-    "url": "https://lyonsecret.com/terrasses-lyon/",
-    "date": "2026-08"
-   },
-   {
-    "nom": "This is Lyon",
-    "url": "https://thisislyon.fr/food-and-drink/drink/aperos-and-terraces-in-lyon/",
-    "date": "2021-07"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/2356855440",
-    "date": null
    }
   ],
   "date_maj": "2026-12-24",
@@ -21652,85 +21899,6 @@
   ]
  },
  {
-  "id": "osm-node-2463494308",
-  "nom": "Ninkasi Gorge de Loup",
-  "slug": "ninkasi-gorge-de-loup",
-  "type": "bar",
-  "genres": [
-   "pub",
-   "bieres"
-  ],
-  "adresse": "26 Rue Sergent Michel Berthet, 69009 Lyon",
-  "arrondissement": "9e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.771406,
-   "lng": 4.805275
-  },
-  "horaires_osm": "Mo-Th 10:30-24:00; Fr-Su 00:00-01:00,10:30-24:00",
-  "horaires_texte": null,
-  "site_web": "https://www.ninkasi.fr/lieux/ninkasi-vaise/",
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Ninkasi+Gorge+de+Loup+26+Rue+Sergent+Michel+Berthet%2C+69009+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": true,
-  "wifi": true,
-  "manger": true,
-  "cuisine": [
-   "burger"
-  ],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/2463494308",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    630,
-    1440
-   ],
-   [
-    2070,
-    2880
-   ],
-   [
-    3510,
-    4320
-   ],
-   [
-    4950,
-    5820
-   ],
-   [
-    6390,
-    7260
-   ],
-   [
-    7830,
-    8700
-   ],
-   [
-    9270,
-    10080
-   ]
-  ]
- },
- {
   "id": "osm-node-2463494310",
   "nom": "Merry Mepple",
   "slug": "merry-mepple",
@@ -21902,7 +22070,7 @@
   "horaires_osm": "Mo,Tu 08:00-00:00; We-Sa 08:00-01:00; Su 08:00-24:00",
   "horaires_texte": null,
   "site_web": "https://atypee.wixsite.com/pepouze",
-  "instagram": "https://instagram.com/pepouze.lyon",
+  "instagram": "https://www.instagram.com/pepouze.lyon/",
   "telephone": "+33422910533",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=P%C3%A9pouze+3+Rue+de+la+Martini%C3%A8re%2C+69001+Lyon",
   "acces_fauteuil": null,
@@ -22141,103 +22309,6 @@
   ],
   "date_maj": "2026-12-24",
   "ouvertures": null
- },
- {
-  "id": "osm-node-2477064566",
-  "nom": "Big White",
-  "slug": "big-white-2",
-  "type": "bar",
-  "genres": [
-   "cocktails",
-   "bieres",
-   "etudiant"
-  ],
-  "adresse": null,
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.764645,
-   "lng": 4.828101
-  },
-  "horaires_osm": "Tu-Sa 17:00-01:00",
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Big+White+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "bières",
-   "cocktails",
-   "surf",
-   "billard",
-   "baby-foot"
-  ],
-  "terrasse": false,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/ou-boire-les-pintes-les-moins-cheres/",
-    "date": "2020-03"
-   },
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
-   },
-   {
-    "nom": "This is Lyon",
-    "url": "https://thisislyon.fr/food-and-drink/drink/aperos-and-terraces-in-lyon/",
-    "date": "2021-07"
-   },
-   {
-    "nom": "Capitaine Study (guide étudiant)",
-    "url": "https://www.capitainestudy.fr/articles/top-10-meilleurs-bars-pour-les-etudiants-a-lyon/",
-    "date": "2022-05"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/2477064566",
-    "date": "2025-03-12"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    2460,
-    2940
-   ],
-   [
-    3900,
-    4380
-   ],
-   [
-    5340,
-    5820
-   ],
-   [
-    6780,
-    7260
-   ],
-   [
-    8220,
-    8700
-   ]
-  ]
  },
  {
   "id": "osm-node-2477249065",
@@ -23736,7 +23807,7 @@
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://the_nook_lyon",
+  "instagram": "https://www.instagram.com/the_nook_lyon/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=The+Nook+9+Rue+Mourguet%2C+Lyon",
   "acces_fauteuil": null,
@@ -24035,7 +24106,7 @@
   "genres": [
    "vins"
   ],
-  "adresse": "32 Rue Tête d'Or, 69006 Lyon",
+  "adresse": "32 Rue Tête D'or, 69006 Lyon 6eme Arrondissement",
   "arrondissement": "6e",
   "commune": "Lyon",
   "coordonnees": {
@@ -24047,7 +24118,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": "+33 4 37 42 03 97",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Canailles+De+Rapha%C3%ABl+32+Rue+T%C3%AAte+d%27Or%2C+69006+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Canailles+De+Rapha%C3%ABl+32+Rue+T%C3%AAte+D%27or%2C+69006+Lyon+6eme+Arrondissement",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -24120,7 +24191,7 @@
   "horaires_osm": "Tu 11:00-24:00, We-Sa 11:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://pote.lyon",
+  "instagram": "https://www.instagram.com/pote.lyon/",
   "telephone": "+33 9 87 01 65 13",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=POTE+45+Rue+Chevreul%2C+69007+Lyon",
   "acces_fauteuil": null,
@@ -25401,7 +25472,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Rep%C3%A8re%28S%29+2+Rue+Camille+Jordan%2C+69001+Lyon+1er+Arrondissement",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Chez Repère(s) ils se sont donné une mission : vous faire découvrir la ville de Lyon autrement. L'équipe de guides-conférenciers professionnels vous propose des visites guidées classiques et insolites.",
   "ambiance": [],
   "terrasse": true,
   "wifi": null,
@@ -25422,6 +25493,11 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/4121087424",
     "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-10-22"
    }
   ],
   "date_maj": "2026-12-24",
@@ -25511,92 +25587,6 @@
    [
     6360,
     7080
-   ]
-  ]
- },
- {
-  "id": "osm-node-4224086193",
-  "nom": "La Feria (Lyon)",
-  "slug": "la-feria-lyon",
-  "type": "bar",
-  "genres": [],
-  "adresse": "13 Quai Romain Rolland, 69005 Lyon 5eme Arrondissement",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.763532,
-   "lng": 4.828905
-  },
-  "horaires_osm": "Su-Th 18:00-05:00, Fr,Sa 18:00-06:00",
-  "horaires_texte": null,
-  "site_web": "https://laferialyon.fr/le-bar/",
-  "instagram": null,
-  "telephone": "+33 6 33 97 03 00",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Feria+%28Lyon%29+13+Quai+Romain+Rolland%2C+69005+Lyon+5eme+Arrondissement",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "danse"
-  ],
-  "terrasse": true,
-  "wifi": true,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-10-des-bars-privatisables-de-lyon/",
-    "date": "2025-10"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/4224086193",
-    "date": "2026-11-17"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    0,
-    300
-   ],
-   [
-    1080,
-    1740
-   ],
-   [
-    2520,
-    3180
-   ],
-   [
-    3960,
-    4620
-   ],
-   [
-    5400,
-    6060
-   ],
-   [
-    6840,
-    7560
-   ],
-   [
-    8280,
-    9000
-   ],
-   [
-    9720,
-    10080
    ]
   ]
  },
@@ -26204,154 +26194,6 @@
   "ouvertures": null
  },
  {
-  "id": "osm-node-4607996706",
-  "nom": "Look Bar",
-  "slug": "look-bar",
-  "type": "club",
-  "genres": [
-   "club"
-  ],
-  "adresse": "2 rue du Palais de Justice, 69005 Lyon",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.762283,
-   "lng": 4.828556
-  },
-  "horaires_osm": null,
-  "horaires_texte": "Toute l'année tous les jours de 18h30 à 4h. Fermeture exceptionnelle le 1er mai.",
-  "site_web": "https://look-bar-lyon.business.site/",
-  "instagram": "https://www.instagram.com/lookbarlyon/",
-  "telephone": "+33 4 78 37 38 94",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Look+Bar+2+rue+du+Palais+de+Justice%2C+69005+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Venez découvrir ce lieu hors du temps ! Un mélange de tous les styles vous y attend de l’étudiant au quinquagénaire !",
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/4607996706",
-    "date": null
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-03-05"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
-  "id": "osm-node-4747925321",
-  "nom": "Meltdown Lyon",
-  "slug": "meltdown-lyon",
-  "type": "bar",
-  "genres": [
-   "jeux"
-  ],
-  "adresse": "32 Rue des Tables Claudiennes, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.771027,
-   "lng": 4.835095
-  },
-  "horaires_osm": "Mo-Sa 18:00-01:00; Su 15:00-23:00",
-  "horaires_texte": null,
-  "site_web": "https://lyon.meltdown.bar/",
-  "instagram": null,
-  "telephone": "+33635260324",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Meltdown+Lyon+32+Rue+des+Tables+Claudiennes%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "esport",
-   "geek",
-   "gamer"
-  ],
-  "terrasse": null,
-  "wifi": true,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
-   },
-   {
-    "nom": "Lyon Secret",
-    "url": "https://lyonsecret.com/bars-a-jeux/",
-    "date": "2021-10"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/4747925321",
-    "date": "2025-10-31"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    1080,
-    1500
-   ],
-   [
-    2520,
-    2940
-   ],
-   [
-    3960,
-    4380
-   ],
-   [
-    5400,
-    5820
-   ],
-   [
-    6840,
-    7260
-   ],
-   [
-    8280,
-    8640
-   ],
-   [
-    9540,
-    10020
-   ]
-  ]
- },
- {
   "id": "osm-node-4767263600",
   "nom": "Troquet Taquin",
   "slug": "troquet-taquin",
@@ -26437,7 +26279,7 @@
   "horaires_osm": "Mo 07:00-23:00; Tu-Sa 07:00-01:00",
   "horaires_texte": null,
   "site_web": "https://chenavard.fr/",
-  "instagram": "https://cafechenavard",
+  "instagram": "https://www.instagram.com/cafechenavard/",
   "telephone": "+33 4 78 28 64 14",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Chenavard+20+Rue+Paul+Chenavard%2C+69001+Lyon+1er+Arrondissement",
   "acces_fauteuil": null,
@@ -27072,115 +26914,6 @@
   ]
  },
  {
-  "id": "osm-node-5116858721",
-  "nom": "Le Fantôme de l'Opéra",
-  "slug": "le-fantome-de-l-opera-2",
-  "type": "bar",
-  "genres": [
-   "cocktails"
-  ],
-  "adresse": "19 Rue Royale, Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.770981,
-   "lng": 4.837337
-  },
-  "horaires_osm": "Tu-Sa 18:00-01:00",
-  "horaires_texte": null,
-  "site_web": "http://www.lefantomedelopera.fr/",
-  "instagram": "https://unfantomealyon",
-  "telephone": "+33437920388",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Fant%C3%B4me+de+l%27Op%C3%A9ra+19+Rue+Royale%2C+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Feutré et intimiste, spécialisé dans les cocktails, le Fantôme vous séduira avec sa large gamme d’alcools et spiritueux d'exception, ainsi qu'avec ses assiettes.",
-  "ambiance": [
-   "speakeasy",
-   "années 20",
-   "années folles",
-   "tamisé"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "French Bar Awards",
-    "url": "https://frenchbarawards.fr/meilleurs-bars-france-2026-top-100/",
-    "date": "2026-08"
-   },
-   {
-    "nom": "Lyon Capitale",
-    "url": "https://www.lyoncapitale.fr/actualite/douze-bars-lyonnais-parmi-les-100-meilleurs-de-france",
-    "date": "2026-05"
-   },
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-10-des-meilleurs-bars-a-cocktails-de-lyon/",
-    "date": "2026-01"
-   },
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
-   },
-   {
-    "nom": "Lyon Secret",
-    "url": "https://lyonsecret.com/bar-speakeasy/",
-    "date": "2025-01"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/5116858721",
-    "date": null
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2025-01-09"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    2520,
-    2940
-   ],
-   [
-    3960,
-    4380
-   ],
-   [
-    5400,
-    5820
-   ],
-   [
-    6840,
-    7260
-   ],
-   [
-    8280,
-    8700
-   ]
-  ]
- },
- {
   "id": "osm-node-5230020620",
   "nom": "Les Barjaqueurs",
   "slug": "les-barjaqueurs",
@@ -27757,7 +27490,7 @@
   "horaires_osm": "We-Sa 17:00-02:30; Su-Tu 17:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://lebarbulyon",
+  "instagram": "https://www.instagram.com/lebarbulyon/",
   "telephone": "+33478721544",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Bar+Bu+21+Quai+de+Bondy%2C+Lyon",
   "acces_fauteuil": false,
@@ -28020,105 +27753,6 @@
   ]
  },
  {
-  "id": "osm-node-5859940650",
-  "nom": "Cabana Café",
-  "slug": "cabana-cafe",
-  "type": "bar",
-  "genres": [],
-  "adresse": "30 Rue De L'annonciade, 69001 Lyon 1er Arrondissement",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.76972,
-   "lng": 4.828949
-  },
-  "horaires_osm": "Tu 18:30-23:59; We 00:00-02:00, 18:30-23:59; Th-Sa 00:00-04:00, 18:30-23:59; Su 00:00-04:00",
-  "horaires_texte": null,
-  "site_web": "https://www.privateaser.com/lieu/43618-cabana-cafe",
-  "instagram": "https://www.instagram.com/cabanacafelyon/",
-  "telephone": "+33 4 78 28 85 26",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Cabana+Caf%C3%A9+30+Rue+De+L%27annonciade%2C+69001+Lyon+1er+Arrondissement",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Cabana Café vous accueille dans un décor typique latino. De nombreux cocktails sont proposés ainsi que des cours de danse latine !",
-  "ambiance": [],
-  "terrasse": false,
-  "wifi": null,
-  "manger": true,
-  "cuisine": [
-   "latino",
-   "venezuelian"
-  ],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/5859940650",
-    "date": null
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-04-30"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs?page=2",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    2550,
-    2879
-   ],
-   [
-    2880,
-    3000
-   ],
-   [
-    3990,
-    4319
-   ],
-   [
-    4320,
-    4560
-   ],
-   [
-    5430,
-    5759
-   ],
-   [
-    5760,
-    6000
-   ],
-   [
-    6870,
-    7199
-   ],
-   [
-    7200,
-    7440
-   ],
-   [
-    8310,
-    8639
-   ],
-   [
-    8640,
-    8880
-   ]
-  ]
- },
- {
   "id": "osm-node-5868664558",
   "nom": "My Beers Lyon Confluence",
   "slug": "my-beers-lyon-confluence",
@@ -28282,7 +27916,7 @@
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://rockneat",
+  "instagram": "https://www.instagram.com/rockneat/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Rock%27n+Eat+Live+32+Quai+Arloing%2C+69009+Lyon",
   "acces_fauteuil": false,
@@ -28896,7 +28530,9 @@
   "nom": "Le Speaker",
   "slug": "le-speaker",
   "type": "bar",
-  "genres": [],
+  "genres": [
+   "salle"
+  ],
   "adresse": "24 rue Royale, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
@@ -30735,7 +30371,7 @@
   "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://www.instagram.com/chenin_n20/?hl=en",
+  "instagram": "https://www.instagram.com/chenin_n20/",
   "telephone": "+33983456469",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Chenin+%E2%84%96+20+13+Rue+G%C3%A9n%C3%A9ral+Plessier%2C+69002+Lyon",
   "acces_fauteuil": null,
@@ -31656,7 +31292,7 @@
   "horaires_osm": "Tu-Sa 12:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://ripaille.bistro",
+  "instagram": "https://www.instagram.com/ripaille.bistro/",
   "telephone": "+33 4 22 91 96 52",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Ripaille+3+Rue+Giuseppe+Verdi%2C+69001+Lyon",
   "acces_fauteuil": null,
@@ -32522,7 +32158,7 @@
   "horaires_osm": "Th-Sa 18:00-24:00",
   "horaires_texte": null,
   "site_web": "https://www.actionjusticeclimatlyon.fr/alternatibar",
-  "instagram": "https://alternatibarmda.rhone",
+  "instagram": "https://www.instagram.com/alternatibarmda.rhone/",
   "telephone": "+33 4 78 28 42 06",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=AlternatiBar+126+Mont%C3%A9e+de+la+Grande+C%C3%B4te%2C+Lyon",
   "acces_fauteuil": true,
@@ -32872,7 +32508,7 @@
   "horaires_osm": "Mo, Tu 12:00-14:00; We-Fr 12:00-14:00, 19:00-22:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://instagram.com/bazar.lyon",
+  "instagram": "https://www.instagram.com/bazar.lyon/",
   "telephone": "+33 4 78 60 21 28",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Bazar+96+Rue+Pierre+Corneille%2C+69003+Lyon+3eme+Arrondissement",
   "acces_fauteuil": null,
@@ -33112,86 +32748,6 @@
    [
     8220,
     8700
-   ]
-  ]
- },
- {
-  "id": "osm-node-8098270240",
-  "nom": "Big Easy - Cocktail Bar & Tapas",
-  "slug": "big-easy-cocktail-bar-tapas",
-  "type": "bar",
-  "genres": [
-   "cocktails"
-  ],
-  "adresse": "17 Quai Romain Rolland, 69005 Lyon 5eme Arrondissement",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.76276,
-   "lng": 4.828848
-  },
-  "horaires_osm": "We 18:30-23:59; Th-Fr 00:00-01:00, 18:30-23:59; Sa 00:00-03:00, 18:30-23:59; Su 00:00-03:00",
-  "horaires_texte": null,
-  "site_web": "https://www.privateaser.com/lieu/40689-big-easy",
-  "instagram": null,
-  "telephone": "+33 6 18 37 95 69",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Big+Easy+-+Cocktail+Bar+%26+Tapas+17+Quai+Romain+Rolland%2C+69005+Lyon+5eme+Arrondissement",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/8098270240",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    3990,
-    4319
-   ],
-   [
-    4320,
-    4380
-   ],
-   [
-    5430,
-    5759
-   ],
-   [
-    5760,
-    5820
-   ],
-   [
-    6870,
-    7199
-   ],
-   [
-    7200,
-    7380
-   ],
-   [
-    8310,
-    8639
-   ],
-   [
-    8640,
-    8820
    ]
   ]
  },
@@ -34801,80 +34357,6 @@
   "ouvertures": null
  },
  {
-  "id": "osm-node-8822458669",
-  "nom": "Skull",
-  "slug": "skull",
-  "type": "bar",
-  "genres": [],
-  "adresse": "229 Grande Rue de la Guillotière, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.748441,
-   "lng": 4.855131
-  },
-  "horaires_osm": "Tu,We 17:00-24:00; Th-Sa 17:00-01:00",
-  "horaires_texte": null,
-  "site_web": "https://www.skull-lyon.com",
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Skull+229+Grande+Rue+de+la+Guilloti%C3%A8re%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "steampunk"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-des-bars-et-cafes-les-plus-insolites-de-lyon/",
-    "date": "2024-06"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/8822458669",
-    "date": "2026-08-02"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    2460,
-    2880
-   ],
-   [
-    3900,
-    4320
-   ],
-   [
-    5340,
-    5820
-   ],
-   [
-    6780,
-    7260
-   ],
-   [
-    8220,
-    8700
-   ]
-  ]
- },
- {
   "id": "osm-node-9428129225",
   "nom": "La Baguette Magique",
   "slug": "la-baguette-magique",
@@ -34892,7 +34374,7 @@
   "horaires_osm": "Tu,We 18:00-23:00; Th,Fr 18:00-00:00; Sa 17:30-00:00",
   "horaires_texte": null,
   "site_web": "https://www.labaguettemagique.fr",
-  "instagram": "https://www.instagram.com/baguette.magique.lyon",
+  "instagram": "https://www.instagram.com/baguette.magique.lyon/",
   "telephone": "+33745247836",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Baguette+Magique+108+Rue+Saint-Georges%2C+Lyon",
   "acces_fauteuil": null,
@@ -35360,7 +34842,8 @@
   "slug": "the-hill-club",
   "type": "club",
   "genres": [
-   "club"
+   "club",
+   "restaurant"
   ],
   "adresse": "12 rue Marc-Antoine Petit, 69002 Lyon",
   "arrondissement": "2e",
@@ -35411,6 +34894,8 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 11,
+  "tarif_max": 19,
   "ouvertures": [
    [
     720,
@@ -35486,7 +34971,7 @@
   "horaires_osm": "15:30-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://www.instagram.com/Le_volff_lyon",
+  "instagram": "https://www.instagram.com/Le_volff_lyon/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Volff+230+Avenue+F%C3%A9lix+Faure%2C+69003+Lyon",
   "acces_fauteuil": null,
@@ -35658,7 +35143,7 @@
   "horaires_osm": "Mo-Th 17:30-24:00; Fr 17:30-01:00; Sa 16:30-01:00",
   "horaires_texte": null,
   "site_web": "https://tiretoiunebuche.fr",
-  "instagram": "https://tiretoiunebuche_lyon",
+  "instagram": "https://www.instagram.com/tiretoiunebuche_lyon/",
   "telephone": "+33 9 83 89 34 22",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Tire-toi+une+b%C3%BBche+71+Rue+Bugeaud%2C+69006+Lyon",
   "acces_fauteuil": null,
@@ -35741,7 +35226,7 @@
   "horaires_osm": "Mo 10:00-18:30; We, Fr, Sa 10:00-21:30; Su 13:00-18:30",
   "horaires_texte": null,
   "site_web": "https://biscuit-lyon.com/fr",
-  "instagram": "https://biscuit.lyon",
+  "instagram": "https://www.instagram.com/biscuit.lyon/",
   "telephone": "+33426178534",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Biscuit+2+Rue+des+Fantasques%2C+69001+Lyon",
   "acces_fauteuil": null,
@@ -36238,81 +35723,6 @@
    [
     8160,
     8700
-   ]
-  ]
- },
- {
-  "id": "osm-node-11192705358",
-  "nom": "La Maison (Club)",
-  "slug": "la-maison-club",
-  "type": "club",
-  "genres": [
-   "club"
-  ],
-  "adresse": "6 Rue Jonas Salk, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.73129,
-   "lng": 4.823003
-  },
-  "horaires_osm": "Th-Sa 23:00-04:00",
-  "horaires_texte": null,
-  "site_web": "https://lamaisonrestaurant.fr/bar-club/",
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Maison+%28Club%29+6+Rue+Jonas+Salk%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "disco",
-   "house",
-   "chic"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-spots/boites-de-nuit-lyon-notre-selection-des-meilleurs-clubs-ou-sortir/",
-    "date": "2022-11"
-   },
-   {
-    "nom": "Plare",
-    "url": "https://www.plare.fr/top-des-bars-clubs-et-pubs-nocturnes-de-lyon/",
-    "date": "2022-06"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/11192705358",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    5700,
-    6000
-   ],
-   [
-    7140,
-    7440
-   ],
-   [
-    8580,
-    8880
    ]
   ]
  },
@@ -36854,7 +36264,7 @@
   "slug": "la-pavane-villeurbanne",
   "type": "bar",
   "genres": [],
-  "adresse": "79 Rue Louis Becker, 69100 Lyon",
+  "adresse": "79 Rue Louis Becker, 69100 Villeurbanne",
   "arrondissement": null,
   "commune": "Villeurbanne",
   "coordonnees": {
@@ -36866,7 +36276,7 @@
   "site_web": "https://linktr.ee/pavanevilleurbanne",
   "instagram": "https://www.instagram.com/pavanevilleurbanne/",
   "telephone": "+33 4 81 91 10 97",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Pavane+Villeurbanne+79+Rue+Louis+Becker%2C+69100+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Pavane+Villeurbanne+79+Rue+Louis+Becker%2C+69100+Villeurbanne",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -36979,7 +36389,7 @@
   "horaires_osm": "Th-Su 16:00-23:00",
   "horaires_texte": null,
   "site_web": "https://www.abstract-lab.art/",
-  "instagram": "https://abstract_bistrot_",
+  "instagram": "https://www.instagram.com/abstract_bistrot_/",
   "telephone": "+33478988455",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Abstract+17+Cours+G%C3%A9n%C3%A9ral+Giraud%2C+69001+Lyon",
   "acces_fauteuil": null,
@@ -39453,7 +38863,7 @@
   "horaires_osm": "Mo 16:00-22:30; Tu-Th 18:00-24:00; Fr-Sa 16:00-01:00; Su 16:00-22:30",
   "horaires_texte": null,
   "site_web": "https://courdesloges.com/fr/bar-lounge-lyon.html",
-  "instagram": "https://www.instagram.com/courdesloges/?hl=fr",
+  "instagram": "https://www.instagram.com/courdesloges/",
   "telephone": "+33472774446",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Bar+1341+6+rue+du+Boeuf%2C+69005+Lyon",
   "acces_fauteuil": null,
@@ -39716,7 +39126,7 @@
   "horaires_osm": "Th-Sa 19:00-01:00",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://centdix.club",
+  "instagram": "https://www.instagram.com/centdix.club/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+110+110+Quai+Pierre+Scize%2C+69005+Lyon",
   "acces_fauteuil": null,
@@ -39766,7 +39176,7 @@
   "genres": [
    "club"
   ],
-  "adresse": "2 Rue Baudelaire, 69100 Lyon",
+  "adresse": "2 Rue Baudelaire, 69100 Villeurbanne",
   "arrondissement": null,
   "commune": "Villeurbanne",
   "coordonnees": {
@@ -39778,7 +39188,7 @@
   "site_web": "https://www.memory-club.fr/",
   "instagram": null,
   "telephone": "+33 6 27 87 58 90",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Memory+Club+2+Rue+Baudelaire%2C+69100+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Memory+Club+2+Rue+Baudelaire%2C+69100+Villeurbanne",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -40084,76 +39494,6 @@
   ],
   "date_maj": "2026-12-24",
   "ouvertures": null
- },
- {
-  "id": "osm-way-372660775",
-  "nom": "Loupika",
-  "slug": "loupika",
-  "type": "bar",
-  "genres": [],
-  "adresse": "47 Quai Rambaud, 69002 Lyon",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.736715,
-   "lng": 4.814563
-  },
-  "horaires_osm": "Th-Su 21:00-04:00, We 20:00-00:00",
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": "+33984362821",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Loupika+47+Quai+Rambaud%2C+69002+Lyon",
-  "acces_fauteuil": true,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": true,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/way/372660775",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    0,
-    240
-   ],
-   [
-    4080,
-    4320
-   ],
-   [
-    5580,
-    6000
-   ],
-   [
-    7020,
-    7440
-   ],
-   [
-    8460,
-    8880
-   ],
-   [
-    9900,
-    10080
-   ]
-  ]
  },
  {
   "id": "osm-way-1003522592",
@@ -40497,93 +39837,6 @@
   ]
  },
  {
-  "id": "osm-node-9571622403",
-  "nom": "Milord Circus",
-  "slug": "milord-circus",
-  "type": "bar",
-  "genres": [
-   "bieres",
-   "concert"
-  ],
-  "adresse": "23 Rue de Saint-Cyr, Lyon",
-  "arrondissement": "9e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.778791,
-   "lng": 4.80711
-  },
-  "horaires_osm": "Mo-Sa 09:00-01:00; Su 09:00-16:00",
-  "horaires_texte": null,
-  "site_web": "https://milord-circus.fr/",
-  "instagram": "https://www.instagram.com/milordcircus/",
-  "telephone": "+33 4 72 48 75 97",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Milord+Circus+23+Rue+de+Saint-Cyr%2C+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "cirque",
-   "bières artisanales",
-   "concerts"
-  ],
-  "terrasse": true,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/top-des-bars-et-cafes-les-plus-insolites-de-lyon/",
-    "date": "2024-06"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/9571622403",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    540,
-    1500
-   ],
-   [
-    1980,
-    2940
-   ],
-   [
-    3420,
-    4380
-   ],
-   [
-    4860,
-    5820
-   ],
-   [
-    6300,
-    7260
-   ],
-   [
-    7740,
-    8640
-   ],
-   [
-    9180,
-    9600
-   ]
-  ]
- },
- {
   "id": "osm-node-1802675265",
   "nom": "La Limonade de Marinette",
   "slug": "la-limonade-de-marinette",
@@ -40662,7 +39915,7 @@
  {
   "id": "osm-la-maison-mere-mm",
   "nom": "La Maison Mère (MM)",
-  "slug": "la-maison-mere-mm",
+  "slug": "la-maison-m",
   "type": "club",
   "genres": [
    "club",
@@ -40675,11 +39928,11 @@
    "lat": 45.768494,
    "lng": 4.830005
   },
-  "horaires_osm": null,
+  "horaires_osm": "We-Sa 19:30-04:00",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "http://mmlyon.com/",
   "instagram": null,
-  "telephone": null,
+  "telephone": "+33 4 72008767",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Maison+M%C3%A8re+%28MM%29+21+Place+Gabriel+Rambaud%2C+69001+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
@@ -40699,8 +39952,13 @@
    "pinte": null,
    "cocktail": null
   },
-  "musique": [],
-  "non_verifie": [],
+  "musique": [
+   "généraliste",
+   "club"
+  ],
+  "non_verifie": [
+   "musique"
+  ],
   "guides": [
    {
     "nom": "Le Bonbon Lyon",
@@ -40718,9 +39976,32 @@
     "date": "2025-02"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/5387193989",
+    "date": null
+   }
+  ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "ouvertures": [
+   [
+    4050,
+    4560
+   ],
+   [
+    5490,
+    6000
+   ],
+   [
+    6930,
+    7440
+   ],
+   [
+    8370,
+    8880
+   ]
+  ]
  },
  {
   "id": "osm-st-james",
@@ -40794,7 +40075,8 @@
   "slug": "gourmet-bar-confluence",
   "type": "bar",
   "genres": [
-   "rooftop"
+   "rooftop",
+   "restaurant"
   ],
   "adresse": "3 rue Paul Montrochet, 69002 Lyon",
   "arrondissement": "2e",
@@ -40853,7 +40135,7 @@
    {
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
-    "date": "2026-08-27"
+    "date": "2026-12-15"
    },
    {
     "nom": "ONLYLYON Tourisme",
@@ -40862,6 +40144,8 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 20,
+  "tarif_max": 25,
   "ouvertures": null
  },
  {
@@ -40870,7 +40154,8 @@
   "slug": "rooftop-tetedoie",
   "type": "bar",
   "genres": [
-   "rooftop"
+   "rooftop",
+   "restaurant"
   ],
   "adresse": "4 Rue Professeur Pierre Marion, 69005 Lyon",
   "arrondissement": "5e",
@@ -40881,13 +40166,13 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "http://www.tetedoie.com",
   "instagram": null,
-  "telephone": null,
+  "telephone": "04 78 29 40 10",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Rooftop+T%C3%AAtedoie+4+Rue+Professeur+Pierre+Marion%2C+69005+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Venez profiter des beaux jours sur les hauteurs de Fourvière et dégustez une cuisine à la plancha, hommage du chef Christian Têtedoie aux saveurs de l’été.",
   "ambiance": [
    "vue"
   ],
@@ -40914,7 +40199,13 @@
     "date": "2026-08"
    }
   ],
-  "sources": [],
+  "sources": [
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-04-16"
+   }
+  ],
   "date_maj": "2026-12-24",
   "ouvertures": null
  },
@@ -40924,7 +40215,8 @@
   "slug": "mob-hotel",
   "type": "bar",
   "genres": [
-   "rooftop"
+   "rooftop",
+   "restaurant"
   ],
   "adresse": "55 Quai Rambaud, 69002 Lyon",
   "arrondissement": "2e",
@@ -40934,14 +40226,14 @@
    "lng": 4.816196
   },
   "horaires_osm": null,
-  "horaires_texte": null,
+  "horaires_texte": "Toute l'année, tous les jours de 12h à 14h30 et de 18h45 à 22h30. Petit déjeuner de 7h à 10h Bar de 7h à minuit.",
   "site_web": "https://www.mobhotel.com/lyon/",
   "instagram": null,
   "telephone": "+33 4 58 55 55 88",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mob+H%C3%B4tel+55+Quai+Rambaud%2C+69002+Lyon",
   "acces_fauteuil": true,
   "quartier": null,
-  "description": null,
+  "description": "Restaurant bio en bord de Saône, MOB propose une cuisine méditerranéenne gourmande et conviviale où les pizzas maison sont reines.",
   "ambiance": [
    "ping-pong",
    "convivial"
@@ -40979,107 +40271,16 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/way/642665800",
     "date": "2025-03-28"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
-  "id": "osm-les-assembleurs-prefecture",
-  "nom": "Les Assembleurs Préfecture",
-  "slug": "les-assembleurs-prefecture",
-  "type": "bar",
-  "genres": [
-   "vins"
-  ],
-  "adresse": "12 Rue Mazenod, 69003 Lyon",
-  "arrondissement": "3e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.758418,
-   "lng": 4.84204
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Assembleurs+Pr%C3%A9fecture+12+Rue+Mazenod%2C+69003+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "tireuse"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
+   },
    {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/bars-vin-lyon-meilleurs/",
-    "date": "2026-10"
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-12-14"
    }
   ],
-  "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
-  "id": "osm-les-assembleurs-garibaldi",
-  "nom": "Les Assembleurs Garibaldi",
-  "slug": "les-assembleurs-garibaldi",
-  "type": "bar",
-  "genres": [
-   "vins"
-  ],
-  "adresse": "144 Cours Gambetta, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.750296,
-   "lng": 4.857111
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Assembleurs+Garibaldi+144+Cours+Gambetta%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "tireuse"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://www.lebonbon.fr/lyon/les-tops-food-et-drink/bars-vin-lyon-meilleurs/",
-    "date": "2026-10"
-   }
-  ],
-  "sources": [],
-  "date_maj": "2026-12-24",
+  "tarif_min": 7,
+  "tarif_max": 21,
   "ouvertures": null
  },
  {
@@ -41269,7 +40470,8 @@
   "slug": "nosch-le-restaurant",
   "type": "bar",
   "genres": [
-   "vins"
+   "vins",
+   "restaurant"
   ],
   "adresse": "24 Rue Palais Grillet, 69002 Lyon",
   "arrondissement": "2e",
@@ -41286,7 +40488,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Nosch+Le+Restaurant+24+Rue+Palais+Grillet%2C+69002+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "Véritable lieu de vie au cœur de Lyon, NOSCH propose une cuisine gourmande et réconfortante, un accueil \"hyper\" convivial.",
   "ambiance": [],
   "terrasse": true,
   "wifi": null,
@@ -41313,9 +40515,16 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/5712979722",
     "date": "2023-08-17"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-11-20"
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 18,
+  "tarif_max": 26,
   "ouvertures": [
    [
     2160,
@@ -41490,7 +40699,8 @@
   "slug": "wineyouwant",
   "type": "bar",
   "genres": [
-   "vins"
+   "vins",
+   "restaurant"
   ],
   "adresse": "2 Place de Serin, 69004 Lyon",
   "arrondissement": "4e",
@@ -41502,12 +40712,12 @@
   "horaires_osm": "Mo-Su 12:00-13:30, 19:30-21:00",
   "horaires_texte": null,
   "site_web": "https://wineyouwant.com/",
-  "instagram": "https://wineyouwant",
+  "instagram": "https://www.instagram.com/wineyouwant/",
   "telephone": "+33 4 37 26 43 54",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=WineYouWant+2+Place+de+Serin%2C+69004+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
-  "description": null,
+  "description": "WineYouWant — Le nouveau temple de la gastronomie et du vin à Lyon !",
   "ambiance": [],
   "terrasse": true,
   "wifi": null,
@@ -41537,9 +40747,16 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/13191373101",
     "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-03-05"
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": 9,
+  "tarif_max": 118,
   "ouvertures": [
    [
     720,
@@ -41654,81 +40871,6 @@
   "ouvertures": null
  },
  {
-  "id": "osm-node-10033149681",
-  "nom": "BOTANI café",
-  "slug": "botani-cafe",
-  "type": "bar",
-  "genres": [],
-  "adresse": "8 Quai Claude Bernard, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.753241,
-   "lng": 4.837677
-  },
-  "horaires_osm": "Tu-Sa 09:00-00:30",
-  "horaires_texte": null,
-  "site_web": "https://botani-cafe.fr",
-  "instagram": null,
-  "telephone": "+33 4 37 70 77 95",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=BOTANI+caf%C3%A9+8+Quai+Claude+Bernard%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "tropical",
-   "vue"
-  ],
-  "terrasse": true,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Le Bonbon Lyon",
-    "url": "https://lebonbon.fr/lyon/les-tops-food-et-drink/plus-belles-terrasses-lyon/",
-    "date": "2026-07"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/10033149681",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    1980,
-    2910
-   ],
-   [
-    3420,
-    4350
-   ],
-   [
-    4860,
-    5790
-   ],
-   [
-    6300,
-    7230
-   ],
-   [
-    7740,
-    8670
-   ]
-  ]
- },
- {
   "id": "osm-node-5146106327",
   "nom": "Le Limonadier",
   "slug": "le-limonadier",
@@ -41744,7 +40886,7 @@
   "horaires_osm": "Tu-Fr 18:00-00:00; Su 12:00-13:45",
   "horaires_texte": null,
   "site_web": null,
-  "instagram": "https://instagram.com/lelimonadier.lyon",
+  "instagram": "https://www.instagram.com/lelimonadier.lyon/",
   "telephone": "+33 4 51 24 34 31",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Limonadier+9+Rue+Justin+Godart%2C+69004+Lyon",
   "acces_fauteuil": null,
@@ -42007,56 +41149,9 @@
   "ouvertures": null
  },
  {
-  "id": "osm-barabaar-brotteaux",
-  "nom": "Barabaar Brotteaux",
-  "slug": "barabaar-brotteaux",
-  "type": "bar",
-  "genres": [
-   "bieres"
-  ],
-  "adresse": "4 Boulevard des Brotteaux, 69006 Lyon",
-  "arrondissement": "6e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.769633,
-   "lng": 4.856875
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Barabaar+Brotteaux+4+Boulevard+des+Brotteaux%2C+69006+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
-   }
-  ],
-  "sources": [],
-  "date_maj": "2026-12-24",
-  "ouvertures": null
- },
- {
   "id": "osm-le-melhor",
   "nom": "Le Melhor",
-  "slug": "le-melhor-2",
+  "slug": "le-melhor",
   "type": "bar",
   "genres": [
    "rooftop"
@@ -42071,7 +41166,7 @@
   "horaires_osm": null,
   "horaires_texte": "Du 01/01 au 31/12 du lundi au samedi de 18h à 1h. Fermé le dimanche.",
   "site_web": "https://sofitel.accor.com/hotel/0553/index.fr.shtml",
-  "instagram": "https://www.instagram.com/sofitellyon?igsh=MWV4N2RueXAzdjNneA%3D%3D&utm_source=qr",
+  "instagram": "https://www.instagram.com/sofitellyon/",
   "telephone": "04 72 41 20 34",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Melhor+20+quai+du+Docteur+Gailleton%2C+69002+Lyon",
   "acces_fauteuil": null,
@@ -42115,107 +41210,13 @@
   "ouvertures": null
  },
  {
-  "id": "osm-node-10841952660",
-  "nom": "The People Lyon",
-  "slug": "the-people-lyon",
-  "type": "bar",
-  "genres": [],
-  "adresse": "10 Montée des Carmélites, Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.771639,
-   "lng": 4.827459
-  },
-  "horaires_osm": "Mo-Su 07:00-24:00",
-  "horaires_texte": null,
-  "site_web": "https://www.thepeoplehostel.com/de/destinations/lyon-pilo",
-  "instagram": "https://www.instagram.com/thepeoplelyon/",
-  "telephone": "+33 4 28 01 86 00",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=The+People+Lyon+10+Mont%C3%A9e+des+Carm%C3%A9lites%2C+Lyon",
-  "acces_fauteuil": true,
-  "quartier": null,
-  "description": "Sur la terrasse ensoleillée ou à l'intérieur dans un décor design, tu peux savourer des spécialités lyonnaise, t'accorder une pause maxi gourmande ou encore déguster un des meilleurs cocktails de la ville !",
-  "ambiance": [
-   "pétanque",
-   "soirées"
-  ],
-  "terrasse": true,
-  "wifi": null,
-  "manger": true,
-  "cuisine": [
-   "burger"
-  ],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "ONLYLYON / visiterlyon.com",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bon-plan/top-10-des-terrasses-lyonnaises",
-    "date": "2026-04"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/10841952660",
-    "date": "2026-07-28"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-12-10"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    420,
-    1440
-   ],
-   [
-    1860,
-    2880
-   ],
-   [
-    3300,
-    4320
-   ],
-   [
-    4740,
-    5760
-   ],
-   [
-    6180,
-    7200
-   ],
-   [
-    7620,
-    8640
-   ],
-   [
-    9060,
-    10080
-   ]
-  ]
- },
- {
   "id": "osm-node-2969303224",
   "nom": "Mama Shelter",
   "slug": "mama-shelter",
   "type": "bar",
   "genres": [
-   "rooftop"
+   "rooftop",
+   "restaurant"
   ],
   "adresse": "13 rue Domer, 69007 Lyon",
   "arrondissement": "7e",
@@ -42283,6 +41284,8 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "tarif_min": null,
+  "tarif_max": null,
   "ouvertures": [
    [
     0,
@@ -42348,215 +41351,6 @@
   ],
   "date_maj": "2026-12-24",
   "ouvertures": null
- },
- {
-  "id": "osm-les-subs",
-  "nom": "Les SUBS",
-  "slug": "les-subs",
-  "type": "bar",
-  "genres": [],
-  "adresse": "8bis Quai Saint Vincent, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.767952,
-   "lng": 4.816746
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+SUBS+8bis+Quai+Saint+Vincent%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "terrasse"
-  ],
-  "terrasse": true,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "ONLYLYON / visiterlyon.com",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bon-plan/top-10-des-terrasses-lyonnaises",
-    "date": "2026-04"
-   },
-   {
-    "nom": "Vanupied",
-    "url": "https://www.vanupied.com/lyon/sortir-lyon/",
-    "date": null
-   }
-  ],
-  "sources": [
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/lieux-de-spectacle?page=2",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "visite": {
-   "priorite": 3,
-   "duree_min": 60,
-   "moments": [
-    "apres-midi",
-    "soir"
-   ],
-   "interieur": true,
-   "reservation": null,
-   "fermetures": null,
-   "tarif_plein_eur": null,
-   "tarif_etudiant_eur": null,
-   "note_tarif": "Tarif selon le spectacle",
-   "transport": "bus C14, 19, 31, 44",
-   "saison": null,
-   "sources": [
-    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/les-subs"
-   ],
-   "pourquoi": {
-    "fr": "Ancien couvent devenu lieu de création, avec spectacles et cour ouverte sur la Saône.",
-    "en": "Former convent turned arts venue, with shows and a courtyard by the Saône."
-   },
-   "conseil": {
-    "fr": null,
-    "en": null
-   }
-  },
-  "ouvertures": null
- },
- {
-  "id": "osm-la-commune",
-  "nom": "La Commune",
-  "slug": "la-commune",
-  "type": "bar",
-  "genres": [],
-  "adresse": "3 Rue Pré Gaudry, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.742251,
-   "lng": 4.833836
-  },
-  "horaires_osm": "Mo-We 11:30-14:00,18:00-24:00; Th-Fr 11:30-14:00,18:00-25:00; Sa 12:00-25:00; Su 12:00-17:00",
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Commune+3+Rue+Pr%C3%A9+Gaudry%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "food court"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "ONLYLYON / visiterlyon.com",
-    "url": "https://www.visiterlyon.com/sortir/nocturne/bon-plan/top-10-des-terrasses-lyonnaises",
-    "date": "2026-04"
-   }
-  ],
-  "sources": [],
-  "date_maj": "2026-12-24",
-  "visite": {
-   "priorite": 2,
-   "duree_min": 90,
-   "moments": [
-    "midi",
-    "soir"
-   ],
-   "interieur": true,
-   "reservation": "inutile",
-   "fermetures": null,
-   "tarif_plein_eur": null,
-   "tarif_etudiant_eur": null,
-   "note_tarif": null,
-   "transport": "tram T2 Centre Berthelot - Sciences Po Lyon (à 560 m à vol d'oiseau) ; métro B Place Jean Jaurès (à 570 m)",
-   "saison": null,
-   "sources": [
-    "https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/halles-et-food-courts/la-commune"
-   ],
-   "pourquoi": {
-    "fr": "Plusieurs cuisines et un bar réunis dans une ancienne menuiserie de Gerland.",
-    "en": "Several kitchens and a bar in a former joinery in Gerland."
-   },
-   "conseil": {
-    "fr": null,
-    "en": null
-   }
-  },
-  "gratuit": false,
-  "ouvertures": [
-   [
-    690,
-    840
-   ],
-   [
-    1080,
-    1440
-   ],
-   [
-    2130,
-    2280
-   ],
-   [
-    2520,
-    2880
-   ],
-   [
-    3570,
-    3720
-   ],
-   [
-    3960,
-    4320
-   ],
-   [
-    5010,
-    5160
-   ],
-   [
-    5400,
-    5820
-   ],
-   [
-    6450,
-    6600
-   ],
-   [
-    6840,
-    7200
-   ],
-   [
-    7920,
-    8640
-   ],
-   [
-    9360,
-    9660
-   ]
-  ]
  },
  {
   "id": "osm-heat",

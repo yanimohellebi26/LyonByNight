@@ -59,12 +59,18 @@ function load() {
   if (cache) return cache;
   const read = (file: string) => (JSON.parse(readFileSync(getDataFilePath(file), "utf-8")) as Raw[]).map(toLieu);
   const all = [...read("lieux.json"), ...read("adresses.json")];
-  cache = { all, byKey: new Map(all.flatMap((l) => [[l.id, l] as const, [l.slug, l] as const])) };
+  const byKey = new Map(all.flatMap((l) => [[l.id, l] as const, [l.slug, l] as const]));
+  const merged = JSON.parse(readFileSync(getDataFilePath("redirections.json"), "utf-8")) as Record<string, string>;
+  for (const [old, slug] of Object.entries(merged)) {
+    const lieu = byKey.get(slug);
+    if (lieu && !byKey.has(old)) byKey.set(old, lieu);
+  }
+  cache = { all, byKey };
   return cache;
 }
 
 /** Every place of the guide, evening and day. Server only: the browser goes through /api/guide. */
 export const getGuide = (): readonly Lieu[] => load().all;
 
-/** By id or slug. */
+/** By id or slug, those of a record merged into another included (data/redirections.json). */
 export const getLieu = (key: string): Lieu | null => load().byKey.get(key) ?? null;

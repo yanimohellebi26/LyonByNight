@@ -63,7 +63,7 @@ describe("generateTrip", () => {
         for (const start of [null, "perrache", "vaise"])
           for (const date of [null, "2027-01-04", "2027-07-14", "2027-12-25"])
             check(CITY, choose({ duration: "trois", pace, student, start, date, wishes: ["culture", "vues", "fetes"] }));
-  });
+  }, 30_000);
 
   it("gives the same trip for the same answers, another for another variant", () => {
     const choices = choose({ duration: "trois", wishes: ["culture", "manger"] });

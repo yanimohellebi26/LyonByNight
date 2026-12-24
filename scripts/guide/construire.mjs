@@ -5,6 +5,7 @@
 import { existsSync, readdirSync } from "node:fs";
 import { plages } from "./ouvertures.mjs";
 import { RACINE, lire, ecrire, cle, slug, trouver, metres, ressemblance, sansAccent, memeAdresse } from "./commun.mjs";
+import { dedoublonner } from "./doublons.mjs";
 
 const SRC = process.argv[2] ?? `${RACINE}data/sources/`;
 const AUJOURDHUI = new Date().toISOString().slice(0, 10);
@@ -35,6 +36,11 @@ const INCONTOURNABLES = brut("incontournables.json", []);
 
 const propre = (s) => s?.replace(/\s+/g, " ").trim() || null;
 const lien = (u) => (!u ? null : /^https?:\/\//.test(u) ? u : `https://${u}`);
+/** « @bar », « bar » ou une adresse complète → la page Instagram ; null pour une publication, un lieu ou un autre site. */
+const instagram = (v) => {
+  const nom = v?.match(/instagram\.com\/([\w.]+)/i)?.[1] ?? v?.trim().match(/^@?([\w.]{2,30})$/)?.[1];
+  return nom && !/^(p|reel|reels|explore|stories)$/i.test(nom) ? `https://www.instagram.com/${nom}/` : null;
+};
 const oui = (v) => (v === undefined ? null : /^(yes|designated|only|wlan|free|limited)$/.test(v) ? true : v === "no" ? false : null);
 const premiere = (texte, max = 220) => {
   const t = propre(texte);
@@ -66,35 +72,44 @@ function arrondissement({ lat, lng }) {
 const commune = (position, adresse) => (arrondissement(position) ? "Lyon" : /villeurbanne|69100/i.test(adresse ?? "") ? "Villeurbanne" : null);
 const INVERSE = brut("inverse.json", {});
 const clePosition = ({ lat, lng }) => `${lat.toFixed(5)},${lng.toFixed(5)}`;
-const precise = (adresse) => /\d+.*[a-z]{4}.*,/i.test(adresse ?? "") && !/^lyon/i.test(adresse);
+const precise = (adresse) => /\d+.*[a-z]{4}.*,/i.test(sansAccent(adresse)) && !/^lyon/i.test(adresse);
+/** Un numéro et une rue : « 24 rue Pizay, 69001 Lyon », pas « Lyon 1er » ni « Quai Augagneur ». */
+const numerotee = (adresse) => /\d+[^,]*[a-z]{4}/.test(sansAccent(adresse).replace(/\b69\d{3}\b.*/, "").replace(/^lyon.*/, ""));
 
 const adresseOsm = (t) => {
   const v = (k) => t[`addr:${k}`] ?? t[`contact:${k}`];
   if (!v("street")) return null;
-  return [`${v("housenumber") ?? ""} ${v("street")}`.trim(), [v("postcode"), v("city") ?? "Lyon"].filter(Boolean).join(" ")].join(", ");
+  return [`${v("housenumber") ?? ""} ${v("street")}`.trim(), [v("postcode"), v("postcode") === "69100" ? "Villeurbanne" : (v("city") ?? "Lyon")].filter(Boolean).join(" ")].join(", ");
 };
 const adresseApidae = (p) => {
   const a = p.address ?? {};
   return a.streetAddress ? `${propre(a.streetAddress)}, ${a.postalCode} ${a.addressLocality?.replace(/ \d+(er|e|ème)?$/, "")}` : null;
 };
 const maps = (nom, adresse) => `https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: `${nom} ${adresse ?? "Lyon"}` })}`;
-const srcOsm = (o) => ({ nom: "OpenStreetMap", url: `https://www.openstreetmap.org/${o.ref}`, date: o.t["check_date:opening_hours"] ?? o.t.check_date ?? o.t["survey:date"] ?? null });
+const BAR = /^(bar|pub|nightclub|biergarten|music_venue|hookah_lounge|karaoke_box)$/;
+const srcOsm = (o) => ({ ...(BAR.test(o.t.amenity ?? "") && { barOsm: true }), nom: "OpenStreetMap", url: `https://www.openstreetmap.org/${o.ref}`, date: o.t["check_date:opening_hours"] ?? o.t.check_date ?? o.t["survey:date"] ?? null });
 const srcApidae = (a) => ({ nom: "ONLYLYON Tourisme", url: "https://data.grandlyon.com", date: a.p.datemaj.slice(0, 10) });
 const srcSirene = (s) => ({ nom: "Répertoire SIRENE", url: `https://annuaire-entreprises.data.gouv.fr/etablissement/${s.siret}`, date: AUJOURDHUI });
 
 const slugs = new Set();
 const unique = (s) => { let x = s || "lieu", n = 2; while (slugs.has(x)) x = `${s}-${n++}`; slugs.add(x); return x; };
 
+/** Horaires en toutes lettres, sauf ceux d'une année passée ou de la période du Covid. */
+const encoreValable = (texte) => {
+  const annees = texte?.match(/\b20\d\d\b/g) ?? [];
+  return /covid/i.test(texte ?? "") || (annees.length && annees.every((a) => a < AUJOURDHUI.slice(0, 4))) ? null : propre(texte);
+};
+
 /** Champs communs à toutes les fiches, avec la source de chacun choisie dans un ordre fixe. */
-function commun({ nom, position, o, a, adresse }) {
+function commun({ nom, position, o, a, adresse, relue = null }) {
   const t = o?.t ?? {}, p = a?.p ?? {};
   const connues = [o && adresseOsm(t), a && adresseApidae(p), adresse?.replace(/, France$/, "").replace(/ Lyon \S+ Arrondissement$/, " Lyon")].filter(Boolean);
-  const adr = connues.find(precise) ?? INVERSE[clePosition(position)] ?? connues[0] ?? null;
+  const adr = connues.find(precise) ?? relue ?? INVERSE[clePosition(position)] ?? connues[0] ?? null;
   return {
     adresse: adr, arrondissement: arrondissement(position), commune: commune(position, adr), coordonnees: { lat: +position.lat.toFixed(6), lng: +position.lng.toFixed(6) },
-    horaires_osm: t.opening_hours ?? null, horaires_texte: t.opening_hours ? null : propre(p.ouvertureenclair),
+    horaires_osm: t.opening_hours ?? null, horaires_texte: t.opening_hours ? null : encoreValable(p.ouvertureenclair),
     site_web: lien(t.website ?? t["contact:website"] ?? contact(p, "Site web (URL)")),
-    instagram: lien(t["contact:instagram"]?.replace(/^@/, "instagram.com/") ?? contact(p, "Instagram")),
+    instagram: instagram(t["contact:instagram"]) ?? instagram(contact(p, "Instagram")),
     telephone: propre(t.phone ?? t["contact:phone"] ?? contact(p, "Téléphone")),
     google_maps: maps(nom, adr),
     acces_fauteuil: t.wheelchair ? oui(t.wheelchair) : null,
@@ -139,7 +154,9 @@ const citationsDe = (nom, position, adresse) => CITATIONS.filter((c) => {
 });
 
 function ajouterNuit({ nom, position, o, a, ancien, sirene, adresse }) {
-  const base = commun({ nom, position, o, a, adresse: adresse ?? ancien?.adresse });
+  // L'ancienne adresse ne vaut que si elle tombe bien là où une source ouverte situe le lieu.
+  const p = POSITIONS[ancien?.adresse], vieille = p && metres(p, position) > 200 ? null : ancien?.adresse;
+  const base = commun({ nom, position, o, a, adresse: adresse ?? vieille });
   const cit = citationsDe(nom, position, base.adresse);
   cit.forEach((c) => citees.add(c));
   const ferme = cit.some((c) => c.fermé === true);
@@ -164,17 +181,30 @@ function ajouterNuit({ nom, position, o, a, ancien, sirene, adresse }) {
   });
 }
 
+const numeroArr = (adresse) => adresse?.match(/lyon (\d)|6900(\d)/i)?.slice(1).find(Boolean) ?? null;
+/** Position de l'adresse qu'un guide donne à ce nom exact, dans le même arrondissement quand on le connaît. */
+const adresseCitee = ({ nom, adresse }) => CITATIONS.filter((c) => {
+  const [x, y] = [numeroArr(adresse), numeroArr(POSITIONS[c.adresse]?.adresse)];
+  return ressemblance(c.nom, nom) >= 0.95 && y && (!x || x === y);
+}).map((c) => POSITIONS[c.adresse])[0] ?? null;
+/** Anciennes fiches qui désignaient le même établissement qu'une autre : leur page redirige vers celle qui reste. */
+const doubles = [], parRef = new Map();
 for (const l of anciens) {
-  const o = trouver(l.nom, l.coordonnees, TOUS), a = trouver(l.nom, l.coordonnees, NOCTURNE), s = SIRENE[l.slug];
-  const f = !o && trouver(l.nom, l.coordonnees, FERMES);
-  const position = o?.position ?? a?.position ?? l.coordonnees;
+  let o = trouver(l.nom, l.coordonnees, TOUS), a = trouver(l.nom, l.coordonnees, NOCTURNE);
+  const s = SIRENE[l.slug];
+  // Beaucoup d'anciennes positions sont le centre d'un arrondissement : sans fiche ouverte à cet endroit,
+  // seule une adresse numérotée, la sienne ou celle que donne un guide, situe le lieu.
+  const situe = o || a ? null : numerotee(l.adresse) ? (POSITIONS[l.adresse] ?? l.coordonnees) : adresseCitee(l);
+  if (situe) { o = trouver(l.nom, situe, TOUS); a = trouver(l.nom, situe, NOCTURNE); }
+  const f = !o && trouver(l.nom, situe ?? l.coordonnees, FERMES);
+  const position = o?.position ?? a?.position ?? situe;
   if (!position) { ecartes.push({ nom: l.nom, raison: "sans position" }); continue; }
   if (f || (!o && s?.etat === "ferme")) { ecartes.push({ nom: l.nom, raison: f ? "désaffecté dans OpenStreetMap" : `fermé au registre (${s.fermeture ?? "date inconnue"})` }); continue; }
   if (o && !/^(bar|pub|nightclub|biergarten|music_venue|hookah_lounge|karaoke_box|theatre|arts_centre|casino)$/.test(o.t.amenity ?? "") && !citationsDe(l.nom, position, l.adresse).length) {
     ecartes.push({ nom: l.nom, raison: `ni bar ni club : ${o.t.amenity ?? o.t.shop ?? o.t.tourism}` }); continue;
   }
-  if (o) { if (pris.has(o.ref)) { ecartes.push({ nom: l.nom, raison: "doublon" }); continue; } pris.add(o.ref); }
-  ajouterNuit({ nom: o?.nom ?? l.nom, position, o, a, ancien: l, sirene: s });
+  if (o) { if (pris.has(o.ref)) { ecartes.push({ nom: l.nom, raison: "doublon" }); doubles.push([l, o.ref]); continue; } parRef.set(o.ref, l.id); pris.add(o.ref); }
+  ajouterNuit({ nom: o?.nom ?? l.nom, position, o, a, ancien: l, sirene: s, adresse: situe?.adresse });
 }
 for (const o of ACTIFS) if (!pris.has(o.ref) && !nuit.some((n) => ressemblance(n.nom, o.nom) > 0.85 && metres(n.coordonnees, o.position) < 80)) {
   pris.add(o.ref);
@@ -230,7 +260,7 @@ function ajouterJour({ nom, position, o, a, univers, genre, extra = {} }) {
   const t = o?.t ?? {}, p = a?.p ?? {};
   jour.push({
     id: o?.ref.replace("/", "-") ?? `apidae-${p.idsitra ?? slug(nom)}`, nom, slug: unique(slug(nom)), univers, genre,
-    ...commun({ nom, position, o, a, adresse: extra.adresse }),
+    ...commun({ nom, position, o, a, adresse: extra.adresse, relue: extra.adresse }),
     description: premiere(p.descrcourtfr), gratuit: t.fee === "no" ? true : p.tarifmax === 0 ? true : null,
     tarif_min: p.tarifmin ? +p.tarifmin : null, tarif_max: p.tarifmax ? +p.tarifmax : null, cuisine: t.cuisine?.split(";").map((c) => c.trim()) ?? [],
     wikidata: t.wikidata ?? null, sources: [o && srcOsm(o), a && srcApidae(a)].filter(Boolean), date_maj: AUJOURDHUI,
@@ -280,16 +310,48 @@ for (const i of INCONTOURNABLES) {
   Object.assign(f, { visite, gratuit: i.gratuit ?? null, horaires_osm: i.horaires_osm ?? null, sources: (i.sources ?? []).map((url) => ({ nom: new URL(url).hostname.replace(/^www\./, ""), url, date: i.verifie_le ?? null })) });
 }
 
-for (const f of [...nuit, ...jour]) f.ouvertures = plages(f.horaires_osm);
+// ── Une fiche par lieu ─────────────────────────────────────────────────────
+
+const enLigne = new Set(anciens.map((l) => l.slug));
+const { redirections, fusions, ...restes } = dedoublonner(nuit, jour, enLigne);
+nuit.splice(0, Infinity, ...restes.nuit);
+jour.splice(0, Infinity, ...restes.jour);
+for (const [l, ref] of doubles) {
+  const id = parRef.get(ref), slug = redirections[id] ?? nuit.find((n) => n.id === id)?.slug;
+  if (slug && slug !== l.slug) Object.assign(redirections, { [l.slug]: slug, [l.id]: slug });
+}
+
+// ── Chiffres qui se contredisent : on retire celui qu'aucune source datée ne tranche ──────────────────────
+
+for (const f of [...nuit, ...jour]) {
+  const v = f.visite, effacer = () => { f.tarif_min = null; f.tarif_max = null; };
+  if (f.tarif_min && f.tarif_max && f.tarif_min > f.tarif_max) effacer();
+  if (f.gratuit && (f.tarif_min || f.tarif_max)) { effacer(); f.gratuit = v?.tarif_plein_eur === 0 ? true : null; }
+  const bornes = [f.tarif_min, f.tarif_max].filter(Boolean), plein = v?.tarif_plein_eur ?? null;
+  if (plein === null || !bornes.length || (plein >= Math.min(...bornes) && plein <= Math.max(...bornes))) continue;
+  // La fiche de visite a été relue sur le site du lieu, et sa note explique l'écart (saison, menu du midi…) : elle reste seule.
+  const nombres = (v.note_tarif ?? "").match(/\d+(?:,\d+)?/g)?.map((n) => +n.replace(",", ".")) ?? [];
+  if (![plein, ...bornes].some((n) => nombres.includes(n))) Object.assign(v, { tarif_plein_eur: null, tarif_etudiant_eur: null, note_tarif: null });
+  // La note donne deux pleins tarifs selon l'exposition : aucun ne vaut seul.
+  else if (nombres.includes(plein) && bornes.every((n) => nombres.includes(n))) v.tarif_plein_eur = null;
+  effacer();
+}
+
+for (const f of [...nuit, ...jour]) {
+  f.ouvertures = plages(f.horaires_osm);
+  for (const s of f.sources) delete s.barOsm;
+}
 
 // Positions dont l'adresse reste vague, à demander à la Base Adresse Nationale (geocoder.mjs), puis on relance.
 ecrire(`${SRC}/a-situer.json`, [...nuit, ...jour.filter((j) => !/^(sport|nature)$/.test(j.univers))].filter((l) => !precise(l.adresse)).map((l) => clePosition(l.coordonnees)));
 ecrire(`${RACINE}data/lieux.json`, nuit);
 ecrire(`${RACINE}data/adresses.json`, jour);
+ecrire(`${RACINE}data/redirections.json`, redirections);
 ecrire(`${RACINE}data/temps-forts.json`, tempsForts);
 ecrire(`${RACINE}data/pratique.json`, brut("pratique.json", []));
 const par = (l, k) => Object.fromEntries(Object.entries(Object.groupBy(l, k)).map(([a, b]) => [a, b.length]).sort((a, b) => b[1] - a[1]));
 console.log("SOIR", nuit.length, "| horaires", nuit.filter((l) => l.horaires_osm).length, "dont lisibles", nuit.filter((l) => l.ouvertures).length, "| cités par un guide", nuit.filter((l) => l.guides.length).length, "dont par deux au moins", nuit.filter((l) => l.guides.length > 1).length, "| nouveaux", nuit.filter((l) => l.id.startsWith("osm-")).length);
+console.log("DOUBLONS réunis", fusions.length, fusions.join(" ; "));
 const seules = [...new Set(CITATIONS.filter((c) => !citees.has(c)).map((c) => c.nom))];
 console.log("  cités mais non rattachés", seules.length, seules.slice(0, 60).join(", "));
 console.log("  genres", par(nuit.flatMap((l) => l.genres), (g) => g));

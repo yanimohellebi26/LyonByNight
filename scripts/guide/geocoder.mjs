@@ -1,11 +1,11 @@
-// Position des adresses citées par les guides, par la Base Adresse Nationale (service public, sans clé).
+// Position des adresses citées par les guides et de celles de la première liste, par la Base Adresse Nationale (service public, sans clé).
 // Dans l'autre sens, adresse la plus proche des positions sans adresse précise.
 // Usage : node scripts/guide/geocoder.mjs   (lit citations.json et a-situer.json, écrit positions.json et inverse.json dans data/sources/)
 import { existsSync } from "node:fs";
 import { RACINE, lire, ecrire, pause } from "./commun.mjs";
 
 const SRC = `${RACINE}data/sources/`;
-const adresses = [...new Set(lire(`${SRC}citations.json`).map((c) => c.adresse).filter((a) => /\d+.*[a-z]{4}/i.test(a ?? "")))];
+const adresses = [...new Set([...lire(`${SRC}citations.json`), ...lire(`${RACINE}data/premiere-liste.json`)].map((c) => c.adresse).filter((a) => /\d+.*[a-z]{4}/i.test(a ?? "")))];
 const positions = existsSync(`${SRC}positions.json`) ? lire(`${SRC}positions.json`) : {};
 for (const a of adresses.filter((x) => !(x in positions))) {
   const q = /lyon|villeurbanne/i.test(a) ? a : `${a}, Lyon`;

@@ -45,11 +45,18 @@ export const GENRES: Record<Univers, readonly string[]> = {
 /** Given to a must-see that no open source describes; it can belong to any part. */
 export const MUST_SEE = "incontournable";
 
+/** Where a kind belongs when the place is filed elsewhere: a jazz club that is also a concert hall. */
+const HOME = new Map(
+  (Object.entries(GENRES) as [Univers, readonly string[]][])
+    .reverse()
+    .flatMap(([univers, genres]) => genres.map((g) => [g, univers] as const))
+);
 /** A library is filed under culture, and it is also where people go to study. */
-const ALSO: Readonly<Record<string, Univers>> = { bibliotheque: "etudier" };
+const also = (genre: string, univers: Univers) =>
+  genre === "bibliotheque" ? "etudier" : GENRES[univers].includes(genre) ? undefined : HOME.get(genre);
 
 /** The parts of the guide a place is listed in, its own first. */
 export function universOf(lieu: Pick<Lieu, "univers" | "genres">): readonly Univers[] {
-  const also = lieu.genres.map((g) => ALSO[g]).filter((u) => u && u !== lieu.univers);
-  return [lieu.univers, ...also];
+  const others = lieu.genres.map((g) => also(g, lieu.univers)).filter((u) => u !== undefined);
+  return [...new Set([lieu.univers, ...others])];
 }

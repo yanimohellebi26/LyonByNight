@@ -12,16 +12,6 @@ export function directionsTo(
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}`;
 }
 
-/** "@handle", "https://handle" or a full address → the profile page. */
-export function instagramUrl(value: string): string {
-  const handle = value
-    .replace(/^https?:\/\//, "")
-    .replace(/^(www\.)?instagram\.com\//, "")
-    .replace(/^@/, "")
-    .replace(/[/?].*$/, "");
-  return `https://www.instagram.com/${handle}/`;
-}
-
 /** A GitHub issue with the place already named: the visitor only writes what is wrong. */
 export function reportUrl(lieu: Pick<Lieu, "id" | "nom" | "slug">, locale: string): string {
   const [title, body] =

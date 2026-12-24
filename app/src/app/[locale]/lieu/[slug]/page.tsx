@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { Link } from "@/i18n/navigation";
 import { LieuEvents } from "@/components/cards/LieuEvents";
 import { GoogleRating } from "@/components/guide/GoogleRating";
@@ -17,7 +17,7 @@ import { around, type Neighbour } from "@/lib/guide/around";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
 import { duration, euros, placeLine, weekday, zoneOf } from "@/lib/guide/line";
-import { directionsTo, instagramUrl, reportUrl } from "@/lib/guide/links";
+import { directionsTo, reportUrl } from "@/lib/guide/links";
 import type { Lieu, Source } from "@/types/guide";
 
 interface LieuPageProps {
@@ -106,12 +106,15 @@ function SourceList({ items, locale }: { readonly items: readonly Source[]; read
 }
 
 export default async function LieuPage({ params }: LieuPageProps) {
-  const lieu = getLieu((await params).slug);
+  const { slug } = await params;
+  const lieu = getLieu(slug);
   if (!lieu) notFound();
+  const locale = await getLocale();
+  // An id, or the page of a record merged into this one.
+  if (slug !== lieu.slug) permanentRedirect(`/${locale}/lieu/${lieu.slug}`);
 
   const t = await getTranslations("lieu");
   const tGuide = await getTranslations("guide");
-  const locale = await getLocale();
   const lang = locale === "en" ? "en" : "fr";
   const kind = await kindOf(lieu);
   const place = placeLine(lieu);
@@ -286,7 +289,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
           {[
             [t("google_reviews"), lieu.google_maps],
             [t("website"), lieu.site_web],
-            ["Instagram", lieu.instagram && instagramUrl(lieu.instagram)],
+            ["Instagram", lieu.instagram],
           ].map(
             ([label, href]) =>
               href && (
@@ -301,6 +304,9 @@ export default async function LieuPage({ params }: LieuPageProps) {
                 </a>
               )
           )}
+          <Link href={`/sortie?lieu=${lieu.slug}`} className={`${BUTTON} border border-input hover:bg-secondary`}>
+            {t("organise")}
+          </Link>
         </div>
         {process.env.GOOGLE_PLACES_API_KEY && <GoogleRating lieuId={lieu.id} />}
 

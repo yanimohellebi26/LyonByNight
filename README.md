@@ -38,13 +38,13 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 | 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
-Le guide compte 650 adresses du soir (`data/lieux.json`, dont 190 citées par au moins un média) et 2328 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux comptes, aux groupes et aux événements des membres.
+Le guide compte 625 adresses du soir (`data/lieux.json`, dont 173 citées par au moins un média) et 2267 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux comptes, aux groupes et aux événements des membres.
 
 ### D'où viennent les données
 
-Les adresses sont réunies par `scripts/guide/` à partir de trois bases publiques : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Chaque fiche garde ses sources et leur date.
+Les adresses sont réunies par `scripts/guide/` à partir de trois bases publiques : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Chaque fiche garde ses sources et leur date. Un même lieu décrit par deux sources ne donne qu'une fiche (`scripts/guide/doublons.mjs`) ; les anciennes adresses de page redirigent vers elle (`data/redirections.json`). Quand deux prix se contredisent et qu'aucune source datée ne tranche, le chiffre est retiré.
 
-Le site n'affiche ni note, ni fourchette de prix, ni photo d'établissement. Les premières versions en montraient, tirées en grande partie de l'API Yelp : ses conditions ne permettent pas de les conserver, et les notes avaient été recalculées. Ces fichiers et les scripts qui les produisaient ont été supprimés en décembre 2026. Il reste des trous : 1492 adresses sur 2978 ont des horaires exploitables, et peu donnent un prix.
+Le site n'affiche ni note, ni fourchette de prix, ni photo d'établissement. Les premières versions en montraient, tirées en grande partie de l'API Yelp : ses conditions ne permettent pas de les conserver, et les notes avaient été recalculées. Ces fichiers et les scripts qui les produisaient ont été supprimés en décembre 2026. Il reste des trous : 1487 adresses sur 2892 ont des horaires exploitables, et peu donnent un prix.
 
 ---
 
@@ -56,9 +56,9 @@ La recherche est mesurée sur 65 questions annotées (`app/src/lib/rag/eval/ques
 
 | Recherche | Mise au point : contraintes respectées | Mise au point : rappel à 10 | Test : contraintes respectées | Test : rappel à 10 |
 |---|---|---|---|---|
-| Lieux les plus cités (référence) | 7 % | 7 % | 2 % | 5 % |
-| Champ de recherche d'Explorer (référence) | 22 % | 11 % | 11 % | 11 % |
-| **Assistant** | **95 %** | **99 %** | **93 %** | **100 %** |
+| Lieux les plus cités (référence) | 7 % | 8 % | 2 % | 5 % |
+| Champ de recherche d'Explorer (référence) | 23 % | 11 % | 14 % | 11 % |
+| **Assistant** | **96 %** | **99 %** | **94 %** | **100 %** |
 
 - *Contraintes respectées* : part des lieux renvoyés (10 au plus) qui respectent tous les critères annotés de la question.
 - *Rappel à 10* : lieux pertinents renvoyés, rapportés au nombre qu'il était possible de renvoyer.
@@ -239,7 +239,7 @@ Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
 
 | Script | Rôle |
 |--------|------|
-| `guide/collecter.mjs` puis `guide/construire.mjs` (`npm run guide:collecter`, `guide:construire`) | Collecte des bases publiques, puis écriture de `data/lieux.json` et `data/adresses.json` |
+| `guide/collecter.mjs` puis `guide/construire.mjs` (`npm run guide:collecter`, `guide:construire`) | Collecte des bases publiques, puis réunion des doublons et écriture de `data/lieux.json`, `data/adresses.json` et `data/redirections.json` |
 | `scrape-events.ts` | Agenda (visiterlyon.com, lyon.fr, Eventbrite, universités…) |
 | `halftone-quartiers.mjs` (à lancer avec `node`) | Trame de points des photos de quartiers, une version par thème |
 | `run-migrations.ts` | Migrations SQL de Supabase |
@@ -261,4 +261,4 @@ Ce projet est personnel. Pour corriger une adresse ou demander son retrait, util
 
 ## 📜 Licence
 
-Code sous licence [MIT](LICENSE). `data/lieux.json` et `data/adresses.json` dérivent en partie d'OpenStreetMap et sont donc sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) : © les contributeurs d'OpenStreetMap ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Les événements restent soumis aux conditions de leurs sources. Voir aussi les [mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).
+Code sous licence [MIT](LICENSE). `data/lieux.json`, `data/adresses.json` et `data/redirections.json` dérivent en partie d'OpenStreetMap et sont donc sous licence [ODbL](https://opendatacommons.org/licenses/odbl/) : © les contributeurs d'OpenStreetMap ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Les événements restent soumis aux conditions de leurs sources. Voir aussi les [mentions légales](./app/src/app/%5Blocale%5D/mentions-legales/page.tsx).

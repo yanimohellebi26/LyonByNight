@@ -22,6 +22,7 @@ Thumbs.db
 data/*.json
 !data/lieux.json
 !data/adresses.json
+!data/redirections.json
 !data/premiere-liste.json
 !data/associations.json
 !data/pratique.json
