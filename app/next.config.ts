@@ -7,7 +7,12 @@ const nextConfig: NextConfig = {
   // The repository has a second lockfile, for the scripts: the site is this folder only.
   turbopack: { root: __dirname },
   images: {
-    formats: ["image/avif", "image/webp"],
+    // The free plan counts every picture × size × format it resizes, and again when the cache ends:
+    // one format, few sizes and a month of cache keep some 250 photos well under its limit.
+    formats: ["image/webp"],
+    imageSizes: [96, 192, 384],
+    deviceSizes: [640, 1080, 1600, 2400],
+    minimumCacheTTL: 2678400,
   },
   // The accounts and the groups are gone (December 2026): their addresses may still be in a message or a bookmark.
   async redirects() {

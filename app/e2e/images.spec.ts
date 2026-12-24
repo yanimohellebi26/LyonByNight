@@ -11,11 +11,13 @@ async function imagesOf(page: Page, path: string) {
   await page.goto(path, { waitUntil: "load" });
   await expect(page.locator("h1").first()).toBeVisible();
   await page.waitForTimeout(1500);
-  // Lazy pictures only load once scrolled to.
+  // Lazy pictures only load once near the screen: open the folded lists, then go to each picture.
   await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += 600) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 120));
+    for (const fold of document.querySelectorAll("details")) fold.open = true;
+    for (const img of document.images) {
+      if (img.offsetParent === null) continue;
+      img.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
+      await new Promise((r) => setTimeout(r, 60));
     }
   });
   const visible = () =>
