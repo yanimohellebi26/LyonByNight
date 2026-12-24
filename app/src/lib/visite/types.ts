@@ -1,3 +1,4 @@
+import type { PlacePhoto } from "@/types/guide";
 import type { Coordonnees } from "@/types";
 import type { Closures } from "./closures";
 
@@ -40,6 +41,7 @@ export interface Place {
   readonly code: string;
   readonly nom: string;
   readonly slug: string;
+  readonly photo?: PlacePhoto;
   /** What it can be in a day: a covered market is a visit or a meal. */
   readonly roles: readonly Role[];
   /** Main theme first. */

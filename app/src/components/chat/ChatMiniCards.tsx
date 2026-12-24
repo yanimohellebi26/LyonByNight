@@ -5,7 +5,7 @@ import { MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CityPlan } from "@/components/plan/CityPlan";
-import { DistrictStamp } from "@/components/plan/DistrictStamp";
+import { PlacePicture } from "@/components/guide/PlacePicture";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { useAssistant } from "./ChatProvider";
@@ -76,7 +76,12 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
                 </span>
               )
             ) : (
-              <DistrictStamp arrondissement={lieu.arrondissement} coordonnees={lieu.coordonnees} className="size-16" />
+              <PlacePicture
+                photo={lieu.photo}
+                univers={lieu.univers}
+                sizes="5rem"
+                className="size-16 shrink-0 rounded-lg"
+              />
             )}
             <Link href={`/lieu/${lieu.slug}`} className="group min-w-0 flex-1">
               <span className="block font-display text-2xl font-extrabold leading-none decoration-signal decoration-[3px] underline-offset-4 group-hover:underline">

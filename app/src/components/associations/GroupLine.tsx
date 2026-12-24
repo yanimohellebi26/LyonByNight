@@ -16,12 +16,15 @@ export function GroupLine({ association: a, locale }: { readonly association: As
   const page = a.site ?? (a.instagram ? instagramUrl(a.instagram) : a.source);
 
   function rythme(r: RendezVous): string {
-    if (r.dates) return liste.format(r.dates.map((d) => formatDay(d, locale, { day: "numeric", month: "long", year: "numeric" })));
+    if (r.dates)
+      return liste.format(r.dates.map((d) => formatDay(d, locale, { day: "numeric", month: "long", year: "numeric" })));
     const jours = r.jours ? liste.format(r.jours.map((j) => weekday(j - 1, locale))) : "";
     if (!jours) return "";
     if (r.frequence === "semaine") return t("every", { jours });
     const rang = r.semaines?.[0];
-    return r.frequence === "mois" && rang ? t("monthly", { rang: t(`rank.${rang as 1 | 2 | 3 | 4 | 5}`), jours }) : jours;
+    return r.frequence === "mois" && rang
+      ? t("monthly", { rang: t(`rank.${rang as 1 | 2 | 3 | 4 | 5}`), jours })
+      : jours;
   }
   const heures = (r: RendezVous) => {
     if (!r.heure_debut) return "";
@@ -31,9 +34,9 @@ export function GroupLine({ association: a, locale }: { readonly association: As
   const acces = a.ouvert_a_tous ? t("for_all") : a.reserve ? t("for", { public: a.reserve[lang] }) : t("unknown");
 
   return (
-    <li id={a.id} className="scroll-mt-24 border-t py-4 first:border-t-0 md:[&:nth-child(2)]:border-t-0">
+    <li id={a.id} className="scroll-mt-24 rounded-xl bg-card p-5 ring-1 ring-border">
       <h3 className="font-display text-[1.7rem] font-extrabold leading-none">
-        <a href={page} target="_blank" rel="noopener noreferrer" className="decoration-signal decoration-[3px] underline-offset-4 hover:underline">
+        <a href={page} target="_blank" rel="noopener noreferrer" className="hover:text-primary">
           {a.nom}
         </a>
       </h3>
@@ -44,13 +47,20 @@ export function GroupLine({ association: a, locale }: { readonly association: As
             <li key={`${r.quoi.fr}${r.jours}${r.dates}`} className="mb-1 last:mb-0">
               <span className="font-semibold">{r.quoi[lang]}</span>
               {" : "}
-              {[rythme(r), heures(r), r.lieu, r.gratuit ? t("free").toLowerCase() : r.prix?.[lang], r.note?.[lang]].filter(Boolean).join(", ")}
+              {[rythme(r), heures(r), r.lieu, r.gratuit ? t("free").toLowerCase() : r.prix?.[lang], r.note?.[lang]]
+                .filter(Boolean)
+                .join(", ")}
             </li>
           ))}
         </ul>
       )}
       <p className="mt-2 text-[0.95rem] text-muted-foreground">
-        {[acces, a.sans_francais?.[lang], a.gratuit && t("free"), a.adhesion_eur && t("membership", { prix: euros(a.adhesion_eur, locale) })]
+        {[
+          acces,
+          a.sans_francais?.[lang],
+          a.gratuit && t("free"),
+          a.adhesion_eur && t("membership", { prix: euros(a.adhesion_eur, locale) }),
+        ]
           .filter(Boolean)
           .join(". ")}
         .

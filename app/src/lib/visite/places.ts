@@ -1,3 +1,4 @@
+import type { PlacePhoto } from "@/types/guide";
 import type { Coordonnees } from "@/types";
 import { codeOf } from "./address";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
@@ -11,6 +12,7 @@ export interface GuideRecord {
   readonly id: string;
   readonly nom: string;
   readonly slug: string;
+  readonly photo?: PlacePhoto;
   /** data/adresses.json */
   readonly univers?: string;
   readonly genre?: string;
@@ -67,13 +69,28 @@ const USUAL_MINUTES: Record<string, number> = {
 
 /** "Juin et juillet" → [6, 7]; "de juin à début septembre" → [6, 7, 8, 9]. */
 export function readMonths(season: string | null): number[] | null {
-  const found = [...plain(season ?? "").matchAll(new RegExp(MONTHS.join("|"), "g"))].map(([m]) => MONTHS.indexOf(m) + 1);
+  const found = [...plain(season ?? "").matchAll(new RegExp(MONTHS.join("|"), "g"))].map(
+    ([m]) => MONTHS.indexOf(m) + 1,
+  );
   if (found.length === 0) return null;
   const [first, last] = [found[0], found[found.length - 1]];
   return Array.from({ length: ((last - first + 12) % 12) + 1 }, (_, i) => ((first - 1 + i) % 12) + 1);
 }
 
-const MONTHS = ["janvier", "fevrier", "mars", "avril", "mai", "juin", "juillet", "aout", "septembre", "octobre", "novembre", "decembre"];
+const MONTHS = [
+  "janvier",
+  "fevrier",
+  "mars",
+  "avril",
+  "mai",
+  "juin",
+  "juillet",
+  "aout",
+  "septembre",
+  "octobre",
+  "novembre",
+  "decembre",
+];
 
 function readMoments(moments: readonly string[] | null | undefined): Moment[] {
   const found = new Set<Moment>();
@@ -88,7 +105,8 @@ function readMoments(moments: readonly string[] | null | undefined): Moment[] {
   return [...found];
 }
 
-const VIEW = /belvedere|panorama|point de vue|\bvues? (vers|sur|jusqu)|ouvert sur la ville|d'un coup d'oeil|chaises-sculptures/;
+const VIEW =
+  /belvedere|panorama|point de vue|\bvues? (vers|sur|jusqu)|ouvert sur la ville|d'un coup d'oeil|chaises-sculptures/;
 const evening = (r: GuideRecord) => {
   const moments = r.visite?.moments ?? [];
   return moments.length > 0 && moments.every((m) => /soir|nuit/.test(m));
@@ -96,7 +114,9 @@ const evening = (r: GuideRecord) => {
 
 function themesOf(r: GuideRecord): Theme[] {
   if (r.type || (r.univers === "loisirs" && evening(r))) return ["fetes"];
-  const about = plain(`${r.nom} ${r.visite?.pourquoi.fr ?? ""}`).replace(/œ/g, "oe").replace(/’/g, "'");
+  const about = plain(`${r.nom} ${r.visite?.pourquoi.fr ?? ""}`)
+    .replace(/œ/g, "oe")
+    .replace(/’/g, "'");
   const view = r.genre === "vue" || (Boolean(r.visite) && r.univers !== "manger" && VIEW.test(about));
   const theme = ((): Theme => {
     switch (r.univers) {
@@ -156,7 +176,13 @@ function funicularOf(r: GuideRecord, works: readonly LineWorks[]): Funicular[] {
 export function toPlace(r: GuideRecord, locale: string, works: readonly LineWorks[] = []): Place {
   const v = r.visite ?? null;
   const lang = locale === "en" ? "en" : "fr";
-  const genre = r.type ? (r.type === "club" ? "club" : (r.genres?.[0] ?? "bar")) : r.univers === "nature" && r.genre !== "vue" ? "parc" : (r.genre ?? "");
+  const genre = r.type
+    ? r.type === "club"
+      ? "club"
+      : (r.genres?.[0] ?? "bar")
+    : r.univers === "nature" && r.genre !== "vue"
+      ? "parc"
+      : (r.genre ?? "");
   const closures = Array.isArray(v?.fermetures) ? v.fermetures.join(", ") : ((v?.fermetures as string | null) ?? null);
   const read = readClosures(closures);
   const usual = USUAL_MINUTES[r.type ?? genre] ?? 60;
@@ -167,6 +193,7 @@ export function toPlace(r: GuideRecord, locale: string, works: readonly LineWork
     code: codeOf(r.id),
     nom: r.nom.replace(/\s*\*+$/, ""),
     slug: r.slug,
+    ...(r.photo && { photo: r.photo }),
     roles: rolesOf(r),
     themes: themesOf(r),
     genre,
@@ -177,10 +204,14 @@ export function toPlace(r: GuideRecord, locale: string, works: readonly LineWork
     minutes: v?.duree_min ?? usual,
     minutesKnown: Boolean(v?.duree_min),
     moments: readMoments(v?.moments),
-    interior: v?.interieur ?? (genre === "marche" ? false : ["musee", "escalade", "piscine"].includes(genre) ? true : null),
+    interior:
+      v?.interieur ?? (genre === "marche" ? false : ["musee", "escalade", "piscine"].includes(genre) ? true : null),
     hours: r.ouvertures,
     hoursText: r.horaires_texte ?? null,
-    closed: { ...read, weekdays: [...new Set([...(r.ouvertures ? closedDays(r.ouvertures) : []), ...read.weekdays])].sort() },
+    closed: {
+      ...read,
+      weekdays: [...new Set([...(r.ouvertures ? closedDays(r.ouvertures) : []), ...read.weekdays])].sort(),
+    },
     closures,
     season: v?.saison ?? null,
     months: readMonths(v?.saison ?? null),
@@ -197,7 +228,7 @@ export function toPlace(r: GuideRecord, locale: string, works: readonly LineWork
     funicular: funicularOf(r, works),
     auto: r.genre !== "excursion" && isOnPlan(r.coordonnees),
     sources: [...(v?.sources ?? []).map(sourceOf), ...(r.guides ?? []), ...r.sources].filter(
-      (s, i, all) => all.findIndex((x) => x.url === s.url) === i
+      (s, i, all) => all.findIndex((x) => x.url === s.url) === i,
     ),
   };
 }

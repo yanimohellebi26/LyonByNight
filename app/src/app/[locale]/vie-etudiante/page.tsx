@@ -3,10 +3,12 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { GroupFilters } from "@/components/associations/GroupFilters";
 import { GroupLine } from "@/components/associations/GroupLine";
 import { NextMeetups } from "@/components/associations/NextMeetups";
+import { PhotoBand } from "@/components/shared/PhotoBand";
 import { Link } from "@/i18n/navigation";
 import { maintenantALyon } from "@/lib/agenda/maintenant";
 import { filtrerGroupes, lireFiltresGroupes, prochains } from "@/lib/agenda/rendez-vous";
 import { getAssociations } from "@/lib/data/agenda";
+import { ambiance } from "@/lib/data/photos";
 import { REPO } from "@/lib/guide/links";
 import { THEMES } from "@/types/associations";
 
@@ -34,7 +36,7 @@ export default async function VieEtudiantePage({ searchParams }: PageProps) {
 
   const montrees = filtre ? Infinity : MONTREES;
   const lignes = (liste: typeof trouvees) => (
-    <ul className="md:grid md:grid-cols-2 md:gap-x-12">
+    <ul className="grid gap-4 md:grid-cols-2">
       {liste.map((a) => (
         <GroupLine key={a.id} association={a} locale={locale} />
       ))}
@@ -43,15 +45,13 @@ export default async function VieEtudiantePage({ searchParams }: PageProps) {
 
   return (
     <div className="pb-24">
-      <header className="night">
-        <div className="mx-auto max-w-[84rem] px-4 pb-8 pt-8 md:px-8 md:pt-10">
-          <h1 className="text-5xl md:text-7xl">{t("title")}</h1>
-          <p className="mt-4 max-w-[60ch] text-lg md:text-xl">{t("intro", { count: toutes.length })}</p>
-          <div className="mt-7">
-            <GroupFilters />
-          </div>
+      <PhotoBand photo={ambiance("etudiante", "guillotiere")}>
+        <h1 className="text-5xl md:text-7xl">{t("title")}</h1>
+        <p className="mt-4 max-w-[60ch] text-lg md:text-xl">{t("intro", { count: toutes.length })}</p>
+        <div className="mt-7">
+          <GroupFilters />
         </div>
-      </header>
+      </PhotoBand>
 
       <div className="mx-auto max-w-[84rem] px-4 pt-6 md:px-8">
         <div className="mb-6 flex min-h-11 flex-wrap items-center gap-x-5">
@@ -89,7 +89,7 @@ export default async function VieEtudiantePage({ searchParams }: PageProps) {
                 {lignes(liste.slice(0, montrees))}
                 {liste.length > montrees && (
                   <details className="group">
-                    <summary className="flex min-h-11 cursor-pointer items-center border-t font-semibold underline underline-offset-4 group-open:sr-only">
+                    <summary className="my-3 flex min-h-11 cursor-pointer items-center font-semibold underline underline-offset-4 group-open:sr-only">
                       {t("groups_more", { count: liste.length - montrees })}
                     </summary>
                     {lignes(liste.slice(montrees))}

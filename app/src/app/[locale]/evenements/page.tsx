@@ -8,11 +8,13 @@ import { EventLine } from "@/components/events/Agenda";
 import { DayProgramme } from "@/components/events/DayProgramme";
 import { NightStrip } from "@/components/events/NightStrip";
 import { CreateEventLink } from "@/components/agenda/CreateEventLink";
+import { PhotoBand } from "@/components/shared/PhotoBand";
 import { Link } from "@/i18n/navigation";
 import { adresseFiltres, fenetre, lireFiltres, selectionner, type FiltresAgenda } from "@/lib/agenda/filtres";
 import { maintenantALyon } from "@/lib/agenda/maintenant";
 import { addDays } from "@/lib/calendar/paris";
 import { getEtatAgenda } from "@/lib/data/agenda";
+import { ambiance } from "@/lib/data/photos";
 import { getEvents } from "@/lib/data/events";
 import { zoneName } from "@/lib/guide/line";
 import { toAgenda } from "@/lib/utils/event-time";
@@ -20,7 +22,7 @@ import { toAgenda } from "@/lib/utils/event-time";
 /** Exhibitions listed at once; the others open on demand. */
 const EN_COURS_MONTRES = 8;
 const ACTION =
-  "inline-flex min-h-11 items-center gap-2 rounded-sm border border-input px-4 font-semibold hover:bg-secondary";
+  "inline-flex min-h-11 items-center gap-2 rounded-full border border-input px-4 font-semibold hover:bg-secondary";
 const LIEN = "font-semibold underline underline-offset-4 hover:no-underline";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -72,23 +74,21 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
 
   return (
     <div className="pb-24">
-      <header className="night">
-        <div className="mx-auto max-w-[84rem] px-4 pb-6 pt-8 md:px-8 md:pt-10">
-          <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-            <h1 className="text-5xl md:text-6xl">{tEvents("page_title")}</h1>
-            <PeriodPicker />
-          </div>
-          <p className="-mt-3 mb-5 flex flex-wrap gap-x-5">
-            <Link href="/vie-etudiante" className={`${LIEN} inline-flex min-h-11 items-center`}>
-              {t("find_group")}
-            </Link>
-            <a href="#suivre" className={`${LIEN} inline-flex min-h-11 items-center`}>
-              {t("subscribe_short")}
-            </a>
-          </p>
-          {jours > 1 && <NightStrip from={du} days={jours} counts={parJour} today={today} />}
+      <PhotoBand photo={ambiance("culture", "presquile")}>
+        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <h1 className="text-5xl md:text-6xl">{tEvents("page_title")}</h1>
+          <PeriodPicker />
         </div>
-      </header>
+        <p className="-mt-3 mb-5 flex flex-wrap gap-x-5">
+          <Link href="/vie-etudiante" className={`${LIEN} inline-flex min-h-11 items-center`}>
+            {t("find_group")}
+          </Link>
+          <a href="#suivre" className={`${LIEN} inline-flex min-h-11 items-center`}>
+            {t("subscribe_short")}
+          </a>
+        </p>
+        {jours > 1 && <NightStrip from={du} days={jours} counts={parJour} today={today} />}
+      </PhotoBand>
 
       <div className="mx-auto max-w-[84rem] px-4 pt-6 md:px-8">
         <AgendaFilters />

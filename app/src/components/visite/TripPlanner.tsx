@@ -15,6 +15,8 @@ import { DEFAULTS, encodeTrip, type Trip } from "@/lib/visite/address";
 import { addDays } from "@/lib/visite/calendar";
 import { dayCalendar, mapsRoute } from "@/lib/visite/export";
 import { alternatives, generateTrip, reorderDay } from "@/lib/visite/generate";
+import { PhotoBand } from "@/components/shared/PhotoBand";
+import type { PlacePhoto } from "@/types/guide";
 import { highlightsDuring, type Highlight } from "@/lib/visite/highlights";
 import { progressOf, type Progress } from "@/lib/visite/now";
 import { dayContext, scheduleDay, totalsOf } from "@/lib/visite/schedule";
@@ -39,6 +41,8 @@ interface TripPlannerProps {
   readonly today: string;
   readonly presets: readonly PresetTrip[];
   readonly highlights: readonly Highlight[];
+  /** The photograph at the top of the page */
+  readonly cover: PlacePhoto;
   readonly children?: React.ReactNode;
 }
 
@@ -55,7 +59,16 @@ const move = <X,>(list: readonly X[], from: number, to: number): X[] => {
   return next;
 };
 
-export function TripPlanner({ places, initial, missing, today, presets, highlights, children }: TripPlannerProps) {
+export function TripPlanner({
+  places,
+  initial,
+  missing,
+  today,
+  presets,
+  highlights,
+  cover,
+  children,
+}: TripPlannerProps) {
   const t = useTranslations("visiter");
   const locale = useLocale();
   const pathname = usePathname();
@@ -344,18 +357,20 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
 
   return (
     <>
+      <PhotoBand photo={cover}>
+        <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
+        <p className="mt-2 max-w-[52ch] text-lg">
+          {t("intro")}{" "}
+          <a
+            href="#parcours-prets"
+            className="whitespace-nowrap underline decoration-signal decoration-[3px] underline-offset-4"
+          >
+            {t("intro_presets")}
+          </a>
+        </p>
+      </PhotoBand>
       <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)] lg:grid-rows-[auto_1fr]">
         <div className="px-4 pb-8 pt-7 md:px-8 md:pt-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10">
-          <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
-          <p className="mb-6 mt-2 max-w-[52ch] text-lg">
-            {t("intro")}{" "}
-            <a
-              href="#parcours-prets"
-              className="whitespace-nowrap underline decoration-signal decoration-[3px] underline-offset-4"
-            >
-              {t("intro_presets")}
-            </a>
-          </p>
           <TripChoices choices={choices} today={today} onChange={(next) => regenerate(next, t("updated"))} />
         </div>
 

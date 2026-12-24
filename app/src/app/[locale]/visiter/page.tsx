@@ -8,6 +8,7 @@ import { loadCodes, loadHighlights, loadPlaces, withChosen } from "@/lib/visite/
 import { PRESETS } from "@/lib/visite/presets";
 import { readSelection, tripOf } from "@/lib/visite/selection";
 import { getLieu } from "@/lib/data/guide";
+import { ambiance } from "@/lib/data/photos";
 import type { PresetTrip } from "@/components/visite/PresetList";
 import "./visiter.css";
 
@@ -29,7 +30,7 @@ export default async function VisitPage({ searchParams }: VisitPageProps) {
   const locale = await getLocale();
   const base = loadPlaces(locale);
   const params = new URLSearchParams(
-    Object.entries(await searchParams).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : []))
+    Object.entries(await searchParams).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : [])),
   );
   const { choices, days, removed, missing } = decodeTrip(params, loadCodes());
 
@@ -56,6 +57,7 @@ export default async function VisitPage({ searchParams }: VisitPageProps) {
       today={lyonToday()}
       presets={presets}
       highlights={loadHighlights()}
+      cover={ambiance("patrimoine", "vieux-lyon")}
     >
       <Practical />
     </TripPlanner>

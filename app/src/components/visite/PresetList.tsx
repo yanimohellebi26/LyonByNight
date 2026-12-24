@@ -1,6 +1,7 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { PlacePicture } from "@/components/guide/PlacePicture";
 import { CityPlan } from "@/components/plan/CityPlan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { formatDistance } from "@/lib/geo/route";
@@ -39,6 +40,7 @@ export function PresetList({ presets, places, pathname, onChoose }: PresetListPr
             ),
           );
           const first = lists[0].map((s) => s.place);
+          const picture = lists.flat().find((s) => s.place.photo)?.place.photo;
           const count = lists.reduce((n, l) => n + l.length, 0);
           const walk = lists.reduce((n, l) => n + totalsOf(l, false).walkMeters, 0);
           return (
@@ -52,17 +54,21 @@ export function PresetList({ presets, places, pathname, onChoose }: PresetListPr
                 }}
                 className="group grid grid-cols-[6rem_minmax(0,1fr)] gap-4 py-3 hover:bg-card"
               >
-                <span className="night block size-24 overflow-hidden" aria-hidden="true">
-                  <CityPlan
-                    stops={first}
-                    route
-                    small
-                    box={first.length ? boxOfVenues(first, { margin: 60, min: 300 }) : undefined}
-                    label=""
-                    testId="preset-plan"
-                    className="size-full"
-                  />
-                </span>
+                {picture ? (
+                  <PlacePicture photo={picture} univers="patrimoine" sizes="6rem" className="size-24 rounded-lg" />
+                ) : (
+                  <span className="night block size-24 overflow-hidden rounded-lg" aria-hidden="true">
+                    <CityPlan
+                      stops={first}
+                      route
+                      small
+                      box={first.length ? boxOfVenues(first, { margin: 60, min: 300 }) : undefined}
+                      label=""
+                      testId="preset-plan"
+                      className="size-full"
+                    />
+                  </span>
+                )}
                 <span className="self-center">
                   <span className="block font-display text-[1.75rem] font-extrabold leading-none decoration-signal decoration-[3px] underline-offset-4 group-hover:underline sm:text-[2.1rem]">
                     {t(`preset_${preset.id}`)}

@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { EventDetails } from "@/components/agenda/EventDetails";
 import { AddToCalendar } from "@/components/events/AddToCalendar";
 import { ShareToGroupButton } from "@/components/groups/ShareToGroupButton";
+import { PlacePicture } from "@/components/guide/PlacePicture";
 import { Link } from "@/i18n/navigation";
 import { eventPrice, formatHour, sentences, toAgenda } from "@/lib/utils/event-time";
 import { EVENT_TYPE_LABELS } from "@/lib/utils/event-types";
@@ -21,7 +22,17 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
   const venue = event.lieu_nom && !/^lyon$/i.test(event.lieu_nom) ? event.lieu_nom : null;
 
   return (
-    <li className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3 ${className}`}>
+    <li
+      className={`grid gap-x-4 py-3 ${event.photo ? "grid-cols-[4.5rem_minmax(0,1fr)_auto] sm:grid-cols-[7rem_minmax(0,1fr)_auto]" : "grid-cols-[minmax(0,1fr)_auto]"} ${className}`}
+    >
+      {event.photo && (
+        <PlacePicture
+          photo={event.photo}
+          univers="culture"
+          sizes="7rem"
+          className="aspect-square rounded-lg sm:aspect-[4/3]"
+        />
+      )}
       <div className="min-w-0">
         <h3 className="font-display text-[1.6rem] font-extrabold leading-[1.05]">
           <Link

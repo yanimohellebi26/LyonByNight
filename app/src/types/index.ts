@@ -2,6 +2,8 @@
 // Lyon Night Guide: shared types. Those of a place are in ./guide.
 // ============================================================
 
+import type { PlacePhoto } from "./guide";
+
 export type * from "./guide";
 
 /** Type d'événement */
@@ -23,14 +25,7 @@ export type EventType =
 
 /** What an event is about, for the filters of the agenda; it can be several things at once. */
 export type CategorieEvenement =
-  | "soiree"
-  | "concert"
-  | "culture"
-  | "sport"
-  | "langues"
-  | "tech"
-  | "etudiant"
-  | "famille";
+  "soiree" | "concert" | "culture" | "sport" | "langues" | "tech" | "etudiant" | "famille";
 
 /** One date of an event that has several */
 export interface SeanceEvenement {
@@ -69,6 +64,8 @@ export interface Evenement {
   readonly prix_entree?: string;
   readonly artiste?: string;
   readonly image?: string;
+  /** The photograph of its venue, when the guide has one */
+  readonly photo?: PlacePhoto;
   /** Source website name (e.g. "eventbrite", "esn_lyon") */
   readonly source?: string;
   /** Direct URL to the event page */

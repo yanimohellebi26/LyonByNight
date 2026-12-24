@@ -7,7 +7,7 @@ import { Search, X } from "lucide-react";
 import { HoursBar, OpenState } from "@/components/guide/Hours";
 import { useLabels } from "@/components/guide/useLabels";
 import { StreetPlan } from "@/components/map/StreetPlan";
-import { DistrictStamp } from "@/components/plan/DistrictStamp";
+import { PlacePicture } from "@/components/guide/PlacePicture";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { Link } from "@/i18n/navigation";
 import { boxOfVenues } from "@/lib/geo/plan-view";
@@ -200,7 +200,12 @@ export default function ComparerPage() {
                 onBlur={() => setActiveId(null)}
                 className="flex w-full items-center gap-4 border-b py-2 text-left hover:bg-card"
               >
-                <DistrictStamp arrondissement={l.arrondissement} coordonnees={l.coordonnees} className="size-16" />
+                <PlacePicture
+                  photo={l.photo}
+                  univers={l.univers}
+                  sizes="5rem"
+                  className="size-16 shrink-0 rounded-lg"
+                />
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-[1.75rem] font-extrabold leading-none">{l.nom}</span>
                   <span className="mt-1 block text-[0.95rem] text-muted-foreground">
@@ -223,10 +228,11 @@ export default function ComparerPage() {
           <h1 className="mb-6 text-5xl md:text-6xl">{t("title")}</h1>
           {selected[0] && (
             <p className="night mb-6 flex items-center gap-4 pr-2">
-              <DistrictStamp
-                arrondissement={selected[0].arrondissement}
-                coordonnees={selected[0].coordonnees}
-                className="size-20"
+              <PlacePicture
+                photo={selected[0].photo}
+                univers={selected[0].univers}
+                sizes="5rem"
+                className="size-20 shrink-0 rounded-lg"
               />
               <span className="min-w-0 flex-1 font-display text-3xl font-extrabold leading-none">
                 {selected[0].nom}

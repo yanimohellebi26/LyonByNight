@@ -66,7 +66,7 @@ export function DayProgramme({ day, near }: DayProgrammeProps) {
       </h2>
 
       <div className="min-w-0 space-y-6">
-        {timed(evening, t("evening"), "night px-4 pb-2 pt-4 sm:px-6")}
+        {timed(evening, t("evening"), "night rounded-xl px-4 pb-2 pt-4 sm:px-6")}
         {timed(daytime, t("daytime"))}
         {untimed.length > 0 && (
           <div>

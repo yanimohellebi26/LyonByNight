@@ -23,7 +23,11 @@ function loadEventsFromJson(): Evenement[] {
   eventsCache = (JSON.parse(readFileSync(getDataFilePath("events.json"), "utf-8")) as Evenement[]).map((e) => ({
     ...e,
     // The conditions of the Crous ask for the name of the source and the day it was read.
-    liens: e.liens?.map((l) => ({ ...l, nom: sources.get(l.source)?.nom, lu_le: l.lu_le ?? sources.get(l.source)?.lu_le ?? undefined })),
+    liens: e.liens?.map((l) => ({
+      ...l,
+      nom: sources.get(l.source)?.nom,
+      lu_le: l.lu_le ?? sources.get(l.source)?.lu_le ?? undefined,
+    })),
   }));
   return eventsCache;
 }
@@ -39,7 +43,10 @@ const placeKey = (name: string) =>
 /** The agenda names its venues in its own words: the events of a place are those with the same words. */
 export function isAt(event: Pick<Evenement, "lieu_id" | "lieu_nom">, lieu: Pick<Lieu, "id" | "nom">): boolean {
   const key = placeKey(lieu.nom);
-  return (event.lieu_id !== "" && getLieu(event.lieu_id)?.id === lieu.id) || (key !== "" && key === placeKey(event.lieu_nom ?? ""));
+  return (
+    (event.lieu_id !== "" && getLieu(event.lieu_id)?.id === lieu.id) ||
+    (key !== "" && key === placeKey(event.lieu_nom ?? ""))
+  );
 }
 
 // ── Supabase row → Evenement transformer ──────────────────────
@@ -174,10 +181,10 @@ export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]
 
   // Enrich JSON events with venue names
   if (!USE_SUPABASE) {
-    events = events.map((e) => ({
-      ...e,
-      lieu_nom: e.lieu_id ? (getLieu(e.lieu_id)?.nom ?? e.lieu_nom ?? "Lyon") : (e.lieu_nom ?? "Lyon"),
-    }));
+    events = events.map((e) => {
+      const lieu = e.lieu_id ? getLieu(e.lieu_id) : null;
+      return { ...e, lieu_nom: lieu?.nom ?? e.lieu_nom ?? "Lyon", ...(lieu?.photo && { photo: lieu.photo }) };
+    });
   }
 
   // After the venue names are filled in, so a search can find them

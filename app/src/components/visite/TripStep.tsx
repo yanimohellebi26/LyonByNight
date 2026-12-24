@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, GripVertical, Lock, LockOpen, ArrowLeftRight, TriangleAlert, X } from "lucide-react";
+import { PlacePicture } from "@/components/guide/PlacePicture";
 import { Link } from "@/i18n/navigation";
 import { clock } from "@/lib/guide/line";
 import { mapsLeg } from "@/lib/visite/export";
@@ -60,7 +61,9 @@ export function TripStep({
   const { place } = stop;
   const leg = legText(stop, t, locale);
   const wait = stop.start - stop.arrive;
-  const weekdays = place.closed.weekdays.map((d) => dayLabel(`2027-01-${String(4 + d).padStart(2, "0")}`, locale, { weekday: "long" }));
+  const weekdays = place.closed.weekdays.map((d) =>
+    dayLabel(`2027-01-${String(4 + d).padStart(2, "0")}`, locale, { weekday: "long" }),
+  );
 
   const facts = [
     priceText(place, stop, t, locale),
@@ -86,7 +89,9 @@ export function TripStep({
       onMouseLeave={() => onActive(null)}
       style={dragged !== null ? { transform: `translateY(${dragged}px)` } : undefined}
       className={`relative ${dragged !== null ? "z-20 bg-card opacity-95 outline-2 outline-primary" : ""} ${
-        landing === "before" ? "before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-1 before:bg-signal" : ""
+        landing === "before"
+          ? "before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-1 before:bg-signal"
+          : ""
       } ${landing === "after" ? "after:absolute after:inset-x-0 after:bottom-0 after:z-10 after:h-1 after:bg-signal" : ""}`}
     >
       {(leg || wait >= 20) && (
@@ -95,10 +100,7 @@ export function TripStep({
             <p>
               {leg}
               {stop.leg?.climb && place.funicular.length > 0 && !stop.issues.includes("works") && (
-                <>
-                  {" "}
-                  {t("leg_funicular", { line: openLine(stop) })}
-                </>
+                <> {t("leg_funicular", { line: openLine(stop) })}</>
               )}
               {stop.leg!.meters >= 400 && (
                 <>
@@ -138,18 +140,36 @@ export function TripStep({
               {clock(stop.end, locale)}
             </strong>{" "}
             <span className="text-muted-foreground">
-              {stop.meal ? t(stop.meal) : place.minutesKnown ? span(place.minutes) : t("about", { time: span(place.minutes) })}
+              {stop.meal
+                ? t(stop.meal)
+                : place.minutesKnown
+                  ? span(place.minutes)
+                  : t("about", { time: span(place.minutes) })}
             </span>
           </p>
           <h3 className="mt-0.5 font-display text-[2rem] font-extrabold leading-[0.95] sm:text-4xl">
-            <Link href={`/lieu/${place.slug}`} className="decoration-signal decoration-[3px] underline-offset-4 hover:underline">
+            <Link
+              href={`/lieu/${place.slug}`}
+              className="decoration-signal decoration-[3px] underline-offset-4 hover:underline"
+            >
               {place.nom}
             </Link>
           </h3>
+          {place.photo && (
+            <PlacePicture
+              photo={place.photo}
+              univers="patrimoine"
+              sizes="(min-width: 640px) 24rem, 80vw"
+              className="mt-2.5 aspect-[2/1] w-full max-w-sm rounded-lg"
+            />
+          )}
           {place.why && <p className="mt-1.5 max-w-[58ch]">{place.why}</p>}
           <p className="mt-1.5 max-w-[58ch] text-[0.95rem] text-muted-foreground">{facts.join(" · ")}</p>
           {warnings.map((w) => (
-            <p key={w} className={`mt-1 flex max-w-[58ch] gap-1.5 text-[0.95rem] ${serious ? "font-semibold text-destructive" : ""}`}>
+            <p
+              key={w}
+              className={`mt-1 flex max-w-[58ch] gap-1.5 text-[0.95rem] ${serious ? "font-semibold text-destructive" : ""}`}
+            >
               <TriangleAlert className="mt-[0.2rem] size-4 shrink-0" aria-hidden="true" />
               {w}
             </p>
@@ -180,10 +200,19 @@ export function TripStep({
             aria-label={t("lock_name", { name: place.nom })}
             className={`${ACTION} ${locked ? "font-semibold text-foreground" : ""}`}
           >
-            {locked ? <Lock className="hidden size-4 text-foreground sm:block" aria-hidden="true" /> : <LockOpen className="hidden size-4 sm:block" aria-hidden="true" />}
+            {locked ? (
+              <Lock className="hidden size-4 text-foreground sm:block" aria-hidden="true" />
+            ) : (
+              <LockOpen className="hidden size-4 sm:block" aria-hidden="true" />
+            )}
             {locked ? t("locked") : t("lock")}
           </button>
-          <button type="button" onClick={onRemove} aria-label={t("remove_name", { name: place.nom })} className={ACTION}>
+          <button
+            type="button"
+            onClick={onRemove}
+            aria-label={t("remove_name", { name: place.nom })}
+            className={ACTION}
+          >
             <X className="hidden size-4 sm:block" aria-hidden="true" />
             {t("remove")}
           </button>
@@ -220,17 +249,23 @@ export function TripStep({
                       <dt className="text-muted-foreground">{t(`detail_${key}`)}</dt>
                       <dd lang="fr">{value}</dd>
                     </div>
-                  ) : null
+                  ) : null,
                 )}
                 <dt className="text-muted-foreground">{t("detail_sources")}</dt>
                 <dd>
                   {place.sources.map((s, i) => (
                     <span key={s.url}>
                       {i > 0 && ", "}
-                      <a href={s.url} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="underline underline-offset-2"
+                      >
                         {s.nom}
                       </a>
-                      {s.date && ` (${/^\d{4}-\d\d-\d\d$/.test(s.date) ? dayLabel(s.date, locale, { month: "long", year: "numeric" }) : s.date})`}
+                      {s.date &&
+                        ` (${/^\d{4}-\d\d-\d\d$/.test(s.date) ? dayLabel(s.date, locale, { month: "long", year: "numeric" }) : s.date})`}
                     </span>
                   ))}
                 </dd>
@@ -289,7 +324,8 @@ export function TripStep({
 }
 
 /** The funicular that runs, F2 when both do: it stops at the basilica. */
-const openLine = ({ place }: TimedStop) => (place.funicular.find((f) => !f.works) ?? place.funicular[place.funicular.length - 1]).line;
+const openLine = ({ place }: TimedStop) =>
+  (place.funicular.find((f) => !f.works) ?? place.funicular[place.funicular.length - 1]).line;
 
 function worksText(place: Place, t: ReturnType<typeof useTranslations<"visiter">>, locale: string): string {
   const { line, works } = place.funicular[place.funicular.length - 1];
