@@ -130,7 +130,6 @@
     "food": "Food served",
     "wheelchair": "Wheelchair access",
     "visit_time": "Time needed",
-    "minutes": "{count} min",
     "transport": "Getting there",
     "closures": "Closed on",
     "google_reviews": "See reviews on Google Maps",
@@ -139,7 +138,20 @@
     "updated": "Entry updated on {date}.",
     "report": "Report an error",
     "nearby_same": "More of the same nearby",
-    "nearby_other": "Also around the corner"
+    "nearby_other": "Also around the corner",
+    "why_go": "Why go",
+    "tip": "Tip:",
+    "best_time": "Good time",
+    "moment_matin": "morning",
+    "moment_midi": "midday",
+    "moment_apres-midi": "afternoon",
+    "moment_soir": "evening",
+    "moment_nuit": "night",
+    "booking": "Booking",
+    "booking_no": "not needed",
+    "booking_advised": "advised",
+    "booking_needed": "required",
+    "season": "Season"
   },
   "compare": {
     "title": "Compare venues",
@@ -510,7 +522,8 @@
     "coworking": "Coworking",
     "librairie": "Bookshop",
     "friperie": "Vintage clothes",
-    "incontournable": "Must-see"
+    "incontournable": "Must-see",
+    "excursion": "Day trip"
   },
   "cuisine": {
     "french": "French",
@@ -644,6 +657,7 @@
     "cited": "named by {count, plural, one {# guide} other {# guides}}",
     "away": "{distance} away",
     "google_rating": "{rating} out of 5, {count, plural, one {# review} other {# reviews}}",
-    "google_policy": "reviews are not verified"
+    "google_policy": "reviews are not verified",
+    "filter_visite": "First visit"
   }
 }

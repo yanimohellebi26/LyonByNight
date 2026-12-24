@@ -6,7 +6,7 @@ import { zoneOf } from "./line";
 import { searchScore } from "./search";
 
 /** Yes/no filters, each one a `=1` parameter of the address. */
-export const TOGGLES = ["terrasse", "gratuit", "wifi", "fauteuil", "cite"] as const;
+export const TOGGLES = ["visite", "terrasse", "gratuit", "wifi", "fauteuil", "cite"] as const;
 export type Toggle = (typeof TOGGLES)[number];
 export const OPENINGS = ["maintenant", "tard"] as const;
 export type Opening = (typeof OPENINGS)[number];
@@ -20,6 +20,8 @@ export interface GuideFilters {
   readonly genre: readonly string[];
   readonly q: string;
   readonly ouvert: Opening | null;
+  /** What to see on a first visit, the essential first. */
+  readonly visite: boolean;
   readonly terrasse: boolean;
   readonly gratuit: boolean;
   readonly wifi: boolean;
@@ -60,6 +62,7 @@ export function parseFilters(params: Pick<URLSearchParams, "get">): GuideFilters
     genre: list(params.get("genre")),
     q: params.get("q")?.trim() ?? "",
     ouvert: oneOf(OPENINGS, params.get("ouvert")),
+    visite: on("visite"),
     terrasse: on("terrasse"),
     gratuit: on("gratuit"),
     wifi: on("wifi"),
@@ -76,6 +79,8 @@ export function parseFilters(params: Pick<URLSearchParams, "get">): GuideFilters
 /** True, false, or null when nothing is known about it. */
 export function toggleValue(lieu: Lieu, toggle: Toggle): boolean | null {
   switch (toggle) {
+    case "visite":
+      return lieu.visite !== null;
     case "terrasse":
       return lieu.terrasse;
     case "wifi":
@@ -83,7 +88,7 @@ export function toggleValue(lieu: Lieu, toggle: Toggle): boolean | null {
     case "fauteuil":
       return lieu.acces_fauteuil;
     case "gratuit":
-      return lieu.gratuit ?? (lieu.tarif_min ? false : null);
+      return lieu.gratuit ?? (lieu.tarif_min || lieu.visite?.tarif_plein_eur ? false : null);
     case "cite":
       return lieu.guides.length > 0;
   }
@@ -182,6 +187,7 @@ export function filterGuide(
     if (sort === "distance" && f.pres) return a.distance! - b.distance!;
     return (
       b.score - a.score ||
+      (f.visite ? (a.lieu.visite?.priorite ?? 9) - (b.lieu.visite?.priorite ?? 9) : 0) ||
       b.lieu.guides.length - a.lieu.guides.length ||
       Number(b.lieu.visite !== null) - Number(a.lieu.visite !== null) ||
       richness(b.lieu) - richness(a.lieu) ||
@@ -200,7 +206,7 @@ export function filterGuide(
   };
 }
 
-export function toListe(lieu: Lieu, distance?: number): LieuListe {
+export function toListe(lieu: Lieu, distance?: number, withVisit = false): LieuListe {
   return {
     id: lieu.id,
     nom: lieu.nom,
@@ -218,6 +224,7 @@ export function toListe(lieu: Lieu, distance?: number): LieuListe {
     cuisine: lieu.cuisine.slice(0, 3),
     non_verifie: lieu.non_verifie,
     guides: lieu.guides.length,
+    ...(withVisit && lieu.visite && { visite: { pourquoi: lieu.visite.pourquoi, duree_min: lieu.visite.duree_min } }),
     ...(distance !== undefined && { distance: Math.round(distance * 1000) / 1000 }),
   };
 }

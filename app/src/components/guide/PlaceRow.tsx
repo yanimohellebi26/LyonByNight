@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { DistrictStamp } from "@/components/plan/DistrictStamp";
 import { formatDistance } from "@/lib/geo/route";
-import { placeLine } from "@/lib/guide/line";
+import { duration, placeLine } from "@/lib/guide/line";
 import type { LieuListe } from "@/types/guide";
 import { HoursBar, OpenState } from "./Hours";
 import { useLabels } from "./useLabels";
@@ -33,7 +33,9 @@ export function PlaceRow({
   const t = useTranslations("guide");
   const locale = useLocale();
   const labels = useLabels();
+  const why = lieu.visite?.pourquoi[locale === "en" ? "en" : "fr"];
   const details = [
+    lieu.visite?.duree_min && duration(lieu.visite.duree_min),
     labels.price(lieu),
     lieu.guides > 0 && t("cited", { count: lieu.guides }),
     lieu.distance !== undefined && t("away", { distance: formatDistance(lieu.distance, locale) }),
@@ -68,6 +70,7 @@ export function PlaceRow({
         </h3>
         <p className="mt-1 text-[0.95rem]">{labels.kind(lieu)}</p>
         <p className="text-[0.95rem] text-muted-foreground">{placeLine(lieu)}</p>
+        {why && <p className="my-1 max-w-[52ch]">{why}</p>}
         {details.length > 0 && <p className="text-[0.95rem] font-semibold">{details.join(", ")}</p>}
         <p className="text-[0.95rem] sm:hidden">
           <OpenState lieu={lieu} />

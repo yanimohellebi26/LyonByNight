@@ -16,7 +16,7 @@ import { getLieu } from "@/lib/data/guide";
 import { around, type Neighbour } from "@/lib/guide/around";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
-import { euros, placeLine, weekday, zoneOf } from "@/lib/guide/line";
+import { duration, euros, placeLine, weekday, zoneOf } from "@/lib/guide/line";
 import { directionsTo, instagramUrl, reportUrl } from "@/lib/guide/links";
 import type { Lieu, Source } from "@/types/guide";
 
@@ -52,6 +52,8 @@ function Fact({ label, children }: { readonly label: string; readonly children: 
     </div>
   );
 }
+
+const BOOKING = { inutile: "booking_no", conseillée: "booking_advised", obligatoire: "booking_needed" } as const;
 
 const LINK = "underline decoration-signal decoration-[3px] underline-offset-4 hover:decoration-primary";
 const BUTTON = "flex min-h-12 items-center rounded-sm px-4 font-semibold";
@@ -113,6 +115,20 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const [low, high] = [lieu.tarif_min, lieu.tarif_max].filter((n) => n !== null).sort((a, b) => a - b);
   const visite = lieu.visite;
 
+  const french = (text: string | null | undefined) => text && <span lang="fr">{text}</span>;
+  const fee =
+    visite && visite.tarif_plein_eur !== null
+      ? visite.tarif_plein_eur === 0
+        ? t("free")
+        : euros(visite.tarif_plein_eur, locale)
+      : lieu.gratuit
+        ? t("free")
+        : low !== undefined &&
+          (high !== undefined && high !== low
+            ? t("fee_range", { from: euros(low, locale), to: euros(high, locale) })
+            : euros(low, locale));
+  const studentFee = visite?.tarif_etudiant_eur ?? null;
+
   const facts: readonly (readonly [string, React.ReactNode])[] = [
     [
       t("price"),
@@ -128,16 +144,34 @@ export default async function LieuPage({ params }: LieuPageProps) {
         </>
       ),
     ],
+    [t("visit_time"), visite?.duree_min && duration(visite.duree_min)],
     [
       t("fee"),
-      lieu.gratuit
-        ? t("free")
-        : low !== undefined &&
-          (high !== undefined && high !== low
-            ? t("fee_range", { from: euros(low, locale), to: euros(high, locale) })
-            : euros(low, locale)),
+      (fee || visite?.note_tarif) && (
+        <>
+          {fee}
+          {visite?.note_tarif && (
+            <span lang="fr" className={`block font-normal ${fee ? "text-sm text-muted-foreground" : ""}`}>
+              {visite.note_tarif}
+            </span>
+          )}
+        </>
+      ),
     ],
-    [t("student_fee"), visite?.tarif_etudiant_eur != null && euros(visite.tarif_etudiant_eur, locale)],
+    [
+      t("student_fee"),
+      studentFee !== null &&
+        studentFee !== visite?.tarif_plein_eur &&
+        (studentFee === 0 ? t("free") : euros(studentFee, locale)),
+    ],
+    [
+      t("best_time"),
+      visite?.moments?.length && visite.moments.map((m) => t(`moment_${m}` as "moment_soir")).join(", "),
+    ],
+    [t("booking"), visite?.reservation && t(BOOKING[visite.reservation])],
+    [t("season"), french(visite?.saison)],
+    [t("closures"), french(visite?.fermetures)],
+    [t("transport"), french(visite?.transport)],
     [t("happy_hours"), lieu.happy_hours_osm && happyHours(lieu.happy_hours_osm, locale)],
     [
       t("music"),
@@ -153,9 +187,6 @@ export default async function LieuPage({ params }: LieuPageProps) {
     [t("food"), yesNo(lieu.manger)],
     ["Wi-Fi", yesNo(lieu.wifi)],
     [t("wheelchair"), yesNo(lieu.acces_fauteuil)],
-    [t("visit_time"), visite?.duree_min && t("minutes", { count: visite.duree_min })],
-    [t("transport"), visite?.transport],
-    [t("closures"), visite?.fermetures],
     [
       t("hours"),
       lieu.horaires_texte ? (
@@ -262,8 +293,17 @@ export default async function LieuPage({ params }: LieuPageProps) {
 
         <div className="mb-14 mt-8 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
           <div>
-            {visite?.pourquoi[lang] && <p className="mb-3 max-w-[62ch] text-lg">{visite.pourquoi[lang]}</p>}
-            {visite?.conseil[lang] && <p className="mb-5 max-w-[62ch]">{visite.conseil[lang]}</p>}
+            {visite?.pourquoi[lang] && (
+              <section className="mb-6 max-w-[62ch]" data-testid="visit">
+                <h2 className="mb-2 text-3xl">{t("why_go")}</h2>
+                <p className="text-lg">{visite.pourquoi[lang]}</p>
+                {visite.conseil[lang] && (
+                  <p className="mt-3">
+                    <span className="font-semibold">{t("tip")}</span> {visite.conseil[lang]}
+                  </p>
+                )}
+              </section>
+            )}
             {lieu.description && !visite?.pourquoi[lang] && (
               <p lang="fr" className="mb-6 max-w-[62ch] text-lg">
                 {lieu.description}
@@ -290,7 +330,15 @@ export default async function LieuPage({ params }: LieuPageProps) {
             )}
             <section>
               <h2 className="mb-2 text-3xl">{t("sources")}</h2>
-              <SourceList items={lieu.sources} locale={locale} />
+              <SourceList
+                items={[
+                  ...lieu.sources,
+                  ...(visite?.sources ?? [])
+                    .filter((url) => ![...lieu.sources, ...lieu.guides].some((s) => s.url === url))
+                    .map((url) => ({ nom: new URL(url).hostname.replace("www.", ""), url, date: null })),
+                ]}
+                locale={locale}
+              />
               <p className="mt-3 text-[0.95rem]">
                 {t("updated", { date: dateText(lieu.date_maj, locale) ?? "" })}{" "}
                 <a

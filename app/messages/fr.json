@@ -130,7 +130,6 @@
     "food": "À manger",
     "wheelchair": "Accès fauteuil",
     "visit_time": "Durée de visite",
-    "minutes": "{count} min",
     "transport": "Transports",
     "closures": "Fermetures",
     "google_reviews": "Voir les avis sur Google Maps",
@@ -139,7 +138,20 @@
     "updated": "Fiche mise à jour le {date}.",
     "report": "Signaler une erreur",
     "nearby_same": "Dans le même genre, à côté",
-    "nearby_other": "Aussi à deux pas"
+    "nearby_other": "Aussi à deux pas",
+    "why_go": "Pourquoi y aller",
+    "tip": "Conseil :",
+    "best_time": "Bon moment",
+    "moment_matin": "le matin",
+    "moment_midi": "le midi",
+    "moment_apres-midi": "l'après-midi",
+    "moment_soir": "le soir",
+    "moment_nuit": "la nuit",
+    "booking": "Réservation",
+    "booking_no": "inutile",
+    "booking_advised": "conseillée",
+    "booking_needed": "obligatoire",
+    "season": "Saison"
   },
   "compare": {
     "title": "Comparer des lieux",
@@ -510,7 +522,8 @@
     "coworking": "Coworking",
     "librairie": "Librairie",
     "friperie": "Friperie",
-    "incontournable": "Incontournable"
+    "incontournable": "Incontournable",
+    "excursion": "Excursion"
   },
   "cuisine": {
     "french": "français",
@@ -644,6 +657,7 @@
     "cited": "cité par {count, plural, one {# guide} other {# guides}}",
     "away": "à {distance}",
     "google_rating": "{rating} sur 5, {count, plural, one {# avis} other {# avis}}",
-    "google_policy": "avis non vérifiés"
+    "google_policy": "avis non vérifiés",
+    "filter_visite": "Première visite"
   }
 }

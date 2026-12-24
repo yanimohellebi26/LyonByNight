@@ -19,10 +19,13 @@ export function GET(request: NextRequest) {
 
   try {
     const guide = getGuide();
-    const { lieux, ...meta } = filterGuide(guide, parseFilters(params), weekMinute(), tri);
+    const filters = parseFilters(params);
+    const { lieux, ...meta } = filterGuide(guide, filters, weekMinute(), tri);
     return NextResponse.json({
       success: true,
-      data: lieux.slice((page - 1) * limit, page * limit).map(({ lieu, distance }) => toListe(lieu, distance)),
+      data: lieux
+        .slice((page - 1) * limit, page * limit)
+        .map(({ lieu, distance }) => toListe(lieu, distance, filters.visite)),
       meta: {
         ...meta,
         total: lieux.length,

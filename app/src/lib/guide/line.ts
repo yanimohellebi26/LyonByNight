@@ -44,6 +44,13 @@ export function clock(minutes: number, locale: string): string {
   return min ? `${h}\u00a0h\u00a0${two(min)}` : `${h}\u00a0h`;
 }
 
+/** 45 → "45 min", 90 → "1 h 30", 240 → "4 h". */
+export function duration(minutes: number): string {
+  const [h, min] = [Math.floor(minutes / 60), minutes % 60];
+  if (h === 0) return `${min}\u00a0min`;
+  return min ? `${h}\u00a0h\u00a0${String(min).padStart(2, "0")}` : `${h}\u00a0h`;
+}
+
 /** 0 = Monday → "lundi", "Monday". */
 export const weekday = (day: number, locale: string, style: "long" | "short" = "long"): string =>
   new Intl.DateTimeFormat(locale, { weekday: style, timeZone: "UTC" }).format(Date.UTC(2024, 0, 1 + (day % 7)));

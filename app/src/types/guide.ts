@@ -31,11 +31,13 @@ export interface Bilingue {
 
 /** What a first-time visitor needs to know; only the city's must-sees have it. */
 export interface Visite {
-  readonly priorite: number | string | null;
+  /** 1 for what nobody should miss, down to 3. */
+  readonly priorite: number;
   readonly duree_min: number | null;
+  /** "matin", "midi", "apres-midi", "soir", "nuit" */
   readonly moments: readonly string[] | null;
   readonly interieur: boolean | null;
-  readonly reservation: string | boolean | null;
+  readonly reservation: "inutile" | "conseillée" | "obligatoire" | null;
   readonly fermetures: string | null;
   readonly tarif_plein_eur: number | null;
   readonly tarif_etudiant_eur: number | null;
@@ -123,6 +125,8 @@ export interface LieuListe extends Pick<
 > {
   /** Number of guides that name it. */
   readonly guides: number;
+  /** Why go on a first visit, and for how long: only when the list is about that. */
+  readonly visite?: Pick<Visite, "pourquoi" | "duree_min">;
   /** Km from the point asked for, when there is one. */
   readonly distance?: number;
 }
