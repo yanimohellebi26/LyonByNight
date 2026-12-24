@@ -1,7 +1,7 @@
 import type { Lieu } from "@/types/guide";
 import { placeLine, streetOf } from "./line";
 
-const REPO = "https://github.com/yanimohellebi26/LyonByNight";
+export const REPO = "https://github.com/yanimohellebi26/LyonByNight";
 
 /** Google Maps route: to the address when there is a street, else to the position. */
 export function directionsTo(

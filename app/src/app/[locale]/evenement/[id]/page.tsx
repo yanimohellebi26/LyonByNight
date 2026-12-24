@@ -14,7 +14,7 @@ import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { placeOfEvent } from "@/lib/sorties/lieux";
 import { eventJsonLd } from "@/lib/guide/json-ld";
-import { formatHour, sentences } from "@/lib/utils/event-time";
+import { eventPrice, formatHour, sentences } from "@/lib/utils/event-time";
 import { EVENT_TYPE_LABELS } from "@/lib/utils/event-types";
 
 interface PageProps {
@@ -124,7 +124,7 @@ export default async function EvenementPage({ params }: PageProps) {
         </div>
         <div>
           <p className="text-lg text-muted-foreground">
-            {[tEvents(EVENT_TYPE_LABELS[event.type] ?? "type_other_single"), event.artiste, event.prix_entree]
+            {[tEvents(EVENT_TYPE_LABELS[event.type] ?? "type_other_single"), event.artiste, eventPrice(event.prix_entree, locale)]
               .filter(Boolean)
               .join(", ")}
           </p>

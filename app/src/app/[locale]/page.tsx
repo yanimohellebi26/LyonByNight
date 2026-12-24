@@ -7,6 +7,7 @@ import { DistrictPhotos } from "@/components/home/DistrictPhotos";
 import { LyonPlan } from "@/components/home/LyonPlan";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Link } from "@/i18n/navigation";
+import { parisToday } from "@/lib/calendar/paris";
 import { getEvents } from "@/lib/data/events";
 import { getGuide } from "@/lib/data/guide";
 import { filterGuide, parseFilters, toListe } from "@/lib/guide/filters";
@@ -57,7 +58,7 @@ export default async function HomePage() {
 
   const guide = getGuide();
   const evening = guide.filter((l) => l.univers === "sortir").length;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = parisToday();
   const events = await loadTodayEvents();
   const lists = LISTS.map(([key, query]) => {
     const filters = parseFilters(new URLSearchParams(query));
@@ -123,8 +124,9 @@ export default async function HomePage() {
         ) : (
           <p className="border-t-2 border-primary py-4">{t("no_event_today")}</p>
         )}
-        <p className="mt-3">
+        <p className="mt-3 flex flex-wrap gap-x-8">
           <MoreLink href="/evenements">{t("see_agenda")}</MoreLink>
+          <MoreLink href="/vie-etudiante">{t("find_group")}</MoreLink>
         </p>
       </section>
 

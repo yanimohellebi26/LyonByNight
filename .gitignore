@@ -1,6 +1,7 @@
 # dependencies
 node_modules/
 package-lock.json
+!/package-lock.json
 
 # env files
 .env
@@ -29,6 +30,7 @@ data/*.json
 !data/temps-forts.json
 !data/etat-agenda.json
 !data/events.json
+!data/etat-agenda.json
 
 # misc
 *.log

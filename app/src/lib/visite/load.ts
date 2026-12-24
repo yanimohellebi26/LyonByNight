@@ -53,7 +53,9 @@ export function loadPlaces(locale: string): readonly Place[] {
 
 /** Every place of the guide by its code, those the generator can use last: they win if two codes meet. */
 export const loadCodes = (): readonly Pick<Place, "id" | "code">[] =>
-  [...loadRecords()].sort((a, b) => Number(belongs(a)) - Number(belongs(b))).map(({ id }) => ({ id, code: codeOf(id) }));
+  [...loadRecords()]
+    .sort((a, b) => Number(belongs(a)) - Number(belongs(b)))
+    .map(({ id }) => ({ id, code: codeOf(id) }));
 
 /** The generator's places, with those the visitor chose elsewhere in the guide: it never proposes these by itself. */
 export function withChosen(places: readonly Place[], ids: readonly string[], locale: string): readonly Place[] {

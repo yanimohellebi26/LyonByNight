@@ -21,6 +21,35 @@ export type EventType =
   | "sport"
   | "autre";
 
+/** What an event is about, for the filters of the agenda; it can be several things at once. */
+export type CategorieEvenement =
+  | "soiree"
+  | "concert"
+  | "culture"
+  | "sport"
+  | "langues"
+  | "tech"
+  | "etudiant"
+  | "famille";
+
+/** One date of an event that has several */
+export interface SeanceEvenement {
+  readonly date: string;
+  /** "" when the source gives no time */
+  readonly heure_debut: string;
+  readonly heure_fin?: string;
+}
+
+/** Page of a source that announces the event */
+export interface LienEvenement {
+  readonly source: string;
+  /** Name of the source, added when the data is read */
+  readonly nom?: string;
+  readonly url: string;
+  /** Day the page itself was read, when the collector opened it */
+  readonly lu_le?: string;
+}
+
 /** Coordonnées géographiques */
 export interface Coordonnees {
   readonly lat: number;
@@ -48,6 +77,24 @@ export interface Evenement {
   readonly lieu_nom?: string;
   /** Supabase UUID (when different from id, which may be old_id) */
   readonly _supabase_id?: string;
+
+  // Written by the collector (scripts/agenda). `date` and `heure_debut` above are the next ones to come.
+  readonly categories?: readonly CategorieEvenement[];
+  /** True or false when the source says so, else absent */
+  readonly gratuit?: boolean;
+  /** Free for students, while others pay */
+  readonly gratuit_etudiants?: boolean;
+  readonly adresse?: string;
+  /** "1er" to "9e", "villeurbanne", or "metropole" for the towns around */
+  readonly zone?: string;
+  readonly coordonnees?: Coordonnees;
+  /** Every date to come, when there are several */
+  readonly seances?: readonly SeanceEvenement[];
+  /** First and last day of what runs without a session list, such as an exhibition */
+  readonly du?: string;
+  readonly au?: string;
+  /** Every source that announces it, `source` and `url` first */
+  readonly liens?: readonly LienEvenement[];
 }
 
 // ============================================================

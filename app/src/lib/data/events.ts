@@ -6,6 +6,9 @@ import { compareEvents } from "@/lib/utils/event-time";
 import { normalizeText } from "@/lib/search/keywords";
 import type { Evenement, EventType } from "@/types";
 import type { Lieu } from "@/types/guide";
+import { aJour, pourEnfants, seancesDe } from "@/lib/agenda/filtres";
+import { addDays, parisToday } from "@/lib/calendar/paris";
+import { getEtatAgenda } from "./agenda";
 import { getLieu } from "./guide";
 
 const USE_SUPABASE = process.env.DATA_SOURCE === "supabase";
@@ -16,7 +19,12 @@ let eventsCache: Evenement[] | null = null;
 
 function loadEventsFromJson(): Evenement[] {
   if (eventsCache) return eventsCache;
-  eventsCache = JSON.parse(readFileSync(getDataFilePath("events.json"), "utf-8")) as Evenement[];
+  const sources = new Map(getEtatAgenda().sources.map((s) => [s.id, s]));
+  eventsCache = (JSON.parse(readFileSync(getDataFilePath("events.json"), "utf-8")) as Evenement[]).map((e) => ({
+    ...e,
+    // The conditions of the Crous ask for the name of the source and the day it was read.
+    liens: e.liens?.map((l) => ({ ...l, nom: sources.get(l.source)?.nom, lu_le: l.lu_le ?? sources.get(l.source)?.lu_le ?? undefined })),
+  }));
   return eventsCache;
 }
 
@@ -134,26 +142,24 @@ export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]
     events = loadEventsFromJson();
   }
 
-  const today = new Date().toISOString().split("T")[0];
+  const today = parisToday();
+  events = events.flatMap((e) => aJour(e, today) ?? []);
 
   // Period filter
   if (filters.period === "tonight") {
-    events = events.filter((e) => e.date === today);
-  } else if (filters.period === "week") {
-    const end = new Date();
-    end.setDate(end.getDate() + 7);
-    const endStr = end.toISOString().split("T")[0];
-    events = events.filter((e) => e.date >= today && e.date <= endStr);
-  } else if (filters.period === "month") {
-    const end = new Date();
-    end.setDate(end.getDate() + 30);
-    const endStr = end.toISOString().split("T")[0];
-    events = events.filter((e) => e.date >= today && e.date <= endStr);
+    // Children's shows have a filter of their own on the agenda page.
+    events = events.filter((e) => e.date === today && (filters.lieu_id || !pourEnfants(e)));
+  } else if (filters.period) {
+    const end = addDays(today, filters.period === "week" ? 7 : 30);
+    events = events.filter((e) => e.date <= end);
   }
 
   // Direct filters
   if (filters.date) {
-    events = events.filter((e) => e.date === filters.date);
+    events = events.flatMap((e) => {
+      const session = e.du ? null : seancesDe(e).find((s) => s.date === filters.date);
+      return session ? [{ ...e, ...session }] : [];
+    });
   }
   if (filters.type) {
     events = events.filter((e) => e.type === filters.type);

@@ -1,6 +1,16 @@
 import { describe, expect, it } from "vitest";
 import type { Ouverture } from "@/types/guide";
-import { holidayAt, isHoliday, isOpenAt, isOpenLate, lyonDate, openParts, openStatus, rangesOfDay, weekMinute } from "./hours";
+import {
+  holidayAt,
+  isHoliday,
+  isOpenAt,
+  isOpenLate,
+  lyonDate,
+  openParts,
+  openStatus,
+  rangesOfDay,
+  weekMinute,
+} from "./hours";
 
 const at = (day: number, h: number, m = 0) => day * 1440 + h * 60 + m;
 /** Friday 18:00-03:00 and Sunday 20:00-02:00 */

@@ -9,10 +9,12 @@
     "test": "npm --prefix app run test",
     "guide:collecter": "node scripts/guide/collecter.mjs",
     "guide:construire": "node scripts/guide/construire.mjs",
-    "scrape-events": "npx tsx scripts/scrape-events.ts"
+    "scrape-events": "tsx scripts/scrape-events.ts"
   },
   "devDependencies": {
     "cheerio": "^1.2.0",
-    "opening_hours": "^3.16.0"
+    "ical.js": "2.2.1",
+    "opening_hours": "^3.16.0",
+    "tsx": "4.23.16"
   }
 }

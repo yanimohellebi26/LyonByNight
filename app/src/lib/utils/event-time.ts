@@ -45,3 +45,14 @@ export const sentences = (text: string) =>
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
     .join(" ");
+
+/** "Gratuit", "Prix libre" and "7 à 30 €", the forms the collector writes, in the language of the page. */
+export function eventPrice(price: string | undefined, locale: string): string | undefined {
+  if (!price || locale !== "en") return price;
+  if (price === "Gratuit") return "Free";
+  if (price === "Prix libre") return "Pay what you want";
+  const euros = (n: string) => `€${n.replace(",", ".")}`;
+  return price
+    .replace(/^([\d,]+) à ([\d,]+) €$/, (_, min: string, max: string) => `${euros(min)} to ${euros(max)}`)
+    .replace(/^([\d,]+) €$/, (_, n: string) => euros(n));
+}

@@ -65,27 +65,48 @@ export function memeLieu(a, b) {
   const d = metres(a.coordonnees, b.coordonnees);
   if (d < 1000 && memeAdresse(a.adresse, b.adresse)) return true;
   // Un parc en deux morceaux sur la carte reste un parc.
-  return d < 150 && (Boolean(a.type) !== Boolean(b.type) || (a.genre === "parc" && b.genre === "parc" && !a.adresse && !b.adresse));
+  return (
+    d < 150 &&
+    (Boolean(a.type) !== Boolean(b.type) || (a.genre === "parc" && b.genre === "parc" && !a.adresse && !b.adresse))
+  );
 }
 
 const vide = (v) => v === null || v === undefined || v === "" || (Array.isArray(v) && v.length === 0);
-const richesse = (f) => Object.values(f).filter((v) => !vide(v)).length + 3 * f.sources.length + 3 * (f.guides?.length ?? 0) + (f.visite ? 10 : 0);
-const parUrl = (listes) => [...new Map(listes.flat().filter(Boolean).map((s) => [`${s.nom} ${s.url}`, s])).values()];
+const richesse = (f) =>
+  Object.values(f).filter((v) => !vide(v)).length +
+  3 * f.sources.length +
+  3 * (f.guides?.length ?? 0) +
+  (f.visite ? 10 : 0);
+const parUrl = (listes) => [
+  ...new Map(
+    listes
+      .flat()
+      .filter(Boolean)
+      .map((s) => [`${s.nom} ${s.url}`, s])
+  ).values(),
+];
 const genres = (f) => f.genres ?? [f.genre];
 
 /** Une fiche du soir n'en est une que si une source dit ce qu'on y fait le soir. */
 const vraimentLeSoir = (f) => f.type && (f.genres.length > 0 || f.sources.some((s) => s.barOsm));
 
 function fusionner(groupe, enLigne) {
-  const ordre = [...groupe].sort((a, b) => Boolean(vraimentLeSoir(b)) - Boolean(vraimentLeSoir(a)) || Boolean(a.type) - Boolean(b.type) || (a.genre === "activite") - (b.genre === "activite") || richesse(b) - richesse(a));
+  const ordre = [...groupe].sort(
+    (a, b) =>
+      Boolean(vraimentLeSoir(b)) - Boolean(vraimentLeSoir(a)) ||
+      Boolean(a.type) - Boolean(b.type) ||
+      (a.genre === "activite") - (b.genre === "activite") ||
+      richesse(b) - richesse(a)
+  );
   // Sans bar avéré, la fiche du jour l'emporte (un café-théâtre n'est pas un bar) ; sinon la plus complète.
-  const garde = vraimentLeSoir(ordre[0]) ? ordre[0] : ordre.find((f) => !f.type) ?? ordre[0];
+  const garde = vraimentLeSoir(ordre[0]) ? ordre[0] : (ordre.find((f) => !f.type) ?? ordre[0]);
   const autres = ordre.filter((f) => f !== garde);
   // Horaires : ceux qu'on sait lire, et tels que la même source les donne.
   const horaires = [garde, ...autres].find((f) => f.horaires_osm) ?? [garde, ...autres].find((f) => f.horaires_texte);
   for (const f of autres) {
     for (const [k, v] of Object.entries(f)) {
-      if (["id", "slug", "type", "genre", "univers", "quartier", "horaires_osm", "horaires_texte", "prix"].includes(k)) continue;
+      if (["id", "slug", "type", "genre", "univers", "quartier", "horaires_osm", "horaires_texte", "prix"].includes(k))
+        continue;
       if (vide(garde[k]) && !vide(v)) garde[k] = v;
     }
     if (f.prix && !(garde.prix?.pinte || garde.prix?.cocktail)) garde.prix = f.prix;
@@ -104,18 +125,26 @@ function fusionner(groupe, enLigne) {
 
 /** Réduit chaque groupe à une fiche ; rend aussi { ancien identifiant ou slug → slug gardé }. */
 export function dedoublonner(nuit, jour, enLigne) {
-  const fiches = [...nuit, ...jour], groupes = new Map(fiches.map((f) => [f, [f]]));
-  for (let i = 0; i < fiches.length; i++) for (let j = i + 1; j < fiches.length; j++) {
-    const a = groupes.get(fiches[i]), b = groupes.get(fiches[j]);
-    if (a === b || !memeLieu(fiches[i], fiches[j])) continue;
-    a.push(...b);
-    for (const f of b) groupes.set(f, a);
-  }
-  const perdues = new Set(), redirections = {}, fusions = [];
+  const fiches = [...nuit, ...jour],
+    groupes = new Map(fiches.map((f) => [f, [f]]));
+  for (let i = 0; i < fiches.length; i++)
+    for (let j = i + 1; j < fiches.length; j++) {
+      const a = groupes.get(fiches[i]),
+        b = groupes.get(fiches[j]);
+      if (a === b || !memeLieu(fiches[i], fiches[j])) continue;
+      a.push(...b);
+      for (const f of b) groupes.set(f, a);
+    }
+  const perdues = new Set(),
+    redirections = {},
+    fusions = [];
   for (const groupe of new Set(groupes.values())) {
     if (groupe.length === 1) continue;
     const { garde, autres, slugs } = fusionner(groupe, enLigne);
-    for (const f of autres) { perdues.add(f); redirections[f.id] = garde.slug; }
+    for (const f of autres) {
+      perdues.add(f);
+      redirections[f.id] = garde.slug;
+    }
     for (const s of slugs) if (s !== garde.slug) redirections[s] = garde.slug;
     fusions.push(`${garde.slug} ← ${slugs.filter((s) => s !== garde.slug).join(", ")}`);
   }

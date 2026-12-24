@@ -1,10 +1,11 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
+import { EventDetails } from "@/components/agenda/EventDetails";
 import { AddToCalendar } from "@/components/events/AddToCalendar";
 import { ShareToGroupButton } from "@/components/groups/ShareToGroupButton";
 import { Link } from "@/i18n/navigation";
-import { formatHour, sentences, toAgenda } from "@/lib/utils/event-time";
+import { eventPrice, formatHour, sentences, toAgenda } from "@/lib/utils/event-time";
 import { EVENT_TYPE_LABELS } from "@/lib/utils/event-types";
 import type { Evenement } from "@/types";
 
@@ -15,6 +16,7 @@ interface EventLineProps {
 
 export function EventLine({ event, className = "border-b last:border-b-0" }: EventLineProps) {
   const t = useTranslations("events");
+  const locale = useLocale();
   // Several sources only give the city: that says nothing in a guide to Lyon.
   const venue = event.lieu_nom && !/^lyon$/i.test(event.lieu_nom) ? event.lieu_nom : null;
 
@@ -45,12 +47,13 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
           )}
           {event.artiste && <>, {event.artiste}</>}
         </p>
+        <EventDetails event={event} />
         {event.description && (
           <p className="mt-1 line-clamp-2 max-w-[65ch] text-[0.95rem]">{sentences(event.description)}</p>
         )}
       </div>
       <div className="-my-1.5 flex items-start gap-1 text-right">
-        {event.prix_entree && <span className="mr-1 py-2 font-semibold">{event.prix_entree}</span>}
+        {event.prix_entree && <span className="mr-1 py-2 font-semibold">{eventPrice(event.prix_entree, locale)}</span>}
         <AddToCalendar event={event} compact />
         <ShareToGroupButton
           evenementId={event.source !== "user" ? event._supabase_id : undefined}

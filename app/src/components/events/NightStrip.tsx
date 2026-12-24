@@ -7,6 +7,8 @@ interface NightStripProps {
   readonly from: string;
   readonly days: number;
   readonly counts: ReadonlyMap<string, number>;
+  /** The day in red, when it is one of those shown */
+  readonly today: string;
 }
 
 /** Id of a day's section on the agenda page. */
@@ -15,7 +17,7 @@ export const dayAnchor = (date: string) => `jour-${date}`;
 const DAY_MS = 86_400_000;
 
 /** The days ahead, each with its number of events: a click goes to that day. */
-export function NightStrip({ from, days, counts }: NightStripProps) {
+export function NightStrip({ from, days, counts, today }: NightStripProps) {
   const t = useTranslations("events");
   const lang = useLocale() === "en" ? "en-GB" : "fr-FR";
   const max = Math.max(1, ...counts.values());
@@ -34,12 +36,12 @@ export function NightStrip({ from, days, counts }: NightStripProps) {
             <>
               <span className="flex h-16 w-full items-end" aria-hidden="true">
                 <span
-                  className={`w-full transition-colors ${i === 0 ? "bg-signal" : "bg-input group-hover:bg-primary"}`}
+                  className={`w-full transition-colors ${key === today ? "bg-signal" : "bg-input group-hover:bg-primary"}`}
                   style={{ height: `${(count / max) * 100}%` }}
                 />
               </span>
               <span
-                className={`block border-t pt-1 font-display text-3xl font-extrabold leading-none ${i === 0 ? "border-signal" : "border-input"}`}
+                className={`block border-t pt-1 font-display text-3xl font-extrabold leading-none ${key === today ? "border-signal" : "border-input"}`}
                 aria-hidden="true"
               >
                 {date.getUTCDate()}

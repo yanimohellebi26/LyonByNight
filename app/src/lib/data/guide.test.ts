@@ -70,7 +70,10 @@ describe("one record for one place", () => {
     expect(Object.keys(merged).length).toBeGreaterThan(100);
     for (const [old, slug] of Object.entries(merged)) {
       expect(getLieu(old)?.slug, old).toBe(slug);
-      expect(guide.some((l) => l.slug === old || l.id === old), old).toBe(false);
+      expect(
+        guide.some((l) => l.slug === old || l.id === old),
+        old
+      ).toBe(false);
     }
     expect(getLieu("le-sucre")).toBe(getLieu("le-sucre-club"));
   });

@@ -11,6 +11,7 @@ const PAGES = [
   ["/visiter", 0.9],
   ["/carte", 0.8],
   ["/sortie", 0.6],
+  ["/vie-etudiante", 0.6],
   ["/comparer", 0.4],
 ] as const;
 

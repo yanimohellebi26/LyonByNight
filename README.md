@@ -27,7 +27,8 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 | 📍 Fiche | Horaires de la semaine et état actuel, itinéraire, site, téléphone, médias qui citent le lieu, sources avec leur date, adresses à deux pas, lien vers les avis Google Maps, « signaler une erreur ». Ce qui n'a pas été vérifié est marqué « indicatif » |
 | 🗺️ Carte | Mapbox GL JS, une forme et une couleur par rubrique, regroupement (supercluster), mêmes filtres que l'explorateur, sélection à emporter vers un parcours (`/visiter?lieux=slug,slug`). Sans jeton Mapbox ni WebGL, le plan dessiné prend le relais |
 | ⭐ Note Google en direct | Facultative (`GOOGLE_PLACES_API_KEY`) : demandée à l'ouverture d'une fiche, jamais enregistrée. Sans clé, rien ne s'affiche |
-| 🎉 Événements | Agenda par jour et par heure, collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
+| 🎉 Événements | Agenda par jour et par heure, filtres dans l'adresse, abonnement calendrier (`/api/events/agenda.ics`), collecté deux fois par semaine par une GitHub Action |
+| 🎓 Trouver son groupe | Associations, ESN, échanges de langues et clubs, avec leurs rendez-vous réguliers (`/vie-etudiante`) |
 | 🤖 Assistant IA | `/api/chat` : recherche dans tout le guide selon les critères de la conversation (type, secteur, cuisine, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
 | ⚖️ Comparateur | Jusqu'à 4 adresses face à face, avec le plan et la distance ; la sélection est dans l'adresse |
 | 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions ouvertes ce soir-là et proches les unes des autres, trajet numéroté avec les distances à vol d'oiseau, à partager |
@@ -120,7 +121,8 @@ LyonByNight/
 │   │   │   │   ├── explorer/     # Liste + filtres
 │   │   │   │   ├── carte/        # Carte Mapbox ou plan dessiné
 │   │   │   │   ├── lieu/[slug]/  # Fiche établissement
-│   │   │   │   ├── evenements/   # Agenda
+│   │   │   │   ├── evenements/   # Agenda, proposer un événement
+│   │   │   │   ├── vie-etudiante/ # Trouver son groupe
 │   │   │   │   ├── comparer/     # Comparateur
 │   │   │   │   ├── soiree/       # Préparer une soirée
 │   │   │   │   ├── visiter/      # Visiter Lyon : parcours d'un jour à une semaine
@@ -145,7 +147,9 @@ LyonByNight/
 ├── data/
 │   ├── lieux.json                # Adresses du soir
 │   ├── adresses.json             # Adresses de jour
-│   ├── events.json               # Événements, mis à jour chaque semaine
+│   ├── events.json               # Événements, collectés par `npm run scrape-events`
+│   ├── etat-agenda.json          # Compte rendu de la dernière collecte, par source
+│   ├── associations.json         # Associations et rendez-vous réguliers, relevés à la main
 │   ├── premiere-liste.json       # Première liste saisie à la main, réduite à ce qui reste utilisable
 │   └── quartiers/                # Photos de quartiers avant tramage (Wikimedia Commons)
 ├── scripts/                      # Collecte et préparation des données (TypeScript, tsx)
@@ -163,7 +167,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 27 fichiers, 271 tests
+# Tests unitaires (Vitest) : 34 fichiers, 443 tests
 npm test
 
 # Mode watch
@@ -192,6 +196,9 @@ Tests unitaires :
 | `app/src/lib/geo/lyon-plan.test.ts`, `plan-view.test.ts` | Plan dessiné : arrondissements, position des adresses, cadrage, ordre des étapes ; photos de quartiers créditées, une par thème |
 | `app/src/lib/soiree/vibes.test.ts` | Préparer une soirée : chaque ambiance propose des lieux qui lui correspondent et qui ne sont pas fermés ce soir-là |
 | `app/src/lib/visite/visite.test.ts`, `generate.test.ts` | Visiter Lyon : fermetures, horaires, budget, distances, aucun doublon, toutes les combinaisons de durée et d'envies |
+| `scripts/agenda/lecture.test.ts` | Collecte : chaque lecteur sur des extraits enregistrés (`scripts/agenda/echantillons/`), récurrences ICS, horaires écrits en toutes lettres |
+| `scripts/agenda/collecte.test.ts` | Collecte : doublons, lieux du guide, source en panne, validation avant écriture |
+| `app/src/lib/agenda/agenda.test.ts` | Filtres de l'agenda, flux calendrier, prochaines dates des rendez-vous réguliers, `data/associations.json`, formulaire de proposition |
 | `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
 | `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation, cohérence des questions annotées, chiffres de ce README |
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
@@ -202,9 +209,8 @@ Tests unitaires :
 | `app/src/lib/calendar/ics.test.ts` | Fichiers `.ics` : heure de Paris, identifiant stable, échappement, lignes pliées ; liens Google et Outlook |
 | `app/src/app/contrast.test.ts` | Couleurs des deux thèmes : contraste AA de chaque texte, 3:1 pour les éléments graphiques |
 | `app/src/lib/utils/` | Dates de l'agenda, distances, mêmes clés de traduction dans les deux langues, configuration Vercel et PWA |
-| `scripts/scrape-events.test.ts`, `scripts/lib/univ-lyon1-badge.test.ts` | Collecte de l'agenda sur des extraits HTML enregistrés (`scripts/fixtures/`) |
 
-Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `visiter.spec.ts` compose un parcours, le modifie, le partage par son adresse, l'exporte et l'imprime. `sorties.spec.ts` crée une sortie, y répond depuis un second navigateur, vote, tranche et télécharge le `.ics`. `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `visiter.spec.ts` compose un parcours, le modifie, le partage par son adresse, l'exporte et l'imprime. `sorties.spec.ts` crée une sortie, y répond depuis un second navigateur, vote, tranche et télécharge le `.ics`. `agenda.spec.ts` couvre les filtres de l'agenda, l'abonnement, la proposition d'événement et « Trouver son groupe ». `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/guide`, en échouant à la moindre erreur de console. Une ressource tierce qui ne se charge pas est tolérée et notée dans le rapport.
 
@@ -229,7 +235,7 @@ npm start
 3. Renseigner les variables d'environnement dans le dashboard Vercel
 4. Vercel détecte automatiquement Next.js — pas de config supplémentaire
 
-La démo en ligne est construite depuis la branche `main` (branche de production du projet Vercel). Le développement se fait sur `master` ; la GitHub Action de collecte hebdomadaire (`.github/workflows/scrape-events.yml`) avance `main` sur `master` chaque lundi (sans push forcé), ce qui redéploie la démo avec l'agenda à jour.
+La démo en ligne est construite depuis la branche `main` (branche de production du projet Vercel). Le développement se fait sur `master` ; la GitHub Action de collecte hebdomadaire (`.github/workflows/scrape-events.yml`) avance `main` sur `master` chaque lundi et jeudi (sans push forcé), ce qui redéploie la démo avec l'agenda à jour.
 
 ---
 
@@ -240,16 +246,33 @@ Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
 | Script | Rôle |
 |--------|------|
 | `guide/collecter.mjs` puis `guide/construire.mjs` (`npm run guide:collecter`, `guide:construire`) | Collecte des bases publiques, puis réunion des doublons et écriture de `data/lieux.json`, `data/adresses.json` et `data/redirections.json` |
-| `scrape-events.ts` | Agenda (visiterlyon.com, lyon.fr, Eventbrite, universités…) |
+| `scrape-events.ts`, `agenda/` | Agenda des événements, voir ci-dessous |
 | `halftone-quartiers.mjs` (à lancer avec `node`) | Trame de points des photos de quartiers, une version par thème |
 | `run-migrations.ts` | Migrations SQL de Supabase |
 
 ```bash
-npm install                 # dépendances de la racine (cheerio, opening_hours)
-npm run scrape-events       # met à jour data/events.json
+npm ci                             # dépendances de la racine
+npm run scrape-events              # met à jour data/events.json et data/etat-agenda.json
+npm run scrape-events -- --essai   # lit les sources sans rien écrire
 ```
 
-La GitHub Action `scrape-events.yml` exécute `scrape-events.ts` chaque lundi à 06:00 UTC et committe `data/events.json` s'il a changé. Un événement sans date lisible sur la page source est ignoré ; sans heure lisible, il est gardé avec une heure vide, affichée « horaire à vérifier ». Ce qui est ouvert toute l'année (marchés, expositions permanentes) n'entre pas dans l'agenda. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
+### Collecte de l'agenda
+
+`scripts/agenda/` contient un module par source (`sources/`) et un lecteur par format (`lecteurs/` : ICS, OpenAgenda, JSON-LD, WordPress). Seuls le titre, la date, le lieu, le prix et le lien sont gardés.
+
+| Source | Format | Condition |
+|--------|--------|-----------|
+| Crous de Lyon | WordPress | Reproduction non lucrative, source et date citées, sans image |
+| Ville de Villeurbanne, médiathèques, Le Rize, agenda culturel, Cultural Stage | OpenAgenda | Licence Ouverte 2.0 |
+| Lyon Tech Hub, Aldil, LDLC ASVEL, AAA Lyon | ICS | Calendriers publics proposés à l'abonnement |
+| Ville de Lyon, ONLYLYON Tourisme | HTML et JSON-LD | `robots.txt` ouvert, aucune clause contre l'extraction trouvée le 24/12/2026 |
+| Associations | `data/associations.json` | Dates relevées à la main |
+
+Le relevé complet des sources étudiées, avec leurs conditions, est dans `data/sources/sources-agenda.json`. Pour en ajouter une : lire ses conditions et son `robots.txt`, écrire un module qui expose `id`, `nom`, `page`, `condition` et `lire()`, l'inscrire dans `sources/index.ts`, ajouter un extrait et un test.
+
+Une source en panne garde ses événements à venir de la fois précédente et apparaît comme telle dans l'agenda. Le résultat est validé avant d'être écrit ; si la moitié des sites ne répondent pas, le workflow échoue. La GitHub Action `scrape-events.yml` passe le lundi et le jeudi à 05:17 UTC, publie un compte rendu par source et committe les deux fichiers s'ils ont changé. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
+
+`app/src/lib/agenda/vacances.ts` contient les vacances scolaires de Lyon jusqu'à l'été 2028, à prolonger ensuite.
 
 ---
 

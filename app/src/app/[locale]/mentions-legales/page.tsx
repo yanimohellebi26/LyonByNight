@@ -78,6 +78,14 @@ export default function MentionsLegalesPage() {
             Lyon est dessiné à partir des limites d&apos;arrondissements de l&apos;IGN (Admin Express) et des cours
             d&apos;eau d&apos;OpenStreetMap (licence ODbL).
           </p>
+          <p className="mt-2">
+            L&apos;agenda reprend le titre, la date, le lieu et le prix des événements, avec un
+            lien vers la page d&apos;origine. Les agendas de Villeurbanne sont publiés sous
+            Licence Ouverte 2.0. Les informations du Crous de Lyon sont reprises sans but
+            lucratif et sans leurs images. La liste des sources et la date de leur dernière
+            lecture figurent en bas de l&apos;agenda. Un organisateur peut demander le retrait
+            d&apos;un événement ou d&apos;une source.
+          </p>
         </section>
 
         <section>

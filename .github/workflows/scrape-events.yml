@@ -1,49 +1,53 @@
-name: Weekly Event Scraper
+name: Agenda
 
 on:
   schedule:
-    # Every Monday at 06:00 UTC (08:00 Paris time)
-    - cron: "0 6 * * 1"
+    # Monday and Thursday at 05:17 UTC: before the week, and before the weekend.
+    # Not on the hour, when GitHub delays or drops scheduled runs.
+    - cron: "17 5 * * 1,4"
   workflow_dispatch: # Allow manual trigger
+
+# Two runs at once would push over each other.
+concurrency:
+  group: agenda
+  cancel-in-progress: false
 
 jobs:
   scrape:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     permissions:
       contents: write
 
     steps:
-      - uses: actions/checkout@v4
+      # Actions are pinned to a commit: a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: "20"
+          node-version: "22.19.0"
+          cache: npm
 
-      - name: Install root dependencies
-        run: npm install
+      - name: Install the collector (package-lock.json)
+        run: npm ci
 
-      - name: Install tsx
-        run: npm install -g tsx
-
-      - name: Run event scraper
-        run: npx tsx scripts/scrape-events.ts
-
-      - name: Check for changes
-        id: changes
-        run: |
-          git diff --quiet data/events.json && echo "changed=false" >> $GITHUB_OUTPUT || echo "changed=true" >> $GITHUB_OUTPUT
+      # Writes the report of each source in the summary of the run. Exits with an
+      # error, and leaves the files as they are, when half of the sites are down
+      # or when the result does not pass its checks.
+      - name: Collect the events
+        run: npm run scrape-events
 
       - name: Commit and push
-        if: steps.changes.outputs.changed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/events.json
-          git commit -m "chore: weekly event scrape update"
+          git add data/events.json data/etat-agenda.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update the agenda"
           git push
 
       # Vercel deploys the `main` branch to production (lyon-inky.vercel.app).
-      # Fast-forward it to master every week so the live demo gets the new
+      # Fast-forward it to master after every run so the live demo gets the new
       # events and any other change merged into master. Not a forced push:
       # it fails loudly if main ever diverges from master.
       - name: Fast-forward main (Vercel production branch)
