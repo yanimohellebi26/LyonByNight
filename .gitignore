@@ -25,6 +25,8 @@ data/*.json
 !data/premiere-liste.json
 !data/associations.json
 !data/pratique.json
+!data/temps-forts.json
+!data/etat-agenda.json
 !data/events.json
 
 # misc

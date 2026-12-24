@@ -1,0 +1,251 @@
+[
+ {
+  "nom": "Fête des Lumières",
+  "dates": null,
+  "gratuit": true,
+  "priorite": 1,
+  "duree_min": 180,
+  "moments": [
+   "soir",
+   "nuit"
+  ],
+  "interieur": false,
+  "reservation": "inutile",
+  "fermetures": null,
+  "tarif_plein_eur": 0,
+  "tarif_etudiant_eur": 0,
+  "note_tarif": null,
+  "transport": null,
+  "saison": "Début décembre, quatre jours autour du 8 (5 au 8 décembre en 2026)",
+  "sources": [
+   "https://www.visiterlyon.com/sortir/l-agenda/festivals/fete-des-lumieres",
+   "https://www.tcl.fr/titres-et-tarifs/tous-les-titres-et-abonnements?trip-duration=50"
+  ],
+  "pourquoi": {
+   "fr": "Quatre soirées d'installations lumineuses dans la ville, autour du 8 décembre.",
+   "en": "Four evenings of light installations across the city, around 8 December."
+  },
+  "conseil": {
+   "fr": "Un ticket TCL spécial à 3,70 € couvre toute la journée sur tout le réseau.",
+   "en": "A special €3.70 TCL ticket covers the whole network for the day."
+  }
+ },
+ {
+  "nom": "Nuits sonores",
+  "dates": "5 au 9 mai 2027",
+  "gratuit": false,
+  "priorite": 2,
+  "duree_min": 300,
+  "moments": [
+   "apres-midi",
+   "soir",
+   "nuit"
+  ],
+  "interieur": null,
+  "reservation": "conseillée",
+  "fermetures": null,
+  "tarif_plein_eur": null,
+  "tarif_etudiant_eur": null,
+  "note_tarif": "Billetterie selon les soirées",
+  "transport": null,
+  "saison": "Mai",
+  "sources": [
+   "https://nuits-sonores.com/",
+   "https://www.visiterlyon.com/sortir/l-agenda/festivals/nuits-sonores"
+  ],
+  "pourquoi": {
+   "fr": "Festival de musiques électroniques, de jour comme de nuit, au mois de mai.",
+   "en": "Electronic music festival, day and night, in May."
+  },
+  "conseil": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "nom": "Nuits de Fourvière",
+  "dates": null,
+  "gratuit": false,
+  "priorite": 2,
+  "duree_min": 150,
+  "moments": [
+   "soir"
+  ],
+  "interieur": false,
+  "reservation": "conseillée",
+  "fermetures": null,
+  "tarif_plein_eur": null,
+  "tarif_etudiant_eur": null,
+  "note_tarif": "Tarif selon le spectacle",
+  "transport": "funiculaire F1 Minimes - Théâtres romains (à 170 m à vol d'oiseau) ; funiculaire F2 Fourvière",
+  "saison": "Juin et juillet",
+  "sources": [
+   "https://www.nuitsdefourviere.com/",
+   "https://www.visiterlyon.com/sortir/l-agenda/festivals/les-nuits-de-fourviere",
+   "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+  ],
+  "pourquoi": {
+   "fr": "Concerts, théâtre et danse dans les théâtres romains, en juin et juillet.",
+   "en": "Concerts, theatre and dance in the Roman theatres, in June and July."
+  },
+  "conseil": {
+   "fr": "Programme complet annoncé début mars 2027. Funiculaire F2 (Fourvière) arrêté du 12 avril au 14 juin 2027, bus de remplacement.",
+   "en": "Full programme due in early March 2027. Funicular F2 (Fourvière) is closed 12 April to 14 June 2027, with replacement buses."
+  }
+ },
+ {
+  "nom": "Quais du Polar",
+  "dates": "2 au 4 avril 2027",
+  "gratuit": true,
+  "priorite": 2,
+  "duree_min": 150,
+  "moments": [
+   "matin",
+   "midi",
+   "apres-midi"
+  ],
+  "interieur": true,
+  "reservation": null,
+  "fermetures": null,
+  "tarif_plein_eur": null,
+  "tarif_etudiant_eur": null,
+  "note_tarif": "La plupart des rendez-vous sont gratuits",
+  "transport": null,
+  "saison": "Début avril",
+  "sources": [
+   "https://quaisdupolar.com/",
+   "https://www.visiterlyon.com/sortir/l-agenda/cine/quais-du-polar"
+  ],
+  "pourquoi": {
+   "fr": "Festival du roman policier : rencontres, dédicaces et enquêtes dans la ville.",
+   "en": "Crime fiction festival with talks, signings and city investigations."
+  },
+  "conseil": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "nom": "Festival Lumière",
+  "dates": "9 au 17 octobre 2027",
+  "gratuit": false,
+  "priorite": 2,
+  "duree_min": 150,
+  "moments": [
+   "apres-midi",
+   "soir"
+  ],
+  "interieur": true,
+  "reservation": "conseillée",
+  "fermetures": null,
+  "tarif_plein_eur": null,
+  "tarif_etudiant_eur": null,
+  "note_tarif": "Tarif selon la séance",
+  "transport": null,
+  "saison": "Octobre",
+  "sources": [
+   "https://www.festival-lumiere.org/",
+   "https://www.visiterlyon.com/sortir/l-agenda/cine/festival-lumiere-grand-lyon-film-festival"
+  ],
+  "pourquoi": {
+   "fr": "Festival de cinéma de patrimoine, avec des projections dans les salles de la métropole.",
+   "en": "Heritage film festival with screenings across the metropolitan area."
+  },
+  "conseil": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "nom": "Biennale de la danse",
+  "dates": null,
+  "gratuit": false,
+  "priorite": 3,
+  "duree_min": 120,
+  "moments": [
+   "apres-midi",
+   "soir"
+  ],
+  "interieur": true,
+  "reservation": "conseillée",
+  "fermetures": null,
+  "tarif_plein_eur": null,
+  "tarif_etudiant_eur": null,
+  "note_tarif": "Tarif selon le spectacle",
+  "transport": null,
+  "saison": "Septembre, années impaires",
+  "sources": [
+   "https://www.labiennaledelyon.com/files/972a7807/le_defile_2027_appel_a_projets_thematique.pdf",
+   "https://www.visiterlyon.com/sortir/l-agenda/festivals/la-biennale-de-la-danse"
+  ],
+  "pourquoi": {
+   "fr": "Festival de danse des années impaires, en septembre, avec un grand défilé.",
+   "en": "Dance festival held in odd years, in September, with a large parade."
+  },
+  "conseil": {
+   "fr": "La 22e édition aura lieu en 2027.",
+   "en": "The 22nd edition takes place in 2027."
+  }
+ },
+ {
+  "nom": "Lyon Street Food Festival",
+  "dates": "10 au 13 juin 2027",
+  "gratuit": false,
+  "priorite": 3,
+  "duree_min": 180,
+  "moments": [
+   "midi",
+   "apres-midi",
+   "soir"
+  ],
+  "interieur": null,
+  "reservation": "conseillée",
+  "fermetures": null,
+  "tarif_plein_eur": null,
+  "tarif_etudiant_eur": null,
+  "note_tarif": null,
+  "transport": null,
+  "saison": "Juin",
+  "sources": [
+   "https://www.visiterlyon.com/se-regaler/l-agenda-gourmand/evenements-festifs/lyon-street-food-festival"
+  ],
+  "pourquoi": {
+   "fr": "Quatre jours de cuisine de rue, de musique et d'ateliers.",
+   "en": "Four days of street food, music and workshops."
+  },
+  "conseil": {
+   "fr": null,
+   "en": null
+  }
+ },
+ {
+  "nom": "Tout l'monde dehors",
+  "dates": null,
+  "gratuit": true,
+  "priorite": 3,
+  "duree_min": 90,
+  "moments": [
+   "apres-midi",
+   "soir"
+  ],
+  "interieur": false,
+  "reservation": "inutile",
+  "fermetures": null,
+  "tarif_plein_eur": 0,
+  "tarif_etudiant_eur": 0,
+  "note_tarif": null,
+  "transport": null,
+  "saison": "Juillet et août",
+  "sources": [
+   "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-famille/spectacles-en-famille/tout-l-monde-dehors"
+  ],
+  "pourquoi": {
+   "fr": "Concerts, cinéma et spectacles gratuits en plein air dans les quartiers.",
+   "en": "Free open-air concerts, films and shows across the districts."
+  },
+  "conseil": {
+   "fr": null,
+   "en": null
+  }
+ }
+]
