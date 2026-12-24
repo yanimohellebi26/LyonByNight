@@ -1084,6 +1084,7 @@
     "spend": "Les courses",
     "spend_text": "Le total se partage entre les personnes qui viennent.",
     "spend_paid_by": "Payé par {name}",
+    "spend_paid_by_you": "Payé par vous",
     "spend_lines": "{count, plural, one {# article} other {# articles}}",
     "spend_total": "Total",
     "spend_each": "{count, plural, one {Pour # personne} other {Chacun, à #}}",

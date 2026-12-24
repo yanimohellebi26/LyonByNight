@@ -1084,6 +1084,7 @@
     "spend": "The shopping",
     "spend_text": "The total is shared among the people who are coming.",
     "spend_paid_by": "Paid by {name}",
+    "spend_paid_by_you": "Paid by you",
     "spend_lines": "{count, plural, one {# item} other {# items}}",
     "spend_total": "Total",
     "spend_each": "{count, plural, one {For # person} other {Each, for #}}",

@@ -84,7 +84,7 @@ export function Expenses({ sortie, mine, cle, onChange }: GroupProps) {
                   <div className="flex items-center gap-2">
                     <p className="min-w-0 flex-1 text-lg [overflow-wrap:anywhere]">
                       <span className="font-semibold">{d.libelle}</span>
-                      <span className="block text-base text-muted-foreground">{t("spend_paid_by", { name: name(d.payeurId) })}</span>
+                      <span className="block text-base text-muted-foreground">{d.payeurId === mine?.id ? t("spend_paid_by_you") : t("spend_paid_by", { name: name(d.payeurId) })}</span>
                     </p>
                     <span className="text-lg font-semibold tabular-nums">{money(d.centimes)}</span>
                     {key && (
