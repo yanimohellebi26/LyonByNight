@@ -1,5 +1,5 @@
 /** What the open data say of a place, field by field, as the guide writes it. */
-import { contact, instagram, lien, oui, propre } from "../guide/classer.mjs";
+import { contact, instagram, lien, oui, propre, vegetarien } from "../guide/classer.mjs";
 import { choisir, lisible, normaliserOsm, type Choix } from "./horaires";
 import { lireHoraires } from "./horaires-fr";
 import type { ElementOsm, Fiche, Horaires, LieuTourisme, Suivi, Tags } from "./types";
@@ -8,6 +8,7 @@ const TAGS = [
   "name", "amenity", "shop", "leisure", "tourism", "historic", "sport", "opening_hours", "check_date:opening_hours",
   "check_date", "survey:date", "website", "contact:website", "contact:instagram", "phone", "contact:phone",
   "wheelchair", "outdoor_seating", "internet_access", "cuisine", "happy_hours",
+  "diet:vegetarian", "diet:vegan",
 ];
 
 export const garderOsm = ({ ref, t, modifie }: ElementOsm): Suivi["osm"] => ({
@@ -42,6 +43,7 @@ export function champs(suivi: Suivi, fiche: Pick<Fiche, "univers">, aujourdhui: 
     telephone: propre(t.phone ?? t["contact:phone"] ?? (p && contact(p, "Téléphone"))),
     acces_fauteuil: t.wheelchair ? oui(t.wheelchair) : null,
     cuisine: t.cuisine?.split(";").map((c) => c.trim()) ?? [],
+    vegetarien: vegetarien(t),
     ...(fiche.univers === undefined && {
       terrasse: oui(t.outdoor_seating),
       wifi: t.internet_access ? oui(t.internet_access) : null,

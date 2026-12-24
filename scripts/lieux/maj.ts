@@ -6,6 +6,7 @@
  * replaced, and a source that did not answer changes nothing.
  */
 import { metres } from "../guide/commun.mjs";
+import { dateSource } from "../guide/classer.mjs";
 import { champs, garderOsm, garderTourisme, horaires } from "./deriver";
 import { verdict } from "./fermetures";
 import { normaliserOsm, semaine } from "./horaires";
@@ -81,7 +82,6 @@ export function rafraichir(fiche: Fiche, suivi: Suivi, aujourdhui: string): stri
     else delete fiche.horaires_a_verifier;
   }
   suivi.ecrit = compact(ecrit);
-  if (changes.length) fiche.date_maj = aujourdhui;
   return changes;
 }
 
@@ -121,7 +121,7 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
   const refsFermes = new Set(fermes.flatMap((f) => f.refs));
   const absent = (ref: string) => lu.osm !== null && lu.relus !== null && !lu.osm.has(ref) && !lu.relus.has(ref);
   const pris = new Set([...toutes().map((f) => f.slug), ...Object.keys(redirections), ...fermes.map((f) => f.slug)]);
-  const contexte = { polygones: lu.polygones ?? [], aujourdhui, pris };
+  const contexte = { polygones: lu.polygones ?? [], pris };
   const lies = new Set(Object.values(suivis).flatMap((s) => [s.osm?.ref, s.tourisme?.id]));
 
   if (lu.polygones && lu.osm) {
@@ -203,6 +203,7 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
     if (!s.site) delete s.site;
     const changes = rafraichir(f, s, aujourdhui);
     daterSources(f, s, avant);
+    f.date_maj = dateSource(f, s.osm?.modifie ?? null);
     f.ouvertures = semaine(f.horaires_osm, aujourdhui);
     if (changes.length && !nouveaux.has(f.slug)) bilan.modifies.push({ slug: f.slug, champs: changes });
   }

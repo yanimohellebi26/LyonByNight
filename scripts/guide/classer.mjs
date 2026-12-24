@@ -64,6 +64,20 @@ export const adresseApidae = (p) => {
 export const maps = (nom, adresse) =>
   `https://www.google.com/maps/search/?${new URLSearchParams({ api: "1", query: `${nom} ${adresse ?? "Lyon"}` })}`;
 export const BAR = /^(bar|pub|nightclub|biergarten|music_venue|hookah_lounge|karaoke_box)$/;
+const SOINS = /^(beauty|hairdresser|massage|cosmetics|tattoo)$/;
+/** Un institut de beauté noté « bar » (bar à ongles) n'est pas un endroit où sortir. */
+export const estBar = (t) => BAR.test(t.amenity ?? "") && !SOINS.test(t.shop ?? "") && !t.beauty;
+/** Sert de quoi manger sans viande, d'après OpenStreetMap ; null quand personne ne l'a noté. */
+export const vegetarien = (t) =>
+  [t["diet:vegetarian"], t["diet:vegan"]].some((v) => /^(yes|only)$/.test(v ?? "")) ? true : null;
+const STRIP = /\bstrip\b|strip.?(club|tease)/i;
+/** Jour de la source la plus récente qui parle du lieu ; null quand aucune n'est datée. */
+/** @type {(fiche: { sources: readonly { date: string | null }[], horaires_source?: { date: string | null } | null }, modifie?: string | null) => string | null} */
+export const dateSource = (fiche, modifie = null) =>
+  [...fiche.sources.map((s) => s.date), fiche.horaires_source?.date, modifie]
+    .filter((d) => /^\d{4}-\d\d-\d\d$/.test(d ?? ""))
+    .sort()
+    .at(-1) ?? null;
 export const GENRES = [
   ["club", /club|bo[iî]te|discoth/i],
   ["cocktails", /cocktail|speakeasy/i],
@@ -81,6 +95,8 @@ export const GENRES = [
 export function genresNuit(o, citations, ancien) {
   const g = new Set(),
     t = o?.t ?? {};
+  // Un club de strip-tease n'est pas une boîte de nuit : il ne porte que ce genre.
+  if (STRIP.test(`${t.name} ${t.website}`)) return ["strip-club"];
   if (t.amenity === "nightclub") g.add("club");
   if (t.amenity === "pub") g.add("pub");
   if (t.amenity === "music_venue" || t.live_music === "yes") g.add("concert");
@@ -91,7 +107,8 @@ export function genresNuit(o, citations, ancien) {
   if (/cocktail/.test(`${t.bar} ${t["drink:cocktail"] && "cocktail"}`)) g.add("cocktails");
   const mots = [
     ...citations.map((c) => `${c.genre} ${(c.ambiance ?? []).join(" ")}`),
-    t.name ?? "",
+    // « Darts Club », « Jazz Hot Club » : un bar qui s'appelle club n'en est un que s'il ferme tard.
+    BAR.test(t.amenity ?? "") && !/-0[4-7]:/.test(t.opening_hours ?? "") ? (t.name ?? "").replace(/club/gi, "") : (t.name ?? ""),
     ancien?.sources.includes("liste4") === false ? ancien.categorie.split("&")[0] : "",
   ].join(" ");
   for (const [k, re] of GENRES) if (re.test(mots)) g.add(k);
@@ -115,12 +132,13 @@ export const UNIVERS_OSM = [
   ["sport", "musculation-plein-air", (t) => t.leisure === "fitness_station"],
   ["sport", "basket", (t) => t.leisure === "pitch" && /basketball/.test(t.sport ?? "")],
   ["sport", "ping-pong", (t) => t.leisure === "pitch" && /table_tennis/.test(t.sport ?? "")],
-  ["sport", "skatepark", (t) => /skateboard/.test(t.sport ?? "")],
+  ["sport", "skatepark", (t) => /skateboard/.test(t.sport ?? "") && !t.shop],
   ["sport", "petanque", (t) => t.leisure === "pitch" && /boules|petanque/.test(t.sport ?? "")],
   ["sport", "salle-de-sport", (t) => /^(sports_centre|fitness_centre|sports_hall)$/.test(t.leisure ?? "")],
   ["loisirs", "escape-game", (t) => t.leisure === "escape_game"],
   ["loisirs", "bowling", (t) => t.leisure === "bowling_alley"],
-  ["loisirs", "salle-de-jeux", (t) => /^(amusement_arcade|dance)$/.test(t.leisure ?? "")],
+  ["loisirs", "salle-de-jeux", (t) => t.leisure === "amusement_arcade"],
+  ["loisirs", "danse", (t) => t.leisure === "dance"],
   ["manger", "marche", (t) => t.amenity === "marketplace"],
   [
     "manger",
@@ -130,15 +148,12 @@ export const UNIVERS_OSM = [
   ["manger", "glacier", (t) => t.amenity === "ice_cream"],
   ["manger", "chocolatier", (t) => t.shop === "chocolate"],
   ["manger", "boulangerie", (t) => t.shop === "bakery"],
-  [
-    "manger",
-    "vegetarien",
-    (t) =>
-      /restaurant|cafe|fast_food/.test(t.amenity ?? "") &&
-      /^(yes|only)$/.test(t["diet:vegetarian"] ?? t["diet:vegan"] ?? ""),
-  ],
   ["etudier", "coworking", (t) => t.amenity === "coworking_space"],
   ["etudier", "cafe-wifi", (t) => t.amenity === "cafe" && oui(t.internet_access)],
+  // La carte compte des milliers de tables : le guide garde celles dont on sait qu'on y mange sans viande.
+  ["manger", "restaurant", (t) => t.amenity === "restaurant" && vegetarien(t)],
+  ["manger", "restauration-rapide", (t) => t.amenity === "fast_food" && vegetarien(t)],
+  ["manger", "cafe", (t) => t.amenity === "cafe" && vegetarien(t)],
   ["shopping", "friperie", (t) => t.shop === "second_hand"],
   ["shopping", "librairie", (t) => t.shop === "books"],
 ];
@@ -154,7 +169,14 @@ export const APIDAE_UNIVERS = (p) => {
     th = p.theme;
   if (/^traboule|traboule/.test(n)) return ["patrimoine", "traboule"];
   if (/mur peint|fresque|mur des/.test(n)) return ["patrimoine", "mur-peint"];
-  if (th.includes("Culture & Musées")) return ["culture", "musee"];
+  // Ce thème réunit les musées, les galeries et les boutiques d'artisans : le type de la fiche les départage.
+  if (th.includes("Culture & Musées")) {
+    const d = sansAccent(p.descrcourtfr);
+    if (p.type === "COMMERCE_ET_SERVICE") return ["shopping", "boutique"];
+    if (p.type === "EQUIPEMENT") return /boutique|antiquites/.test(d) ? ["shopping", "boutique"] : ["culture", "galerie"];
+    if (/musee|museum|memorial|collection|tresor|atelier|metiers a tisser/.test(`${n} ${d}`)) return ["culture", "musee"];
+    return /cultur/.test(n) ? ["culture", "centre-culturel"] : ["patrimoine", "monument"];
+  }
   if (th.includes("Lieux de spectacles")) return ["culture", "salle"];
   if (th.includes("Patrimoine - Unesco"))
     return [
@@ -167,6 +189,11 @@ export const APIDAE_UNIVERS = (p) => {
     ];
   if (th.includes("Restaurants & Gastronomie"))
     return ["manger", /bouchon/.test(`${n} ${sansAccent(p.descrcourtfr)}`) ? "bouchon" : "restaurant"];
-  if (th.includes("Activités, Loisirs et Bien-être") && p.type !== "HOTELLERIE") return ["loisirs", "activite"];
+  if (th.includes("Activités, Loisirs et Bien-être") && p.type !== "HOTELLERIE") {
+    if (/^(parc|jardin)s? |jardin botanique/.test(n)) return ["nature", "parc"];
+    if (/^(ugc|pathe|cinema) /.test(n)) return ["culture", "cinema"];
+    if (/^bowling/.test(n)) return ["loisirs", "bowling"];
+    return ["loisirs", /escape/.test(n) ? "escape-game" : "activite"];
+  }
   return null;
 };

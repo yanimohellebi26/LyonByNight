@@ -22,6 +22,9 @@ import {
   SANS_NOM,
   APIDAE_UNIVERS,
   arrondissementDe,
+  dateSource,
+  estBar,
+  vegetarien,
 } from "./classer.mjs";
 
 // Les fiches sont tenues à jour chaque semaine par scripts/scrape-lieux.ts : les refaire ici efface ce qu'il a ajouté.
@@ -143,13 +146,14 @@ function commun({ nom, position, o, a, adresse, relue = null }) {
     telephone: propre(t.phone ?? t["contact:phone"] ?? contact(p, "Téléphone")),
     google_maps: maps(nom, adr),
     acces_fauteuil: t.wheelchair ? oui(t.wheelchair) : null,
+    ...(vegetarien(t) && { vegetarien: true }),
   };
 }
 
 // ── Le soir ────────────────────────────────────────────────────────────────
 
 const ACTIFS = OSM.filter(
-  (o) => o.nom && /^(bar|pub|nightclub|biergarten|music_venue|hookah_lounge|karaoke_box)$/.test(o.t.amenity ?? "")
+  (o) => o.nom && estBar(o.t)
 );
 const TOUS = OSM.filter((o) => o.nom && (o.t.amenity || o.t.leisure || o.t.tourism || o.t.shop));
 const FERMES = OSM.filter((o) => o.t["disused:amenity"]).map((o) => ({ ...o, nom: o.nom || o.t.old_name || "" }));
@@ -232,7 +236,7 @@ function ajouterNuit({ nom, position, o, a, ancien, sirene, adresse }) {
       : [],
     guides,
     sources,
-    date_maj: AUJOURDHUI,
+    date_maj: null,
   });
 }
 
@@ -349,7 +353,7 @@ function ajouterJour({ nom, position, o, a, univers, genre, extra = {} }) {
     cuisine: t.cuisine?.split(";").map((c) => c.trim()) ?? [],
     wikidata: t.wikidata ?? null,
     sources: [o && srcOsm(o), a && srcApidae(a)].filter(Boolean),
-    date_maj: AUJOURDHUI,
+    date_maj: null,
   });
   return jour.at(-1);
 }
@@ -511,6 +515,7 @@ for (const f of [...nuit, ...jour]) {
   const date = HORAIRES_DATES[f.slug];
   if (date) f.horaires_osm = date.jusquau >= AUJOURDHUI ? date.osm : null;
   f.ouvertures = plages(f.horaires_osm);
+  f.date_maj = dateSource(f);
   for (const s of f.sources) delete s.barOsm;
 }
 

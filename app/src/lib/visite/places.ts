@@ -117,7 +117,7 @@ function themesOf(r: GuideRecord): Theme[] {
   return !view ? [theme] : r.univers === "nature" ? ["vues", "sport"] : [theme, "vues"];
 }
 
-const TABLE = new Set(["bouchon", "restaurant", "vegetarien"]);
+const TABLE = new Set(["bouchon", "restaurant"]);
 
 function rolesOf(r: GuideRecord): Role[] {
   if (themesOf(r)[0] === "fetes") return ["bar"];
@@ -209,6 +209,7 @@ const sourceOf = (url: string): Source => ({ nom: new URL(url).hostname.replace(
 export function belongs(r: GuideRecord): boolean {
   if (r.visite) return true;
   if (!r.arrondissement || !r.ouvertures) return false;
+  if (r.genres?.includes("strip-club")) return false;
   if (r.type) return (r.guides?.length ?? 0) > 0 || (r.type === "club" && Boolean(r.site_web));
   if (r.univers === "manger") {
     return (r.genre === "bouchon" || r.genre === "restaurant") && (r.tarif_min ?? 0) <= 60 && r.sources.length > 0;

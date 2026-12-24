@@ -28,7 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...getGuide().map(({ slug, date_maj, visite, guides }) => ({
       url: `${SITE}/fr/lieu/${slug}`,
-      lastModified: new Date(date_maj),
+      lastModified: date_maj ? new Date(date_maj) : undefined,
       changeFrequency: "monthly" as const,
       priority: visite || guides.length > 1 ? 0.7 : 0.5,
       alternates: both(`/lieu/${slug}`),

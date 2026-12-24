@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { creerClient } from "../agenda/client";
 import { decider, TITRE } from "../surveillance";
 import type { EtatSource } from "../../app/src/types/agenda";
+import { APIDAE_UNIVERS, UNIVERS_OSM, dateSource, estBar, genresNuit, vegetarien } from "../guide/classer.mjs";
 import { semaineOrdinaire } from "../guide/ouvertures.mjs";
 import { champs } from "./deriver";
 import { choisir, normaliserOsm, semaine } from "./horaires";
@@ -119,7 +120,7 @@ describe("mettreAJour", () => {
 
   it("reprend un nouvel horaire et le date", () => {
     const { soir, bilan } = mettreAJour(guide(), lectures([element(1, { ...BAR, opening_hours: "Tu-Sa 18:00-02:00", "check_date:opening_hours": "2027-03-01" })]), JOUR);
-    expect(soir[0]).toMatchObject({ horaires_osm: "Tu-Sa 18:00-02:00", date_maj: JOUR, horaires_source: { date: "2027-03-01", lu_le: JOUR } });
+    expect(soir[0]).toMatchObject({ horaires_osm: "Tu-Sa 18:00-02:00", date_maj: "2027-03-01", horaires_source: { date: "2027-03-01", lu_le: JOUR } });
     expect(soir[0].ouvertures).toHaveLength(5);
     expect(bilan.modifies).toEqual([{ slug: "le-zinc", champs: ["horaires"] }]);
   });
@@ -127,7 +128,7 @@ describe("mettreAJour", () => {
   it("n'écrase jamais une correction faite à la main", () => {
     const g = guide((f) => Object.assign(f, { horaires_osm: "Mo 10:00-12:00", telephone: "corrigé" }));
     const { soir } = mettreAJour(g, lectures([element(1, { ...BAR, opening_hours: "24/7", phone: "autre" })]), JOUR);
-    expect(soir[0]).toMatchObject({ horaires_osm: "Mo 10:00-12:00", telephone: "corrigé", date_maj: "2026-12-24" });
+    expect(soir[0]).toMatchObject({ horaires_osm: "Mo 10:00-12:00", telephone: "corrigé", date_maj: "2026-01-01" });
   });
 
   it("rend la main à la source après la fin d'un horaire vérifié", () => {
@@ -204,6 +205,49 @@ describe("mettreAJour", () => {
     expect(s.soir[0].horaires_source).toEqual({ nom: "lezinc.fr", url: site.url, date: null, lu_le: JOUR });
     const panne = new Map([["osm-node-1", { lu_le: "2027-04-10", statut: "panne" as const }]]);
     expect(mettreAJour(s, lectures([nu], { sites: panne }), "2027-04-10").soir[0].horaires_osm).toBe("Sa 10:00-12:00");
+  });
+});
+
+describe("le rangement des lieux", () => {
+  type T = Record<string, string>;
+  const osm = (t: T) => (UNIVERS_OSM.find(([, , f]) => (f as (t: T) => unknown)(t)) ?? []).slice(0, 2).join("/");
+  const office = (nom: string, type: string, descrcourtfr = "", theme = "Culture & Musées") => (APIDAE_UNIVERS({ nom, type, descrcourtfr, theme: [theme] }) ?? []).join("/");
+
+  it("range une table d'après ce qu'elle est, pas d'après son menu", () => {
+    const menu = { "diet:vegetarian": "yes" };
+    expect(osm({ amenity: "restaurant", ...menu })).toBe("manger/restaurant");
+    expect(osm({ amenity: "fast_food", ...menu })).toBe("manger/restauration-rapide");
+    expect(osm({ amenity: "cafe", "diet:vegan": "only" })).toBe("manger/cafe");
+    expect(osm({ amenity: "restaurant" })).toBe("");
+    expect([vegetarien(menu), vegetarien({ "diet:vegetarian": "no" }), vegetarien({})]).toEqual([true, null, null]);
+  });
+
+  it("sépare la danse, l'arcade et les commerces", () => {
+    expect(osm({ leisure: "dance" })).toBe("loisirs/danse");
+    expect(osm({ leisure: "amusement_arcade" })).toBe("loisirs/salle-de-jeux");
+    expect(osm({ shop: "sports", sport: "skateboard" })).toBe("");
+  });
+
+  it("ne prend pas une boutique pour un musée", () => {
+    expect(office("Boutique Opinel", "COMMERCE_ET_SERVICE")).toBe("shopping/boutique");
+    expect(office("La BF15", "EQUIPEMENT", "Un espace d'art contemporain")).toBe("culture/galerie");
+    expect(office("Musée des Beaux-Arts", "PATRIMOINE_CULTUREL")).toBe("culture/musee");
+    expect(office("Parc Sisley", "PATRIMOINE_CULTUREL", "", "Activités, Loisirs et Bien-être")).toBe("nature/parc");
+  });
+
+  it("lit les genres du soir", () => {
+    const genres = (t: T) => genresNuit({ t }, [], undefined);
+    expect(genres({ name: "Strip Club", amenity: "bar" })).toEqual(["strip-club"]);
+    expect(genres({ name: "Darts Club", amenity: "bar", opening_hours: "Mo-Su 18:00-23:00" })).toEqual([]);
+    expect(genres({ name: "Barrio Club", amenity: "bar", opening_hours: "Tu-Sa 20:00-04:00" })).toEqual(["club"]);
+    expect([estBar({ amenity: "bar" }), estBar({ amenity: "bar", shop: "beauty" })]).toEqual([true, false]);
+  });
+
+  it("date une fiche par sa source la plus récente", () => {
+    const sources = [{ date: "2025-05-02" }, { date: null }, { date: "2022-11" }];
+    expect(dateSource({ sources })).toBe("2025-05-02");
+    expect(dateSource({ sources, horaires_source: { date: "2026-01-03" } }, "2025-12-31")).toBe("2026-01-03");
+    expect(dateSource({ sources: [{ date: null }] })).toBeNull();
   });
 });
 

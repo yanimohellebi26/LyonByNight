@@ -54,7 +54,7 @@ export function amorcer(dossier: string, fiches: readonly Fiche[], aujourdhui: s
         nom: officiel ? officiel.nom : new URL(url).hostname.replace(/^www\./, ""),
         url: officiel ? officiel.url : url,
         date: officiel ? officiel.date : (vue?.verifie_le ?? null),
-        lu_le: vue?.verifie_le ?? f.date_maj,
+        lu_le: vue?.verifie_le ?? aujourdhui,
         ...(JUSQUAU[f.slug] && { jusquau: JUSQUAU[f.slug] }),
       };
     }

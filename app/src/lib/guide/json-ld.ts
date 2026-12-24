@@ -10,6 +10,8 @@ const BY_GENRE: Record<string, string> = {
   boulangerie: "Bakery",
   glacier: "IceCreamShop",
   "cafe-wifi": "CafeOrCoffeeShop",
+  cafe: "CafeOrCoffeeShop",
+  "restauration-rapide": "FastFoodRestaurant",
   musee: "Museum",
   galerie: "ArtGallery",
   cinema: "MovieTheater",

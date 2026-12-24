@@ -33,7 +33,7 @@ function osm(fiche: Fiche, suivi: Suivi, element: ElementOsm | null | undefined)
 
 function tourisme(lieu: LieuTourisme | undefined): Verdict | null {
   const texte = simple(`${lieu?.p.ouvertureenclair ?? ""} ${lieu?.p.descrcourtfr ?? ""}`);
-  return /ferm\w* definitive|definitivement ferm|cessation d.activite/.test(texte)
+  return /ferm\w* definitive|definitivement ferm|cessation d.activite|n.est plus (visitable|accessible au (grand )?public)/.test(texte)
     ? { ferme: true, raison: "signalé fermé définitivement par ONLYLYON Tourisme", source: "ONLYLYON Tourisme", url: "https://data.grandlyon.com" }
     : null;
 }

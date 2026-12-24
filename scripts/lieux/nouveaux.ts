@@ -1,12 +1,12 @@
 /** Places the sources have and the guide does not: same sorting as scripts/guide/construire.mjs. */
 import {
   APIDAE_UNIVERS,
-  BAR,
   SANS_NOM,
   UNIVERS_OSM,
   adresseApidae,
   adresseOsm,
   arrondissementDe,
+  estBar,
   genresNuit,
   maps,
   oui,
@@ -21,7 +21,7 @@ export type Rang = { readonly soir: true } | { readonly soir: false; readonly un
 
 /** Where an element of the map belongs in the guide, or null when it does not. */
 export function rangOsm(o: ElementOsm, polygones: Polygones): Rang | null {
-  if (BAR.test(o.t.amenity ?? "")) return o.nom ? { soir: true } : null;
+  if (estBar(o.t)) return o.nom ? { soir: true } : null;
   if (/^(no|private)$/.test(o.t.access ?? "") || !arrondissementDe(polygones, o.position)) return null;
   const u = UNIVERS_OSM.find(([, , test]) => (test as (t: ElementOsm["t"]) => boolean)(o.t)) as [string, string] | undefined;
   if (!u || !(o.nom || u[1] in SANS_NOM)) return null;
@@ -51,7 +51,7 @@ export function creer(
   nom: string,
   rang: Rang,
   { o, a }: { o?: ElementOsm; a?: LieuTourisme },
-  { polygones, aujourdhui, pris }: { polygones: Polygones; aujourdhui: string; pris: Set<string> }
+  { polygones, pris }: { polygones: Polygones; pris: Set<string> }
 ): Fiche {
   const position = (o ?? a)!.position;
   const t = o?.t ?? {};
@@ -81,7 +81,7 @@ export function creer(
       ...(o ? [{ nom: "OpenStreetMap", url: urlOsm(o.ref), date: t["check_date:opening_hours"] ?? t.check_date ?? t["survey:date"] ?? null }] : []),
       ...(a ? [{ ...TOURISME, date: a.p.datemaj.slice(0, 10) }] : []),
     ],
-    date_maj: aujourdhui,
+    date_maj: null,
     ouvertures: null,
   };
   const description = premiere(a?.p.descrcourtfr) as string | null;

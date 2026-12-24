@@ -359,7 +359,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
                 locale={locale}
               />
               <p className="mt-3 text-[0.95rem]">
-                {t("updated", { date: dateText(lieu.date_maj, locale) ?? "" })}{" "}
+                {lieu.date_maj ? t("updated", { date: dateText(lieu.date_maj, locale) ?? "" }) : t("undated")}{" "}
                 <a
                   href={reportUrl(lieu, locale)}
                   target="_blank"

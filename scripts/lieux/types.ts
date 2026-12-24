@@ -34,7 +34,9 @@ export interface Fiche {
   happy_hours_osm?: string | null;
   visite?: Visite;
   sources: Source[];
-  date_maj: string;
+  vegetarien?: boolean | null;
+  /** Day of the most recent source, null when none has a date. */
+  date_maj: string | null;
   [champ: string]: unknown;
 }
 

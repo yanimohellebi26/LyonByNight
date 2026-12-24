@@ -112,7 +112,8 @@ export interface Lieu {
   readonly guides: readonly Source[];
   readonly sources: readonly Source[];
   readonly visite: Visite | null;
-  readonly date_maj: string;
+  /** Day of the most recent source that speaks of the place, null when none is dated. */
+  readonly date_maj: string | null;
 }
 
 /** What a line of a list shows. */

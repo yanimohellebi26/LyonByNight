@@ -10,6 +10,7 @@ export const GENRES: Record<Univers, readonly string[]> = {
     "bar",
     "pub",
     "club",
+    "strip-club",
     "bieres",
     "cocktails",
     "vins",
@@ -21,7 +22,7 @@ export const GENRES: Record<Univers, readonly string[]> = {
     "lgbt",
     "etudiant",
   ],
-  manger: ["bouchon", "restaurant", "vegetarien", "boulangerie", "marche", "chocolatier", "glacier"],
+  manger: ["bouchon", "restaurant", "vegetarien", "cafe", "restauration-rapide", "boulangerie", "marche", "chocolatier", "glacier"],
   culture: ["musee", "theatre", "salle", "cinema", "galerie", "bibliotheque", "centre-culturel"],
   patrimoine: ["monument", "traboule", "lieu-de-culte", "mur-peint", "promenade", "excursion"],
   sport: [
@@ -37,9 +38,9 @@ export const GENRES: Record<Univers, readonly string[]> = {
     "promenade",
   ],
   nature: ["parc", "vue", "excursion"],
-  loisirs: ["activite", "salle-de-jeux", "escape-game", "bowling"],
+  loisirs: ["activite", "salle-de-jeux", "escape-game", "bowling", "danse"],
   etudier: ["bibliotheque", "cafe-wifi", "coworking"],
-  shopping: ["librairie", "friperie"],
+  shopping: ["boutique", "librairie", "friperie"],
 };
 
 /** Given to a must-see that no open source describes; it can belong to any part. */
