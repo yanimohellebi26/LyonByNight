@@ -2,6 +2,7 @@
 
 import { ExternalLink } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { EventDetails } from "@/components/agenda/EventDetails";
 import { ShareToGroupButton } from "@/components/groups/ShareToGroupButton";
 import { Link } from "@/i18n/navigation";
 import { describe } from "@/lib/utils/lieu-line";
@@ -68,6 +69,7 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
           )}
           {event.artiste && <>, {event.artiste}</>}
         </p>
+        <EventDetails event={event} />
         {event.description && (
           <p className="mt-1 line-clamp-2 max-w-[65ch] text-[0.95rem]">{describe(event.description)}</p>
         )}

@@ -624,7 +624,17 @@ export function translateEvent(event: Evenement, locale: string): Evenement {
     ...event,
     titre: translateDescription(event.titre),
     description: translateDescription(event.description),
+    prix_entree: translateEventPrice(event.prix_entree),
   };
+}
+
+/** "Gratuit", "Prix libre" and "7 à 30 €", the three forms the collector writes. */
+function translateEventPrice(price: string | undefined): string | undefined {
+  if (price === "Gratuit") return "Free";
+  if (price === "Prix libre") return "Pay what you want";
+  return price
+    ?.replace(/^([\d,]+) à ([\d,]+) €$/, (_, min: string, max: string) => `€${min.replace(",", ".")} to €${max.replace(",", ".")}`)
+    .replace(/^([\d,]+) €$/, (_, n: string) => `€${n.replace(",", ".")}`);
 }
 
 /** Translate a filter display label (music genres, specificites) */

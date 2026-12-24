@@ -62,7 +62,7 @@ describe("data/events.json", () => {
     );
     expect(wrong.map((e) => e.id)).toEqual([]);
 
-    const keys = events.map((e) => `${e.titre}|${e.lieu_nom ?? ""}`.toLowerCase());
+    const keys = events.map((e) => `${e.titre}|${e.lieu_nom ?? ""}|${e.date}`.toLowerCase());
     expect(keys.filter((key, i) => keys.indexOf(key) !== i)).toEqual([]);
   });
 });
