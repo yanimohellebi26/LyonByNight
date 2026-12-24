@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CityPlan } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
 import { StepDateVibe } from "@/components/soiree/StepDateVibe";
 import { StepSuggestions } from "@/components/soiree/StepSuggestions";
 import { StepSharePlan } from "@/components/soiree/StepSharePlan";
@@ -151,7 +151,7 @@ export default function SoireePage() {
       <aside
         className={`night flex h-96 flex-col md:h-[32rem] lg:sticky lg:top-16 lg:order-none lg:h-[calc(100dvh-4rem)] ${step === 2 ? "order-first" : ""}`}
       >
-        <CityPlan
+        <StreetPlan
           venues={step === 0 ? lit : []}
           others={step === 0 ? city : []}
           stops={step === 0 ? [] : venues}

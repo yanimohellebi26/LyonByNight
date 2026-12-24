@@ -2,7 +2,7 @@
 
 import { useId, useMemo, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CityPlan } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
 import { Button } from "@/components/ui/button";
 import { lastName, rememberName, rememberSortie, useInBrowser, useMesSorties } from "@/hooks/useMesSorties";
 import { Link, useRouter } from "@/i18n/navigation";
@@ -337,7 +337,7 @@ export function SortieForm({ today, from }: SortieFormProps) {
             <p className="max-w-[24ch] font-display text-5xl font-extrabold leading-[0.95]">{t("preview_empty")}</p>
           )}
         </div>
-        <CityPlan
+        <StreetPlan
           venues={located.length === 1 ? located : []}
           stops={located.length > 1 ? located : []}
           activeId={located.length === 1 ? located[0].id : null}

@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarPlus, Check, Copy, MapPinned, Play, Plus, Printer, RefreshCw, Share2, Shuffle } from "lucide-react";
-import { CityPlan } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
 import { Button } from "@/components/ui/button";
 import { useWeekMinute } from "@/hooks/useWeekMinute";
 import { usePathname } from "@/i18n/navigation";
@@ -339,7 +339,7 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
         </div>
 
         <aside className="night flex h-80 flex-col md:h-[28rem] lg:sticky lg:top-16 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[calc(100dvh-4rem)]">
-          <CityPlan
+          <StreetPlan
             stops={plan}
             route
             box={box}

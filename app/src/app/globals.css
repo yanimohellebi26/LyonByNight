@@ -6,7 +6,7 @@
 
 @theme inline {
   --font-sans: "Sofia Sans Variable", system-ui, sans-serif;
-  --font-display: "Sofia Sans Extra Condensed Variable", "Arial Narrow", sans-serif;
+  --font-display: "Sofia Sans Condensed Variable", "Arial Narrow", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -39,111 +39,118 @@
   --radius-3xl: var(--radius);
 }
 
-/* Two inks on cold paper: reflex blue for everything that reads, fluorescent
-   red for "here", "now" and "chosen". Text over red is the two inks overprinted. */
+/* Ink on white paper. Blue is for what can be pressed, coral for "now" and "chosen". */
 :root {
-  --background: #EDEFEE;
-  --foreground: #23309E;
-  --card: #F6F7F6;
-  --card-foreground: #23309E;
-  --popover: #F6F7F6;
-  --popover-foreground: #23309E;
-  --primary: #23309E;
-  --primary-foreground: #EDEFEE;
-  --secondary: #DEE2EA;
-  --secondary-foreground: #23309E;
-  --muted: #DEE2EA;
-  --muted-foreground: #4B56A6;
-  --accent: #DEE2EA;
-  --accent-foreground: #23309E;
-  --signal: #FF4A4A;
-  --signal-foreground: #230E2E;
-  --destructive: #A81D2B;
-  --border: #B7BEDB;
-  --input: #7580BC;
-  --ring: #23309E;
-  --plan-land: #F6F7F6;
-  --plan-line: #8C95C9;
-  --plan-water: #4A57B4;
-  --radius: 0.25rem;
+  --background: #F7F7F5;
+  --foreground: #1B2030;
+  --card: #FFFFFF;
+  --card-foreground: #1B2030;
+  --popover: #FFFFFF;
+  --popover-foreground: #1B2030;
+  --primary: #2F45C5;
+  --primary-foreground: #FFFFFF;
+  --secondary: #ECEEF3;
+  --secondary-foreground: #1B2030;
+  --muted: #ECEEF3;
+  --muted-foreground: #565D70;
+  --accent: #ECEEF3;
+  --accent-foreground: #1B2030;
+  --signal: #FF6B5E;
+  --signal-foreground: #2A0D0A;
+  --destructive: #B42318;
+  --border: #DADDE5;
+  --input: #848B9E;
+  --ring: #2F45C5;
+  --plan-land: #FFFFFF;
+  --plan-line: #B9BFCC;
+  --plan-water: #5B93BF;
+  --radius: 0.5rem;
+  --univers-sortir: #C2255C;
+  --univers-manger: #D9480F;
+  --univers-culture: #7048E8;
+  --univers-patrimoine: #8D5A2B;
+  --univers-sport: #1971C2;
+  --univers-nature: #2B8A3E;
+  --univers-loisirs: #0B7285;
+  --univers-etudier: #495057;
+  --univers-shopping: #946200;
 }
 
-/* The same sheet at night: very dark blue paper, both inks lightened. */
+/* The same at night: charcoal, never pure black. */
 .dark {
-  --background: #0F1330;
-  --foreground: #D6DCFA;
-  --card: #161B3F;
-  --card-foreground: #D6DCFA;
-  --popover: #161B3F;
-  --popover-foreground: #D6DCFA;
-  --primary: #AAB6FF;
-  --primary-foreground: #0F1330;
-  --secondary: #20274F;
-  --secondary-foreground: #D6DCFA;
-  --muted: #20274F;
-  --muted-foreground: #9DA8DC;
-  --accent: #20274F;
-  --accent-foreground: #D6DCFA;
-  --signal: #FF7B74;
-  --signal-foreground: #1C0B25;
+  --background: #12151D;
+  --foreground: #E9ECF4;
+  --card: #1B1F2A;
+  --card-foreground: #E9ECF4;
+  --popover: #1B1F2A;
+  --popover-foreground: #E9ECF4;
+  --primary: #A9B7FF;
+  --primary-foreground: #12151D;
+  --secondary: #262B38;
+  --secondary-foreground: #E9ECF4;
+  --muted: #262B38;
+  --muted-foreground: #A3AABC;
+  --accent: #262B38;
+  --accent-foreground: #E9ECF4;
+  --signal: #FF8A80;
+  --signal-foreground: #2A0D0A;
   --destructive: #FF9A94;
-  --border: #343D74;
-  --input: #5F6BB0;
-  --ring: #AAB6FF;
-  --plan-land: #161B3F;
-  --plan-line: #4C589F;
-  --plan-water: #5464C8;
+  --border: #333949;
+  --input: #6F778C;
+  --ring: #A9B7FF;
+  --plan-land: #1B1F2A;
+  --plan-line: #434B5E;
+  --plan-water: #4F86B3;
 }
 
-/* The city after dark: a sheet printed solid blue, paper left bare for the text.
-   Anything inside a .night block takes these colours, in both themes. */
+/* A dark band inside a page, in both themes. */
 .night {
-  --background: #18226F;
-  --foreground: #EDEFEE;
-  --card: #202C8C;
-  --card-foreground: #EDEFEE;
-  --primary: #EDEFEE;
-  --primary-foreground: #18226F;
-  --secondary: #2B389F;
-  --secondary-foreground: #EDEFEE;
-  --muted: #2B389F;
-  --muted-foreground: #BAC3F0;
-  --accent: #2B389F;
-  --accent-foreground: #EDEFEE;
-  --signal: #FF5F5A;
-  --signal-foreground: #230E2E;
+  --background: #1D2333;
+  --foreground: #F4F5F8;
+  --card: #283045;
+  --card-foreground: #F4F5F8;
+  --primary: #F4F5F8;
+  --primary-foreground: #1D2333;
+  --secondary: #313A52;
+  --secondary-foreground: #F4F5F8;
+  --muted: #313A52;
+  --muted-foreground: #B8BFD0;
+  --accent: #313A52;
+  --accent-foreground: #F4F5F8;
+  --signal: #FF7A6E;
+  --signal-foreground: #2A0D0A;
   --destructive: #FFB0AB;
-  --border: #3E4BB4;
-  --input: #8490E0;
-  --ring: #EDEFEE;
-  --plan-land: #212D90;
-  --plan-line: #4655BF;
-  --plan-water: #7F8CE2;
+  --border: #404A64;
+  --input: #8E97AE;
+  --ring: #F4F5F8;
+  --plan-land: #283045;
+  --plan-line: #4E5975;
+  --plan-water: #6BA3CF;
   background-color: var(--background);
   color: var(--foreground);
 }
 .dark .night {
-  --background: #090C22;
-  --foreground: #E3E7FC;
-  --card: #12173A;
-  --card-foreground: #E3E7FC;
-  --primary: #D6DCFA;
-  --primary-foreground: #090C22;
-  --secondary: #1C2350;
-  --secondary-foreground: #E3E7FC;
-  --muted: #1C2350;
-  --muted-foreground: #A5B0E4;
-  --accent: #1C2350;
-  --accent-foreground: #E3E7FC;
-  --signal: #FF7B74;
-  --signal-foreground: #1C0B25;
+  --background: #0C0E14;
+  --foreground: #F4F5F8;
+  --card: #161A24;
+  --card-foreground: #F4F5F8;
+  --primary: #F4F5F8;
+  --primary-foreground: #0C0E14;
+  --secondary: #222734;
+  --secondary-foreground: #F4F5F8;
+  --muted: #222734;
+  --muted-foreground: #B8BFD0;
+  --accent: #222734;
+  --accent-foreground: #F4F5F8;
+  --signal: #FF7A6E;
+  --signal-foreground: #2A0D0A;
   --destructive: #FF9A94;
-  --border: #2C3569;
-  --input: #6572BD;
-  --ring: #D6DCFA;
-  --plan-land: #131942;
-  --plan-line: #35407F;
-  --plan-water: #5464C8;
+  --border: #2C3242;
+  --input: #737B90;
+  --ring: #F4F5F8;
+  --plan-land: #161A24;
+  --plan-line: #3A4254;
+  --plan-water: #4F86B3;
 }
 
 @layer base {
@@ -192,17 +199,24 @@
   }
 }
 
-/* Mapbox's stylesheet loads after this one and paints its popup white: hence !important. */
-.lieu-popup .mapboxgl-popup-content {
-  padding: 0 !important;
-  border: 2px solid var(--primary);
-  border-radius: 2px !important;
+/* The controls of the street map, in the colours of the site. */
+.maplibregl-map {
+  font: inherit;
+}
+.maplibregl-ctrl-group {
   background: var(--card) !important;
-  box-shadow: none !important;
 }
-.lieu-popup .mapboxgl-popup-tip {
-  border-top-color: var(--primary) !important;
+.maplibregl-ctrl-group button {
+  width: 40px !important;
+  height: 40px !important;
 }
-.lieu-popup .mapboxgl-popup-close-button {
-  display: none;
+.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
+  filter: invert(1);
+}
+@media (max-width: 767px) {
+  /* Above the bar that opens the list. */
+  .carte-page .maplibregl-ctrl-bottom-right,
+  .carte-page .maplibregl-ctrl-bottom-left {
+    bottom: 3.25rem;
+  }
 }

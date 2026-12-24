@@ -16,7 +16,7 @@ import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 // Sofia Sans (OFL) ships with the site: the build does not depend on Google Fonts.
 import "@fontsource-variable/sofia-sans";
-import "@fontsource-variable/sofia-sans-extra-condensed";
+import "@fontsource-variable/sofia-sans-condensed";
 import "../globals.css";
 
 const THEME_SCRIPT = `try{if(localStorage.getItem("lng-theme")==="dark")document.documentElement.classList.add("dark")}catch{}`;

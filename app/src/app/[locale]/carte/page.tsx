@@ -19,7 +19,7 @@ import { Link } from "@/i18n/navigation";
 import { formatDistance } from "@/lib/geo/route";
 import { TOGGLES, type GuideResults } from "@/lib/guide/filters";
 import { placeLine } from "@/lib/guide/line";
-import type { LieuListe, LieuPoint } from "@/types/guide";
+import { UNIVERS, type LieuListe, type LieuPoint } from "@/types/guide";
 
 const PAGE_SIZE = 30;
 /** A day out rarely holds more. */
@@ -29,7 +29,10 @@ interface Answer {
   readonly query: string;
   readonly data: readonly LieuListe[];
   readonly page: number;
-  readonly meta: Omit<GuideResults, "lieux"> & { readonly total: number; readonly pages: number };
+  readonly meta: Omit<GuideResults, "lieux"> & {
+    readonly total: number;
+    readonly pages: number;
+  };
 }
 
 const ICON_BUTTON = "grid size-11 shrink-0 place-items-center rounded-sm";
@@ -38,6 +41,7 @@ export default function CartePage() {
   const t = useTranslations("map");
   const tNav = useTranslations("nav");
   const tGuide = useTranslations("guide");
+  const tUnivers = useTranslations("univers");
   const locale = useLocale();
   const labels = useLabels();
 
@@ -105,7 +109,7 @@ export default function CartePage() {
       void setFocusSlug(place?.slug ?? null);
       if (place) setSheetOpen(false);
     },
-    [setFocusSlug]
+    [setFocusSlug],
   );
   const [seen, setSeen] = useState<ReadonlyMap<string, LieuPoint>>(new Map());
   const fresh = points.filter((p) => chosen.includes(p.slug) && !seen.has(p.slug));
@@ -120,12 +124,12 @@ export default function CartePage() {
           : null
         : chosen.length < MAX_CHOSEN
           ? [...chosen, slug]
-          : chosen
+          : chosen,
     );
 
   const around = useMemo(
     () => (filters.pres ? { ...filters.pres, radius: filters.rayon } : null),
-    [filters.pres, filters.rayon]
+    [filters.pres, filters.rayon],
   );
   const filterCount =
     TOGGLES.filter((k) => filters[k]).length +
@@ -141,7 +145,13 @@ export default function CartePage() {
     <div className="space-y-4">
       <GuideFilters state={state} facettes={answer?.meta.facettes ?? null} stacked symbols />
       <AddressSearch
-        onSelect={(lat, lng) => set({ pres: `${lat.toFixed(4)},${lng.toFixed(4)}`, rayon: "1", tri: "distance" })}
+        onSelect={(lat, lng) =>
+          set({
+            pres: `${lat.toFixed(4)},${lng.toFixed(4)}`,
+            rayon: "1",
+            tri: "distance",
+          })
+        }
         onClear={() => set({ pres: null, rayon: null, tri: null })}
         placeholder={t("address")}
       />
@@ -205,7 +215,9 @@ export default function CartePage() {
                     <span className="block text-[0.95rem] text-muted-foreground">
                       {[
                         lieu.distance !== undefined &&
-                          tGuide("away", { distance: formatDistance(lieu.distance, locale) }),
+                          tGuide("away", {
+                            distance: formatDistance(lieu.distance, locale),
+                          }),
                         placeLine(lieu),
                       ]
                         .filter(Boolean)
@@ -219,7 +231,9 @@ export default function CartePage() {
                 <button
                   type="button"
                   aria-pressed={isChosen}
-                  aria-label={t(isChosen ? "unchoose_named" : "choose_named", { name: lieu.nom })}
+                  aria-label={t(isChosen ? "unchoose_named" : "choose_named", {
+                    name: lieu.nom,
+                  })}
                   disabled={!isChosen && chosen.length >= MAX_CHOSEN}
                   onClick={() => toggleChosen(lieu.slug)}
                   className={`${ICON_BUTTON} disabled:opacity-40 ${
@@ -241,7 +255,9 @@ export default function CartePage() {
             onClick={() => setPage(answer.page + 1)}
             className="min-h-11 w-full rounded-sm border border-input font-semibold hover:bg-secondary"
           >
-            {t("more", { count: Math.min(PAGE_SIZE, answer.meta.total - answer.data.length) })}
+            {t("more", {
+              count: Math.min(PAGE_SIZE, answer.meta.total - answer.data.length),
+            })}
           </button>
         </div>
       )}
@@ -275,10 +291,35 @@ export default function CartePage() {
       {filterCount > 0 && <span className="tabular-nums">{filterCount}</span>}
     </button>
   );
+  const sections = (
+    <div
+      role="group"
+      aria-label={tGuide("univers")}
+      className="scrollbar-hide flex gap-2 overflow-x-auto p-2 md:p-3 md:pl-12"
+    >
+      {UNIVERS.map((id) => {
+        const active = filters.univers === id;
+        return (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => set({ univers: active ? null : id, genre: null })}
+            className={`flex h-10 shrink-0 items-center gap-1.5 rounded-full pl-1.5 pr-3.5 font-semibold shadow-[0_1px_4px_rgb(0_0_0/0.35)] ${
+              active ? "bg-foreground text-background" : "bg-card text-foreground hover:bg-secondary"
+            }`}
+          >
+            <PlaceSymbol univers={id} className="size-7" />
+            {tUnivers(id)}
+          </button>
+        );
+      })}
+    </div>
+  );
   const count = total === undefined ? t("loading") : tGuide("results", { count: total });
 
   return (
-    <div className="relative flex h-[calc(100dvh-8rem)] overflow-hidden md:h-[calc(100dvh-4rem)]">
+    <div className="carte-page relative flex h-[calc(100dvh-8rem)] overflow-hidden md:h-[calc(100dvh-4rem)]">
       <h1 className="sr-only">{tNav("map")}</h1>
 
       {/* Beside the map from a tablet up */}
@@ -316,10 +357,12 @@ export default function CartePage() {
           onClick={() => setPanelOpen((v) => !v)}
           aria-label={t(panelOpen ? "hide_list" : "show_list")}
           aria-expanded={panelOpen}
-          className="absolute left-0 top-3 z-10 hidden h-11 w-8 place-items-center border-2 border-l-0 border-primary bg-background hover:bg-secondary md:grid"
+          className="absolute left-0 top-3 z-20 hidden h-10 w-8 place-items-center border-2 border-l-0 border-primary bg-background hover:bg-secondary md:grid"
         >
           {panelOpen ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
         </button>
+
+        <div className="absolute inset-x-0 top-[3.75rem] z-10 md:top-0">{sections}</div>
 
         {/* Over the map on a phone */}
         <div className="absolute inset-x-0 top-0 z-20 flex gap-2 bg-background p-2 md:hidden">

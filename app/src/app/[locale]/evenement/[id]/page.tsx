@@ -3,7 +3,7 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { AddToCalendar } from "@/components/events/AddToCalendar";
 import { EventLine } from "@/components/events/Agenda";
-import { CityPlan } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { ACTION_SECOND, LEFT_EDGE, LINK } from "@/components/sorties/styles";
@@ -100,7 +100,7 @@ export default async function EvenementPage({ params }: PageProps) {
         </div>
         {located.length > 0 && (
           <div className="relative">
-            <CityPlan
+            <StreetPlan
               venues={located}
               activeId={located[0].id}
               box={boxOfVenues(located, { min: 300 })}

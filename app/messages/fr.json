@@ -361,7 +361,12 @@
     "chosen": "{count, plural, one {# adresse choisie} other {# adresses choisies}}",
     "make_route": "En faire un parcours",
     "more": "{count, plural, one {Afficher la dernière} other {Afficher # adresses de plus}}",
-    "see": "{count, plural, =0 {Aucune adresse} one {Voir l'adresse} other {Voir les # adresses}}"
+    "see": "{count, plural, =0 {Aucune adresse} one {Voir l'adresse} other {Voir les # adresses}}",
+    "zoom_in": "Zoomer",
+    "zoom_out": "Dézoomer",
+    "find_me": "Où suis-je ?",
+    "find_me_off": "Position indisponible",
+    "open_quarter": "{name}, {count} adresses : zoomer"
   },
   "footer": {
     "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",

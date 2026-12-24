@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { CityPlan } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
 import { forgetSortie, rememberSortie, useMesSorties } from "@/hooks/useMesSorties";
 import { Link, useRouter } from "@/i18n/navigation";
 import { longDay } from "@/lib/calendar/paris";
@@ -155,7 +155,7 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
         <section aria-label={t("where")} className="night order-3 flex flex-col lg:order-none">
           {/* On a wide screen the plan takes the height of the invitation, not its own. */}
           <div className="relative lg:flex-1">
-            <CityPlan
+            <StreetPlan
               venues={located.length === 1 ? located : []}
               stops={located.length > 1 ? located : []}
               activeId={located.length === 1 ? located[0].id : null}

@@ -27,7 +27,9 @@ export function PlaceCard({ place, chosen, onChoose, onClose }: PlaceCardProps) 
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`/api/guide/${encodeURIComponent(place.id)}`, { signal: controller.signal })
+    fetch(`/api/guide/${encodeURIComponent(place.id)}`, {
+      signal: controller.signal,
+    })
       .then((r) => r.json())
       .then((json) => json.success && setLieu(json.data as Lieu))
       .catch(() => {}); // the name and the link to the page are enough

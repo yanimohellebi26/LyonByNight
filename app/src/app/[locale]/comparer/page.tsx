@@ -6,7 +6,7 @@ import { parseAsArrayOf, parseAsString, useQueryState } from "nuqs";
 import { Search, X } from "lucide-react";
 import { HoursBar, OpenState } from "@/components/guide/Hours";
 import { useLabels } from "@/components/guide/useLabels";
-import { CityPlan } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
 import { DistrictStamp } from "@/components/plan/DistrictStamp";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { Link } from "@/i18n/navigation";
@@ -161,7 +161,7 @@ export default function ComparerPage() {
   const side = (i: number) => (duel && i === 0 ? "order-1 md:text-right" : duel ? "order-3" : "");
 
   const plan = (
-    <CityPlan
+    <StreetPlan
       stops={selected}
       route={duel}
       box={box}
@@ -244,7 +244,7 @@ export default function ComparerPage() {
           {search}
         </div>
         <aside className="night h-80 md:h-[30rem] lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)]">
-          <CityPlan
+          <StreetPlan
             venues={offered}
             others={points}
             stops={selected}

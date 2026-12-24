@@ -44,7 +44,10 @@ export function DrawnMap({
 
   /* Where the filters lead; a click on a group goes further, until they change. */
   const asked = useMemo(() => {
-    if (around && isOnPlan(around)) return boxAround([project(around)], { min: (around.radius ?? 1) * KM * 2.4 });
+    if (around && isOnPlan(around))
+      return boxAround([project(around)], {
+        min: (around.radius ?? 1) * KM * 2.4,
+      });
     return boxOfDistrict(district);
   }, [around, district]);
   useEffect(() => {
@@ -66,7 +69,9 @@ export function DrawnMap({
   const box = useMemo(() => {
     const wide = opened ?? asked;
     if (!selected || !isOnPlan(selected.coordonnees)) return wide;
-    const near = boxAround([project(selected.coordonnees)], { min: Math.min(260, wide.w) });
+    const near = boxAround([project(selected.coordonnees)], {
+      min: Math.min(260, wide.w),
+    });
     // On a phone the card covers the lower half: the place goes above it.
     return size.w < 700 ? { ...near, y: near.y + size.h * 0.24 * (near.w / size.w) } : near;
   }, [opened, selected, asked, size]);

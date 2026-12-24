@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
-import { CityPlan, type PlanVenue } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
+import type { PlanVenue } from "@/components/plan/CityPlan";
 import { useRouter } from "@/i18n/navigation";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfDistrict, boxOfVenues } from "@/lib/geo/plan-view";
@@ -28,7 +29,7 @@ export function VenuePlan({ venue, around, district, className = "" }: VenuePlan
 
   return (
     <div className={`relative ${className}`}>
-      <CityPlan
+      <StreetPlan
         venues={venues}
         others={around}
         box={box}

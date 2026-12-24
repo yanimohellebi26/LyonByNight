@@ -361,7 +361,12 @@
     "chosen": "{count, plural, one {# place chosen} other {# places chosen}}",
     "make_route": "Make it a route",
     "more": "{count, plural, one {Show the last one} other {Show # more places}}",
-    "see": "{count, plural, =0 {No place} one {See the place} other {See the # places}}"
+    "see": "{count, plural, =0 {No place} one {See the place} other {See the # places}}",
+    "zoom_in": "Zoom in",
+    "zoom_out": "Zoom out",
+    "find_me": "Where am I?",
+    "find_me_off": "Position unavailable",
+    "open_quarter": "{name}, {count} places: zoom in"
   },
   "footer": {
     "disclaimer": "Hours and prices are indicative: check with the place before you go.",

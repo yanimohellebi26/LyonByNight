@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
 import { PlaceRow } from "@/components/guide/PlaceRow";
-import { CityPlan } from "@/components/plan/CityPlan";
+import { StreetPlan } from "@/components/map/StreetPlan";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { isDemoUser } from "@/lib/demo-user";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -130,7 +130,7 @@ export default function ProfilPage() {
             {memberSince && <>, {t("member_since", { date: memberSince })}</>}
           </p>
         </div>
-        <CityPlan
+        <StreetPlan
           venues={favorites}
           others={points}
           activeId={activeId}
