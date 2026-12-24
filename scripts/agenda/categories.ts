@@ -53,6 +53,8 @@ export function classer(lu: Lu, source: Pick<Source, "categories">): { type: Eve
   if (ETUDIANT.test(titre) || ETUDIANT.test(mots)) categories.add("etudiant");
   const jeune = lu.age_max != null && lu.age_max > 0 && lu.age_max <= AGE_JEUNESSE;
   if (jeune || ENFANTS.test(titre) || ENFANTS_TITRE.test(titre) || ((ENFANTS.test(mots) || ENFANTS_MOT.test(mots)) && !ADULTES.test(mots))) categories.add("famille");
+  // "12h marathon" is the length of a club night.
+  if (lu.type === "dj_set" || lu.type === "concert") categories.delete("sport");
   // An opera or a children's show is not a night out.
   if (categories.has("famille")) categories.delete("soiree");
 

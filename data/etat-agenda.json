@@ -1,6 +1,6 @@
 {
- "genere_le": "2026-12-24T17:43:44.516Z",
- "total": 885,
+ "genere_le": "2026-12-24T17:46:03.692Z",
+ "total": 884,
  "sources": [
   {
    "id": "crous",
@@ -11,7 +11,7 @@
    "nombre": 45,
    "lu_le": "2026-12-24",
    "erreur": "réponse 404",
-   "pannes_de_suite": 1
+   "pannes_de_suite": 2
   },
   {
    "id": "associations",
@@ -85,7 +85,7 @@
    "page": "https://www.laclefdevoute.fr/concerts-de-jazz-a-lyon/",
    "condition": "Calendrier public du club de jazz, en schema.org et à l'abonnement, aucune restriction trouvée.",
    "statut": "ok",
-   "nombre": 22,
+   "nombre": 21,
    "lu_le": "2026-12-24",
    "erreur": null,
    "pannes_de_suite": 0

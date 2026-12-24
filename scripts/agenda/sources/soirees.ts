@@ -86,10 +86,9 @@ export const paddysCorner: Source = {
   hote: "paddyscorner.com",
   categories: ["soiree"],
   lire: async (contexte) =>
-    (await lireFiches(liensPaddy(await contexte.client.texte(PADDY)), contexte)).map((lu) => ({
-      ...lu,
-      type: /quiz/.test(simple(lu.titre)) ? ("quiz" as const) : ("concert" as const),
-    })),
+    (await lireFiches(liensPaddy(await contexte.client.texte(PADDY)), contexte)).map((lu) =>
+      /quiz/.test(simple(lu.titre)) ? { ...lu, type: "quiz" as const } : { ...lu, type: "concert" as const, categories: ["concert" as const] }
+    ),
 };
 
 // ── La Clef de Voûte ───────────────────────────────────────────────────────
@@ -106,7 +105,16 @@ export const clefDeVoute: Source = {
     lireJsonLd(await client.texte(CLEF)).flatMap((e) => {
       const lu = depuisJsonLd(e);
       // "17h30 – THE AFTER SHOPPING SESSION": the time has its own field.
-      return lu ? [{ ...lu, titre: lu.titre.replace(/^\d{1,2}h\d{0,2}\s*[–-]\s*/, ""), type: "concert" as const }] : [];
+      if (!lu) return [];
+      return [
+        {
+          ...lu,
+          titre: lu.titre.replace(/^\d{1,2}h\d{0,2}\s*[–-]\s*/i, ""),
+          // The page says "Participation libre" where the data say 0.
+          prix: /^0\b/.test(lu.prix ?? "") ? "Prix libre" : lu.prix,
+          type: "concert" as const,
+        },
+      ];
     }),
 };
 
@@ -147,12 +155,11 @@ export function lireRayonne(html: string, aujourdhui: string): Lu[] {
           adresse: "7 rue Henri Legay",
           code_postal: "69100",
           ville: "Villeurbanne",
-          mots,
           ...(club
             ? { type: "dj_set" as const, categories: ["soiree" as const] }
             : mots.includes("Musique") && !/market|marche|bourse/.test(simple(titre))
               ? { type: "concert" as const, categories: ["concert" as const] }
-              : {}),
+              : { mots: mots.filter((m) => m !== "Musique") }),
         },
       ];
     });

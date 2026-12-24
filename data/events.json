@@ -103,35 +103,6 @@
   "heure_fin": "19:00"
  },
  {
-  "id": "19h-the-before-dinner-session-e2c6c3",
-  "titre": "19H – THE BEFORE DINNER SESSION",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "19:00",
-  "type": "concert",
-  "categories": [
-   "concert",
-   "soiree"
-  ],
-  "lieu_id": "l3-11",
-  "lieu_nom": "La Clef de Voûte",
-  "adresse": "1 place Chardonnet, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.770881,
-   "lng": 4.834358
-  },
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/",
-  "liens": [
-   {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/"
-   }
-  ],
-  "heure_fin": "20:30"
- },
- {
   "id": "le-divan-soiree-reveillon-noel-e600c1",
   "titre": "Le Divan - soirée Réveillon Noel",
   "description": "",
@@ -160,6 +131,47 @@
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-divan-soiree-reveillon-noel",
     "lu_le": "2026-12-24"
+   }
+  ]
+ },
+ {
+  "id": "the-before-dinner-session-d9e1ce",
+  "titre": "THE BEFORE DINNER SESSION",
+  "description": "",
+  "date": "2026-12-24",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/"
+   }
+  ],
+  "heure_fin": "20:30",
+  "seances": [
+   {
+    "date": "2026-12-24",
+    "heure_debut": "19:00",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2026-12-31",
+    "heure_debut": "20:30",
+    "heure_fin": "22:00"
    }
   ]
  },
@@ -445,7 +457,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "l3-11",
   "lieu_nom": "La Clef de Voûte",
@@ -500,7 +512,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -783,7 +795,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "l3-11",
   "lieu_nom": "La Clef de Voûte",
@@ -826,7 +838,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -1657,7 +1669,7 @@
     "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-mercredi-18/"
    }
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "heure_fin": "23:30",
   "seances": [
@@ -1684,7 +1696,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -1780,8 +1792,8 @@
   ]
  },
  {
-  "id": "17h30-the-sunset-session-218eae",
-  "titre": "17H30 – THE SUNSET SESSION",
+  "id": "the-sunset-session-6765f3",
+  "titre": "THE SUNSET SESSION",
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "17:30",
@@ -1855,35 +1867,6 @@
     "lu_le": "2026-12-24"
    }
   ]
- },
- {
-  "id": "19h00-the-twilight-session-7393ca",
-  "titre": "19H00 – THE TWILIGHT SESSION",
-  "description": "",
-  "date": "2026-12-31",
-  "heure_debut": "19:00",
-  "type": "concert",
-  "categories": [
-   "concert",
-   "soiree"
-  ],
-  "lieu_id": "l3-11",
-  "lieu_nom": "La Clef de Voûte",
-  "adresse": "1 place Chardonnet, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.770881,
-   "lng": 4.834358
-  },
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h00-the-twilight-session/",
-  "liens": [
-   {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h00-the-twilight-session/"
-   }
-  ],
-  "heure_fin": "20:30"
  },
  {
   "id": "cabaret-du-nouvel-an-les-boudoirs-76ccf6",
@@ -2073,6 +2056,35 @@
   ]
  },
  {
+  "id": "the-twilight-session-506de0",
+  "titre": "THE TWILIGHT SESSION",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "19:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h00-the-twilight-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h00-the-twilight-session/"
+   }
+  ],
+  "heure_fin": "20:30"
+ },
+ {
   "id": "le-grand-soir-de-l-annee-cdd74b",
   "titre": "Le Grand Soir de l'Année",
   "description": "",
@@ -2131,37 +2143,32 @@
   ]
  },
  {
-  "id": "20h30-the-before-dinner-session-5d97b8",
-  "titre": "20H30 – THE BEFORE DINNER SESSION",
+  "id": "23-59-nye-12h-marathon-w-ueberrest-kichta-rekkt-ccb78b",
+  "titre": "23:59 – NYE – 12H MARATHON w/ UEBERREST, KICHTA, REKKT & MORE",
   "description": "",
   "date": "2026-12-31",
-  "heure_debut": "20:30",
-  "type": "concert",
+  "heure_debut": "22:00",
+  "heure_fin": "10:00",
+  "type": "dj_set",
   "categories": [
-   "concert",
    "soiree"
   ],
-  "lieu_id": "l3-11",
-  "lieu_nom": "La Clef de Voûte",
-  "adresse": "1 place Chardonnet, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.770881,
-   "lng": 4.834358
-  },
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-the-before-dinner-session/",
+  "lieu_id": "",
+  "lieu_nom": "La Rayonne",
+  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "source": "la_rayonne",
+  "url": "https://larayonne.org/evenement/2359-nye-12h-marathon-w-ueberrest-kichta-rekkt-more/",
   "liens": [
    {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-the-before-dinner-session/"
+    "source": "la_rayonne",
+    "url": "https://larayonne.org/evenement/2359-nye-12h-marathon-w-ueberrest-kichta-rekkt-more/"
    }
-  ],
-  "heure_fin": "22:00"
+  ]
  },
  {
-  "id": "22h00-bal-swing-jazz-live-the-midnight-session-10cd06",
-  "titre": "22H00 – BAL SWING – JAZZ LIVE – THE MIDNIGHT SESSION",
+  "id": "bal-swing-jazz-live-the-midnight-session-4971d4",
+  "titre": "BAL SWING – JAZZ LIVE – THE MIDNIGHT SESSION",
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "22:00",
@@ -2183,32 +2190,6 @@
    }
   ],
   "heure_fin": "23:30"
- },
- {
-  "id": "23-59-nye-12h-marathon-w-ueberrest-kichta-rekkt-ccb78b",
-  "titre": "23:59 – NYE – 12H MARATHON w/ UEBERREST, KICHTA, REKKT & MORE",
-  "description": "",
-  "date": "2026-12-31",
-  "heure_debut": "22:00",
-  "heure_fin": "10:00",
-  "type": "dj_set",
-  "categories": [
-   "soiree",
-   "sport",
-   "concert"
-  ],
-  "lieu_id": "",
-  "lieu_nom": "La Rayonne",
-  "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
-  "zone": "villeurbanne",
-  "source": "la_rayonne",
-  "url": "https://larayonne.org/evenement/2359-nye-12h-marathon-w-ueberrest-kichta-rekkt-more/",
-  "liens": [
-   {
-    "source": "la_rayonne",
-    "url": "https://larayonne.org/evenement/2359-nye-12h-marathon-w-ueberrest-kichta-rekkt-more/"
-   }
-  ]
  },
  {
   "id": "this-is-2027-owenruga-no2t-more-db3af6",
@@ -2512,7 +2493,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -2539,7 +2520,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "l3-11",
   "lieu_nom": "La Clef de Voûte",
@@ -5152,7 +5133,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -5635,7 +5616,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -5661,7 +5642,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "l3-11",
   "lieu_nom": "La Clef de Voûte",
@@ -5702,6 +5683,7 @@
   "heure_fin": "23:00",
   "type": "concert",
   "categories": [
+   "concert",
    "soiree"
   ],
   "lieu_id": "l3-97",
@@ -6149,7 +6131,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -6189,7 +6171,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "l3-11",
   "lieu_nom": "La Clef de Voûte",
@@ -7621,7 +7603,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "l3-11",
   "lieu_nom": "La Clef de Voûte",
@@ -7652,7 +7634,7 @@
    "concert",
    "soiree"
   ],
-  "prix_entree": "Gratuit",
+  "prix_entree": "Prix libre",
   "gratuit": true,
   "lieu_id": "",
   "lieu_nom": "Les Grandes Voûtes",
@@ -9534,6 +9516,7 @@
   "heure_fin": "23:00",
   "type": "concert",
   "categories": [
+   "concert",
    "soiree"
   ],
   "lieu_id": "l3-97",
@@ -13783,8 +13766,7 @@
   "heure_fin": "05:00",
   "type": "dj_set",
   "categories": [
-   "soiree",
-   "concert"
+   "soiree"
   ],
   "lieu_id": "",
   "lieu_nom": "La Rayonne",
@@ -15345,8 +15327,7 @@
   "heure_fin": "05:00",
   "type": "dj_set",
   "categories": [
-   "soiree",
-   "concert"
+   "soiree"
   ],
   "lieu_id": "",
   "lieu_nom": "La Rayonne",
@@ -15700,8 +15681,7 @@
   "heure_fin": "05:00",
   "type": "dj_set",
   "categories": [
-   "soiree",
-   "concert"
+   "soiree"
   ],
   "lieu_id": "",
   "lieu_nom": "La Rayonne",
@@ -15937,10 +15917,8 @@
   "date": "2027-01-31",
   "heure_debut": "10:00",
   "heure_fin": "18:00",
-  "type": "concert",
-  "categories": [
-   "concert"
-  ],
+  "type": "autre",
+  "categories": [],
   "lieu_id": "",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
@@ -20442,8 +20420,7 @@
   "heure_fin": "05:00",
   "type": "dj_set",
   "categories": [
-   "soiree",
-   "concert"
+   "soiree"
   ],
   "lieu_id": "",
   "lieu_nom": "La Rayonne",
@@ -21390,8 +21367,7 @@
   "heure_fin": "05:00",
   "type": "dj_set",
   "categories": [
-   "soiree",
-   "concert"
+   "soiree"
   ],
   "lieu_id": "",
   "lieu_nom": "La Rayonne",
