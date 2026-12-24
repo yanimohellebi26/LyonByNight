@@ -7,11 +7,14 @@
     "start": "npm --prefix app run start",
     "lint": "npm --prefix app run lint",
     "test": "npm --prefix app run test",
+    "guide:collecter": "node scripts/guide/collecter.mjs",
+    "guide:construire": "node scripts/guide/construire.mjs",
     "scrape-events": "npx tsx scripts/scrape-events.ts",
     "seed-supabase": "npx tsx scripts/seed-supabase.ts"
   },
   "devDependencies": {
     "@supabase/supabase-js": "^2.98.0",
-    "cheerio": "^1.2.0"
+    "cheerio": "^1.2.0",
+    "opening_hours": "^3.16.0"
   }
 }

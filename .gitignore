@@ -20,6 +20,12 @@ Thumbs.db
 
 # data (generated/scraped)
 data/*.json
+!data/lieux.json
+!data/adresses.json
+!data/premiere-liste.json
+!data/associations.json
+!data/pratique.json
+!data/events.json
 
 # misc
 *.log
@@ -28,3 +34,7 @@ ideas.md
 ESN_ONE_PAGER.md
 # scratch folder (screenshots, downloads)
 .travail/
+
+# Sources brutes du guide (téléchargées par scripts/guide/collecter.mjs)
+data/sources/
+supabase/.temp/
