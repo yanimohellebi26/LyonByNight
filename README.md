@@ -1,5 +1,7 @@
 # Lyon Night Guide
 
+> **In English.** A guide to Lyon by day and by night, in French and English: 3,269 places, a map, the week's events, and shared outings where friends vote on a date, split the shopping and settle the bill. The assistant answers only with places from the guide. On 31 held-out questions its search finds 94% of the expected places, against 16% for the site's search field. The questions were written by the author, so vaguer requests may do worse. [Open the guide](https://lyon-inky.vercel.app/en).
+
 Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, sport, parcs, lieux pour étudier, l'agenda de la semaine et un assistant qui répond aux questions. L'interface tient en deux couleurs : bleu pour lire, rouge pour « ici », « maintenant » et « choisi ».
 
 **Démo en ligne : [lyon-inky.vercel.app](https://lyon-inky.vercel.app)** (aucune installation, aucun compte requis)
