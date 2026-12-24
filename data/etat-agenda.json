@@ -1,6 +1,6 @@
 {
- "genere_le": "2026-12-24T15:57:18.073Z",
- "total": 768,
+ "genere_le": "2026-12-24T17:43:44.516Z",
+ "total": 885,
  "sources": [
   {
    "id": "crous",
@@ -10,17 +10,19 @@
    "statut": "panne",
    "nombre": 45,
    "lu_le": "2026-12-24",
-   "erreur": "réponse 404"
+   "erreur": "réponse 404",
+   "pannes_de_suite": 1
   },
   {
    "id": "associations",
    "nom": "Associations, relevé à la main",
    "page": "https://lyon-inky.vercel.app/fr/vie-etudiante",
-   "condition": "Dates vérifiées à la main sur le site de chaque association.",
+   "condition": "Dates et rendez-vous réguliers vérifiés à la main sur le site de chaque association.",
    "statut": "ok",
-   "nombre": 4,
+   "nombre": 38,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "aldil",
@@ -30,7 +32,8 @@
    "statut": "ok",
    "nombre": 11,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "ldlc_asvel",
@@ -40,7 +43,8 @@
    "statut": "ok",
    "nombre": 18,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "aaa_lyon",
@@ -50,7 +54,52 @@
    "statut": "ok",
    "nombre": 1,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
+  },
+  {
+   "id": "petit_salon",
+   "nom": "Le Petit Salon",
+   "page": "https://www.lpslyon.fr/programmation/",
+   "condition": "Programme publié par le club en données schema.org, robots.txt ouvert, aucune clause d'extraction dans les mentions légales.",
+   "statut": "ok",
+   "nombre": 15,
+   "lu_le": "2026-12-24",
+   "erreur": null,
+   "pannes_de_suite": 0
+  },
+  {
+   "id": "la_rayonne",
+   "nom": "La Rayonne",
+   "page": "https://larayonne.org/agenda/",
+   "condition": "Reprise autorisée hors usage commercial ou publicitaire, avec le nom, la source et le lien (mentions légales).",
+   "statut": "ok",
+   "nombre": 43,
+   "lu_le": "2026-12-24",
+   "erreur": null,
+   "pannes_de_suite": 0
+  },
+  {
+   "id": "clef_de_voute",
+   "nom": "La Clef de Voûte",
+   "page": "https://www.laclefdevoute.fr/concerts-de-jazz-a-lyon/",
+   "condition": "Calendrier public du club de jazz, en schema.org et à l'abonnement, aucune restriction trouvée.",
+   "statut": "ok",
+   "nombre": 22,
+   "lu_le": "2026-12-24",
+   "erreur": null,
+   "pannes_de_suite": 0
+  },
+  {
+   "id": "paddys_corner",
+   "nom": "Paddy's Corner",
+   "page": "https://paddyscorner.com/fr/events",
+   "condition": "Programme publié par le pub en données schema.org, robots.txt ouvert, aucune clause trouvée.",
+   "statut": "ok",
+   "nombre": 3,
+   "lu_le": "2026-12-24",
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "villeurbanne",
@@ -60,7 +109,8 @@
    "statut": "ok",
    "nombre": 211,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "mediatheques_villeurbanne",
@@ -70,7 +120,8 @@
    "statut": "ok",
    "nombre": 107,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "le_rize",
@@ -80,7 +131,8 @@
    "statut": "ok",
    "nombre": 46,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "villeurbanne_culture",
@@ -90,7 +142,8 @@
    "statut": "ok",
    "nombre": 38,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "cultural_stage",
@@ -100,7 +153,8 @@
    "statut": "ok",
    "nombre": 27,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "lyon_tech_hub",
@@ -110,7 +164,8 @@
    "statut": "ok",
    "nombre": 24,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "lyon_fr",
@@ -120,7 +175,8 @@
    "statut": "ok",
    "nombre": 67,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "visiter_lyon",
@@ -130,7 +186,8 @@
    "statut": "ok",
    "nombre": 423,
    "lu_le": "2026-12-24",
-   "erreur": null
+   "erreur": null,
+   "pannes_de_suite": 0
   }
  ]
 }
