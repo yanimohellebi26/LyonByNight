@@ -1,0 +1,179 @@
+name: Collecte
+
+# Reads the sources of the site, and publishes the data only.
+#
+#   main    what is online: Vercel deploys it. This workflow starts from it, so
+#           the data it tests and publishes go with the code already online.
+#   master  the work in progress. It receives the same data afterwards.
+#
+# To publish code: git push origin master:main
+
+on:
+  schedule:
+    # Monday and Thursday at 05:17 UTC: before the week, and before the weekend.
+    # Not on the hour, when GitHub delays or drops scheduled runs.
+    # Events both days. Places on Monday, and on Thursday if a source was down.
+    - cron: "17 5 * * 1,4"
+  workflow_dispatch:
+    inputs:
+      lieux:
+        description: "Update the places too"
+        type: boolean
+        default: true
+      accepter:
+        description: "Write even if more than 5 % of the places change (read the report of the refused run first)"
+        type: boolean
+        default: false
+
+# Two runs at once would push over each other.
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  # Runs third-party code on third-party pages: it can read the repository, nothing more.
+  collecter:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 100
+    permissions:
+      contents: read
+    outputs:
+      base: ${{ steps.base.outputs.sha }}
+      echec: ${{ steps.evenements.outcome == 'failure' || steps.lieux.outcome == 'failure' }}
+
+    steps:
+      # Actions are pinned to a commit: a tag can be moved.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.19.0"
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            app/package-lock.json
+
+      - name: Install
+        run: npm ci && npm ci --prefix app
+
+      # A collection that refuses its result leaves the data as they were. The
+      # other one still goes through, and the run ends in red (last job).
+      - name: Events
+        id: evenements
+        continue-on-error: true
+        run: npm run scrape-events
+
+      - name: Places
+        id: lieux
+        if: github.event_name == 'schedule' || inputs.lieux
+        continue-on-error: true
+        env:
+          ACCEPTER: ${{ inputs.accepter && '--accepter' || '' }}
+          PLANIFIE: ${{ github.event_name == 'schedule' }}
+        run: |
+          rattraper=""
+          if [ "$PLANIFIE" = true ] && [ "$(date -u +%u)" != 1 ]; then rattraper="--rattraper"; fi
+          npm run scrape-lieux -- $ACCEPTER $rattraper
+
+      # Nothing leaves this job unless the tests on the data and the whole site pass with it.
+      - name: Tests
+        run: npm test
+
+      - name: Build
+        run: npm run build
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: donnees
+          retention-days: 7
+          if-no-files-found: error
+          path: |
+            data/events.json
+            data/etat-agenda.json
+            data/lieux.json
+            data/adresses.json
+            data/redirections.json
+            data/fermes.json
+            data/etat-lieux.json
+            data/suivi/lieux.json
+            data/suivi/a-relire.json
+
+  # May write to the repository, and runs nothing but git.
+  publier:
+    needs: collecter
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ needs.collecter.outputs.base }}
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: donnees
+          path: data
+
+      - name: Commit the data on what is online
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -- data
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update the data"
+          # Not forced: if main moved since the tests, this data was not tested with it.
+          git push origin HEAD:main
+
+      - name: Bring them to master
+        run: |
+          donnees=$(git rev-parse HEAD)
+          git fetch origin master
+          git checkout -B master origin/master
+          if git merge --no-edit "$donnees"; then
+            git push origin master
+          else
+            git merge --abort
+            echo "::warning::The data are online, but master edits the same lines: merge main into master by hand."
+          fi
+
+  signaler:
+    needs: [collecter, publier]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.19.0"
+
+      # No install: Node reads this one TypeScript file by itself.
+      - name: Open, update or close the issue about broken sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/surveillance.ts
+
+      - name: Say it when a collection refused its result
+        if: needs.collecter.outputs.echec == 'true'
+        run: |
+          echo "::error::A collection wrote nothing: see the summary of the run."
+          exit 1

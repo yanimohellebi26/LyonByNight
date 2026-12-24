@@ -45,7 +45,7 @@ Le guide compte 625 adresses du soir (`data/lieux.json`, dont 173 citées par au
 
 Les adresses sont réunies par `scripts/guide/` à partir de trois bases publiques : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Chaque fiche garde ses sources et leur date. Un même lieu décrit par deux sources ne donne qu'une fiche (`scripts/guide/doublons.mjs`) ; les anciennes adresses de page redirigent vers elle (`data/redirections.json`). Quand deux prix se contredisent et qu'aucune source datée ne tranche, le chiffre est retiré.
 
-Le site n'affiche ni note, ni fourchette de prix, ni photo d'établissement. Les premières versions en montraient, tirées en grande partie de l'API Yelp : ses conditions ne permettent pas de les conserver, et les notes avaient été recalculées. Ces fichiers et les scripts qui les produisaient ont été supprimés en décembre 2026. Il reste des trous : 1487 adresses sur 2892 ont des horaires exploitables, et peu donnent un prix.
+Le site n'affiche ni note, ni fourchette de prix, ni photo d'établissement. Les premières versions en montraient, tirées en grande partie de l'API Yelp : ses conditions ne permettent pas de les conserver, et les notes avaient été recalculées. Ces fichiers et les scripts qui les produisaient ont été supprimés en décembre 2026. Il reste des trous : 1664 adresses sur 2892 ont des horaires exploitables, et peu donnent un prix.
 
 ---
 
@@ -147,6 +147,9 @@ LyonByNight/
 ├── data/
 │   ├── lieux.json                # Adresses du soir
 │   ├── adresses.json             # Adresses de jour
+│   ├── etat-lieux.json           # Compte rendu de la dernière mise à jour des lieux, par source
+│   ├── fermes.json               # Lieux retirés, avec la source qui les dit fermés
+│   ├── suivi/                    # Mémoire de la mise à jour, non copiée dans le site
 │   ├── events.json               # Événements, collectés par `npm run scrape-events`
 │   ├── etat-agenda.json          # Compte rendu de la dernière collecte, par source
 │   ├── associations.json         # Associations et rendez-vous réguliers, relevés à la main
@@ -196,6 +199,7 @@ Tests unitaires :
 | `app/src/lib/soiree/vibes.test.ts` | Préparer une soirée : chaque ambiance propose des lieux qui lui correspondent et qui ne sont pas fermés ce soir-là |
 | `app/src/lib/visite/visite.test.ts`, `generate.test.ts` | Visiter Lyon : fermetures, horaires, budget, distances, aucun doublon, toutes les combinaisons de durée et d'envies |
 | `scripts/agenda/lecture.test.ts` | Collecte : chaque lecteur sur des extraits enregistrés (`scripts/agenda/echantillons/`), récurrences ICS, horaires écrits en toutes lettres |
+| `scripts/lieux/lieux.test.ts` | Lieux : horaires en français, choix entre sources, corrections gardées, fermetures, garde-fou de 5 %, lecture des sites officiels, issue de surveillance |
 | `scripts/agenda/collecte.test.ts` | Collecte : doublons, lieux du guide, source en panne, validation avant écriture |
 | `app/src/lib/agenda/agenda.test.ts` | Filtres de l'agenda, flux calendrier, prochaines dates des rendez-vous réguliers, `data/associations.json`, formulaire de proposition |
 | `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
@@ -234,7 +238,14 @@ npm start
 3. Renseigner les variables d'environnement dans le dashboard Vercel
 4. Vercel détecte automatiquement Next.js — pas de config supplémentaire
 
-La démo en ligne est construite depuis la branche `main` (branche de production du projet Vercel). Le développement se fait sur `master` ; la GitHub Action de collecte hebdomadaire (`.github/workflows/scrape-events.yml`) avance `main` sur `master` chaque lundi et jeudi (sans push forcé), ce qui redéploie la démo avec l'agenda à jour.
+La démo en ligne est construite depuis la branche `main` (branche de production du projet Vercel). Le développement se fait sur `master`.
+
+La collecte automatique (`.github/workflows/collecte.yml`) part de `main`, donc du code déjà en ligne : elle n'y ajoute qu'un commit de données, après les tests et le build, puis fusionne ce commit dans `master`. Elle ne publie jamais de code. Pour mettre du code en ligne :
+
+```bash
+git pull origin master             # contient déjà les données de main
+git push origin master:main        # refusé si main a avancé entre-temps
+```
 
 ---
 
@@ -244,15 +255,39 @@ Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
 
 | Script | Rôle |
 |--------|------|
-| `guide/collecter.mjs` puis `guide/construire.mjs` (`npm run guide:collecter`, `guide:construire`) | Collecte des bases publiques, puis réunion des doublons et écriture de `data/lieux.json`, `data/adresses.json` et `data/redirections.json` |
 | `scrape-events.ts`, `agenda/` | Agenda des événements, voir ci-dessous |
+| `scrape-lieux.ts`, `lieux/` | Mise à jour des lieux et de leurs horaires, voir ci-dessous |
+| `surveillance.ts` | Issue GitHub quand une source échoue deux fois de suite |
+| `guide/construire.mjs` | Première construction du guide. Ne sert plus qu'à tout refaire (`RECONSTRUIRE=1`) ; ses règles de classement (`guide/classer.mjs`) servent aussi à la mise à jour |
 | `run-migrations.ts` | Migrations SQL de Supabase |
 
 ```bash
 npm ci                             # dépendances de la racine
 npm run scrape-events              # met à jour data/events.json et data/etat-agenda.json
 npm run scrape-events -- --essai   # lit les sources sans rien écrire
+npm run scrape-lieux               # met à jour les lieux (10 à 20 minutes)
+npm run scrape-lieux -- --essai    # compte rendu sans rien écrire
 ```
+
+### Ce qui tourne tout seul
+
+`.github/workflows/collecte.yml`, à 05:17 UTC : l'agenda le lundi et le jeudi ; les lieux le lundi, et de nouveau le jeudi si une source était en panne. On peut aussi la lancer à la main depuis l'onglet Actions. `data/etat-agenda.json` et `data/etat-lieux.json` donnent pour chaque source le dernier succès, le nombre lu, l'erreur et le nombre d'échecs de suite. À partir de deux, une issue s'ouvre ; elle se met à jour, puis se ferme quand la source répond.
+
+### Mise à jour des lieux
+
+| Source | Ce qu'on y lit | Condition |
+|--------|----------------|-----------|
+| OpenStreetMap, par les serveurs Overpass d'OpenStreetMap France ou de Private.coffee | Nouveaux lieux, horaires, contact, fermetures | ODbL |
+| ONLYLYON Tourisme (data.grandlyon.com) | Nouveaux lieux, horaires écrits en français (`lieux/horaires-fr.ts`), contact | Licence Ouverte 2.0 |
+| Métropole de Lyon | Horaires des piscines, contours des arrondissements | Licence Ouverte 2.0 |
+| Répertoire SIRENE | Établissements fermés, un quart des commerces chaque semaine | Licence Ouverte 2.0 |
+| Site officiel du lieu | Horaires, quand aucune autre source n'en donne : schema.org, sinon un tableau de jours et d'heures sans ambiguïté | `robots.txt` et réserve de fouille (`tdm-reservation`) respectés, une page à la fois, relu une fois par mois |
+
+- **Corrections à la main.** `data/suivi/lieux.json` retient ce que la dernière collecte a écrit. Une valeur différente dans la fiche a été corrigée par quelqu'un : elle n'est plus jamais remplacée. Les citations, prix, incontournables (`visite`) et doublons ne sont pas touchés.
+- **Fermetures.** Un lieu sort du guide seulement si une source le dit fermé ; il passe alors dans `data/fermes.json`. Les cas douteux (supprimé de la carte, fermé au registre mais encore sur la carte, site qui renvoie ailleurs) vont dans `data/suivi/a-relire.json` et rien ne change.
+- **Panne.** Une source qui ne répond pas ne change rien.
+- **Garde-fou.** Si plus de 5 % des fiches changent, disparaissent ou apparaissent, rien n'est écrit et l'exécution échoue. Après lecture du compte rendu, la relancer avec « accepter » (`--accepter`).
+- **Horaires.** Chaque fiche porte `horaires_source` : le nom, l'adresse, la date donnée par la source et le jour de lecture. Quand deux sources se contredisent, la plus récente datée l'emporte ; sinon `horaires_a_verifier` vaut `true`. Les plages (`ouvertures`) sont celles de la semaine en cours, saison comprise.
 
 ### Collecte de l'agenda
 
@@ -268,7 +303,7 @@ npm run scrape-events -- --essai   # lit les sources sans rien écrire
 
 Le relevé complet des sources étudiées, avec leurs conditions, est dans `data/sources/sources-agenda.json`. Pour en ajouter une : lire ses conditions et son `robots.txt`, écrire un module qui expose `id`, `nom`, `page`, `condition` et `lire()`, l'inscrire dans `sources/index.ts`, ajouter un extrait et un test.
 
-Une source en panne garde ses événements à venir de la fois précédente et apparaît comme telle dans l'agenda. Le résultat est validé avant d'être écrit ; si la moitié des sites ne répondent pas, le workflow échoue. La GitHub Action `scrape-events.yml` passe le lundi et le jeudi à 05:17 UTC, publie un compte rendu par source et committe les deux fichiers s'ils ont changé. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
+Une source en panne garde ses événements à venir de la fois précédente et apparaît comme telle dans l'agenda. Le résultat est validé avant d'être écrit ; si la moitié des sites ne répondent pas, le workflow échoue. Au build, `app/scripts/copy-data.mjs` copie `data/*.json` dans `app/data/`.
 
 `app/src/lib/agenda/vacances.ts` contient les vacances scolaires de Lyon jusqu'à l'été 2028, à prolonger ensuite.
 
