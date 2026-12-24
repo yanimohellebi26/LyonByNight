@@ -29,12 +29,13 @@ async function loadTodayEvents(): Promise<Evenement[]> {
 const EVENTS_SHOWN = 5;
 const PLACES_SHOWN = 4;
 
-/** The five things people come for: the page, its photograph, and the district one that stands in for it. */
+/** The six things people come for: the page, its photograph, and the district one that stands in for it. */
 const ENTRIES = [
-  ["tonight", "/explorer?univers=sortir", "sortir", "terreaux"],
+  ["tonight", "/ce-soir", "sortir", "terreaux"],
   ["week", "/evenements", "culture", "presquile"],
   ["visit", "/visiter", "patrimoine", "vieux-lyon"],
-  ["outing", "/sortie", "etudiante", "guillotiere"],
+  ["meet", "/rencontrer", "etudiante", "guillotiere"],
+  ["outing", "/sortie", "sorties", "part-dieu"],
   ["explore", "/explorer", "nature", "confluence"],
 ] as const;
 
@@ -85,7 +86,6 @@ export default async function HomePage() {
   const number = new Intl.NumberFormat(locale);
 
   const guide = getGuide();
-  const evening = guide.filter((l) => l.univers === "sortir").length;
   const today = parisToday();
   const hero = ambiance("hero-nuit", "presquile");
   const events = await loadTodayEvents();
@@ -156,25 +156,25 @@ export default async function HomePage() {
 
       <div className="mx-auto max-w-[84rem] px-4 md:px-8">
         <nav aria-label={t("entries")} className="relative z-10 -mt-14 pb-16 md:-mt-20">
-          <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-5 md:gap-4" data-testid="home-entries">
+          <ul className="grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-4 xl:grid-cols-6" data-testid="home-entries">
             {ENTRIES.map(([key, href, name, quartier]) => (
-              <li key={key} className="max-md:last:col-span-2">
+              <li key={key}>
                 <Link
                   href={href}
-                  className="group flex h-full items-center overflow-hidden rounded-xl md:flex-col md:items-stretch bg-card shadow-[0_4px_18px_rgb(40_10_30/0.18)] ring-1 ring-border"
+                  className="group flex h-full items-center overflow-hidden rounded-xl xl:flex-col xl:items-stretch bg-card shadow-[0_4px_18px_rgb(40_10_30/0.18)] ring-1 ring-border"
                 >
                   <PlacePicture
                     photo={ambiance(name, quartier)}
                     univers="sortir"
-                    sizes="(min-width: 768px) 20vw, 5rem"
-                    className="h-16 w-16 shrink-0 md:aspect-[4/3] md:h-auto md:w-full"
+                    sizes="(min-width: 1280px) 14vw, 7rem"
+                    className="h-16 w-16 shrink-0 md:h-full md:min-h-28 md:w-24 xl:aspect-[4/3] xl:h-auto xl:min-h-0 xl:w-full"
                   />
-                  <span className="block px-3 md:p-3.5">
-                    <span className="block font-display text-xl font-extrabold leading-none group-hover:text-primary md:text-2xl md:leading-tight">
+                  <span className="block px-3 md:py-2 xl:p-3.5">
+                    <span className="block font-display text-xl font-extrabold leading-none group-hover:text-primary xl:text-2xl xl:leading-tight">
                       {t(`entry_${key}`)}
                     </span>
-                    <span className="mt-1 hidden text-[0.95rem] leading-snug text-muted-foreground md:block">
-                      {t(`entry_${key}_text`, { count: number.format(evening) })}
+                    <span className="mt-1 hidden text-[0.95rem] leading-snug text-muted-foreground lg:block">
+                      {t(`entry_${key}_text`)}
                     </span>
                   </span>
                 </Link>

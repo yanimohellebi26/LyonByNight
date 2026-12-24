@@ -5,6 +5,8 @@ import { ThemeToggle } from "./ThemeToggle";
 
 /** What the five pages of the navigation leave out. */
 const LINKS = [
+  ["/ce-soir", "tonight"],
+  ["/rencontrer", "meet"],
   ["/comparer", "compare"],
   ["/soiree", "evening"],
   ["/mes-sorties", "outings"],
