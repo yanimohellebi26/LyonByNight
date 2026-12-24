@@ -6,17 +6,6 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      { protocol: "https", hostname: "maps.googleapis.com" },
-      { protocol: "https", hostname: "lh3.googleusercontent.com" },
-      { protocol: "https", hostname: "res.cloudinary.com" },
-      { protocol: "https", hostname: "s3-media0.fl.yelpcdn.com" },
-      { protocol: "https", hostname: "s3-media1.fl.yelpcdn.com" },
-      { protocol: "https", hostname: "s3-media2.fl.yelpcdn.com" },
-      { protocol: "https", hostname: "s3-media3.fl.yelpcdn.com" },
-      { protocol: "https", hostname: "s3-media4.fl.yelpcdn.com" },
-      { protocol: "https", hostname: "fastly.4sqi.net" },
-    ],
   },
   async headers() {
     return [
@@ -27,7 +16,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/api/:path*",
+        // Public reads only: the other routes answer one person, or must never be kept.
+        source: "/api/:path(events|guide)",
         headers: [
           { key: "Cache-Control", value: "s-maxage=60, stale-while-revalidate=300" },
         ],

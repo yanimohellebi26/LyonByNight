@@ -23,7 +23,8 @@
     "today": "Today in Lyon",
     "no_event_today": "No known event today.",
     "see_agenda": "See this week's agenda",
-    "programme": "Ten well-rated venues"
+    "programme": "Ten well-rated venues",
+    "meta": "Where to go out, eat, see and do things in Lyon: places, opening hours and events."
   },
   "filters": {
     "title": "Filters",
@@ -103,19 +104,42 @@
     "status_open": "open",
     "status_closing_soon": "closing soon",
     "status_closed": "closed",
-    "back_to_list": "All venues",
+    "back_to_list": "All places",
     "rating": "Rating",
     "pint_price": "Pint around {price}",
     "cocktail_price": "Cocktail around {price}",
-    "hours_unknown": "Not known, check with the venue",
+    "hours_unknown": "not known: call or check the website before you go",
     "phone": "Phone",
     "see_on_map": "See on the map",
     "nearby": "Around the corner",
     "plan_around": "Map around {name}, with {count} other venues nearby",
     "plan_unknown": "Map of Lyon. The exact position of this venue is not known.",
-    "nearby_note": "Straight-line distances",
+    "nearby_note": "Within 800 m, as the crow flies",
     "similar_note": "Same kind of venue or same music",
-    "position_unknown": "Exact address not known: the map shows the district."
+    "position_unknown": "Exact address not known: the map shows the district.",
+    "indicative": "indicative, check on site",
+    "yes": "yes",
+    "no": "no",
+    "fee": "Admission",
+    "fee_range": "from {from} to {to}",
+    "student_fee": "Student price",
+    "free": "free",
+    "happy_hours": "Happy hour",
+    "mood": "Mood",
+    "terrace": "Terrace",
+    "food": "Food served",
+    "wheelchair": "Wheelchair access",
+    "visit_time": "Time needed",
+    "minutes": "{count} min",
+    "transport": "Getting there",
+    "closures": "Closed on",
+    "google_reviews": "See reviews on Google Maps",
+    "cited_by": "Named by",
+    "sources": "Where this information comes from",
+    "updated": "Entry updated on {date}.",
+    "report": "Report an error",
+    "nearby_same": "More of the same nearby",
+    "nearby_other": "Also around the corner"
   },
   "compare": {
     "title": "Compare venues",
@@ -618,6 +642,8 @@
     "free": "free",
     "indicative": "indicative",
     "cited": "named by {count, plural, one {# guide} other {# guides}}",
-    "away": "{distance} away"
+    "away": "{distance} away",
+    "google_rating": "{rating} out of 5, {count, plural, one {# review} other {# reviews}}",
+    "google_policy": "reviews are not verified"
   }
 }

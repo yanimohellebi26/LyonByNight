@@ -59,7 +59,15 @@ export default async function HomePage() {
 
   return (
     <div className="mx-auto max-w-[84rem] px-4 md:px-8">
-      <JsonLd type="website" />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Lyon Night Guide",
+          description: t("meta"),
+          url: "https://lyon-inky.vercel.app",
+        }}
+      />
 
       <section className="grid gap-x-12 gap-y-10 pb-16 pt-8 md:pt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] lg:items-start">
         <div className="lg:pt-6">

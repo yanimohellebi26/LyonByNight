@@ -3,40 +3,40 @@ import { getDataFilePath } from "@/lib/utils/data-path";
 import { getDbClient } from "@/lib/supabase/db";
 import { searchEvents } from "@/lib/search/events";
 import { compareEvents } from "@/lib/utils/event-time";
+import { normalizeText } from "@/lib/search/keywords";
 import type { Evenement, EventType } from "@/types";
+import type { Lieu } from "@/types/guide";
+import { getLieu } from "./guide";
 
 const USE_SUPABASE = process.env.DATA_SOURCE === "supabase";
 
 // ── JSON fallback ──────────────────────────────────────────────
 
 let eventsCache: Evenement[] | null = null;
-let lieuxMapCache: Map<string, string> | null = null;
 
 function loadEventsFromJson(): Evenement[] {
   if (eventsCache) return eventsCache;
-  eventsCache = JSON.parse(
-    readFileSync(getDataFilePath("events.json"), "utf-8")
-  ) as Evenement[];
+  eventsCache = JSON.parse(readFileSync(getDataFilePath("events.json"), "utf-8")) as Evenement[];
   return eventsCache;
 }
 
-function loadLieuxMap(): Map<string, string> {
-  if (lieuxMapCache) return lieuxMapCache;
-  const raw = readFileSync(
-    getDataFilePath("merged-geocoded.json"),
-    "utf-8"
-  );
-  const lieux = JSON.parse(raw) as { id: string; nom: string }[];
-  lieuxMapCache = new Map(lieux.map((l) => [l.id, l.nom]));
-  return lieuxMapCache;
+/** Words that do not tell two places apart: "Transbordeur, Villeurbanne" is "Le Transbordeur". */
+const FILLER = /^(le|la|les|l|de|du|des|d|et|a|the|lyon|villeurbanne|\d+er?)$/;
+const placeKey = (name: string) =>
+  normalizeText(name)
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w && !FILLER.test(w))
+    .join(" ");
+
+/** The agenda names its venues in its own words: the events of a place are those with the same words. */
+export function isAt(event: Pick<Evenement, "lieu_id" | "lieu_nom">, lieu: Pick<Lieu, "id" | "nom">): boolean {
+  const key = placeKey(lieu.nom);
+  return event.lieu_id === lieu.id || (key !== "" && key === placeKey(event.lieu_nom ?? ""));
 }
 
 // ── Supabase row → Evenement transformer ──────────────────────
 
-function rowToEvenement(
-  row: Record<string, unknown>,
-  lieuData?: { nom: string; old_id: string } | null
-): Evenement {
+function rowToEvenement(row: Record<string, unknown>, lieuData?: { nom: string; old_id: string } | null): Evenement {
   return {
     id: (row.old_id as string) || (row.id as string),
     _supabase_id: row.id as string,
@@ -52,10 +52,7 @@ function rowToEvenement(
     image: (row.image as string) || undefined,
     source: (row.source as string) || undefined,
     url: (row.url as string) || undefined,
-    lieu_nom:
-      (row.lieu_nom as string) ||
-      lieuData?.nom ||
-      undefined,
+    lieu_nom: (row.lieu_nom as string) || lieuData?.nom || undefined,
   };
 }
 
@@ -110,10 +107,7 @@ async function fetchUserEventsFromSupabase(): Promise<Evenement[]> {
       prix_entree: (row.prix_entree as string) || undefined,
       image: (row.image as string) || undefined,
       source: "user" as const,
-      lieu_nom:
-        (row.lieu_custom_nom as string) ||
-        lieu?.nom ||
-        undefined,
+      lieu_nom: (row.lieu_custom_nom as string) || lieu?.nom || undefined,
     } satisfies Evenement;
   });
 }
@@ -129,17 +123,12 @@ export interface EventFilters {
   readonly period?: "tonight" | "week" | "month";
 }
 
-export async function getEvents(
-  filters: EventFilters = {}
-): Promise<Evenement[]> {
+export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]> {
   let events: Evenement[];
 
   if (USE_SUPABASE) {
     // Fetch scraped + user events in parallel, then merge
-    const [scraped, userCreated] = await Promise.all([
-      fetchEventsFromSupabase(),
-      fetchUserEventsFromSupabase(),
-    ]);
+    const [scraped, userCreated] = await Promise.all([fetchEventsFromSupabase(), fetchUserEventsFromSupabase()]);
     events = [...scraped, ...userCreated];
   } else {
     events = loadEventsFromJson();
@@ -170,7 +159,8 @@ export async function getEvents(
     events = events.filter((e) => e.type === filters.type);
   }
   if (filters.lieu_id) {
-    events = events.filter((e) => e.lieu_id === filters.lieu_id);
+    const lieu = getLieu(filters.lieu_id);
+    events = events.filter((e) => (lieu ? isAt(e, lieu) : e.lieu_id === filters.lieu_id));
   }
 
   // Sort by date then time (spread to avoid mutating)
@@ -178,12 +168,9 @@ export async function getEvents(
 
   // Enrich JSON events with venue names
   if (!USE_SUPABASE) {
-    const lieuxMap = loadLieuxMap();
     events = events.map((e) => ({
       ...e,
-      lieu_nom: e.lieu_id
-        ? (lieuxMap.get(e.lieu_id) ?? e.lieu_nom ?? "Lieu inconnu")
-        : (e.lieu_nom ?? "Lyon"),
+      lieu_nom: e.lieu_id ? (getLieu(e.lieu_id)?.nom ?? e.lieu_nom ?? "Lyon") : (e.lieu_nom ?? "Lyon"),
     }));
   }
 

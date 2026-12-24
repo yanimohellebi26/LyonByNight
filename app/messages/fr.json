@@ -23,7 +23,8 @@
     "today": "Aujourd'hui à Lyon",
     "no_event_today": "Aucun événement connu pour aujourd'hui.",
     "see_agenda": "Voir l'agenda de la semaine",
-    "programme": "Dix adresses bien notées"
+    "programme": "Dix adresses bien notées",
+    "meta": "Où sortir, manger, se cultiver et bouger à Lyon : adresses, horaires et agenda."
   },
   "filters": {
     "title": "Filtres",
@@ -103,19 +104,42 @@
     "status_open": "ouvert",
     "status_closing_soon": "ferme bientôt",
     "status_closed": "fermé",
-    "back_to_list": "Tous les lieux",
+    "back_to_list": "Toutes les adresses",
     "rating": "Note",
     "pint_price": "Pinte autour de {price}",
     "cocktail_price": "Cocktail autour de {price}",
-    "hours_unknown": "Non communiqués, à vérifier auprès du lieu",
+    "hours_unknown": "non connus : appelez ou regardez le site avant de partir",
     "phone": "Téléphone",
     "see_on_map": "Voir sur la carte",
     "nearby": "À deux pas",
     "plan_around": "Plan autour de {name}, avec {count} autres lieux à proximité",
     "plan_unknown": "Plan de Lyon. L'emplacement exact de ce lieu n'est pas connu.",
-    "nearby_note": "Distances à vol d'oiseau",
+    "nearby_note": "À moins de 800 m, à vol d'oiseau",
     "similar_note": "Même type de lieu ou même musique",
-    "position_unknown": "Adresse exacte non connue : le plan montre l'arrondissement."
+    "position_unknown": "Adresse exacte non connue : le plan montre l'arrondissement.",
+    "indicative": "indicatif, à vérifier sur place",
+    "yes": "oui",
+    "no": "non",
+    "fee": "Tarif",
+    "fee_range": "de {from} à {to}",
+    "student_fee": "Tarif étudiant",
+    "free": "gratuit",
+    "happy_hours": "Happy hour",
+    "mood": "Ambiance",
+    "terrace": "Terrasse",
+    "food": "À manger",
+    "wheelchair": "Accès fauteuil",
+    "visit_time": "Durée de visite",
+    "minutes": "{count} min",
+    "transport": "Transports",
+    "closures": "Fermetures",
+    "google_reviews": "Voir les avis sur Google Maps",
+    "cited_by": "Cité par",
+    "sources": "D'où viennent ces informations",
+    "updated": "Fiche mise à jour le {date}.",
+    "report": "Signaler une erreur",
+    "nearby_same": "Dans le même genre, à côté",
+    "nearby_other": "Aussi à deux pas"
   },
   "compare": {
     "title": "Comparer des lieux",
@@ -618,6 +642,8 @@
     "free": "gratuit",
     "indicative": "indicatif",
     "cited": "cité par {count, plural, one {# guide} other {# guides}}",
-    "away": "à {distance}"
+    "away": "à {distance}",
+    "google_rating": "{rating} sur 5, {count, plural, one {# avis} other {# avis}}",
+    "google_policy": "avis non vérifiés"
   }
 }

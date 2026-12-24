@@ -137,8 +137,11 @@ export function HoursWeek({ lieu }: { readonly lieu: Place }) {
           <td className="w-12" />
           <td className="pb-1.5">
             <span className="flex justify-between">
-              {marks.map((m) => (
-                <span key={m} className="w-0 whitespace-nowrap first:w-auto last:w-auto">
+              {marks.map((m, i) => (
+                <span
+                  key={m}
+                  className={`w-0 whitespace-nowrap first:w-auto last:w-auto ${i % 2 ? "invisible sm:visible" : ""}`}
+                >
                   <span className={m === from || m === to ? "" : "inline-block -translate-x-1/2"}>
                     {clock(m, locale)}
                   </span>
@@ -146,7 +149,7 @@ export function HoursWeek({ lieu }: { readonly lieu: Place }) {
               ))}
             </span>
           </td>
-          <td className="w-36" />
+          <td className="w-28 sm:w-36" />
         </tr>
       </thead>
       <tbody>

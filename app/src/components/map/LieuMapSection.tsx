@@ -2,31 +2,30 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import type { Lieu } from "@/types/guide";
 import { MiniMap, hasStreetMap } from "@/components/map/MiniMap";
 
 interface LieuMapSectionProps {
-  readonly lat: number;
-  readonly lng: number;
-  readonly name: string;
-  readonly slug: string;
-  readonly adresse: string;
-  readonly googleMaps?: string | null;
+  readonly lieu: Pick<Lieu, "nom" | "slug" | "coordonnees">;
+  /** Street and city, when they are known */
+  readonly place: string;
+  readonly directions: string;
 }
 
-export function LieuMapSection({ lat, lng, name, slug, adresse, googleMaps }: LieuMapSectionProps) {
+export function LieuMapSection({ lieu, place, directions }: LieuMapSectionProps) {
   const t = useTranslations("lieu");
   const tTransport = useTranslations("transport");
-  const place = encodeURIComponent(name);
+  const { lat, lng } = lieu.coordonnees;
+  const name = encodeURIComponent(lieu.nom);
 
   const links = [
-    [t("directions"), `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(adresse)}`],
-    ...(googleMaps ? [["Google Maps", googleMaps]] : []),
-    [tTransport("tcl"), `https://www.tcl.fr/itineraires?destination=${encodeURIComponent(adresse + ", Lyon")}`],
+    [t("directions"), directions],
+    [tTransport("tcl"), `https://www.tcl.fr/itineraires?destination=${encodeURIComponent(place || `${lat},${lng}`)}`],
     [
       "Uber",
-      `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${lat}&dropoff[longitude]=${lng}&dropoff[nickname]=${place}`,
+      `https://m.uber.com/ul/?action=setPickup&pickup=my_location&dropoff[latitude]=${lat}&dropoff[longitude]=${lng}&dropoff[nickname]=${name}`,
     ],
-    ["Bolt", `https://bolt.eu/en/ride/?destination_lat=${lat}&destination_lng=${lng}&destination_name=${place}`],
+    ["Bolt", `https://bolt.eu/en/ride/?destination_lat=${lat}&destination_lng=${lng}&destination_name=${name}`],
   ];
 
   return (
@@ -35,10 +34,10 @@ export function LieuMapSection({ lat, lng, name, slug, adresse, googleMaps }: Li
       <div className={hasStreetMap ? "grid gap-x-12 gap-y-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]" : ""}>
         {hasStreetMap && <MiniMap lat={lat} lng={lng} className="h-72 w-full" />}
         <div>
-          <p className="mb-2 text-lg font-semibold">{adresse}</p>
+          {place && <p className="mb-2 text-lg font-semibold">{place}</p>}
           <ul className={hasStreetMap ? "border-t" : "border-t sm:grid sm:grid-cols-2 sm:gap-x-12 lg:grid-cols-3"}>
             <li className="border-b">
-              <Link href={`/carte?lieu=${slug}`} className="flex min-h-11 items-center hover:underline">
+              <Link href={`/carte?lieu=${lieu.slug}`} className="flex min-h-11 items-center hover:underline">
                 {t("see_on_map")}
               </Link>
             </li>
