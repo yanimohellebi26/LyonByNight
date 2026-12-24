@@ -30,6 +30,8 @@ data/*.json
 !data/temps-forts.json
 !data/etat-agenda.json
 !data/events.json
+!data/photos.json
+!data/ambiance.json
 !data/etat-agenda.json
 
 # misc

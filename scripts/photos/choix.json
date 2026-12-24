@@ -1,0 +1,419 @@
+{
+ "lieux": {
+  "antoinette-pain-brioche-3": {
+   "panoramax": {
+    "id": "aaf3a95d-a284-4644-b332-e36484c86d52",
+    "date": "2023-11-26",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/aaf3a95d-a284-4644-b332-e36484c86d52/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=aaf3a95d-a284-4644-b332-e36484c86d52&focus=pic",
+    "azimut": 173,
+    "cible": 90.3,
+    "champ": 70.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Vitrines claires de la boulangerie Antoinette, pain et brioche",
+   "alt_en": "Pale shopfront of the Antoinette bakery"
+  },
+  "bouchon-palais-grillet": {
+   "panoramax": {
+    "id": "6cde2527-3a12-4115-87f4-4ce81ba43695",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/6c/de/25/27/3a12-4115-87f4-4ce81ba43695.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6cde2527-3a12-4115-87f4-4ce81ba43695&focus=pic",
+    "azimut": 354,
+    "cible": 292.3,
+    "champ": 78.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Arche de pierre et tonneau à l'entrée du Bouchon Palais Grillet",
+   "alt_en": "Stone arch and barrel at the entrance of Bouchon Palais Grillet"
+  },
+  "bouillet-croix-rousse": {
+   "panoramax": {
+    "id": "6248b1ce-c2ad-4cb0-89fc-bec9b182caec",
+    "date": "2020-05-20",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/62/48/b1/ce/c2ad-4cb0-89fc-bec9b182caec.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6248b1ce-c2ad-4cb0-89fc-bec9b182caec&focus=pic",
+    "azimut": 205,
+    "cible": 82.2,
+    "champ": 55.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Boutique Sébastien Bouillet à la Croix-Rousse, vitrine de pâtisseries",
+   "alt_en": "Sébastien Bouillet's shop in Croix-Rousse, with pastries in the window"
+  },
+  "boulangerie-du-palais": {
+   "panoramax": {
+    "id": "225a8983-3687-4839-b1e9-71bad8d8c0ec",
+    "date": "2025-07-19",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/22/5a/89/83/3687-4839-b1e9-71bad8d8c0ec.jpg",
+    "source": "https://api.panoramax.xyz/?pic=225a8983-3687-4839-b1e9-71bad8d8c0ec&focus=pic",
+    "azimut": 201,
+    "cible": 53.0,
+    "champ": 50.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Des clients devant la Boulangerie du Palais, dans le Vieux Lyon",
+   "alt_en": "Customers outside the Boulangerie du Palais in Vieux Lyon"
+  },
+  "cafe-comptoir-abel": {
+   "panoramax": {
+    "id": "965f1a45-4911-429b-8187-6cb9bb916229",
+    "date": "2026-03-03",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/96/5f/1a/45/4911-429b-8187-6cb9bb916229.jpg",
+    "source": "https://api.panoramax.xyz/?pic=965f1a45-4911-429b-8187-6cb9bb916229&focus=pic",
+    "azimut": 299,
+    "cible": 234.8,
+    "champ": 85.0,
+    "haut": 3.0,
+    "roulis": 11.0
+   },
+   "alt_fr": "Façade en bois rouge sombre du Café Comptoir Abel",
+   "alt_en": "Dark red wooden front of Café Comptoir Abel"
+  },
+  "cafe-du-jura": {
+   "panoramax": {
+    "id": "d69ee491-093b-4e67-9a67-ad41d31ee15e",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/d6/9e/e4/91/093b-4e67-9a67-ad41d31ee15e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=d69ee491-093b-4e67-9a67-ad41d31ee15e&focus=pic",
+    "azimut": 88,
+    "cible": 354.6,
+    "champ": 62.0,
+    "haut": 5.0,
+    "roulis": 1.0
+   },
+   "alt_fr": "Devanture ancienne du Café du Jura et son auvent orange",
+   "alt_en": "Old shopfront of Café du Jura with its orange awning"
+  },
+  "daniel-et-denise-croix-rousse": {
+   "panoramax": {
+    "id": "6ddf4e3e-5bb7-4af9-bbd2-3ad0a0e53e08",
+    "date": "2020-05-20",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/6d/df/4e/3e/5bb7-4af9-bbd2-3ad0a0e53e08.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6ddf4e3e-5bb7-4af9-bbd2-3ad0a0e53e08&focus=pic",
+    "azimut": 279,
+    "cible": 12.9,
+    "champ": 85.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade et stores rouges de Daniel et Denise à la Croix-Rousse",
+   "alt_en": "Red awnings of Daniel et Denise in Croix-Rousse"
+  },
+  "daniel-et-denise-saint-jean": {
+   "panoramax": {
+    "id": "1d14adff-b899-425c-8bbd-1793229798d4",
+    "date": "2026-02-11",
+    "auteur": "ign_ddc_dtce_fa",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/1d14adff-b899-425c-8bbd-1793229798d4/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1d14adff-b899-425c-8bbd-1793229798d4&focus=pic",
+    "azimut": 116,
+    "cible": 247.7,
+    "champ": 80.0,
+    "haut": 8.0,
+    "roulis": 3.0
+   },
+   "alt_fr": "Arches de pierre du restaurant Daniel et Denise Saint-Jean",
+   "alt_en": "Stone arches of the Daniel et Denise Saint-Jean restaurant"
+  },
+  "hot-club-de-lyon": {
+   "panoramax": {
+    "id": "50a9d741-f33d-4cee-a5a8-f08fc661cec0",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/50/a9/d7/41/f33d-4cee-a5a8-f08fc661cec0.jpg",
+    "source": "https://api.panoramax.xyz/?pic=50a9d741-f33d-4cee-a5a8-f08fc661cec0&focus=pic",
+    "azimut": 169,
+    "cible": 221.5,
+    "champ": 80.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée rouge du Hot Club de Lyon, club de jazz",
+   "alt_en": "Red doorway of the Hot Club de Lyon jazz club"
+  },
+  "la-meuniere": {
+   "panoramax": {
+    "id": "271e251d-0462-459b-b0fd-5d6bfd8bd653",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/27/1e/25/1d/0462-459b-b0fd-5d6bfd8bd653.jpg",
+    "source": "https://api.panoramax.xyz/?pic=271e251d-0462-459b-b0fd-5d6bfd8bd653&focus=pic",
+    "azimut": 261,
+    "cible": 323.3,
+    "champ": 88.0,
+    "haut": 3.0,
+    "roulis": -10.0
+   },
+   "alt_fr": "Des passants devant la façade verte du bouchon La Meunière",
+   "alt_en": "People walking past the green front of La Meunière"
+  },
+  "la-tete-de-lard": {
+   "panoramax": {
+    "id": "5d2e07a7-6e81-4073-a3ce-5d1afc5d3709",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/5d/2e/07/a7/6e81-4073-a3ce-5d1afc5d3709.jpg",
+    "source": "https://api.panoramax.xyz/?pic=5d2e07a7-6e81-4073-a3ce-5d1afc5d3709&focus=pic",
+    "azimut": 113,
+    "cible": 28.8,
+    "champ": 92.0,
+    "haut": 4.0,
+    "roulis": 14.0
+   },
+   "alt_fr": "Enseigne et ardoise du restaurant La Tête de Lard",
+   "alt_en": "Sign and chalkboard menu of La Tête de Lard"
+  },
+  "le-bouchon-sully": {
+   "panoramax": {
+    "id": "538f61cc-3321-4bc6-8946-d420807baea3",
+    "date": "2020-01-01",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/53/8f/61/cc/3321-4bc6-8946-d420807baea3.jpg",
+    "source": "https://api.panoramax.xyz/?pic=538f61cc-3321-4bc6-8946-d420807baea3&focus=pic",
+    "azimut": 80,
+    "cible": 157.0,
+    "champ": 58.0,
+    "haut": 3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade en pierre et auvent rouge du Bouchon Sully",
+   "alt_en": "Stone front and red awning of Le Bouchon Sully"
+  },
+  "le-poelon-d-or": {
+   "panoramax": {
+    "id": "84779a79-c535-4e73-ac99-db3ac7a44cdc",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/84/77/9a/79/c535-4e73-ac99-db3ac7a44cdc.jpg",
+    "source": "https://api.panoramax.xyz/?pic=84779a79-c535-4e73-ac99-db3ac7a44cdc&focus=pic",
+    "azimut": 290,
+    "cible": 27.5,
+    "champ": 85.0,
+    "haut": 6.0,
+    "roulis": 1.0
+   },
+   "alt_fr": "Clients attablés en terrasse devant Le Poêlon d'Or",
+   "alt_en": "Diners at the tables outside Le Poêlon d'Or"
+  },
+  "les-fines-gueules": {
+   "panoramax": {
+    "id": "2eb478c8-d9b5-47d8-9c3f-3e5537a9177e",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/2e/b4/78/c8/d9b5-47d8-9c3f-3e5537a9177e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=2eb478c8-d9b5-47d8-9c3f-3e5537a9177e&focus=pic",
+    "azimut": 161,
+    "cible": 304.4,
+    "champ": 75.0,
+    "haut": 4.0,
+    "roulis": 4.0
+   },
+   "alt_fr": "Façade ocre et portes rouges du restaurant Les Fines Gueules",
+   "alt_en": "Ochre walls and red doors of Les Fines Gueules"
+  },
+  "les-lyonnais": {
+   "panoramax": {
+    "id": "a545b98e-0f2d-46ac-88cd-5b2089c21058",
+    "date": "2026-12-16",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/a5/45/b9/8e/0f2d-46ac-88cd-5b2089c21058.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a545b98e-0f2d-46ac-88cd-5b2089c21058&focus=pic",
+    "azimut": 108,
+    "cible": 138.0,
+    "champ": 65.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le bouchon Les Lyonnais, façade bleue à l'angle de la rue",
+   "alt_en": "Les Lyonnais, a blue-fronted bouchon on a street corner"
+  },
+  "le-vivarais": {
+   "panoramax": {
+    "id": "5fae57af-0664-462f-a5df-f29fa5cf4ae3",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/5f/ae/57/af/0664-462f-a5df-f29fa5cf4ae3.jpg",
+    "source": "https://api.panoramax.xyz/?pic=5fae57af-0664-462f-a5df-f29fa5cf4ae3&focus=pic",
+    "azimut": 122,
+    "cible": 3.4,
+    "champ": 88.0,
+    "haut": 5.0,
+    "roulis": -7.0
+   },
+   "alt_fr": "Terrasse et grand store rouge du restaurant Le Vivarais",
+   "alt_en": "Terrace and wide red awning of Le Vivarais"
+  },
+  "mroc-part-dieu": {
+   "panoramax": {
+    "id": "1dcaf676-c06f-42a2-8324-bb8bc51d4b21",
+    "date": "2023-11-26",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/1dcaf676-c06f-42a2-8324-bb8bc51d4b21/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1dcaf676-c06f-42a2-8324-bb8bc51d4b21&focus=pic",
+    "azimut": 91,
+    "cible": 191.7,
+    "champ": 85.0,
+    "haut": 10.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée de la salle d'escalade M'Roc et sa fresque géométrique",
+   "alt_en": "Entrance of the M'Roc climbing gym with its geometric mural"
+  },
+  "partisan-boulanger": {
+   "panoramax": {
+    "id": "a0a9ffae-9916-49af-9ba3-d460ddf78f95",
+    "date": "2026-06-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/a0/a9/ff/ae/9916-49af-9ba3-d460ddf78f95.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a0a9ffae-9916-49af-9ba3-d460ddf78f95&focus=pic",
+    "azimut": 91,
+    "cible": 178.5,
+    "champ": 60.0,
+    "haut": 9.0,
+    "roulis": -7.0
+   },
+   "alt_fr": "Enseigne « p » et porte en bois de Partisan Boulanger",
+   "alt_en": "The letter p sign and wooden door of Partisan Boulanger"
+  },
+  "pralus": {
+   "panoramax": {
+    "id": "2dd0396f-54fa-48f6-a588-b4bffa746c1c",
+    "date": "2025-07-19",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/2d/d0/39/6f/54fa-48f6-a588-b4bffa746c1c.jpg",
+    "source": "https://api.panoramax.xyz/?pic=2dd0396f-54fa-48f6-a588-b4bffa746c1c&focus=pic",
+    "azimut": 208,
+    "cible": 106.8,
+    "champ": 75.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Vitrines de la chocolaterie Pralus, rue Saint-Jean",
+   "alt_en": "Windows of the Pralus chocolate shop on Rue Saint-Jean"
+  },
+  "rene-nardone-glacier": {
+   "panoramax": {
+    "id": "e2a5da57-1122-4566-8d5b-56ec3934da5d",
+    "date": "2026-07-17",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/e2/a5/da/57/1122-4566-8d5b-56ec3934da5d.jpg",
+    "source": "https://api.panoramax.xyz/?pic=e2a5da57-1122-4566-8d5b-56ec3934da5d&focus=pic",
+    "azimut": 97,
+    "cible": 285.5,
+    "champ": 65.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Terrasse du glacier Nardone au bord de la Saône",
+   "alt_en": "Terrace of the Nardone ice cream parlour by the Saône"
+  },
+  "l-officine": {
+   "panoramax": {
+    "id": "d4bcfb66-d898-43c8-9b86-40e80b8cc04e",
+    "date": "2023-07-23",
+    "auteur": "olimago",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/d4/bc/fb/66/d898-43c8-9b86-40e80b8cc04e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=d4bcfb66-d898-43c8-9b86-40e80b8cc04e&focus=pic",
+    "azimut": 20,
+    "cible": 300.6,
+    "champ": 75.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Terrasse de la cour Saint-Henri, au Grand Hôtel-Dieu, où se trouve L'Officine",
+   "alt_en": "Terrace in the Cour Saint-Henri at the Grand Hôtel-Dieu, home of L'Officine"
+  },
+  "l-antiquaire": {
+   "panoramax": {
+    "id": "ab4cfd24-304a-412a-8903-57344f9194fe",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/ab/4c/fd/24/304a-412a-8903-57344f9194fe.jpg",
+    "source": "https://api.panoramax.xyz/?pic=ab4cfd24-304a-412a-8903-57344f9194fe&focus=pic",
+    "azimut": 172,
+    "cible": 278.4,
+    "champ": 62.0,
+    "haut": 1.0,
+    "roulis": -9.0
+   },
+   "alt_fr": "Devanture en bois du bar L'Antiquaire",
+   "alt_en": "Wooden front of the bar L'Antiquaire"
+  },
+  "yaafa": {
+   "panoramax": {
+    "id": "bfa88854-cfb8-4374-a3c1-8de51bf659bc",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/bf/a8/88/54/cfb8-4374-a3c1-8de51bf659bc.jpg",
+    "source": "https://api.panoramax.xyz/?pic=bfa88854-cfb8-4374-a3c1-8de51bf659bc&focus=pic",
+    "azimut": 251,
+    "cible": 322.7,
+    "champ": 78.0,
+    "haut": 3.0,
+    "roulis": -2.0
+   },
+   "alt_fr": "Terrasse et store vert de Yaafa",
+   "alt_en": "Terrace and green awning of Yaafa"
+  }
+ },
+ "ambiance": {}
+}

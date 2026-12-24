@@ -1,0 +1,330 @@
+{
+ "priorite": {
+  "hero-nuit": [
+   "Night in Lyon",
+   "Lyon at night",
+   "Lyon by night",
+   "Quality images of Lyon",
+   "Panoramics of Lyon",
+   "Views of Lyon from Fourvière"
+  ],
+  "basilique-notre-dame-de-fourviere": [
+   "Basilique Notre-Dame de Fourvière"
+  ],
+  "halles-de-lyon-paul-bocuse": [
+   "Halles de Lyon-Paul Bocuse"
+  ],
+  "musee-lumiere": [
+   "Musée Lumière",
+   "Institut Lumière",
+   "Villa Lumière (Lyon)"
+  ],
+  "berges-du-rhone": [
+   "Berges du Rhône (Lyon)",
+   "Berges du Rhône"
+  ],
+  "le-sucre-club": [
+   "La Sucrière (Lyon)",
+   "La Sucrière"
+  ],
+  "les-muses-de-l-opera": [
+   "Opéra de Lyon"
+  ],
+  "manger": [
+   "Bouchons (Lyon)",
+   "Bouchons lyonnais",
+   "Restaurants in Lyon",
+   "Rue Mercière (Lyon)"
+  ],
+  "sortir": [
+   "Bars in Lyon",
+   "Nightclubs in Lyon",
+   "Pubs in Lyon"
+  ],
+  "culture": [
+   "Musée des Confluences",
+   "Théâtre des Célestins (Lyon)",
+   "Museums in Lyon"
+  ],
+  "patrimoine": [
+   "Vieux Lyon",
+   "Rue Saint-Jean (Lyon)"
+  ],
+  "etudiante": [
+   "Bibliothèque Diderot de Lyon",
+   "Campus de la Doua",
+   "Universities in Lyon"
+  ],
+  "nature": [
+   "Parc de la Tête d'Or",
+   "Lac du parc de la Tête d'Or"
+  ]
+ },
+ "visite": {
+  "lugdunum-theatres-romains-de-lyon": [
+   "Théâtre antique de Lyon",
+   "Théâtre antique de Fourvière",
+   "Ancient theatre of Fourvière",
+   "Roman theatre in Lyon"
+  ],
+  "amphitheatre-des-trois-gaules": [
+   "Amphithéâtre des Trois Gaules (Lyon)"
+  ],
+  "primatiale-cathedrale-saint-jean-baptiste": [
+   "Cathédrale Saint-Jean de Lyon",
+   "Exterior of Cathédrale Saint-Jean de Lyon",
+   "Facade of Cathédrale Saint-Jean de Lyon"
+  ],
+  "fresque-des-lyonnais-celebres": [
+   "Fresque des Lyonnais"
+  ],
+  "la-place-bellecour": [
+   "Place Bellecour (Lyon)",
+   "Place Bellecour"
+  ],
+  "cite-musee-tony-garnier": [
+   "Musée urbain Tony-Garnier"
+  ],
+  "musee-des-beaux-arts": [
+   "Musée des Beaux-Arts de Lyon",
+   "Interior of the Musée des Beaux-Arts de Lyon"
+  ],
+  "musee-des-confluences": [
+   "Musée des Confluences",
+   "Exterior of the Musée des Confluences"
+  ],
+  "cour-8-rue-juiverie-galerie-philibert-delorme": [
+   "Hôtel Bullioud",
+   "Galerie Philibert Delorme",
+   "Hôtel de Bullioud"
+  ],
+  "centre-nautique-tony-bertrand": [
+   "Piscine du Rhône",
+   "Centre nautique Tony Bertrand",
+   "Centre nautique du Rhône"
+  ],
+  "le-grand-hotel-dieu": [
+   "Grand Hôtel-Dieu (Lyon)",
+   "Hôtel-Dieu de Lyon"
+  ],
+  "l-ile-barbe": [
+   "Île Barbe",
+   "Île Barbe (Lyon)"
+  ],
+  "traboule-passage-thiaffait": [
+   "Passage Thiaffait (Lyon)"
+  ],
+  "les-subs": [
+   "Les Subsistances"
+  ],
+  "le-transbordeur": [
+   "Transbordeur (Villeurbanne)"
+  ],
+  "maison-des-canuts": [
+   "Maison des Canuts"
+  ],
+  "les-bateaux-lyonnais-croisieres-promenades": [
+   "Les Bateaux lyonnais",
+   "Boats in Lyon",
+   "Ships in Lyon",
+   "River cruise ships in Lyon"
+  ],
+  "cafe-theatre-la-maison-de-guignol": [
+   "Place de la Trinité (Lyon)",
+   "Maison du Soleil (Lyon)"
+  ],
+  "memorial-national-de-la-prison-de-montluc": [
+   "Prison Montluc"
+  ],
+  "centre-d-histoire-de-la-resistance-et-de-la-deportation-chrd": [
+   "Centre d'histoire de la résistance et de la déportation"
+  ],
+  "esplanade-de-fourviere": [
+   "Esplanade de Fourvière (Lyon)",
+   "Views from Fourvière",
+   "Views from Basilique Notre-Dame de Fourvière"
+  ],
+  "place-bellevue": [
+   "Place Bellevue (Lyon)",
+   "Gros Caillou (Lyon)"
+  ],
+  "jardin-de-la-grande-cote": [
+   "Jardin de la Grande Côte (Lyon)",
+   "Montée de la Grande-Côte (Lyon)"
+  ],
+  "lugdunum-musee": [
+   "Musée gallo-romain de Fourvière",
+   "Interior of Musée gallo-romain de Fourvière"
+  ],
+  "la-longue-traboule-54-rue-saint-jean-27-rue-du-b-uf": [
+   "La longue traboule"
+  ],
+  "traboule-27-saint-jean-6-rue-des-trois-maries": [
+   "Traboules in Lyon",
+   "Traboules in Vieux Lyon",
+   "Traboules",
+   "Rue des Trois-Maries (Lyon)"
+  ],
+  "musees-gadagne-histoire-de-lyon-et-marionnettes": [
+   "Hôtel de Gadagne"
+  ],
+  "l-antiquaille-eccly": [
+   "Antiquaille"
+  ],
+  "jardin-des-curiosites-jardin-de-montreal": [
+   "Jardin des Curiosités"
+  ],
+  "place-des-terreaux-et-fontaine-bartholdi": [
+   "Fontaine Bartholdi (Lyon)",
+   "Fontaine Bartholdi",
+   "Place des Terreaux (Lyon)"
+  ],
+  "fresque-de-la-bibliotheque-de-la-cite": [
+   "Fresque de la bibliothèque de la Cité",
+   "La Bibliothèque de la Cité",
+   "Bibliothèque de la Cité"
+  ],
+  "passage-de-l-argue": [
+   "Passage de l'Argue (Lyon)"
+  ],
+  "marche-saint-antoine-celestins": [
+   "Marché Saint-Antoine (Lyon)",
+   "Markets in Lyon",
+   "Quai Saint-Antoine (Lyon)"
+  ],
+  "cour-des-voraces": [
+   "Cour-des-Voraces (Lyon)"
+  ],
+  "mur-des-canuts": [
+   "Mur des Canuts"
+  ],
+  "marche-de-la-croix-rousse": [
+   "Marché de la Croix-Rousse",
+   "Boulevard de la Croix-Rousse (Lyon)"
+  ],
+  "quartier-de-la-confluence-et-darse": [
+   "Confluence (Lyon)",
+   "Darse de la Confluence",
+   "Place nautique (Lyon)"
+  ],
+  "patinoire-charlemagne": [
+   "Patinoire Charlemagne"
+  ],
+  "aquarium-de-lyon": [
+   "Aquarium du Grand Lyon"
+  ],
+  "zoo-du-parc-de-la-tete-d-or": [
+   "Jardin zoologique de Lyon",
+   "Zoo de Lyon",
+   "Parc zoologique de Lyon",
+   "Lyon Zoo"
+  ],
+  "canoe-sur-le-rhone": [
+   "Kayaking in Lyon",
+   "Canoeing in Lyon",
+   "Rowing in Lyon"
+  ],
+  "parc-de-gerland-et-skatepark": [
+   "Parc de Gerland"
+  ],
+  "parc-blandan": [
+   "Parc Sergent Blandan",
+   "Parc Blandan",
+   "Fort Lamothe (Lyon)",
+   "Fort Lamothe"
+  ],
+  "visite-du-groupama-stadium": [
+   "Parc Olympique lyonnais",
+   "Groupama Stadium"
+  ],
+  "mini-world-lyon": [
+   "Mini World Lyon"
+  ],
+  "planetarium-de-vaulx-en-velin": [
+   "Planetarium of Vaulx-en-Velin"
+  ],
+  "grand-parc-miribel-jonage-plages-du-lac-des-eaux-bleues": [
+   "Parc de Miribel-Jonage",
+   "Grand Parc Miribel-Jonage"
+  ],
+  "vienne-et-son-theatre-antique": [
+   "Théâtre antique de Vienne",
+   "Roman theatre in Vienne",
+   "Théâtre antique de Vienne (Isère)"
+  ],
+  "cite-medievale-de-perouges": [
+   "Pérouges",
+   "Place du Tilleul (Pérouges)"
+  ],
+  "couvent-de-la-tourette-et-l-arbresle": [
+   "Couvent Sainte-Marie de La Tourette",
+   "Convent of La Tourette",
+   "Couvent de la Tourette"
+  ],
+  "vignobles-du-beaujolais-en-excursion-guidee": [
+   "Vineyards in Beaujolais",
+   "Vineyards of Beaujolais",
+   "Beaujolais vineyards",
+   "Vineyards in Rhône"
+  ],
+  "puces-du-canal": [
+   "Puces du Canal"
+  ],
+  "soierie-vivante": [
+   "Soierie vivante"
+  ],
+  "chocolats-voisin": [
+   "Voisin (chocolatier)",
+   "Chocolats Voisin"
+  ],
+  "bernachon": [
+   "Chocolaterie Bernachon (Lyon)"
+  ]
+ },
+ "autres": {
+  "sport": [
+   "Cycling in Lyon",
+   "Marathon de Lyon",
+   "Run in Lyon",
+   "Sport in Lyon",
+   "Lyon Urban Trail",
+   "Cyclists in Lyon"
+  ],
+  "loisirs": [
+   "Grande roue de Lyon",
+   "Pétanque in Lyon",
+   "People of Lyon",
+   "People in Lyon",
+   "Boating in the Parc de la Tête d'Or"
+  ],
+  "etudier": [
+   "Bibliothèque municipale de Lyon",
+   "Libraries in Lyon",
+   "Bibliothèque de la Part-Dieu"
+  ],
+  "shopping": [
+   "Rue de la République (Lyon)",
+   "Shops in Lyon",
+   "Rue Victor-Hugo (Lyon)",
+   "Rue du Président-Édouard-Herriot (Lyon)"
+  ],
+  "foule": [
+   "Fête des Lumières 2023",
+   "Fête des Lumières 2022",
+   "Fête des Lumières (Lyon)",
+   "Nuits sonores",
+   "Fête de la musique in Lyon"
+  ]
+ },
+ "nuit": {
+  "nuit": [
+   "Blue hour in Lyon",
+   "Night views of Lyon",
+   "Basilique Notre-Dame de Fourvière at night",
+   "Cathédrale Saint-Jean de Lyon at night"
+  ],
+  "fete": [
+   "Fête des lumières"
+  ]
+ }
+}

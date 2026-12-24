@@ -1,0 +1,27 @@
+{
+ "visite": {
+  "les-muses-de-l-opera": "\"Muses de l'Opéra\" Lyon|Opéra de Lyon terrasse toit",
+  "le-sucre-club": "Lyon Sucrière \"Le Sucre\"|La Sucrière Lyon Confluence",
+  "museum-of-illusions-lyon": "\"Museum of Illusions\" Lyon|\"musée de l'Illusion\" Lyon",
+  "heat-halle-a-manger": "Heat Lyon Confluence halle à manger",
+  "soierie-vivante": "\"Soierie vivante\" Lyon",
+  "chocolats-voisin": "chocolats Voisin Lyon",
+  "patinoire-charlemagne": "patinoire Charlemagne Lyon -Vélo'v",
+  "canoe-sur-le-rhone": "kayak OR canoë Lyon Rhône OR Saône",
+  "zoo-du-parc-de-la-tete-d-or": "zoo Lyon \"Tête d'Or\" girafe OR plaine africaine OR animal",
+  "parc-de-gerland-et-skatepark": "\"parc de Gerland\" Lyon|skatepark Gerland Lyon",
+  "parc-blandan": "\"parc Blandan\" Lyon|\"parc Sergent Blandan\" Lyon",
+  "jardin-du-musee-des-beaux-arts": "jardin \"palais Saint-Pierre\" Lyon",
+  "marche-de-la-croix-rousse": "marché \"Croix-Rousse\" Lyon boulevard étals",
+  "lugdunum-theatres-romains-de-lyon": "intitle:théâtre intitle:Fourvière Lyon romain|\"théâtre romain\" Lyon Fourvière gradins"
+ },
+ "ambiance": {
+  "hero-nuit": "Lyon nuit Saône Fourvière reflets|Lyon crépuscule pont Saône cathédrale|Lyon night Saône Fourvière basilica|Lyon blue hour river|Lyon Rhône nuit Hôtel-Dieu",
+  "sortir": "Lyon bar intérieur soirée|Lyon concert public scène Transbordeur OR Ninkasi OR \"Nuits sonores\"|Lyon terrasse bar soir péniche",
+  "hero-gens": "\"Fête des Lumières\" Lyon foule|Lyon berges Rhône gens assis été|Lyon terrasses quais foule",
+  "nature": "Lyon \"Tête d'Or\" lac automne|Lyon \"Tête d'Or\" lac barques",
+  "loisirs": "Lyon \"grande roue\" Bellecour|Lyon pétanque",
+  "sport": "Lyon marathon coureurs|Lyon cyclistes berges Rhône piste cyclable",
+  "etudiante": "Lyon étudiants campus|Lyon université quai Claude-Bernard"
+ }
+}
