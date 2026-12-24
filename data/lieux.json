@@ -1186,6 +1186,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 60,
+   "moments": [
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche, lundi et mardi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 40 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/nocturne/bon-plan/les-rooftops-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Bar au septième étage de l'Opéra, avec vue sur les toits de la Presqu'île.",
+    "en": "Seventh-floor bar in the Opera House, looking over the Presqu'île rooftops."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "gratuit": false,
   "ouvertures": [
    [
     1110,
@@ -3161,6 +3188,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 240,
+   "moments": [
+    "nuit"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Tarif selon la soirée",
+   "transport": "tram T1 Musée des Confluences (à 450 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/lieux-de-spectacle/le-sucre",
+    "https://www.visiterlyon.com/sortir/nocturne/bon-plan/les-rooftops-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Club de musiques électroniques sur le toit de la Sucrière, à la Confluence.",
+    "en": "Electronic music club on the roof of La Sucrière, at Confluence."
+   },
+   "conseil": {
+    "fr": "Jusqu'au 5 avril 2027 : vendredi et samedi de 23h à 5h, dimanche de 18h à minuit.",
+    "en": "Until 5 April 2027: Friday and Saturday 11 pm to 5 am, Sunday 6 pm to midnight."
+   }
+  },
+  "gratuit": false,
   "ouvertures": [
    [
     6870,
@@ -3611,6 +3666,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 180,
+   "moments": [
+    "soir",
+    "nuit"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Tarif selon le concert",
+   "transport": "tram T1/T4 Université Lyon 1 (à 550 m à vol d'oiseau) ; bus C1, C2, C4, C5, C26, arrêt Cité Internationale",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/lieux-de-spectacle/le-transbordeur"
+   ],
+   "pourquoi": {
+    "fr": "Salle de concerts à deux pas de la Cité internationale.",
+    "en": "Concert venue close to the Cité Internationale."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "gratuit": false,
   "ouvertures": null
  },
  {
@@ -6615,6 +6698,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 120,
+   "moments": [
+    "soir",
+    "nuit"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": 19,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Tarif réduit 11 € ; soirées jam gratuites (tarifs 2025)",
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 360 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/choisir-un-lieu/hot-club-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Club de jazz de la Presqu'île, avec des jams gratuites.",
+    "en": "Jazz club on the Presqu'île, with free jam sessions."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "gratuit": false,
   "ouvertures": null
  },
  {
@@ -9588,7 +9699,7 @@
    "lat": 45.760809,
    "lng": 4.853843
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Sa 17:00-24:00; Su 17:00-23:30",
   "horaires_texte": "Du 01/01 au 31/12, du lundi au samedi de 17h à 0h. Le dimanche de 17h à 23h30. Jours féries comptent comme des jours de week-end.",
   "site_web": "https://www.celest-bar-restaurant.com/bar/",
   "instagram": "https://www.instagram.com/radissonblulyon/?hl=fr",
@@ -9632,7 +9743,65 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 3,
+   "duree_min": 60,
+   "moments": [
+    "soir",
+    "nuit"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Bière 7 €, cocktails 15 à 17 €",
+   "transport": "tram T1 Part-Dieu - Auditorium (à 20 m à vol d'oiseau) ; métro B Gare Part-Dieu - Vivier Merle (à 290 m)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs/celest-bar",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-amoureux/les-meilleurs-points-de-vue-sur-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Bar au 32e étage de la tour de la Part-Dieu, avec vue jusqu'à Fourvière.",
+    "en": "Bar on the 32nd floor of the Part-Dieu tower, with views to Fourvière."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "gratuit": false,
+  "ouvertures": [
+   [
+    1020,
+    1440
+   ],
+   [
+    2460,
+    2880
+   ],
+   [
+    3900,
+    4320
+   ],
+   [
+    5340,
+    5760
+   ],
+   [
+    6780,
+    7200
+   ],
+   [
+    8220,
+    8640
+   ],
+   [
+    9660,
+    10050
+   ]
+  ]
  },
  {
   "id": "l4-132",
@@ -42236,6 +42405,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 60,
+   "moments": [
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Tarif selon le spectacle",
+   "transport": "bus C14, 19, 31, 44",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/les-subs"
+   ],
+   "pourquoi": {
+    "fr": "Ancien couvent devenu lieu de création, avec spectacles et cour ouverte sur la Saône.",
+    "en": "Former convent turned arts venue, with shows and a courtyard by the Saône."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": null
  },
  {
@@ -42251,7 +42447,7 @@
    "lat": 45.742251,
    "lng": 4.833836
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-We 11:30-14:00,18:00-24:00; Th-Fr 11:30-14:00,18:00-25:00; Sa 12:00-25:00; Su 12:00-17:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -42283,7 +42479,84 @@
   ],
   "sources": [],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "tram T2 Centre Berthelot - Sciences Po Lyon (à 560 m à vol d'oiseau) ; métro B Place Jean Jaurès (à 570 m)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/halles-et-food-courts/la-commune"
+   ],
+   "pourquoi": {
+    "fr": "Plusieurs cuisines et un bar réunis dans une ancienne menuiserie de Gerland.",
+    "en": "Several kitchens and a bar in a former joinery in Gerland."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "gratuit": false,
+  "ouvertures": [
+   [
+    690,
+    840
+   ],
+   [
+    1080,
+    1440
+   ],
+   [
+    2130,
+    2280
+   ],
+   [
+    2520,
+    2880
+   ],
+   [
+    3570,
+    3720
+   ],
+   [
+    3960,
+    4320
+   ],
+   [
+    5010,
+    5160
+   ],
+   [
+    5400,
+    5820
+   ],
+   [
+    6450,
+    6600
+   ],
+   [
+    6840,
+    7200
+   ],
+   [
+    7920,
+    8640
+   ],
+   [
+    9360,
+    9660
+   ]
+  ]
  },
  {
   "id": "osm-heat",

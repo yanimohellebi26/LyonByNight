@@ -1,0 +1,385 @@
+[
+ {
+  "id": "tcl-tickets",
+  "categorie": "transport",
+  "titre_fr": "Tickets TCL, zones 1 et 2",
+  "titre_en": "TCL tickets, zones 1 and 2",
+  "description_fr": "Métro, tram, bus et funiculaire partagent les mêmes titres. Un voyage vaut une heure en zones 1 et 2. Validez à chaque montée et à chaque correspondance.",
+  "description_en": "Metro, tram, bus and funicular share the same tickets. One trip lasts an hour in zones 1 and 2. Validate each time you board or change.",
+  "tarifs": [
+   {
+    "libelle_fr": "1 voyage",
+    "libelle_en": "1 trip",
+    "prix_eur": 2.1
+   },
+   {
+    "libelle_fr": "1 voyage acheté à bord du bus",
+    "libelle_en": "1 trip bought on the bus",
+    "prix_eur": 2.4
+   },
+   {
+    "libelle_fr": "10 voyages",
+    "libelle_en": "10 trips",
+    "prix_eur": 20.5
+   },
+   {
+    "libelle_fr": "10 voyages, tarif réduit moins de 26 ans et étudiants",
+    "libelle_en": "10 trips, reduced for under-26s and students",
+    "prix_eur": 17.4
+   },
+   {
+    "libelle_fr": "Pass 24 h",
+    "libelle_en": "24-hour pass",
+    "prix_eur": 7.1
+   },
+   {
+    "libelle_fr": "Pass 48 h",
+    "libelle_en": "48-hour pass",
+    "prix_eur": 13.2
+   },
+   {
+    "libelle_fr": "Pass 72 h",
+    "libelle_en": "72-hour pass",
+    "prix_eur": 18.5
+   },
+   {
+    "libelle_fr": "Pass Tribu, une journée pour 2 à 5 personnes",
+    "libelle_en": "Tribu pass, one day for 2 to 5 people",
+    "prix_eur": 7.3
+   },
+   {
+    "libelle_fr": "Aller-retour funiculaire dans la journée",
+    "libelle_en": "Same-day funicular return",
+    "prix_eur": 3.7
+   },
+   {
+    "libelle_fr": "1 voyage toutes zones",
+    "libelle_en": "1 trip, all zones",
+    "prix_eur": 3.7
+   }
+  ],
+  "conseil_fr": "À deux, le Pass Tribu à 7,30 € coûte presque le prix d'un seul pass 24 h.",
+  "conseil_en": "For two people, the €7.30 Tribu pass costs about the same as one 24-hour pass.",
+  "sources": [
+   "https://www.tcl.fr/titres-et-tarifs/tous-les-titres-et-abonnements?trip-duration=50",
+   "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "tcl-sans-contact",
+  "categorie": "transport",
+  "titre_fr": "Payer avec sa carte bancaire",
+  "titre_en": "Paying by bank card",
+  "description_fr": "La carte bancaire sans contact sert de ticket pour les trajets éligibles en zones 1 et 2.",
+  "description_en": "A contactless bank card works as a ticket for eligible trips in zones 1 and 2.",
+  "tarifs": [],
+  "conseil_fr": "Les moins de 11 ans voyagent gratuitement ; un titre gratuit reste demandé de 4 à 10 ans.",
+  "conseil_en": "Under-11s travel free; children aged 4 to 10 still need a free ticket.",
+  "sources": [
+   "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "funiculaires-2027",
+  "categorie": "transport",
+  "titre_fr": "Funiculaires fermés en 2027",
+  "titre_en": "Funicular closures in 2027",
+  "description_fr": "F1 (Saint-Just) arrêté du 4 janvier au 21 mars 2027 inclus, F2 (Fourvière) du 12 avril au 14 juin 2027 inclus. Des bus remplacent les rames.",
+  "description_en": "F1 (Saint-Just) is closed 4 January to 21 March 2027, F2 (Fourvière) 12 April to 14 June 2027. Buses replace the trains.",
+  "tarifs": [],
+  "conseil_fr": "Pendant ces travaux, prévoyez plus de temps pour monter à Fourvière.",
+  "conseil_en": "During the works, allow extra time to get up to Fourvière.",
+  "fermetures": [
+   {
+    "ligne": "F1",
+    "du": "2027-01-04",
+    "au": "2027-03-21"
+   },
+   {
+    "ligne": "F2",
+    "du": "2027-04-12",
+    "au": "2027-06-14"
+   }
+  ],
+  "sources": [
+   "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "navigone",
+  "categorie": "transport",
+  "titre_fr": "Navigône, navette fluviale sur la Saône",
+  "titre_en": "Navigône river shuttle on the Saône",
+  "description_fr": "Trois arrêts en semaine, quatre le mercredi, le week-end et pendant les vacances. En semaine de 7h à 21h30, week-ends et jours fériés de 8h45 à 21h45.",
+  "description_en": "Three stops on weekdays, four on Wednesdays, weekends and school holidays. Weekdays 7 am to 9:30 pm, weekends and public holidays 8:45 am to 9:45 pm.",
+  "tarifs": [
+   {
+    "libelle_fr": "Aller simple",
+    "libelle_en": "Single",
+    "prix_eur": 3
+   },
+   {
+    "libelle_fr": "Aller-retour dans la journée",
+    "libelle_en": "Same-day return",
+    "prix_eur": 5
+   }
+  ],
+  "conseil_fr": "Pas de service le 1er mai. La Lyon City Card ne couvre pas la navette.",
+  "conseil_en": "No service on 1 May. The Lyon City Card does not cover it.",
+  "sources": [
+   "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/navette-fluviale-navigone",
+   "https://www.tcl.fr/titres-et-tarifs/tous-les-titres-et-abonnements?trip-duration=50"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "lyon-city-card",
+  "categorie": "pass",
+  "titre_fr": "Lyon City Card",
+  "titre_en": "Lyon City Card",
+  "description_fr": "Pass de l'office du tourisme : musées, visites guidées, croisière ou bus touristique, avec ou sans transports TCL. Il vaut 24, 48, 72 ou 96 heures consécutives.",
+  "description_en": "Tourist office pass covering museums, guided tours and a cruise or bus tour, with or without TCL transport. Valid 24, 48, 72 or 96 consecutive hours.",
+  "tarifs": [
+   {
+    "libelle_fr": "Adulte 24 h avec transports",
+    "libelle_en": "Adult 24 h with transport",
+    "prix_eur": 32
+   },
+   {
+    "libelle_fr": "Adulte 48 h avec transports",
+    "libelle_en": "Adult 48 h with transport",
+    "prix_eur": 44
+   },
+   {
+    "libelle_fr": "Adulte 72 h avec transports",
+    "libelle_en": "Adult 72 h with transport",
+    "prix_eur": 56
+   },
+   {
+    "libelle_fr": "Adulte 96 h avec transports",
+    "libelle_en": "Adult 96 h with transport",
+    "prix_eur": 68
+   },
+   {
+    "libelle_fr": "Adulte 24 h sans transports",
+    "libelle_en": "Adult 24 h without transport",
+    "prix_eur": 26
+   },
+   {
+    "libelle_fr": "Adulte 96 h sans transports",
+    "libelle_en": "Adult 96 h without transport",
+    "prix_eur": 44
+   },
+   {
+    "libelle_fr": "Carte 2 activités",
+    "libelle_en": "2-activity card",
+    "prix_eur": 21
+   },
+   {
+    "libelle_fr": "Carte 3 activités",
+    "libelle_en": "3-activity card",
+    "prix_eur": 28
+   },
+   {
+    "libelle_fr": "Carte 4 activités",
+    "libelle_en": "4-activity card",
+    "prix_eur": 35
+   },
+   {
+    "libelle_fr": "24 h avec Rhônexpress",
+    "libelle_en": "24 h with airport tram",
+    "prix_eur": 57
+   },
+   {
+    "libelle_fr": "96 h avec Rhônexpress",
+    "libelle_en": "96 h with airport tram",
+    "prix_eur": 87
+   }
+  ],
+  "conseil_fr": "Avant 26 ans, comparez : plusieurs musées sont gratuits ou réduits pour les étudiants et les 18-25 ans.",
+  "conseil_en": "Under 26, compare first: several museums are free or reduced for students and 18-25s.",
+  "tarif_etudiant": "Un tarif réduit étudiant existe ; montant 2027 non vérifié",
+  "sources": [
+   "https://www.tcl.fr/titres-et-tarifs/tous-les-titres-et-abonnements?trip-duration=50",
+   "https://www.visiterlyon.com/besoin-d-aide/f.a.q-de-la-lyon-city-card",
+   "https://boutique.visiterlyon.com/lyon-city-card"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "velov",
+  "categorie": "velo",
+  "titre_fr": "Vélo'v, vélos en libre-service",
+  "titre_en": "Vélo'v shared bikes",
+  "description_fr": "428 stations, jour et nuit. Les 30 premières minutes de chaque trajet sont comprises, puis 0,10 € la minute pendant la demi-heure suivante.",
+  "description_en": "428 stations, day and night. The first 30 minutes of each ride are included, then €0.10 a minute for the next half hour.",
+  "tarifs": [
+   {
+    "libelle_fr": "1 trajet",
+    "libelle_en": "1 trip",
+    "prix_eur": 1.8
+   },
+   {
+    "libelle_fr": "1 jour",
+    "libelle_en": "1 day",
+    "prix_eur": 4
+   },
+   {
+    "libelle_fr": "3 jours avec la Lyon City Card, 60 minutes par trajet",
+    "libelle_en": "3 days with the Lyon City Card, 60 minutes per ride",
+    "prix_eur": 5
+   },
+   {
+    "libelle_fr": "Abonnement annuel, à partir de",
+    "libelle_en": "Yearly pass, from",
+    "prix_eur": 15
+   }
+  ],
+  "conseil_fr": "Changez de vélo en station avant 30 minutes pour ne payer que le forfait.",
+  "conseil_en": "Swap bikes at a station before 30 minutes to pay only the base fare.",
+  "sources": [
+   "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/velo-v"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "rhonexpress",
+  "categorie": "transport",
+  "titre_fr": "Rhônexpress, tram vers l'aéroport",
+  "titre_en": "Rhônexpress airport tram",
+  "description_fr": "Relie la Part-Dieu à l'aéroport Saint-Exupéry en 30 minutes environ, toutes les 15 minutes, de 4h25 à minuit.",
+  "description_en": "Links Part-Dieu and Saint-Exupéry airport in about 30 minutes, every 15 minutes, from 4:25 am to midnight.",
+  "tarifs": [
+   {
+    "libelle_fr": "Aller simple",
+    "libelle_en": "Single",
+    "prix_eur": 15.2
+   },
+   {
+    "libelle_fr": "Aller simple 12-25 ans",
+    "libelle_en": "Single, ages 12-25",
+    "prix_eur": 10
+   },
+   {
+    "libelle_fr": "Aller-retour",
+    "libelle_en": "Return",
+    "prix_eur": 26.7
+   },
+   {
+    "libelle_fr": "Aller-retour 12-25 ans",
+    "libelle_en": "Return, ages 12-25",
+    "prix_eur": 19
+   }
+  ],
+  "conseil_fr": "Le billet coûte moins cher en ligne qu'en station. Vérifiez les interruptions : des bus relais circulent certains jours.",
+  "conseil_en": "Tickets are cheaper online than at the station. Check for interruptions, as replacement buses run on some days.",
+  "sources": [
+   "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/transport-et-transfert/rhonexpress-liaison-lyon-aeroport-saint-exupery"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "musees-municipaux",
+  "categorie": "pass",
+  "titre_fr": "Cartes des musées municipaux",
+  "titre_en": "City museum cards",
+  "description_fr": "La carte musées et la carte Lyon Culture ouvrent les musées de la Ville pendant un an.",
+  "description_en": "The museum card and the Lyon Culture card give a year's entry to the city's museums.",
+  "tarifs": [
+   {
+    "libelle_fr": "Carte musées, un an",
+    "libelle_en": "Museum card, one year",
+    "prix_eur": 25
+   },
+   {
+    "libelle_fr": "Carte Lyon Culture",
+    "libelle_en": "Lyon Culture card",
+    "prix_eur": 38
+   },
+   {
+    "libelle_fr": "Carte Lyon Culture 18-25 ans",
+    "libelle_en": "Lyon Culture card, ages 18-25",
+    "prix_eur": 10
+   }
+  ],
+  "conseil_fr": "De 18 à 25 ans, la carte Lyon Culture à 10 € est amortie en deux ou trois visites.",
+  "conseil_en": "Aged 18 to 25, the €10 Lyon Culture card pays for itself in two or three visits.",
+  "sources": [
+   "https://www.gadagne-lyon.fr/gadagne/informations-pratiques",
+   "https://www.mba-lyon.fr/fr/article/informations-pratiques"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "traboules",
+  "categorie": "regles",
+  "titre_fr": "Visiter les traboules",
+  "titre_en": "Visiting the traboules",
+  "description_fr": "Lyon compte environ 500 traboules, dont une cinquantaine ouvertes au public par convention avec les habitants, en principe de 7h à 19h tous les jours.",
+  "description_en": "Lyon has about 500 traboules; around fifty are open to visitors by agreement with residents, normally 7 am to 7 pm daily.",
+  "tarifs": [],
+  "conseil_fr": "Ce sont des immeubles habités : parlez bas, attendez que le passage se libère et n'ouvrez que les portes signalées par une plaque.",
+  "conseil_en": "People live there: keep quiet, wait for the passage to clear and only use doors marked with a plaque.",
+  "sources": [
+   "https://www.visiterlyon.com/decouvrir/les-incontournables-de-lyon/les-traboules-et-cours-de-lyon",
+   "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/cours-et-traboules-du-vieux-lyon"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "baignade",
+  "categorie": "regles",
+  "titre_fr": "Baignade et piscines",
+  "titre_en": "Swimming and pools",
+  "description_fr": "La baignade est interdite dans le Rhône et la Saône à Lyon. Le bonnet de bain est obligatoire dans les piscines de la métropole.",
+  "description_en": "Swimming is banned in the Rhône and Saône in Lyon. Swimming caps are compulsory in the metropolitan area's pools.",
+  "tarifs": [],
+  "conseil_fr": "L'été, le lac de Miribel-Jonage a des plages surveillées gratuites.",
+  "conseil_en": "In summer, the Miribel-Jonage lake has free lifeguarded beaches.",
+  "sources": [
+   "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/ou-se-baigner-a-lyon-et-aux-alentours"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "jours-de-fermeture",
+  "categorie": "regles",
+  "titre_fr": "Jours de fermeture à connaître",
+  "titre_en": "Closing days to know",
+  "description_fr": "Lundi : Lugdunum, Gadagne, CHRD, musée Lumière et Confluences hors vacances. Mardi : musée des Beaux-Arts, Gadagne et CHRD.",
+  "description_en": "Monday: Lugdunum, Gadagne, CHRD, Lumière museum, and Confluences outside school holidays. Tuesday: Fine Arts Museum, Gadagne and CHRD.",
+  "tarifs": [],
+  "conseil_fr": "Le lundi, beaucoup d'étals des Halles sont fermés et les marchés de la Croix-Rousse et de Saint-Antoine n'ont pas lieu.",
+  "conseil_en": "On Mondays many stalls at Les Halles are closed, and the Croix-Rousse and Saint-Antoine markets do not run.",
+  "sources": [
+   "https://www.mba-lyon.fr/fr/article/informations-pratiques",
+   "https://www.gadagne-lyon.fr/gadagne/informations-pratiques",
+   "https://www.chrd.lyon.fr/musee/informations-pratiques",
+   "https://lugdunum.grandlyon.com/fr/venir-a-lugdunum/horaires-reservations-tarifs",
+   "https://museedesconfluences.fr/fr/preparer-ma-visite/horaires-et-acces",
+   "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/choisir-un-lieu/musee-lumiere"
+  ],
+  "verifie_le": "2026-12-24"
+ },
+ {
+  "id": "fermetures-longues",
+  "categorie": "regles",
+  "titre_fr": "Lieux fermés pour longtemps",
+  "titre_en": "Long-term closures",
+  "description_fr": "macLYON rouvre le 25 février 2027. Le musée de l'Imprimerie rouvre en 2027, sans date précise. Le musée des Tissus est fermé jusqu'en 2030.",
+  "description_en": "macLYON reopens on 25 February 2027. The Printing Museum reopens in 2027, date not set. The Textile Museum is closed until 2030.",
+  "tarifs": [],
+  "conseil_fr": "Le jardin du Rosaire, sous Fourvière, est lui aussi fermé temporairement.",
+  "conseil_en": "The Rosaire garden below Fourvière is temporarily closed too.",
+  "sources": [
+   "https://www.mac-lyon.com/fr/horaires-tarifs-acces",
+   "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/musee-de-l-imprimerie-et-de-la-communication-graphique",
+   "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/les-activites-du-quartier-bellecour/musee-des-tissus",
+   "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/jardin-du-rosaire"
+  ],
+  "verifie_le": "2026-12-24"
+ }
+]

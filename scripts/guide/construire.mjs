@@ -259,14 +259,24 @@ for (const o of OSM) {
 
 // Incontournables : rattachés à une fiche existante quand il y en a une.
 let rattaches = 0;
+const tempsForts = [];
+/** Genre d'un incontournable absent des cartes : d'après son nom, sinon le plus courant de son univers. */
+const genreVisite = (nom, univers) => {
+  const n = nom.toLowerCase();
+  for (const [motif, genre] of [[/^march[ée]|puces/, "marche"], [/chocolat|bouillet|pralus/, "chocolatier"], [/les lyonnais/, "bouchon"], [/mur des|fresque/, "mur-peint"], [/traboule|voraces|passage/, "traboule"], [/bar sur le toit|jardin des curiosités/, "vue"], [/quartier|place|berges/, "promenade"], [/vienne|pérouges|tourette|beaujolais/, "excursion"], [/parc|zoo/, "parc"]]) if (motif.test(n)) return genre;
+  return { culture: "musee", patrimoine: "monument", manger: "restaurant", sport: "activite", loisirs: "activite", nature: "parc" }[univers];
+};
 for (const i of INCONTOURNABLES) {
   const position = i.lat && i.lng ? { lat: i.lat, lng: i.lng } : null;
   const visite = Object.fromEntries(["priorite", "duree_min", "moments", "interieur", "reservation", "fermetures", "tarif_plein_eur", "tarif_etudiant_eur", "note_tarif", "transport", "saison", "sources"].map((k) => [k, i[k] ?? null]));
   Object.assign(visite, { pourquoi: { fr: i.pourquoi_fr, en: i.pourquoi_en }, conseil: { fr: i.conseil_fr ?? null, en: i.conseil_en ?? null } });
   const deja = trouver(i.nom, position, [...jour, ...nuit].map((j) => ({ nom: j.nom, position: j.coordonnees, fiche: j })));
+  if (deja && process.env.VERIFIER) console.log("  ", i.nom, "→", deja.fiche.nom, `(${Math.round(metres(position, deja.position))} m)`);
   if (deja) { deja.fiche.visite = visite; if (i.gratuit !== null) deja.fiche.gratuit ??= i.gratuit; deja.fiche.horaires_osm ??= i.horaires_osm ?? null; rattaches++; continue; }
-  if (!position) continue;
-  const f = ajouterJour({ nom: i.nom, position, univers: { vue: "nature", marché: "manger", sortir: "loisirs" }[i.univers] ?? i.univers, genre: "incontournable", extra: { adresse: i.adresse } });
+  // Festivals et rendez-vous de l'année : ni adresse ni horaires, ils ont leur propre liste.
+  if (!position || i.evenement) { tempsForts.push({ nom: i.nom, dates: i.dates_2027 ?? null, gratuit: i.gratuit ?? null, ...visite }); continue; }
+  const univers = { vue: "nature", marché: "manger", sortir: "loisirs" }[i.univers] ?? i.univers;
+  const f = ajouterJour({ nom: i.nom, position, univers, genre: genreVisite(i.nom, univers), extra: { adresse: i.adresse } });
   Object.assign(f, { visite, gratuit: i.gratuit ?? null, horaires_osm: i.horaires_osm ?? null, sources: (i.sources ?? []).map((url) => ({ nom: new URL(url).hostname.replace(/^www\./, ""), url, date: i.verifie_le ?? null })) });
 }
 
@@ -276,6 +286,8 @@ for (const f of [...nuit, ...jour]) f.ouvertures = plages(f.horaires_osm);
 ecrire(`${SRC}/a-situer.json`, [...nuit, ...jour.filter((j) => !/^(sport|nature)$/.test(j.univers))].filter((l) => !precise(l.adresse)).map((l) => clePosition(l.coordonnees)));
 ecrire(`${RACINE}data/lieux.json`, nuit);
 ecrire(`${RACINE}data/adresses.json`, jour);
+ecrire(`${RACINE}data/temps-forts.json`, tempsForts);
+ecrire(`${RACINE}data/pratique.json`, brut("pratique.json", []));
 const par = (l, k) => Object.fromEntries(Object.entries(Object.groupBy(l, k)).map(([a, b]) => [a, b.length]).sort((a, b) => b[1] - a[1]));
 console.log("SOIR", nuit.length, "| horaires", nuit.filter((l) => l.horaires_osm).length, "dont lisibles", nuit.filter((l) => l.ouvertures).length, "| cités par un guide", nuit.filter((l) => l.guides.length).length, "dont par deux au moins", nuit.filter((l) => l.guides.length > 1).length, "| nouveaux", nuit.filter((l) => l.id.startsWith("osm-")).length);
 const seules = [...new Set(CITATIONS.filter((c) => !citees.has(c)).map((c) => c.nom))];

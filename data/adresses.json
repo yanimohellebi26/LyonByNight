@@ -120,7 +120,7 @@
    "lat": 45.762712,
    "lng": 4.828062
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Ouvert toute l'année, tous les jours, de 7h à 19h (20h l'été)",
   "site_web": null,
   "instagram": null,
@@ -128,7 +128,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Traboule+27+Saint+Jean+-+6+rue+des+Trois+Maries+27+rue+Saint+Jean%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Une des plus belles traboules de Lyon, à voir absolument",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -146,7 +146,65 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 1,
+   "duree_min": 15,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "La nuit",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 320 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/traboule-27-saint-jean-6-rue-des-trois-maries",
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/cours-et-traboules-du-vieux-lyon",
+    "https://www.visiterlyon.com/decouvrir/les-incontournables-de-lyon/les-traboules-et-cours-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Passage du XVIe siècle qui traverse deux cours à galeries, ouvert par convention avec les habitants.",
+    "en": "16th-century passage crossing two galleried courtyards, open by agreement with residents."
+   },
+   "conseil": {
+    "fr": "Des gens habitent là : parlez bas et laissez sortir le groupe précédent. Ouvert jusqu'à 20h l'été.",
+    "en": "People live here: keep your voice down and let the previous group out. Open until 8 pm in summer."
+   }
+  },
+  "ouvertures": [
+   [
+    420,
+    1140
+   ],
+   [
+    1860,
+    2580
+   ],
+   [
+    3300,
+    4020
+   ],
+   [
+    4740,
+    5460
+   ],
+   [
+    6180,
+    6900
+   ],
+   [
+    7620,
+    8340
+   ],
+   [
+    9060,
+    9780
+   ]
+  ]
  },
  {
   "id": "apidae-sitraPCU705619",
@@ -824,7 +882,7 @@
    "lat": 45.74568,
    "lng": 4.869025
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Su 10:00-18:30; Jan 01,May 01,Dec 25 off",
   "horaires_texte": "Du 01/01 au 31/12 le mardi, mercredi, jeudi, vendredi et les week-ends de 10h à 18h30. Fermetures exceptionnelles les 1er janvier, 1er mai et 25 décembre.",
   "site_web": "http://www.institut-lumiere.org",
   "instagram": "https://www.instagram.com/institut.lumiere/?hl=en",
@@ -832,7 +890,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+Lumi%C3%A8re+25+rue+du+Premier-Film%2C+69008+Lyon",
   "acces_fauteuil": null,
   "description": "Dédié au Cinématographe et à l’histoire de la famille Lumière, le Musée Lumière revient sur les différentes créations techniques de Louis et Auguste Lumière.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 9.5,
   "tarif_max": 9.5,
   "cuisine": [],
@@ -845,7 +903,61 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 1,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi ; 1er janvier, 1er mai, 25 décembre",
+   "tarif_plein_eur": 9.5,
+   "tarif_etudiant_eur": 7.5,
+   "note_tarif": "Visite guidée + 3 € ; inclus dans la Lyon City Card",
+   "transport": "métro D Monplaisir - Lumière (à 70 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/choisir-un-lieu/musee-lumiere",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/lieux-de-spectacle/cinema-institut-lumiere-le-hangar"
+   ],
+   "pourquoi": {
+    "fr": "Maison de la famille Lumière, où l'on voit le premier Cinématographe.",
+    "en": "The Lumière family house, where the first Cinématographe is on show."
+   },
+   "conseil": {
+    "fr": "À côté, le Hangar du premier film est devenu un cinéma (8,50 €).",
+    "en": "Next door, the hangar of the first film is now a cinema (€8.50)."
+   }
+  },
+  "ouvertures": [
+   [
+    2040,
+    2550
+   ],
+   [
+    3480,
+    3990
+   ],
+   [
+    4920,
+    5430
+   ],
+   [
+    6360,
+    6870
+   ],
+   [
+    7800,
+    8310
+   ],
+   [
+    9240,
+    9750
+   ]
+  ]
  },
  {
   "id": "apidae-sitraLOI843427",
@@ -940,7 +1052,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+des+Confluences+86+quai+Perrache%2C+69002+Lyon",
   "acces_fauteuil": true,
   "description": "À travers ses expositions permanentes et temporaires, le musée des Confluences raconte l’histoire de l’homme au sein du vivant.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 12,
   "tarif_max": 12,
   "cuisine": [],
@@ -958,6 +1070,37 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 150,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi hors vacances scolaires ; 1er janvier et 25 décembre",
+   "tarif_plein_eur": 12,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Gratuit étudiants 18-25 ans et moins de 18 ans ; 18-25 ans en activité 7 €",
+   "transport": "tram T1 Musée des Confluences (à 130 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://museedesconfluences.fr/fr/preparer-ma-visite/tarifs-et-billetterie",
+    "https://museedesconfluences.fr/fr/preparer-ma-visite/horaires-et-acces",
+    "https://www.visiterlyon.com/lyon-pratique/bons-plans/les-bons-plans-gratuits-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Musée de sciences et de sociétés, à la rencontre du Rhône et de la Saône.",
+    "en": "Science and anthropology museum where the Rhône and Saône meet."
+   },
+   "conseil": {
+    "fr": "Ouvert jusqu'à 22h le premier jeudi du mois. La terrasse sur le toit est gratuite.",
+    "en": "Open until 10 pm on the first Thursday of the month. The roof terrace is free."
+   }
+  },
   "ouvertures": [
    [
     2070,
@@ -1155,7 +1298,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+Soieries+Brochier+18+quai+Jules+Courmont%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "Le Musée Soieries Brochier s’impose comme le point de départ incontournable d’une visite lyonnaise qui lie patrimoine et histoire.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 8,
   "tarif_max": 8,
   "cuisine": [],
@@ -1173,6 +1316,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": 8,
+   "tarif_etudiant_eur": 6,
+   "note_tarif": "Tarifs à partir de ; gratuit moins de 14 ans",
+   "transport": "métro A/D Bellecour (à 400 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/musee-soieries-brochier"
+   ],
+   "pourquoi": {
+    "fr": "Histoire de la soie lyonnaise racontée par une maison de tissage, au Grand Hôtel-Dieu.",
+    "en": "The story of Lyon silk told by a weaving house, at the Grand Hôtel-Dieu."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     600,
@@ -3206,7 +3376,7 @@
    "lat": 45.762293,
    "lng": 4.822626
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Sa 07:00-20:00; Su 07:00-21:00",
   "horaires_texte": "Toute l'année tous les jours. Basilique : visite libre tous les jours de 7h00 à 20h00 sauf les dimanches matins (visites interdites de 7h à 12h30, l’accès est réservé aux pèlerins pour les offices). Grilles du sanctuaire : ouvertes de 7h00 à 23h00.",
   "site_web": "https://www.fourviere.org/fr/",
   "instagram": null,
@@ -3214,7 +3384,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Basilique+Notre-Dame+de+Fourvi%C3%A8re+8+place+de+Fourvi%C3%A8re%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Cet édifice au style éclectique surplombe Lyon, \"forteresse mariale\" à l'extérieur, ornée à l'intérieur de mosaïques, vitraux et marbres. De l'esplanade, la vue panoramique est imprenable.",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -3227,7 +3397,66 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 1,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Entrée libre ; visites guidées des toits payantes",
+   "transport": "funiculaire F2 Fourvière (à 90 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.fourviere.org/fr/horaires/",
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/patrimoine-religieux/basilique-notre-dame-de-fourviere",
+    "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Basilique perchée au-dessus de la Saône ; la crypte et l'esplanade se visitent librement.",
+    "en": "Hilltop basilica above the Saône; the crypt and the terrace are free to enter."
+   },
+   "conseil": {
+    "fr": "Montez en funiculaire et redescendez à pied vers le Vieux-Lyon. Funiculaire F2 (Fourvière) arrêté du 12 avril au 14 juin 2027, bus de remplacement.",
+    "en": "Take the funicular up and walk back down to the old town. Funicular F2 (Fourvière) is closed 12 April to 14 June 2027, with replacement buses."
+   }
+  },
+  "ouvertures": [
+   [
+    420,
+    1200
+   ],
+   [
+    1860,
+    2640
+   ],
+   [
+    3300,
+    4080
+   ],
+   [
+    4740,
+    5520
+   ],
+   [
+    6180,
+    6960
+   ],
+   [
+    7620,
+    8400
+   ],
+   [
+    9060,
+    9900
+   ]
+  ]
  },
  {
   "id": "apidae-sitraPCU395623",
@@ -3286,7 +3515,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Lugdunum+Th%C3%A9%C3%A2tres+Romains+de+Lyon+6+rue+de+l%27Antiquaille%2C+69005+Lyon",
   "acces_fauteuil": true,
   "description": "Lieu de fondation de Lugdunum en 43 avant J-C par Munatius Plancus, le site comprend le Grand Théâtre (spectacles de tragédie et comédie), l'Odéon (musique, lecture), les soubassements d'un temple de Cybèle et les…",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -3304,6 +3533,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 45,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "1er janvier, 1er mai, 25 décembre ; ferme à 17h les 24 et 31 décembre",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Site en accès libre",
+   "transport": "funiculaire F1 Minimes - Théâtres romains (à 170 m à vol d'oiseau) ; funiculaire F2 Fourvière",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/antique/lugdunum-theatres-romains-de-lyon",
+    "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Théâtre et odéon antiques à flanc de colline, ouverts tous les jours et gratuits.",
+    "en": "Roman theatre and odeon on the hillside, open daily and free."
+   },
+   "conseil": {
+    "fr": "En été, le site accueille les Nuits de Fourvière. Funiculaire F1 (Saint-Just) arrêté du 4 janvier au 21 mars 2027, bus de remplacement.",
+    "en": "In summer the site hosts the Nuits de Fourvière festival. Funicular F1 (Saint-Just) is closed 4 January to 21 March 2027, with replacement buses."
+   }
+  },
   "ouvertures": [
    [
     2100,
@@ -3496,7 +3754,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Amphith%C3%A9%C3%A2tre+des+Trois+Gaules+Rue+Lucien+Sportisse%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Construit en l'an 19 au-dessus du bourg gaulois de Condate, à l'extérieur de la cité romaine, l'Amphithéâtre fut agrandi un siècle plus tard à la demande d'Hadrien et mesure 147 x 120 m.",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -3509,6 +3767,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 20,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Site fermé à la visite",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Vue depuis l'extérieur, gratuite",
+   "transport": "métro C Croix-Rousse (à 440 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/antique/amphitheatre-des-trois-gaules",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-amoureux/les-meilleurs-points-de-vue-sur-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Vestiges d'un amphithéâtre romain de l'an 19, visibles depuis la rue.",
+    "en": "Remains of a Roman amphitheatre from AD 19, visible from the street."
+   },
+   "conseil": {
+    "fr": "On le voit bien depuis la rue des Tables-Claudiennes, surtout au coucher du soleil.",
+    "en": "Good view from Rue des Tables-Claudiennes, especially at sunset."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -4268,7 +4555,7 @@
    "lat": 45.760935,
    "lng": 4.827026
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Fr 08:15-19:45; Sa-Su 08:15-19:00",
   "horaires_texte": "Ouvert toute l'année de 8h15 à 19h (du lun. au ven. à 19h45). Ouverture à 13h les 1er janv., lun. de Pâques, 1er mai, 8 mai, lun. de Pentecôte, 14 juil. et 11 nov.",
   "site_web": "https://primatiale.fr",
   "instagram": null,
@@ -4276,7 +4563,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Primatiale+Cath%C3%A9drale+Saint-Jean-Baptiste+6+Rue+Saint+Etienne%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "La cathédrale de Lyon, un joyau à déchiffrer. L'architecture, les vitraux et leurs lumière, le mobilier liturgique, les tableaux, la musique sacrée...",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -4289,7 +4576,64 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 1,
+   "duree_min": 40,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Ouvre à 13h le 1er janvier, le lundi de Pâques, les 1er et 8 mai, le lundi de Pentecôte, les 14 juillet et 11 novembre",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Visites guidées 5 €",
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 130 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/patrimoine-religieux/primatiale-cathedrale-saint-jean-baptiste",
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/l-horloge-astronomique"
+   ],
+   "pourquoi": {
+    "fr": "Cathédrale du Vieux-Lyon, avec une horloge astronomique remise en marche en 2024.",
+    "en": "Cathedral of the old town, with an astronomical clock running again since 2024."
+   },
+   "conseil": {
+    "fr": "L'horloge s'anime à 12h, 14h, 15h et 16h.",
+    "en": "The clock performs at 12, 2, 3 and 4 pm."
+   }
+  },
+  "ouvertures": [
+   [
+    495,
+    1185
+   ],
+   [
+    1935,
+    2625
+   ],
+   [
+    3375,
+    4065
+   ],
+   [
+    4815,
+    5505
+   ],
+   [
+    6255,
+    6945
+   ],
+   [
+    7695,
+    8340
+   ],
+   [
+    9135,
+    9780
+   ]
+  ]
  },
  {
   "id": "apidae-sitraPCU301547",
@@ -4304,7 +4648,7 @@
    "lat": 45.76814,
    "lng": 4.828059
   },
-  "horaires_osm": null,
+  "horaires_osm": "24/7",
   "horaires_texte": null,
   "site_web": "http://www.cite-creation.com",
   "instagram": null,
@@ -4312,7 +4656,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Fresque+des+Lyonnais+C%C3%A9l%C3%A8bres+Angle+49+quai+St+Vincent+et+2+rue+de+la+Martini%C3%A8re%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Mur peint sur 800 m², il représente 2000 ans d'histoire avec 25 personnages historiques lyonnais et 6 contemporains lyonnais. Il fut réalisé par la Cité de la Création en 1994/95.",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -4325,7 +4669,41 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 2,
+   "duree_min": 15,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 620 m à vol d'oiseau) ; bus C3, C14, S1, arrêt La Feuillée",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/fresque-des-lyonnais-celebres",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-mode-street-art/murs-peints-un-incontournable-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Mur peint en trompe-l'œil où figurent Paul Bocuse, les frères Lumière et Saint-Exupéry.",
+    "en": "Trompe-l'œil mural showing Paul Bocuse, the Lumière brothers and Saint-Exupéry."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
  },
  {
   "id": "apidae-SITRA2_COS_8077652",
@@ -4908,7 +5286,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+d%27Art+Contemporain+%28macLYON%29+81+quai+Charles+de+Gaulle%2C+69006+Lyon",
   "acces_fauteuil": null,
   "description": "Grâce à un volume intérieur entièrement modulable, un musée nouveau est inauguré à chaque exposition, avec des œuvres inédites et un espace intégralement renouvelé.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -4921,6 +5299,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Fermé jusqu'au 25 février 2027",
+   "tarif_plein_eur": 9,
+   "tarif_etudiant_eur": 6,
+   "note_tarif": "6 € de 18 à 25 ans ; gratuit moins de 18 ans",
+   "transport": "tram T1/T4 Université Lyon 1 (à 1130 m à vol d'oiseau) ; bus C1",
+   "saison": null,
+   "sources": [
+    "https://www.mac-lyon.com/fr/horaires-tarifs-acces"
+   ],
+   "pourquoi": {
+    "fr": "Expositions d'art contemporain à la Cité internationale, à côté du parc.",
+    "en": "Contemporary art shows at the Cité Internationale, next to the park."
+   },
+   "conseil": {
+    "fr": "Le musée rouvre le jeudi 25 février 2027.",
+    "en": "The museum reopens on Thursday 25 February 2027."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -5016,7 +5421,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+Rosa+Mir+87+Grande+rue+de+la+Croix-Rousse%2C+69004+Lyon",
   "acces_fauteuil": null,
   "description": "Le jardin de 400 m², réalisé de 1957 à 1983 par M. Senis Mir, est fait de pierres et de coquillages. Il le dédia à sa mère Rosa Mir Mercader.",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -5034,6 +5439,32 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 25,
+   "moments": [
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Ouvert le samedi en saison seulement (4 avril au 30 octobre en 2026)",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro C Hénon (à 370 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/jardin-rosa-mir"
+   ],
+   "pourquoi": {
+    "fr": "Petit jardin de pierres et de coquillages construit par un maçon espagnol.",
+    "en": "Small garden of stones and shells built by a Spanish mason."
+   },
+   "conseil": {
+    "fr": "Quinze personnes à la fois : il peut y avoir de l'attente.",
+    "en": "Fifteen people at a time, so you may have to wait."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -5237,7 +5668,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Daniel+et+Denise+Croix-Rousse+8+rue+de+Cuire%2C+69004+Lyon",
   "acces_fauteuil": null,
   "description": "Le Chef Joseph Viola, Meilleur Ouvrier de France, avec son 3ème établissement à la Croix-Rousse, cultive l’art d’une cuisine lyonnaise centrée sur le produit et le terroir dans une ambiance conviviale et décontractée.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 33,
   "tarif_max": 33,
   "cuisine": [
@@ -5258,6 +5689,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 33,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menu 33 € ; midi 22 €",
+   "transport": "métro C Croix-Rousse (à 120 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/bons-plans/les-restaurants-lyonnais-a-emporter-ou-en-livraison/daniel-et-denise-croix-rousse"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé du plateau, à combiner avec le marché de la Croix-Rousse.",
+    "en": "Certified bouchon on the plateau, easy to pair with the Croix-Rousse market."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     2160,
@@ -6147,7 +6606,7 @@
    "lat": 45.757404,
    "lng": 4.831924
   },
-  "horaires_osm": null,
+  "horaires_osm": "24/7",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -6155,7 +6614,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Place+Bellecour+Place+Bellecour%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "3° plus grande place de France (après la Concorde à Paris et les Quinconces à Bordeaux), elle tire son nom de \"Bella Curia\" et renommée successivement place Louis-le-Grand, Place de la Fédération, place Bonaparte et…",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -6168,7 +6627,41 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 1,
+   "duree_min": 20,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro A/D Bellecour (à 50 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/la-place-bellecour"
+   ],
+   "pourquoi": {
+    "fr": "Grande place piétonne au centre de la Presqu'île, point de départ pratique pour marcher.",
+    "en": "Large pedestrian square in the middle of the Presqu'île, a handy starting point."
+   },
+   "conseil": {
+    "fr": "L'office du tourisme se trouve sur la place, côté Rhône.",
+    "en": "The tourist office is on the square, on the Rhône side."
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
  },
  {
   "id": "apidae-SITRA2_LOI_7934191",
@@ -6289,7 +6782,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Cit%C3%A9+Mus%C3%A9e+Tony+Garnier+4+rue+des+Serpolli%C3%A8res%2C+69008+Lyon",
   "acces_fauteuil": null,
   "description": "Partez à la découverte de 25 murs peints dans le quartier d’habitations à bon marché conçu par l’architecte Tony Garnier et édifié entre 1920 et 1933. Visitez également un appartement témoin des années 1930.",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": 5,
   "tarif_max": 3,
   "cuisine": [],
@@ -6307,6 +6800,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "obligatoire",
+   "fermetures": "Accueil fermé du 24 décembre 2026 au 4 janvier 2027",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Murs peints gratuits ; appartement témoin 7,50 € / 5 € ; parcours découverte 10 € / 7 €",
+   "transport": "tram T4 États-Unis - Tony Garnier (à 150 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/cite-musee-tony-garnier",
+    "https://cm-tonygarnier.org/"
+   ],
+   "pourquoi": {
+    "fr": "Cité ouvrière des États-Unis dont les façades racontent l'œuvre de l'architecte Tony Garnier.",
+    "en": "Interwar housing estate whose murals tell the work of architect Tony Garnier."
+   },
+   "conseil": {
+    "fr": "Les murs se voient librement ; seul l'appartement des années 1930 demande une visite guidée.",
+    "en": "The murals are free to see; only the 1930s flat needs a guided tour."
+   }
+  },
   "ouvertures": [
    [
     2280,
@@ -6351,7 +6872,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Soierie+Vivante+21+rue+Richan%2C+69004+Lyon",
   "acces_fauteuil": null,
   "description": "Au cœur de la Croix-Rousse, Soierie Vivante sauvegarde deux ateliers de tissage-logis de Canuts appartenant à la ville.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 8,
   "tarif_max": 10,
   "cuisine": [],
@@ -6369,6 +6890,32 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 45,
+   "moments": [
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Dimanche, lundi et jours fériés ; du 19 au 23 janvier et du 3 au 21 août 2027",
+   "tarif_plein_eur": 8,
+   "tarif_etudiant_eur": 6,
+   "note_tarif": "Un atelier 8 € / 6 € ; deux ateliers 12 € / 8 €",
+   "transport": "métro C Cuire (à 660 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/soierie-vivante"
+   ],
+   "pourquoi": {
+    "fr": "Deux anciens ateliers familiaux de passementerie et de tissage, conservés avec leurs métiers.",
+    "en": "Two former family workshops for trimmings and weaving, preserved with their looms."
+   },
+   "conseil": {
+    "fr": "Du mardi au samedi : passementerie à 14h et 16h, tissage à 15h et 17h.",
+    "en": "Tuesday to Saturday: trimmings at 2 and 4 pm, weaving at 3 and 5 pm."
+   }
+  },
   "ouvertures": [
    [
     2280,
@@ -8843,7 +9390,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+des+Beaux-Arts+20+place+des+Terreaux%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Dans une ancienne abbaye du 17ème siècle, le musée présente l’une des plus importantes collections d’œuvres d’art d’Europe (Véronèse, Rubens, Rembrandt, Poussin, Géricault, Delacroix, Gauguin, etc.) de l’antiquité…",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 8,
   "tarif_max": null,
   "cuisine": [],
@@ -8861,6 +9408,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 120,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Mardi et jours fériés",
+   "tarif_plein_eur": 8,
+   "tarif_etudiant_eur": 4,
+   "note_tarif": "4 € de 18 à 25 ans ; gratuit moins de 18 ans ; exposition temporaire en cours 14 € / 8 €",
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 200 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.mba-lyon.fr/fr/article/informations-pratiques"
+   ],
+   "pourquoi": {
+    "fr": "Peintures, sculptures et antiquités dans une ancienne abbaye, sur la place des Terreaux.",
+    "en": "Paintings, sculpture and antiquities in a former abbey on Place des Terreaux."
+   },
+   "conseil": {
+    "fr": "La billetterie ferme à 17h30. Les salles du XXe siècle sont fermées en ce moment.",
+    "en": "The ticket desk closes at 5:30 pm. The 20th-century rooms are currently closed."
+   }
+  },
   "ouvertures": [
    [
     600,
@@ -9900,7 +10475,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+Cin%C3%A9ma+et+Miniature+60+rue+Saint+Jean%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "De Retour vers le Futur à Star Wars en passant par Mary Poppins, Harry Potter, Indiana Jones, Alien, Matrix, Batman ou encore Terminator, la grande histoire du cinéma s’illustre dans un bâtiment Renaissance classé à…",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 16.95,
   "tarif_max": 22.99,
   "cuisine": [],
@@ -9918,6 +10493,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": "Mardi matin hors vacances scolaires",
+   "tarif_plein_eur": 22.95,
+   "tarif_etudiant_eur": 16.95,
+   "note_tarif": "Tarif réduit 19,95 €",
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 210 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://expositions.museeminiatureetcinema.fr/",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/musee-cinema-et-miniature"
+   ],
+   "pourquoi": {
+    "fr": "Objets et décors de cinéma d'un côté, scènes miniatures de l'autre, en plein Vieux-Lyon.",
+    "en": "Film props and sets alongside miniature scenes, in the heart of the old town."
+   },
+   "conseil": {
+    "fr": "La billetterie ferme une heure avant le musée.",
+    "en": "The ticket desk closes an hour before the museum."
+   }
+  },
   "ouvertures": [
    [
     600,
@@ -10006,7 +10610,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=HEAT+-+Halle+%C3%A0+manger+70+quai+Perrache%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "HEAT est une scène culinaire lyonnaise dédiée à la street food, accueillant chaque semaine des chefs dans ses 4 containers et une programmation événementielle portée par des collectifs locaux.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -10019,6 +10623,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Dimanche, sauf certains événements",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "tram T1 Musée des Confluences (à 380 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://h-eat.eu/",
+    "https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/halles-et-food-courts/heat-halle-a-manger"
+   ],
+   "pourquoi": {
+    "fr": "Cuisine de rue et soirées dans une ancienne chaudronnerie de la Confluence.",
+    "en": "Street food and evening events in a former boiler works at Confluence."
+   },
+   "conseil": {
+    "fr": "Regardez l'agenda avant d'y aller : le lieu ferme quelques jours pendant les fêtes.",
+    "en": "Check the calendar first: it closes for a few days over the holidays."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -11463,7 +12095,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Cour+8+rue+Juiverie+-+Galerie+Philibert+Delorme+8+rue+Juiverie%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Cette cour intérieure présente une galerie réalisée par l'architecte lyonnais Philibert Delorme au 16ème siècle. Un rare exemple de l'architecture de la Renaissance italienne à Lyon !",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -11476,6 +12108,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 590 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/cour-8-rue-juiverie-galerie-philibert-delorme",
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/cours-et-traboules-du-vieux-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Cour Renaissance dont la galerie repose sur des trompes, dans la maison Bullioud.",
+    "en": "Renaissance courtyard with a gallery carried on squinches, in the Bullioud house."
+   },
+   "conseil": {
+    "fr": "Immeuble habité : restez dans la cour et parlez bas.",
+    "en": "People live here: stay in the courtyard and keep quiet."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -12013,7 +12673,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Centre+Nautique+Tony+Bertrand+8+Quai+Claude+Bernard%2C+69007+Lyon",
   "acces_fauteuil": null,
   "description": "1 Bassin olympique de 50 x 21m ouvert toute l'année (eau à 27° l'hiver avec un bassin de mise à l’eau couvert).",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 8,
   "tarif_max": 8,
   "cuisine": [],
@@ -12031,6 +12691,36 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 120,
+   "moments": [
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Fermé du 21 décembre 2026 au 10 janvier 2027",
+   "tarif_plein_eur": 4,
+   "tarif_etudiant_eur": 2.6,
+   "note_tarif": "Tarif d'hiver ; réduit étudiants de moins de 26 ans ; été 8 € et 5,50 €",
+   "transport": "tram T1 Saint-André (à 250 m à vol d'oiseau) ; métro D Guillotière - Gabriel Péri (à 400 m)",
+   "saison": null,
+   "sources": [
+    "https://www.lyon.fr/lieu/piscines-ete/centre-nautique-tony-bertrand-ex-piscine-du-rhone",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/baignades-et-piscines/centre-nautique-tony-bertrand",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/ou-se-baigner-a-lyon-et-aux-alentours"
+   ],
+   "pourquoi": {
+    "fr": "Bassins extérieurs au bord du Rhône, ouverts aussi l'hiver.",
+    "en": "Outdoor pools beside the Rhône, open in winter too."
+   },
+   "conseil": {
+    "fr": "Bonnet de bain obligatoire. Horaires élargis l'été (juin à août en 2026).",
+    "en": "Swimming cap required. Longer hours in summer (June to August in 2026)."
+   }
+  },
   "ouvertures": [
    [
     720,
@@ -12191,7 +12881,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Meuni%C3%A8re+11+rue+Neuve%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Repris par Olivier Canal et Franck Delhoum, ce bouchon lyonnais donne la part belle aux grands classiques de la cuisine lyonnaise ! Au menu : qualité et générosité.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 26,
   "tarif_max": 37,
   "cuisine": [],
@@ -12209,6 +12899,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 36,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menu 36 € ; midi 23 à 26,50 € ; plat du jour 19 €",
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 230 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/la-vallee-de-la-gastronomie/la-meuniere"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé près de l'Hôtel de Ville, avec une formule moins chère le midi.",
+    "en": "Certified bouchon near City Hall, with a cheaper lunch menu."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     2160,
@@ -12401,7 +13119,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Grand+H%C3%B4tel+Dieu+1+place+de+l%27H%C3%B4pital%2C+69002+Lyon",
   "acces_fauteuil": true,
   "description": "Classé aux Monuments Historiques en novembre 2011, l'ancien hôpital fût édifié au bord du Rhône en 1184 par les frères Pontife et appelé l'hôpital \"du Pont du Rhône\", \"Hôtel-Dieu de Notre Dame de Piété du Pont du Rhône\"…",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -12419,6 +13137,36 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 45,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Cours en accès libre ; visites guidées payantes",
+   "transport": "métro A/D Bellecour (à 290 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/le-grand-hotel-dieu",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/cite-internationale-de-la-gastronomie"
+   ],
+   "pourquoi": {
+    "fr": "Ancien hôpital en bord de Rhône, transformé en cours, boutiques et restaurants.",
+    "en": "Former hospital on the Rhône, now courtyards, shops and restaurants."
+   },
+   "conseil": {
+    "fr": "La Cité de la gastronomie, installée sur place en 2019, n'est plus ouverte au public.",
+    "en": "The Cité de la Gastronomie, opened here in 2019, is no longer open to the public."
+   }
+  },
   "ouvertures": [
    [
     600,
@@ -12580,7 +13328,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Brasserie+Georges+30+cours+de+Verdun+Perrache%2C+69002+Lyon",
   "acces_fauteuil": true,
   "description": "Authentique lieu d’histoire, cette brasserie est le rendez-vous incontournable de la gastronomie lyonnaise. La richesse du décor, le service chaleureux et la cuisine ont fait sa renommée.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 25,
   "tarif_max": 30.5,
   "cuisine": [
@@ -12600,6 +13348,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": 25,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menus de 25 à 30,50 €",
+   "transport": "tram T1/T2 Perrache (à 170 m à vol d'oiseau) ; métro A Perrache (à 190 m)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/choisir-un-lieu/brasserie-georges"
+   ],
+   "pourquoi": {
+    "fr": "Brasserie près de Perrache, ouverte tous les jours sans coupure de 11h30 à 23h au moins.",
+    "en": "Brasserie near Perrache, open daily from 11:30 am until at least 11 pm."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     690,
@@ -12818,7 +13593,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=La+T%C3%AAte+de+Lard+13+Rue+D%C3%A9sir%C3%A9e%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Le restaurant vous propose de découvrir toutes ses spécialités lyonnaises. Dans ce cadre typique, vous serez immédiatement à l’aise, prêts à passer un moment de convivialité.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 9,
   "tarif_max": 18,
   "cuisine": [
@@ -12838,6 +13613,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche, lundi et mardi",
+   "tarif_plein_eur": 28,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menu dès 28 € ; midi dès 20 €",
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 60 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/cuisine-lyonnaise/la-tete-de-lard"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé derrière la place des Terreaux, menu du midi à partir de 20 €.",
+    "en": "Certified bouchon behind Place des Terreaux, lunch menu from €20."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     2160,
@@ -12974,7 +13777,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Bouchon+Palais+Grillet+8+rue+du+Palais+Grillet%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "Situé en plein cœur de Lyon et sa Presqu’île, entre Rhône et Saône, le Bouchon Palais Grillet vous accueille dans une ambiance chaleureuse pour déguster une cuisine lyonnaise traditionnelle.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 15,
   "tarif_max": 15,
   "cuisine": [
@@ -12994,6 +13797,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": "Dimanche soir",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Mâchon du week-end 25 €",
+   "transport": "métro A Cordeliers (à 60 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/cuisine-lyonnaise/bouchon-palais-grillet"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé qui sert le mâchon, casse-croûte lyonnais du matin, le week-end.",
+    "en": "Certified bouchon serving mâchon, Lyon's hearty morning meal, at weekends."
+   },
+   "conseil": {
+    "fr": "Mâchon le samedi et le dimanche à 9h, sur réservation.",
+    "en": "Mâchon on Saturday and Sunday at 9 am, booking required."
+   }
+  },
   "ouvertures": [
    [
     720,
@@ -13070,7 +13902,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Petites+Cantines+Vieux-Lyon+11+Rue+Saint+Georges%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Les Petites Cantines est un réseau non lucratif où les convives s’accueillent et se rencontrent au travers de repas durables et à prix libre, pour tisser des relations de qualité et contribuer à la construction d’une…",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -13088,6 +13920,32 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 75,
+   "moments": [
+    "midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi et samedi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Participation libre, prix d'équilibre 13 €",
+   "transport": "funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean (à 140 m à vol d'oiseau) ; funiculaire F1 Minimes - Théâtres romains",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/cuisine-traditionnelle/les-petites-cantines-vieux-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Cantine de quartier où l'on cuisine et mange ensemble, à prix libre.",
+    "en": "Neighbourhood canteen where people cook and eat together, pay what you can."
+   },
+   "conseil": {
+    "fr": "Ouvert aussi le jeudi soir ; brunch le dimanche à 12h15.",
+    "en": "Also open Thursday evening; Sunday brunch at 12:15."
+   }
+  },
   "ouvertures": [
    [
     2190,
@@ -13411,6 +14269,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 15,
+   "moments": [
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": null,
+   "fermetures": "Fermeture estivale du 1er au 21 août",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Spectacles payants ; voir l'extérieur est gratuit",
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 40 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/opera-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Façade du XIXe siècle coiffée d'une verrière de Jean Nouvel, face à l'Hôtel de Ville.",
+    "en": "Older façade topped by Jean Nouvel's glass vault, opposite City Hall."
+   },
+   "conseil": {
+    "fr": "L'été, le festival Péristyle propose des concerts gratuits le soir.",
+    "en": "In summer the Péristyle festival offers free evening concerts."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -14366,7 +15251,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Auberge+des+Canuts+8+place+Saint-Jean%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "L’Auberge des Canuts, authentique bouchon lyonnais, vous accueille tous les jours de 12h à 22h dans le Vieux-Lyon. Découvrez un service, un décor et une cuisine traditionnelle dans le quartier historique de Lyon.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 18,
   "tarif_max": 35,
   "cuisine": [
@@ -14386,6 +15271,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "1er janvier et 25 décembre",
+   "tarif_plein_eur": 29,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menus de 29 à 39 €",
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 130 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/restaurants-et-gastronomie/cuisine-lyonnaise/l-auberge-des-canuts"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé face à la cathédrale, en service continu de midi à 22h.",
+    "en": "Certified bouchon facing the cathedral, serving non-stop from noon to 10 pm."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     600,
@@ -14474,7 +15388,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Fines+Gueules+16+rue+Lainerie%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Une bonne cuisine lyonnaise et traditionnelle « faite maison » dans le pittoresque Vieux-Lyon, mais aussi poissons frais d’arrivage, cuisine du marché au déjeuner, vins au verre...",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 36,
   "tarif_max": 36,
   "cuisine": [
@@ -14495,6 +15409,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 36,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menu 36 € ; midi 18 à 26 €",
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 550 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/bons-plans/les-restaurants-lyonnais-a-emporter-ou-en-livraison/les-fines-gueules"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé du quartier Saint-Paul, formule du midi à partir de 18 €.",
+    "en": "Certified bouchon in Saint-Paul, lunch menu from €18."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     2160,
@@ -14988,7 +15930,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Ile+Barbe+1+Pont+de+l%27Ile+Barbe%2C+69009+Lyon",
   "acces_fauteuil": null,
   "description": "L'Île Barbe est située au milieu de la Saône, dans le 9e arrondissement de Lyon, dans le quartier de Saint-Rambert-l'Île-Barbe (ancienne commune annexée en 1963 ).",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -15001,6 +15943,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Partie publique",
+   "transport": "bus 31, 43",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/l-ile-barbe",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/nos-meilleurs-spots-pour-courir-a-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Île de la Saône, siège d'une abbaye dès le Ve siècle, avec une pelouse publique.",
+    "en": "Island in the Saône, home to an abbey from the 5th century, with a public lawn."
+   },
+   "conseil": {
+    "fr": "Une partie de l'île est privée. On peut venir à pied ou en courant par les rives de Saône.",
+    "en": "Part of the island is private. You can walk or run there along the Saône."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -16337,7 +17307,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Po%C3%AAlon+d%27or+29+rue+des+Remparts+d%27Ainay%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "Dans un cadre authentique et centenaire, toute l'équipe du Poêlon d'Or vous fait découvrir les spécialités traditionnelles lyonnaises.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 34,
   "tarif_max": 43,
   "cuisine": [
@@ -16357,6 +17327,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 34,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menus de 34 à 43 €",
+   "transport": "métro A Ampère - Victor Hugo (à 150 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/bons-plans/les-restaurants-lyonnais-a-emporter-ou-en-livraison/le-poelon-d-or"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé entre Bellecour et Perrache.",
+    "en": "Certified bouchon between Bellecour and Perrache."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     720,
@@ -16449,7 +17447,7 @@
    "lat": 45.769759,
    "lng": 4.833073
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Ouvert tous les jours de 7h à 19h (jusqu'à 20h l'été.).",
   "site_web": null,
   "instagram": null,
@@ -16457,7 +17455,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Traboule+Passage+Thiaffait+19+rue+Ren%C3%A9+Leynaud%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Traboule située à l'intérieur du Textile Lab . Cette traboule était à l'origine à l'intérieur de la maison de François-Felix Thiaffait (début du 19° siècle).",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -16470,7 +17468,64 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 2,
+   "duree_min": 15,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "La nuit",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro C Croix-Paquet (à 260 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/traboule-passage-thiaffait",
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/cours-et-traboules-de-la-croix-rousse"
+   ],
+   "pourquoi": {
+    "fr": "Traboule des pentes occupée par des ateliers de créateurs.",
+    "en": "Passage on the slopes lined with designers' workshops."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    420,
+    1140
+   ],
+   [
+    1860,
+    2580
+   ],
+   [
+    3300,
+    4020
+   ],
+   [
+    4740,
+    5460
+   ],
+   [
+    6180,
+    6900
+   ],
+   [
+    7620,
+    8340
+   ],
+   [
+    9060,
+    9780
+   ]
+  ]
  },
  {
   "id": "apidae-SITRA2_ACT_8071697",
@@ -18245,7 +19300,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Vivarais+1+place+Gailleton%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "Ce bouchon lyonnais dans le deuxième arrondissement est heureux de vous accueillir dans un cadre chaleureux et convivial.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 15,
   "tarif_max": 41,
   "cuisine": [
@@ -18265,6 +19320,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 29,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menus 29 à 39 € ; midi 18 à 23 € ; plat 15 €",
+   "transport": "métro A Ampère - Victor Hugo (à 300 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/bons-plans/les-restaurants-du-quartier-bellecour/le-vivarais"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé près de Bellecour, avec un plat du midi à 15 €.",
+    "en": "Certified bouchon near Bellecour, with a €15 main course."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     2160,
@@ -19088,7 +20171,7 @@
    "lat": 45.763019,
    "lng": 4.834739
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Sa 12:00-13:15,19:30-21:00",
   "horaires_texte": "Toute l'année le mardi, mercredi, jeudi, vendredi et samedi de 12h à 13h15 et de 19h30 à 21h. Fermetures exceptionnelles les 1er janvier, Lundi de Pâques, Jeudi de l'Ascension, Lundi de Pentecôte, 1er mai, 8 mai, 14 juillet, 15 août et 25 décembre.",
   "site_web": "https://cafedujura.fr",
   "instagram": "https://www.instagram.com/cafedujura/",
@@ -19096,7 +20179,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+du+Jura+25+rue+Tupin%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "Bouchon lyonnais depuis 1867 ! Vincent Julliand, aux fourneaux depuis 2022, vous cuisinera ses plats lyonnais et bourgeois, dans un décor pieusement conservé.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 40,
   "tarif_max": 29.5,
   "cuisine": [
@@ -19116,7 +20199,76 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 29.5,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menu 29,50 €",
+   "transport": "métro A Cordeliers (à 90 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/la-vallee-de-la-gastronomie/cafe-du-jura"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé des Cordeliers, avec un menu à 29,50 €.",
+    "en": "Certified bouchon near Cordeliers, with a €29.50 menu."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    2160,
+    2235
+   ],
+   [
+    2610,
+    2700
+   ],
+   [
+    3600,
+    3675
+   ],
+   [
+    4050,
+    4140
+   ],
+   [
+    5040,
+    5115
+   ],
+   [
+    5490,
+    5580
+   ],
+   [
+    6480,
+    6555
+   ],
+   [
+    6930,
+    7020
+   ],
+   [
+    7920,
+    7995
+   ],
+   [
+    8370,
+    8460
+   ]
+  ]
  },
  {
   "id": "node-533377498",
@@ -19223,7 +20375,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9+Comptoir+Abel+25+rue+Guynemer%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "Laissez-vous séduire par le plus vieux et le plus authentique bistrot de la ville : une ambiance singulière et d’exception règne sur les lieux. Une adresse incontournable à Lyon !",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 13,
   "tarif_max": 35,
   "cuisine": [
@@ -19243,6 +20395,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": 32,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menus de 32 à 49 €",
+   "transport": "métro A Ampère - Victor Hugo (à 280 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/choisir-un-lieu/cafe-comptoir-abel"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé du quartier d'Ainay, ouvert midi et soir toute la semaine.",
+    "en": "Certified bouchon in Ainay, open for lunch and dinner every day."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     720,
@@ -19408,7 +20588,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Bouchon+Sully+20+rue+Sully%2C+69006+Lyon",
   "acces_fauteuil": null,
   "description": "Ouvert depuis le 1er octobre 2014, le Bouchon Sully est le nouveau bouchon du 6ème arrondissement !",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 11,
   "tarif_max": 26,
   "cuisine": [
@@ -19428,6 +20608,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Samedi et dimanche",
+   "tarif_plein_eur": 27,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Soir dès 27 € ; midi dès 22 € ; plat 14 €",
+   "transport": "métro A Foch (à 210 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/bons-plans/les-restaurants-avec-une-belle-carte-de-vins/le-bouchon-sully"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé du 6e, à distance de marche du parc de la Tête d'Or.",
+    "en": "Certified bouchon in the 6th, within walking distance of the Tête d'Or park."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     720,
@@ -19636,7 +20844,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Maison+des+Canuts+10-12+rue+d%27Ivry%2C+69004+Lyon",
   "acces_fauteuil": null,
   "description": "Au cœur du quartier de la Croix-Rousse, la Maison des Canuts présente la grande histoire de la soierie lyonnaise à travers les salles d’exposition et les démonstrations de tissage dans l’atelier de Canut du XIXe siècle.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 3,
   "tarif_max": 18,
   "cuisine": [],
@@ -19654,6 +20862,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": "Dimanche, lundi et jours fériés (sauf 8 mai)",
+   "tarif_plein_eur": 3,
+   "tarif_etudiant_eur": 1.5,
+   "note_tarif": "Visite commentée 10 €, étudiants 7 € ; gratuit jusqu'à 11 ans",
+   "transport": "métro C Croix-Rousse (à 320 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.maisondescanuts.fr/",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/maison-des-canuts"
+   ],
+   "pourquoi": {
+    "fr": "Musée-atelier sur le tissage de la soie et le métier Jacquard.",
+    "en": "Workshop museum on silk weaving and the Jacquard loom."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     2040,
@@ -19714,7 +20950,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Bateaux+Lyonnais+-+Croisi%C3%A8res+Promenades+2+quai+des+C%C3%A9lestins%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "Vous souhaitez visiter Lyon ? C’est en bateau que vous pourrez le mieux l’admirer. Seuls, en groupes, plusieurs croisières commentées sont proposées.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 15,
   "tarif_max": 15,
   "cuisine": [],
@@ -19727,6 +20963,32 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 75,
+   "moments": [
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "conseillée",
+   "fermetures": null,
+   "tarif_plein_eur": 15,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Enfant 9 € ; incluse dans la Lyon City Card selon disponibilité",
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 380 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/les-activites-du-quartier-bellecour/les-bateaux-lyonnais-croisieres-promenades"
+   ],
+   "pourquoi": {
+    "fr": "Promenade commentée en bateau, au départ des quais de Saône.",
+    "en": "Sightseeing cruise with commentary, leaving from the Saône embankment."
+   },
+   "conseil": {
+    "fr": "Présentez-vous au moins vingt minutes avant le départ.",
+    "en": "Be there at least twenty minutes before departure."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -19863,7 +21125,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9-Th%C3%A9%C3%A2tre+La+Maison+de+Guignol+2+mont%C3%A9e+du+Gourguillon%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "La Maison de Guignol, théâtre emblématique du Vieux-Lyon, propose en journée des spectacles de marionnettes et devient le soir un café-théâtre. Une programmation variée, entre tradition lyonnaise et scène contemporaine.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 18,
   "tarif_max": 18,
   "cuisine": [],
@@ -19876,6 +21138,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 60,
+   "moments": [
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": "Lundi et mardi hors vacances scolaires",
+   "tarif_plein_eur": 13,
+   "tarif_etudiant_eur": 11,
+   "note_tarif": "Spectacles de Guignol inclus dans la Lyon City Card",
+   "transport": "funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean (à 70 m à vol d'oiseau) ; funiculaire F1 Minimes - Théâtres romains",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/lieux-de-spectacle/theatre-la-maison-de-guignol"
+   ],
+   "pourquoi": {
+    "fr": "Petite salle du quartier Saint-Georges qui joue les spectacles de Guignol.",
+    "en": "Small Saint-Georges venue that stages Guignol puppet shows."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": null
  },
  {
@@ -20251,7 +21540,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Halles+de+Lyon+Paul+Bocuse+102+cours+Lafayette%2C+69003+Lyon",
   "acces_fauteuil": true,
   "description": "Dans ce véritable temple de la gastronomie française, découvrez le royaume des plus beaux produits régionaux et de quelques restaurants et écaillers.",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -20269,6 +21558,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Chaque commerce a ses horaires ; beaucoup ferment le lundi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Entrée libre ; dégustation et restaurants payants",
+   "transport": "tram T1 Palais de Justice - Mairie du 3e (à 320 m à vol d'oiseau) ; métro B Place Guichard - Bourse du Travail (à 470 m)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/se-regaler/les-marches-de-lyon/halles-de-lyon-paul-bocuse",
+    "https://www.halles-de-lyon-paulbocuse.com/",
+    "https://www.lyon.fr/lieu/halles/halles-de-lyon-paul-bocuse"
+   ],
+   "pourquoi": {
+    "fr": "Halle couverte de commerces de bouche et de comptoirs où manger sur place.",
+    "en": "Indoor food hall with stalls and counters where you can eat."
+   },
+   "conseil": {
+    "fr": "Évitez le lundi ; le dimanche, la plupart des étals ferment vers 13h.",
+    "en": "Avoid Mondays; on Sundays most stalls close around 1 pm."
+   }
+  },
   "ouvertures": [
    [
     450,
@@ -20833,7 +22151,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Daniel+et+Denise+154+Rue+de+Cr%C3%A9qui%2C+Lyon",
   "acces_fauteuil": null,
   "description": "Dans son cadre de vrai bouchon lyonnais, le Chef Joseph Viola, Meilleur Ouvrier de France, cultive l’art d’une cuisine lyonnaise centrée sur le produit et le terroir lyonnais dans une ambiance conviviale et décontractée.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 43,
   "tarif_max": 43,
   "cuisine": [],
@@ -20851,6 +22169,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Samedi et dimanche",
+   "tarif_plein_eur": 41,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menu 41 € ; midi 21 €",
+   "transport": "tram T1 Palais de Justice - Mairie du 3e (à 230 m à vol d'oiseau) ; métro B Place Guichard - Bourse du Travail (à 340 m)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/bons-plans/les-restaurants-lyonnais-a-emporter-ou-en-livraison/daniel-et-denise"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé entre les Halles et la Part-Dieu, ouvert en semaine.",
+    "en": "Certified bouchon between Les Halles and Part-Dieu, open on weekdays."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     540,
@@ -21139,7 +22485,7 @@
    "lat": 45.76039,
    "lng": 4.825529
   },
-  "horaires_osm": null,
+  "horaires_osm": "Tu-Sa 12:00-14:00,19:00-22:00",
   "horaires_texte": "Toute l'année le mardi, mercredi, jeudi, vendredi et samedi de 12h à 14h et de 19h à 22h. Ouvert tout l'été.",
   "site_web": "http://www.daniel-et-denise.fr",
   "instagram": null,
@@ -21147,7 +22493,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Daniel+et+Denise+Saint-Jean+36+rue+Tramassac%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Dans son cadre de vrai bouchon lyonnais, le Chef Joseph Viola, Meilleur Ouvrier de France cultive l’art d’une cuisine lyonnaise exigeante, rigoureuse.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 43,
   "tarif_max": 43,
   "cuisine": [],
@@ -21160,7 +22506,76 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 43,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menu 43 € ; midi 23 €",
+   "transport": "funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean (à 40 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/choisir-un-lieu/daniel-et-denise-saint-jean"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé proche de la cathédrale ; la formule du midi coûte presque moitié moins.",
+    "en": "Certified bouchon near the cathedral; lunch costs about half the dinner menu."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    2160,
+    2280
+   ],
+   [
+    2580,
+    2760
+   ],
+   [
+    3600,
+    3720
+   ],
+   [
+    4020,
+    4200
+   ],
+   [
+    5040,
+    5160
+   ],
+   [
+    5460,
+    5640
+   ],
+   [
+    6480,
+    6600
+   ],
+   [
+    6900,
+    7080
+   ],
+   [
+    7920,
+    8040
+   ],
+   [
+    8340,
+    8520
+   ]
+  ]
  },
  {
   "id": "apidae-SITRA2_LOI_796833",
@@ -21435,7 +22850,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+du+Mus%C3%A9e+des+Beaux-Arts+20+place+des+Terreaux%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Jardin classique de 1200 m², il est aménagé à la fin du 19e siècle. Les murs séculaires de l'ancienne abbaye protègent le passant du vacarme extérieur.",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -21448,6 +22863,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 20,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "1er janvier, 1er et 8 mai, 14 juillet, 15 août, 1er et 11 novembre, 25 décembre",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 200 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/jardin-du-musee-des-beaux-arts"
+   ],
+   "pourquoi": {
+    "fr": "Cloître arboré avec des bancs et des sculptures, accessible sans billet.",
+    "en": "Planted cloister with benches and sculptures, no ticket needed."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": null
  },
  {
@@ -21745,7 +23188,7 @@
    "lat": 45.750725,
    "lng": 4.861759
   },
-  "horaires_osm": null,
+  "horaires_osm": "We-Fr 14:00-18:00; Sa 10:00-12:30,14:00-18:00",
   "horaires_texte": "Du 01/09/2026 au 30/06/2027, le mercredi, jeudi et vendredi de 14h à 18h. Le samedi de 10h à 12h30 et de 14h à 18h. Fermetures exceptionnelles les 1er janvier, Lundi de Pâques, Jeudi de l'Ascension, Lundi de Pentecôte, 1er mai, 8 mai, 1er novembre, 11 novembre et 25 décembre. Visite guidée à 16h.",
   "site_web": null,
   "instagram": null,
@@ -21753,7 +23196,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=M%C3%A9morial+National+de+la+prison+de+Montluc+4+rue+Jeanne+Hachette%2C+69003+Lyon",
   "acces_fauteuil": null,
   "description": "Prison de Jean Moulin, de Marc Bloch, des Enfants d’Izieu, et de plus de 8 000 juifs, résistants et otages, Montluc, prison allemande au cœur de la Capitale de la Résistance, n’était souvent qu’une étape avant la…",
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -21766,7 +23209,55 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Dimanche, lundi et mardi",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "tram T4 Manufacture Montluc (à 120 m à vol d'oiseau) ; métro D Sans Souci (à 410 m)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/memorial-national-de-la-prison-de-montluc"
+   ],
+   "pourquoi": {
+    "fr": "Prison de l'Occupation où furent détenus Jean Moulin, Marc Bloch et les enfants d'Izieu.",
+    "en": "Wartime prison where Jean Moulin, Marc Bloch and the children of Izieu were held."
+   },
+   "conseil": {
+    "fr": "Visite guidée à 16h.",
+    "en": "Guided tour at 4 pm."
+   }
+  },
+  "ouvertures": [
+   [
+    3720,
+    3960
+   ],
+   [
+    5160,
+    5400
+   ],
+   [
+    6600,
+    6840
+   ],
+   [
+    7800,
+    7950
+   ],
+   [
+    8040,
+    8280
+   ]
+  ]
  },
  {
   "id": "node-1425528572",
@@ -21902,7 +23393,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Centre+d%27Histoire+de+la+R%C3%A9sistance+et+de+la+D%C3%A9portation+%28CHRD%29+14+avenue+Berthelot%2C+69007+Lyon",
   "acces_fauteuil": true,
   "description": "Aménagé symboliquement dans l’ancien siège de la Gestapo, où Klaus Barbie a sévi, le CHRD est un lieu fort et symbolique, au service de l'Histoire et de la Mémoire.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 8,
   "tarif_max": 8,
   "cuisine": [],
@@ -21920,6 +23411,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi et mardi ; jours fériés sauf 8 mai et 11 novembre",
+   "tarif_plein_eur": 6,
+   "tarif_etudiant_eur": 4,
+   "note_tarif": "8 € et 6 € avec exposition temporaire ; 4 € de 18 à 25 ans ; gratuit moins de 18 ans",
+   "transport": "tram T2 Centre Berthelot - Sciences Po Lyon (à 80 m à vol d'oiseau) ; métro B Jean Macé (à 480 m)",
+   "saison": null,
+   "sources": [
+    "https://www.chrd.lyon.fr/musee/informations-pratiques"
+   ],
+   "pourquoi": {
+    "fr": "Musée sur l'Occupation, installé dans l'ancienne école de santé militaire.",
+    "en": "Museum on the Occupation, in the former military medical school."
+   },
+   "conseil": {
+    "fr": "La billetterie ferme à 17h15.",
+    "en": "The ticket desk closes at 5:15 pm."
+   }
+  },
   "ouvertures": [
    [
     3480,
@@ -22086,7 +23604,7 @@
    "lat": 45.758038,
    "lng": 4.835791
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-We 10:00-20:00; Th-Sa 10:00-22:00; Su 10:00-20:00",
   "horaires_texte": "Du 01/01 au 31/12, le lundi, mardi, mercredi et dimanche de 10h à 20h. Le jeudi, vendredi et samedi de 10h à 22h.",
   "site_web": "https://www.museumofillusions.com/lyon/?utm_source=onlylyon&utm_medium=referral&utm_campaign=lys-evergreen-partner_general&utm_content=website&utm_type=partnership",
   "instagram": "https://www.instagram.com/museedelillusion_lyon/",
@@ -22094,7 +23612,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Museum+of+Illusions+Lyon+1+rue+Bellecordi%C3%A8re%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": "En plein centre-ville de Lyon, le Musée de l'Illusion vous invite à remettre en question tout ce que vous voyez.",
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": 19,
   "tarif_max": 19,
   "cuisine": [],
@@ -22107,7 +23625,66 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 3,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": 19,
+   "tarif_etudiant_eur": 16,
+   "note_tarif": "Enfant 13 €",
+   "transport": "métro A/D Bellecour (à 280 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.museumofillusions.com/lyon/faq/",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/museum-of-illusions-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Parcours d'illusions d'optique et de salles à photographier, dans le Grand Hôtel-Dieu.",
+    "en": "Optical illusions and photo rooms inside the Grand Hôtel-Dieu."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    600,
+    1200
+   ],
+   [
+    2040,
+    2640
+   ],
+   [
+    3480,
+    4080
+   ],
+   [
+    4920,
+    5640
+   ],
+   [
+    6360,
+    7080
+   ],
+   [
+    7800,
+    8520
+   ],
+   [
+    9240,
+    9840
+   ]
+  ]
  },
  {
   "id": "node-61948298",
@@ -32898,7 +34475,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Yaafa+17+Rue+d%27Alg%C3%A9rie%2C+69001+Lyon",
   "acces_fauteuil": true,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [
@@ -32915,6 +34492,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 30,
+   "moments": [
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 6,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "À la carte 6 à 8 € ; menus 8 à 12,90 €",
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 330 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/se-regaler/bons-plans/les-restaurants-lyonnais-a-emporter-ou-en-livraison/yaafa"
+   ],
+   "pourquoi": {
+    "fr": "Sandwichs et assiettes d'inspiration libanaise près des Terreaux, tous les jours de midi à 22h.",
+    "en": "Lebanese-style sandwiches and plates near Terreaux, daily from noon to 10 pm."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     690,
@@ -48480,7 +50085,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Ren%C3%A9+Nardone+Glacier+3+Place+Ennemond+Fousseret%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -48493,6 +50098,33 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 25,
+   "moments": [
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Dimanche et lundi du 16 octobre au 30 avril",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Carte de 6 à 11 €",
+   "transport": "métro A Cordeliers (à 570 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/boutiques-et-shopping/adresses-gourmandes/glacier-rene-nardone"
+   ],
+   "pourquoi": {
+    "fr": "Glacier avec terrasse au bord de la Saône, côté Saint-Paul.",
+    "en": "Ice-cream maker with a terrace by the Saône, near Saint-Paul."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     510,
@@ -60194,7 +61826,7 @@
    "lat": 45.762746,
    "lng": 4.823005
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 06:30-23:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -60202,7 +61834,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Esplanade+de+Fourvi%C3%A8re+Lyon",
   "acces_fauteuil": true,
   "description": null,
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -60215,7 +61847,67 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 1,
+   "duree_min": 30,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir",
+    "nuit"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Grille fermée de 23h à 6h30",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "funiculaire F2 Fourvière (à 120 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.fourviere.org/fr/horaires/",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-amoureux/les-meilleurs-points-de-vue-sur-lyon",
+    "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Terrasse à côté de la basilique : la Presqu'île, la Part-Dieu et la Croix-Rousse se repèrent d'un coup d'œil.",
+    "en": "Terrace beside the basilica, overlooking the Presqu'île, Part-Dieu and Croix-Rousse."
+   },
+   "conseil": {
+    "fr": "La grille ferme à 23h. Funiculaire F2 (Fourvière) arrêté du 12 avril au 14 juin 2027, bus de remplacement.",
+    "en": "The gate closes at 11 pm. Funicular F2 (Fourvière) is closed 12 April to 14 June 2027, with replacement buses."
+   }
+  },
+  "ouvertures": [
+   [
+    390,
+    1380
+   ],
+   [
+    1830,
+    2820
+   ],
+   [
+    3270,
+    4260
+   ],
+   [
+    4710,
+    5700
+   ],
+   [
+    6150,
+    7140
+   ],
+   [
+    7590,
+    8580
+   ],
+   [
+    9030,
+    10020
+   ]
+  ]
  },
  {
   "id": "node-410296237",
@@ -62286,7 +63978,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Place+Bellevue+Lyon",
   "acces_fauteuil": true,
   "description": null,
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -62299,6 +63991,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 20,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro C Croix-Paquet (à 350 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/nocturne/bars-et-pubs/les-terrasses-du-fort",
+    "https://www.openstreetmap.org/node/4227021190"
+   ],
+   "pourquoi": {
+    "fr": "Point de vue au bout du boulevard de la Croix-Rousse, tourné vers le Rhône et l'est.",
+    "en": "Viewpoint at the end of Boulevard de la Croix-Rousse, facing the Rhône and the east."
+   },
+   "conseil": {
+    "fr": "Le bar Les Terrasses du Fort donne sur la place.",
+    "en": "The bar Les Terrasses du Fort opens onto the square."
+   }
+  },
   "ouvertures": null
  },
  {
@@ -73170,6 +74891,37 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 120,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro A Masséna (à 1010 m à vol d'oiseau) ; bus C1, C4, 38",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/parc-de-la-tete-d-or",
+    "https://www.lyon.fr/sortir-et-decouvrir/profiter-de-la-nature-en-ville/le-parc-de-la-tete-dor",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/nos-meilleurs-spots-pour-courir-a-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Parc de 105 hectares avec lac, zoo, roseraies et jardin botanique, tous gratuits.",
+    "en": "105-hectare park with a lake, zoo, rose gardens and botanical garden, all free."
+   },
+   "conseil": {
+    "fr": "Le tour du parc fait 3,8 km, bon repère pour un footing.",
+    "en": "One lap is 3.8 km, a good jogging loop."
+   }
+  },
   "ouvertures": [
    [
     390,
@@ -73841,7 +75593,7 @@
    "lat": 45.771982,
    "lng": 4.832118
   },
-  "horaires_osm": null,
+  "horaires_osm": "24/7",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -73849,7 +75601,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+de+la+Grande-C%C3%B4te+Lyon",
   "acces_fauteuil": null,
   "description": null,
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -73862,7 +75614,40 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 1,
+   "duree_min": 30,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro C Croix-Rousse (à 280 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/jardin-de-la-grande-cote"
+   ],
+   "pourquoi": {
+    "fr": "Rue en pente entre les Terreaux et le plateau, avec un jardin ouvert sur la ville.",
+    "en": "Steep street from Terreaux to the plateau, with a garden overlooking the city."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
  },
  {
   "id": "way-23486517",
@@ -73877,7 +75662,7 @@
    "lat": 45.768828,
    "lng": 4.820757
   },
-  "horaires_osm": null,
+  "horaires_osm": "24/7",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -73885,7 +75670,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+des+Chartreux+Lyon",
   "acces_fauteuil": null,
   "description": null,
-  "gratuit": null,
+  "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -73898,7 +75683,41 @@
    }
   ],
   "date_maj": "2026-12-24",
-  "ouvertures": null
+  "visite": {
+   "priorite": 2,
+   "duree_min": 40,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro C Croix-Rousse (à 1070 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/jardin-des-chartreux-clos-st-benoit",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-amoureux/les-meilleurs-points-de-vue-sur-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Parc en pente au-dessus de la Saône, avec vue vers Fourvière et le Vieux-Lyon.",
+    "en": "Sloping park above the Saône, looking towards Fourvière and the old town."
+   },
+   "conseil": {
+    "fr": "Bon endroit pour un pique-nique l'été.",
+    "en": "A good picnic spot in summer."
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
  },
  {
   "id": "way-23527230",
@@ -74793,7 +76612,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Climb+Up+Lyon+Gerland+11+Rue+Lortet%2C+69007+Lyon",
   "acces_fauteuil": true,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [
@@ -74809,6 +76628,36 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 120,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Première séance 10 €, matériel compris ; tarif réduit étudiant",
+   "transport": "tram T2 Centre Berthelot - Sciences Po Lyon (à 430 m à vol d'oiseau) ; métro B Jean Macé (à 580 m)",
+   "saison": null,
+   "sources": [
+    "https://lyon-gerland.climb-up.fr/",
+    "https://lyon-gerland.climb-up.fr/tarifs/"
+   ],
+   "pourquoi": {
+    "fr": "Salle d'escalade de Gerland, première séance à 10 € avec le matériel.",
+    "en": "Climbing gym in Gerland, first session €10 with gear."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     510,
@@ -75498,7 +77347,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=MRoc+Part-Dieu+86+Rue+du+Pensionnat%2C+Lyon",
   "acces_fauteuil": null,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -75511,6 +77360,36 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 120,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 18,
+   "tarif_etudiant_eur": 16,
+   "note_tarif": "Chaussons compris",
+   "transport": "tram T4 Archives - Parc Mandela (à 250 m à vol d'oiseau) ; métro D Garibaldi (à 520 m)",
+   "saison": null,
+   "sources": [
+    "https://www.mroc.fr/tarifs/",
+    "https://mroc.fr/"
+   ],
+   "pourquoi": {
+    "fr": "Salle d'escalade de bloc ouverte jusqu'à minuit, chaussons compris dans le prix.",
+    "en": "Bouldering gym open until midnight, shoes included."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     540,
@@ -82808,6 +84687,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Visites guidées payantes",
+   "transport": "tram T1/T4 Le Tonkin (à 580 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/le-jardin-botanique-du-parc-de-la-tete-d-or",
+    "https://www.lyon.fr/sortir-et-decouvrir/profiter-de-la-nature-en-ville/le-parc-de-la-tete-dor"
+   ],
+   "pourquoi": {
+    "fr": "Huit hectares de serres et de collections de plantes dans le parc.",
+    "en": "Eight hectares of greenhouses and plant collections in the park."
+   },
+   "conseil": {
+    "fr": "Les serres ferment une demi-heure avant le jardin, à 16h30 l'hiver.",
+    "en": "Greenhouses close half an hour before the garden, at 4:30 pm in winter."
+   }
+  },
   "ouvertures": [
    [
     540,
@@ -92066,7 +93973,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Antoinette+Pain+%26+Brioche+114+Rue+Bugeaud%2C+69006+Lyon",
   "acces_fauteuil": null,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -92079,6 +93986,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro A Masséna (à 320 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://antoinettepainetbrioche.fr/"
+   ],
+   "pourquoi": {
+    "fr": "Pains au levain et brioches, sans baguette ni croissant ; quatre boutiques à Lyon.",
+    "en": "Sourdough breads and brioches, no baguettes or croissants; four shops in Lyon."
+   },
+   "conseil": {
+    "fr": "Autres boutiques : 15 rue Hippolyte-Flandrin (1er), 117 rue Sébastien-Gryphe (7e), 76 avenue des Frères-Lumière (8e).",
+    "en": "Other shops: 15 rue Hippolyte-Flandrin (1st), 117 rue Sébastien-Gryphe (7th), 76 avenue des Frères-Lumière (8th)."
+   }
+  },
   "ouvertures": [
    [
     1920,
@@ -92963,7 +94898,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Boulangerie+du+Palais+8+Rue+du+Palais+de+Justice%2C+69005+Lyon",
   "acces_fauteuil": true,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -92976,6 +94911,34 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 290 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://fr.gaultmillau.com/fr/artisans/la-boulangerie-du-palais"
+   ],
+   "pourquoi": {
+    "fr": "Boulangerie du Vieux-Lyon citée par Gault&Millau pour ses brioches et tartes aux pralines.",
+    "en": "Old-town bakery listed by Gault&Millau for its praline brioches and tarts."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     420,
@@ -94649,7 +96612,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Bernachon+42+Cours+Franklin+Roosevelt%2C+69006+Lyon",
   "acces_fauteuil": null,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -94662,6 +96625,35 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 20,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Lundi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro A Foch (à 270 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.bernachon.com/",
+    "https://www.visiterlyon.com/sortir/boutiques-et-shopping/adresses-gourmandes/maison-bernachon"
+   ],
+   "pourquoi": {
+    "fr": "Chocolaterie familiale qui fabrique son chocolat depuis la fève, à Lyon depuis 1953.",
+    "en": "Family chocolate maker working from the bean, in Lyon since 1953."
+   },
+   "conseil": {
+    "fr": "Salon de thé du mardi au samedi, de 9h à 18h30.",
+    "en": "Tea room Tuesday to Saturday, 9 am to 6:30 pm."
+   }
+  },
   "ouvertures": [
    [
     1980,
@@ -99013,7 +101005,7 @@
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Partisan+Boulanger+2+Rue+du+Chariot+d%27Or%2C+69004+Lyon",
   "acces_fauteuil": null,
   "description": null,
-  "gratuit": null,
+  "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
@@ -99026,6 +101018,32 @@
    }
   ],
   "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 10,
+   "moments": [
+    "matin"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Mardi, mercredi et jeudi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro C Croix-Rousse (à 340 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "http://partisanboulanger.com/"
+   ],
+   "pourquoi": {
+    "fr": "Boulangerie du plateau, ouverte le matin du vendredi au lundi.",
+    "en": "Bakery on the plateau, open mornings from Friday to Monday."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
   "ouvertures": [
    [
     360,
@@ -118243,5 +120261,2871 @@
   ],
   "date_maj": "2026-12-24",
   "ouvertures": null
+ },
+ {
+  "id": "apidae-lugdunum-musee",
+  "nom": "Lugdunum, musée",
+  "slug": "lugdunum-musee",
+  "univers": "culture",
+  "genre": "musee",
+  "adresse": "17 rue Cléberg, 69005 Lyon",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.760294,
+   "lng": 4.820484
+  },
+  "horaires_osm": "Tu-Fr 11:00-18:00; Sa-Su 10:00-18:00; Jan 01,May 01,Dec 25 off",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Lugdunum%2C+mus%C3%A9e+17+rue+Cl%C3%A9berg%2C+69005+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "lugdunum.grandlyon.com",
+    "url": "https://lugdunum.grandlyon.com/fr/venir-a-lugdunum/horaires-reservations-tarifs",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi ; 1er janvier, 1er mai, 25 décembre",
+   "tarif_plein_eur": 4,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "7 € avec exposition temporaire ; gratuit étudiants 18-25 ans, moins de 18 ans et premier dimanche du mois",
+   "transport": "funiculaire F1 Minimes - Théâtres romains (à 190 m à vol d'oiseau) ; funiculaire F2 Fourvière",
+   "saison": null,
+   "sources": [
+    "https://lugdunum.grandlyon.com/fr/venir-a-lugdunum/horaires-reservations-tarifs",
+    "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Musée archéologique construit dans la colline, face aux théâtres romains.",
+    "en": "Archaeology museum built into the hill, next to the Roman theatres."
+   },
+   "conseil": {
+    "fr": "Gratuit le premier dimanche du mois. Funiculaire F1 (Saint-Just) arrêté du 4 janvier au 21 mars 2027, bus de remplacement.",
+    "en": "Free on the first Sunday of the month. Funicular F1 (Saint-Just) is closed 4 January to 21 March 2027, with replacement buses."
+   }
+  },
+  "ouvertures": [
+   [
+    2100,
+    2520
+   ],
+   [
+    3540,
+    3960
+   ],
+   [
+    4980,
+    5400
+   ],
+   [
+    6420,
+    6840
+   ],
+   [
+    7800,
+    8280
+   ],
+   [
+    9240,
+    9720
+   ]
+  ]
+ },
+ {
+  "id": "apidae-la-longue-traboule-54-rue-saint-jean-27-rue-du-b-uf",
+  "nom": "La Longue Traboule (54 rue Saint-Jean – 27 rue du Bœuf)",
+  "slug": "la-longue-traboule-54-rue-saint-jean-27-rue-du-b-uf",
+  "univers": "patrimoine",
+  "genre": "traboule",
+  "adresse": "54 rue Saint-Jean, 69005 Lyon",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.762067,
+   "lng": 4.827396
+  },
+  "horaires_osm": "Mo-Su 07:00-19:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Longue+Traboule+%2854+rue+Saint-Jean+%E2%80%93+27+rue+du+B%C5%93uf%29+54+rue+Saint-Jean%2C+69005+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/cours-et-traboules-du-vieux-lyon",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/les-incontournables-de-lyon/les-traboules-et-cours-de-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 15,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "La nuit",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 240 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/cours-et-traboules-du-vieux-lyon",
+    "https://www.visiterlyon.com/decouvrir/les-incontournables-de-lyon/les-traboules-et-cours-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Passage qui relie deux rues du Vieux-Lyon à travers quatre cours et quatre immeubles.",
+    "en": "Passage linking two old-town streets through four courtyards and four buildings."
+   },
+   "conseil": {
+    "fr": "L'office du tourisme conseille de venir le matin. Une plaque à l'entrée signale les traboules ouvertes.",
+    "en": "The tourist office suggests coming in the morning. A plaque marks the passages open to visitors."
+   }
+  },
+  "ouvertures": [
+   [
+    420,
+    1140
+   ],
+   [
+    1860,
+    2580
+   ],
+   [
+    3300,
+    4020
+   ],
+   [
+    4740,
+    5460
+   ],
+   [
+    6180,
+    6900
+   ],
+   [
+    7620,
+    8340
+   ],
+   [
+    9060,
+    9780
+   ]
+  ]
+ },
+ {
+  "id": "apidae-musees-gadagne-histoire-de-lyon-et-marionnettes",
+  "nom": "Musées Gadagne (histoire de Lyon et marionnettes)",
+  "slug": "musees-gadagne-histoire-de-lyon-et-marionnettes",
+  "univers": "culture",
+  "genre": "musee",
+  "adresse": "1 place du Petit Collège, 69005 Lyon",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.764074,
+   "lng": 4.827301
+  },
+  "horaires_osm": "We-Su 10:30-18:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9es+Gadagne+%28histoire+de+Lyon+et+marionnettes%29+1+place+du+Petit+Coll%C3%A8ge%2C+69005+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "gadagne-lyon.fr",
+    "url": "https://www.gadagne-lyon.fr/gadagne/informations-pratiques",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi et mardi ; 1er janvier, dimanche de Pâques, 1er mai, 14 juillet, 25 décembre",
+   "tarif_plein_eur": 8,
+   "tarif_etudiant_eur": 6,
+   "note_tarif": "9 € et 7 € avec exposition temporaire ; gratuit moins de 18 ans",
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 440 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.gadagne-lyon.fr/gadagne/informations-pratiques"
+   ],
+   "pourquoi": {
+    "fr": "Deux musées dans un hôtel Renaissance : l'histoire de la ville et les marionnettes, dont Guignol.",
+    "en": "Two museums in a Renaissance mansion: city history and puppets, including Guignol."
+   },
+   "conseil": {
+    "fr": "Le jardin suspendu est gratuit et ferme à 17h. Fermeture exceptionnelle les 26 et 27 décembre 2026.",
+    "en": "The hanging garden is free and closes at 5 pm. Exceptionally closed on 26 and 27 December 2026."
+   }
+  },
+  "ouvertures": [
+   [
+    3510,
+    3960
+   ],
+   [
+    4950,
+    5400
+   ],
+   [
+    6390,
+    6840
+   ],
+   [
+    7830,
+    8280
+   ],
+   [
+    9270,
+    9720
+   ]
+  ]
+ },
+ {
+  "id": "apidae-l-antiquaille-eccly",
+  "nom": "L'Antiquaille – ECCLY",
+  "slug": "l-antiquaille-eccly",
+  "univers": "culture",
+  "genre": "musee",
+  "adresse": "49 montée Saint-Barthélemy, 69005 Lyon",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.760036,
+   "lng": 4.823111
+  },
+  "horaires_osm": "We-Sa 10:00-18:00; Su 14:00-18:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Antiquaille+%E2%80%93+ECCLY+49+mont%C3%A9e+Saint-Barth%C3%A9lemy%2C+69005+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/l-antiquaille-espace-culturel-du-christianisme-a-lyon",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 75,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi et mardi ; 1er janvier, week-ends de Pâques et de Pentecôte, 1er mai, 25 décembre",
+   "tarif_plein_eur": 8,
+   "tarif_etudiant_eur": 5,
+   "note_tarif": "Crypte et cachot seuls : 5 €",
+   "transport": "funiculaire F1 Minimes - Théâtres romains (à 200 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/l-antiquaille-espace-culturel-du-christianisme-a-lyon",
+    "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Parcours sur l'histoire du christianisme à Lyon, avec une crypte ornée de mosaïques.",
+    "en": "Exhibition on the history of Christianity in Lyon, with a mosaic crypt."
+   },
+   "conseil": {
+    "fr": "Funiculaire F1 (Saint-Just) arrêté du 4 janvier au 21 mars 2027, bus de remplacement.",
+    "en": "Funicular F1 (Saint-Just) is closed 4 January to 21 March 2027, with replacement buses."
+   }
+  },
+  "ouvertures": [
+   [
+    3480,
+    3960
+   ],
+   [
+    4920,
+    5400
+   ],
+   [
+    6360,
+    6840
+   ],
+   [
+    7800,
+    8280
+   ],
+   [
+    9480,
+    9720
+   ]
+  ]
+ },
+ {
+  "id": "apidae-jardin-des-curiosites-jardin-de-montreal",
+  "nom": "Jardin des Curiosités (jardin de Montréal)",
+  "slug": "jardin-des-curiosites-jardin-de-montreal",
+  "univers": "nature",
+  "genre": "vue",
+  "adresse": "Place de l'Abbé-Larue, 69005 Lyon",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.75522,
+   "lng": 4.821834
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+des+Curiosit%C3%A9s+%28jardin+de+Montr%C3%A9al%29+Place+de+l%27Abb%C3%A9-Larue%2C+69005+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/le-jardin-des-curiosites-lyon-vu-d-en-haut",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-amoureux/les-meilleurs-points-de-vue-sur-lyon",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 30,
+   "moments": [
+    "matin",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "funiculaire F1 Minimes - Théâtres romains (à 380 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/le-jardin-des-curiosites-lyon-vu-d-en-haut",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-amoureux/les-meilleurs-points-de-vue-sur-lyon",
+    "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Belvédère offert par Montréal, avec six chaises-sculptures tournées vers la ville.",
+    "en": "Lookout given by Montreal, with six chair sculptures facing the city."
+   },
+   "conseil": {
+    "fr": "Comptez vingt minutes de montée à pied depuis la place Bellecour. Funiculaire F1 (Saint-Just) arrêté du 4 janvier au 21 mars 2027, bus de remplacement.",
+    "en": "Allow a twenty-minute uphill walk from Place Bellecour. Funicular F1 (Saint-Just) is closed 4 January to 21 March 2027, with replacement buses."
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-pralus-saint-jean",
+  "nom": "Pralus Saint-Jean",
+  "slug": "pralus-saint-jean",
+  "univers": "manger",
+  "genre": "chocolatier",
+  "adresse": "27 rue Saint-Jean, 69005 Lyon",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.762766,
+   "lng": 4.827841
+  },
+  "horaires_osm": "Mo-Su 08:30-19:00; Dec 25 off",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Pralus+Saint-Jean+27+rue+Saint-Jean%2C+69005+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/boutiques-et-shopping/adresses-gourmandes/pralus-patisserie-chocolaterie-lyon-saint-jean",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "chocolats-pralus.com",
+    "url": "https://www.chocolats-pralus.com/",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "25 décembre",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 320 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/boutiques-et-shopping/adresses-gourmandes/pralus-patisserie-chocolaterie-lyon-saint-jean",
+    "https://www.chocolats-pralus.com/"
+   ],
+   "pourquoi": {
+    "fr": "Boutique connue pour la Praluline, une brioche aux pralines à partager.",
+    "en": "Shop known for the Praluline, a praline brioche made for sharing."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    510,
+    1140
+   ],
+   [
+    1950,
+    2580
+   ],
+   [
+    3390,
+    4020
+   ],
+   [
+    4830,
+    5460
+   ],
+   [
+    6270,
+    6900
+   ],
+   [
+    7710,
+    8340
+   ],
+   [
+    9150,
+    9780
+   ]
+  ]
+ },
+ {
+  "id": "apidae-les-lyonnais",
+  "nom": "Les Lyonnais",
+  "slug": "les-lyonnais",
+  "univers": "manger",
+  "genre": "bouchon",
+  "adresse": "19 rue de la Bombarde, 69005 Lyon",
+  "arrondissement": "5e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.761868,
+   "lng": 4.826216
+  },
+  "horaires_osm": "Tu-Th 12:00-14:30,19:00-22:30; Fr 12:00-14:30,19:00-23:00; Sa 12:00-15:00,19:00-23:00; Su 12:00-15:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Les+Lyonnais+19+rue+de+la+Bombarde%2C+69005+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "lesbouchonslyonnais.org",
+    "url": "https://lesbouchonslyonnais.org/restaurants/",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/se-regaler/la-vallee-de-la-gastronomie/bouchon-les-lyonnais",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "midi",
+    "soir"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "Lundi ; dimanche soir",
+   "tarif_plein_eur": 33.5,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Menus de 33,50 à 38,50 €",
+   "transport": "métro D Vieux Lyon - Cathédrale Saint-Jean (à 190 m à vol d'oiseau) ; funiculaire F1/F2 Vieux Lyon - Cathédrale Saint-Jean",
+   "saison": null,
+   "sources": [
+    "https://lesbouchonslyonnais.org/restaurants/",
+    "https://www.visiterlyon.com/se-regaler/la-vallee-de-la-gastronomie/bouchon-les-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Bouchon labellisé du Vieux-Lyon, ouvert le dimanche midi.",
+    "en": "Certified old-town bouchon, open for Sunday lunch."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    2160,
+    2310
+   ],
+   [
+    2580,
+    2790
+   ],
+   [
+    3600,
+    3750
+   ],
+   [
+    4020,
+    4230
+   ],
+   [
+    5040,
+    5190
+   ],
+   [
+    5460,
+    5670
+   ],
+   [
+    6480,
+    6630
+   ],
+   [
+    6900,
+    7140
+   ],
+   [
+    7920,
+    8100
+   ],
+   [
+    8340,
+    8580
+   ],
+   [
+    9360,
+    9540
+   ]
+  ]
+ },
+ {
+  "id": "apidae-place-des-terreaux-et-fontaine-bartholdi",
+  "nom": "Place des Terreaux et fontaine Bartholdi",
+  "slug": "place-des-terreaux-et-fontaine-bartholdi",
+  "univers": "patrimoine",
+  "genre": "promenade",
+  "adresse": "Place des Terreaux, 69001 Lyon",
+  "arrondissement": "1er",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.767492,
+   "lng": 4.833494
+  },
+  "horaires_osm": "24/7",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Place+des+Terreaux+et+fontaine+Bartholdi+Place+des+Terreaux%2C+69001+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/la-place-des-terreaux",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 20,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 200 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/la-place-des-terreaux"
+   ],
+   "pourquoi": {
+    "fr": "Place bordée par l'Hôtel de Ville et le musée des Beaux-Arts, avec la fontaine de Bartholdi.",
+    "en": "Square lined by City Hall and the Fine Arts Museum, with Bartholdi's fountain."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "apidae-fresque-de-la-bibliotheque-de-la-cite",
+  "nom": "Fresque de la Bibliothèque de la Cité",
+  "slug": "fresque-de-la-bibliotheque-de-la-cite",
+  "univers": "patrimoine",
+  "genre": "mur-peint",
+  "adresse": "Angle rue de la Platière et quai de la Pêcherie, 69001 Lyon",
+  "arrondissement": "1er",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.765915,
+   "lng": 4.831079
+  },
+  "horaires_osm": "24/7",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Fresque+de+la+Biblioth%C3%A8que+de+la+Cit%C3%A9+Angle+rue+de+la+Plati%C3%A8re+et+quai+de+la+P%C3%AAcherie%2C+69001+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/fresque-la-bibliotheque-de-la-cite",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 410 m à vol d'oiseau) ; bus 31 et 40, arrêt Albon",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/fresque-la-bibliotheque-de-la-cite"
+   ],
+   "pourquoi": {
+    "fr": "Mur peint en façade de librairie, sur les quais de Saône.",
+    "en": "Mural painted as a bookshop front, on the Saône embankment."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "apidae-passage-de-l-argue",
+  "nom": "Passage de l'Argue",
+  "slug": "passage-de-l-argue",
+  "univers": "patrimoine",
+  "genre": "traboule",
+  "adresse": "Entre la rue de Brest et la rue de la République, 69002 Lyon",
+  "arrondissement": "2e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.76117,
+   "lng": 4.835374
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Passage+de+l%27Argue+Entre+la+rue+de+Brest+et+la+rue+de+la+R%C3%A9publique%2C+69002+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/passage-de-l-argue",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro A Cordeliers (à 240 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/passage-de-l-argue"
+   ],
+   "pourquoi": {
+    "fr": "Passage commerçant couvert du XIXe siècle, avec verrière et boutiques.",
+    "en": "Covered 19th-century shopping arcade with a glass roof."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-marche-saint-antoine-celestins",
+  "nom": "Marché Saint-Antoine – Célestins",
+  "slug": "marche-saint-antoine-celestins",
+  "univers": "manger",
+  "genre": "marche",
+  "adresse": "Quai Saint-Antoine, 69002 Lyon",
+  "arrondissement": "2e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.762209,
+   "lng": 4.831832
+  },
+  "horaires_osm": "Tu-Th 06:00-13:00; Fr-Sa 06:00-13:30; Su 06:00-14:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=March%C3%A9+Saint-Antoine+%E2%80%93+C%C3%A9lestins+Quai+Saint-Antoine%2C+69002+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/se-regaler/les-marches-de-lyon/marche-alimentaire-saint-antoine-celestins",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 45,
+   "moments": [
+    "matin"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Lundi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Accès libre",
+   "transport": "métro A Cordeliers (à 330 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/se-regaler/les-marches-de-lyon/marche-alimentaire-saint-antoine-celestins"
+   ],
+   "pourquoi": {
+    "fr": "Marché alimentaire le long de la Saône, face au Vieux-Lyon.",
+    "en": "Food market along the Saône, facing the old town."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    1800,
+    2220
+   ],
+   [
+    3240,
+    3660
+   ],
+   [
+    4680,
+    5100
+   ],
+   [
+    6120,
+    6570
+   ],
+   [
+    7560,
+    8010
+   ],
+   [
+    9000,
+    9480
+   ]
+  ]
+ },
+ {
+  "id": "apidae-chocolats-voisin",
+  "nom": "Chocolats Voisin",
+  "slug": "chocolats-voisin",
+  "univers": "manger",
+  "genre": "chocolatier",
+  "adresse": "28 rue de la République, 69002 Lyon",
+  "arrondissement": "2e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.762597,
+   "lng": 4.835619
+  },
+  "horaires_osm": "Mo 14:00-19:00; Tu-Sa 09:00-19:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Chocolats+Voisin+28+rue+de+la+R%C3%A9publique%2C+69002+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/boutiques-et-shopping/adresses-gourmandes/chocolats-voisin",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Lundi matin et dimanche ; 1er janvier, lundi de Pâques, 1er mai, 15 août, 25 décembre",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro A Cordeliers (à 80 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/boutiques-et-shopping/adresses-gourmandes/chocolats-voisin"
+   ],
+   "pourquoi": {
+    "fr": "Chocolaterie lyonnaise où acheter coussins de Lyon, quenelles en chocolat et pralines.",
+    "en": "Lyon chocolate maker selling coussins de Lyon, chocolate quenelles and pralines."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    840,
+    1140
+   ],
+   [
+    1980,
+    2580
+   ],
+   [
+    3420,
+    4020
+   ],
+   [
+    4860,
+    5460
+   ],
+   [
+    6300,
+    6900
+   ],
+   [
+    7740,
+    8340
+   ]
+  ]
+ },
+ {
+  "id": "apidae-maison-no-bar-sur-le-toit",
+  "nom": "Maison Nô, bar sur le toit",
+  "slug": "maison-no-bar-sur-le-toit",
+  "univers": "loisirs",
+  "genre": "vue",
+  "adresse": "11 rue du Bât-d'Argent, 69001 Lyon",
+  "arrondissement": "1er",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.766165,
+   "lng": 4.835565
+  },
+  "horaires_osm": "Tu-Sa 16:00-25:00; Su-Mo 17:00-24:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Maison+N%C3%B4%2C+bar+sur+le+toit+11+rue+du+B%C3%A2t-d%27Argent%2C+69001+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/nocturne/bon-plan/les-rooftops-de-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 75,
+   "moments": [
+    "soir",
+    "nuit"
+   ],
+   "interieur": false,
+   "reservation": null,
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro A/C Hôtel de Ville - Louis Pradel (à 130 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/nocturne/bon-plan/les-rooftops-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Toit-terrasse d'hôtel au-dessus des rues entre Terreaux et Cordeliers.",
+    "en": "Hotel rooftop terrace above the streets between Terreaux and Cordeliers."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    1020,
+    1440
+   ],
+   [
+    2400,
+    2940
+   ],
+   [
+    3840,
+    4380
+   ],
+   [
+    5280,
+    5820
+   ],
+   [
+    6720,
+    7260
+   ],
+   [
+    8160,
+    8640
+   ],
+   [
+    9660,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "apidae-cour-des-voraces",
+  "nom": "Cour des Voraces",
+  "slug": "cour-des-voraces",
+  "univers": "patrimoine",
+  "genre": "traboule",
+  "adresse": "9 place Colbert, 69001 Lyon",
+  "arrondissement": "1er",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.771969,
+   "lng": 4.834671
+  },
+  "horaires_osm": "Mo-Su 07:00-19:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Cour+des+Voraces+9+place+Colbert%2C+69001+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/traboule-et-cour-des-voraces",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/cours-et-traboules-de-la-croix-rousse",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/les-incontournables-de-lyon/les-traboules-et-cours-de-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 15,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "La nuit",
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro C Croix-Paquet (à 160 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/traboule-et-cour-des-voraces",
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/cours-et-traboules-de-la-croix-rousse",
+    "https://www.visiterlyon.com/decouvrir/les-incontournables-de-lyon/les-traboules-et-cours-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Traboule liée aux canuts, avec un escalier extérieur de six étages.",
+    "en": "Silk workers' passage with a monumental open staircase."
+   },
+   "conseil": {
+    "fr": "Immeuble habité : parlez bas. Ouvert jusqu'à 20h l'été.",
+    "en": "People live here: keep quiet. Open until 8 pm in summer."
+   }
+  },
+  "ouvertures": [
+   [
+    420,
+    1140
+   ],
+   [
+    1860,
+    2580
+   ],
+   [
+    3300,
+    4020
+   ],
+   [
+    4740,
+    5460
+   ],
+   [
+    6180,
+    6900
+   ],
+   [
+    7620,
+    8340
+   ],
+   [
+    9060,
+    9780
+   ]
+  ]
+ },
+ {
+  "id": "apidae-mur-des-canuts",
+  "nom": "Mur des Canuts",
+  "slug": "mur-des-canuts",
+  "univers": "patrimoine",
+  "genre": "mur-peint",
+  "adresse": "Angle du boulevard des Canuts et de la rue Denfert-Rochereau, 69004 Lyon",
+  "arrondissement": "4e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.777929,
+   "lng": 4.827969
+  },
+  "horaires_osm": "24/7",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Mur+des+Canuts+Angle+du+boulevard+des+Canuts+et+de+la+rue+Denfert-Rochereau%2C+69004+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/fresque-des-canuts",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-mode-street-art/murs-peints-un-incontournable-lyonnais",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 15,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "métro C Hénon (à 180 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/sites-et-monuments-remarquables/fresque-des-canuts",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/en-mode-street-art/murs-peints-un-incontournable-lyonnais"
+   ],
+   "pourquoi": {
+    "fr": "Mur peint de 1 200 m² représentant la Croix-Rousse, remis à jour au fil des ans.",
+    "en": "1,200 m² mural of the Croix-Rousse district, updated over the years."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "apidae-marche-de-la-croix-rousse",
+  "nom": "Marché de la Croix-Rousse",
+  "slug": "marche-de-la-croix-rousse",
+  "univers": "manger",
+  "genre": "marche",
+  "adresse": "Boulevard de la Croix-Rousse, 69004 Lyon",
+  "arrondissement": "4e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.774402,
+   "lng": 4.832327
+  },
+  "horaires_osm": "Tu 06:00-13:30; We-Th 06:00-13:00; Fr-Su 06:00-13:30",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=March%C3%A9+de+la+Croix-Rousse+Boulevard+de+la+Croix-Rousse%2C+69004+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/se-regaler/les-marches-de-lyon/marche-alimentaire-de-la-croix-rousse",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/boutiques-et-shopping/marches-alimentaires/marche-biologique-de-la-croix-rousse",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 45,
+   "moments": [
+    "matin"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Lundi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Accès libre",
+   "transport": "métro C Croix-Rousse (à 40 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/se-regaler/les-marches-de-lyon/marche-alimentaire-de-la-croix-rousse",
+    "https://www.visiterlyon.com/sortir/boutiques-et-shopping/marches-alimentaires/marche-biologique-de-la-croix-rousse"
+   ],
+   "pourquoi": {
+    "fr": "Marché alimentaire du plateau, installé le long du boulevard.",
+    "en": "Food market on the plateau, set along the boulevard."
+   },
+   "conseil": {
+    "fr": "Le samedi, une partie du marché est réservée au bio.",
+    "en": "On Saturdays, part of the market is organic."
+   }
+  },
+  "ouvertures": [
+   [
+    1800,
+    2250
+   ],
+   [
+    3240,
+    3660
+   ],
+   [
+    4680,
+    5100
+   ],
+   [
+    6120,
+    6570
+   ],
+   [
+    7560,
+    8010
+   ],
+   [
+    9000,
+    9450
+   ]
+  ]
+ },
+ {
+  "id": "apidae-bouillet-croix-rousse",
+  "nom": "Bouillet Croix-Rousse",
+  "slug": "bouillet-croix-rousse",
+  "univers": "manger",
+  "genre": "chocolatier",
+  "adresse": "15 place de la Croix-Rousse, 69004 Lyon",
+  "arrondissement": "4e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.775949,
+   "lng": 4.832936
+  },
+  "horaires_osm": "Mo 09:30-13:00,14:00-19:00; Tu-Th 09:00-19:00; Fr 09:00-19:30; Sa 08:30-19:30; Su 08:30-13:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Bouillet+Croix-Rousse+15+place+de+la+Croix-Rousse%2C+69004+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "chocolatier-bouillet.com",
+    "url": "https://www.chocolatier-bouillet.com/nos-adresses-et-horaires",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 10,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Dimanche après-midi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": null,
+   "transport": "métro C Croix-Rousse (à 180 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.chocolatier-bouillet.com/nos-adresses-et-horaires"
+   ],
+   "pourquoi": {
+    "fr": "Pâtisserie et chocolaterie installée sur la place de la Croix-Rousse.",
+    "en": "Pastry and chocolate shop on Place de la Croix-Rousse."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    570,
+    780
+   ],
+   [
+    840,
+    1140
+   ],
+   [
+    1980,
+    2580
+   ],
+   [
+    3420,
+    4020
+   ],
+   [
+    4860,
+    5460
+   ],
+   [
+    6300,
+    6930
+   ],
+   [
+    7710,
+    8370
+   ],
+   [
+    9150,
+    9420
+   ]
+  ]
+ },
+ {
+  "id": "apidae-quartier-de-la-confluence-et-darse",
+  "nom": "Quartier de la Confluence et darse",
+  "slug": "quartier-de-la-confluence-et-darse",
+  "univers": "patrimoine",
+  "genre": "promenade",
+  "adresse": "Place Nautique, 69002 Lyon",
+  "arrondissement": "2e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.742379,
+   "lng": 4.816312
+  },
+  "horaires_osm": "24/7",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Quartier+de+la+Confluence+et+darse+Place+Nautique%2C+69002+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/les-quartiers-de-lyon/la-confluence3",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 75,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "tram T1/T2 Hôtel de Région Montrochet (à 290 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/les-quartiers-de-lyon/la-confluence3"
+   ],
+   "pourquoi": {
+    "fr": "Quartier récent au sud de Perrache, avec le siège de la Région, le Cube orange et la darse.",
+    "en": "Recent district south of Perrache, with the Regional HQ, the Orange Cube and a marina."
+   },
+   "conseil": {
+    "fr": "Marchez jusqu'à la pointe sud pour voir le Rhône et la Saône se rejoindre.",
+    "en": "Walk to the southern tip to see the Rhône and the Saône meet."
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "apidae-patinoire-charlemagne",
+  "nom": "Patinoire Charlemagne",
+  "slug": "patinoire-charlemagne",
+  "univers": "sport",
+  "genre": "activite",
+  "adresse": "102 cours Charlemagne, 69002 Lyon",
+  "arrondissement": "2e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.742524,
+   "lng": 4.819685
+  },
+  "horaires_osm": "Tu,Fr 21:00-23:00; We 14:00-17:00; Sa 14:30-17:30,21:00-23:00; Su 10:30-13:00,14:00-17:30; PH off",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Patinoire+Charlemagne+102+cours+Charlemagne%2C+69002+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/loisirs-indoor/patinoire-charlemagne",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "apres-midi",
+    "soir",
+    "nuit"
+   ],
+   "interieur": true,
+   "reservation": "inutile",
+   "fermetures": "Jours fériés et jours de match",
+   "tarif_plein_eur": 4,
+   "tarif_etudiant_eur": 2.7,
+   "note_tarif": "Location de patins 3,30 € ; tarif réduit étudiants de moins de 26 ans",
+   "transport": "tram T1/T2 Hôtel de Région Montrochet (à 220 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/loisirs-indoor/patinoire-charlemagne"
+   ],
+   "pourquoi": {
+    "fr": "Patinoire municipale avec séances du soir, à 7,30 € patins compris.",
+    "en": "Municipal ice rink with evening sessions, €7.30 including skates."
+   },
+   "conseil": {
+    "fr": "Horaires différents pendant les vacances scolaires.",
+    "en": "Different hours during school holidays."
+   }
+  },
+  "ouvertures": [
+   [
+    2700,
+    2820
+   ],
+   [
+    3720,
+    3900
+   ],
+   [
+    7020,
+    7140
+   ],
+   [
+    8070,
+    8250
+   ],
+   [
+    8460,
+    8580
+   ],
+   [
+    9270,
+    9420
+   ],
+   [
+    9480,
+    9690
+   ]
+  ]
+ },
+ {
+  "id": "apidae-aquarium-de-lyon",
+  "nom": "Aquarium de Lyon",
+  "slug": "aquarium-de-lyon",
+  "univers": "loisirs",
+  "genre": "activite",
+  "adresse": "7 rue Stéphane-Déchant, 69350 La Mulatière",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.727993,
+   "lng": 4.815744
+  },
+  "horaires_osm": "Mo-Su 10:30-18:30; Jan 01,Dec 25 off",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Aquarium+de+Lyon+7+rue+St%C3%A9phane-D%C3%A9chant%2C+69350+La+Mulati%C3%A8re",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/qui-sommes-nous/venez-nous-voir/nos-autres-points-d-accueil/aquarium-de-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": null,
+   "fermetures": "1er janvier et 25 décembre",
+   "tarif_plein_eur": 18,
+   "tarif_etudiant_eur": 17.5,
+   "note_tarif": "De 18 à 20,50 € selon le billet",
+   "transport": "tram T1 Musée des Confluences (à 670 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/qui-sommes-nous/venez-nous-voir/nos-autres-points-d-accueil/aquarium-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Aquarium situé juste après le confluent, côté La Mulatière.",
+    "en": "Aquarium just past the confluence, on the La Mulatière side."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    630,
+    1110
+   ],
+   [
+    2070,
+    2550
+   ],
+   [
+    3510,
+    3990
+   ],
+   [
+    4950,
+    5430
+   ],
+   [
+    6390,
+    6870
+   ],
+   [
+    7830,
+    8310
+   ],
+   [
+    9270,
+    9750
+   ]
+  ]
+ },
+ {
+  "id": "apidae-zoo-du-parc-de-la-tete-d-or",
+  "nom": "Zoo du parc de la Tête d'Or",
+  "slug": "zoo-du-parc-de-la-tete-d-or",
+  "univers": "nature",
+  "genre": "parc",
+  "adresse": "Parc de la Tête d'Or, 69006 Lyon",
+  "arrondissement": "6e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.777365,
+   "lng": 4.855399
+  },
+  "horaires_osm": "Oct 15-Apr 14: 09:30-17:00; Apr 15-Oct 14: 09:30-17:45",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Zoo+du+parc+de+la+T%C3%AAte+d%27Or+Parc+de+la+T%C3%AAte+d%27Or%2C+69006+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "lyon.fr",
+    "url": "https://www.lyon.fr/sortir-et-decouvrir/profiter-de-la-nature-en-ville/le-parc-de-la-tete-dor",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "tram T1/T4 Le Tonkin (à 760 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.lyon.fr/sortir-et-decouvrir/profiter-de-la-nature-en-ville/le-parc-de-la-tete-dor"
+   ],
+   "pourquoi": {
+    "fr": "Zoo municipal gratuit de huit hectares, au milieu du parc.",
+    "en": "Free eight-hectare city zoo inside the park."
+   },
+   "conseil": {
+    "fr": "L'espace Forêts d'Asie ferme plus tôt que le reste.",
+    "en": "The Asian Forests area closes earlier than the rest."
+   }
+  },
+  "ouvertures": [
+   [
+    570,
+    1020
+   ],
+   [
+    2010,
+    2460
+   ],
+   [
+    3450,
+    3900
+   ],
+   [
+    4890,
+    5340
+   ],
+   [
+    6330,
+    6780
+   ],
+   [
+    7770,
+    8220
+   ],
+   [
+    9210,
+    9660
+   ]
+  ]
+ },
+ {
+  "id": "apidae-berges-du-rhone",
+  "nom": "Berges du Rhône",
+  "slug": "berges-du-rhone",
+  "univers": "sport",
+  "genre": "promenade",
+  "adresse": "Du parc de la Tête d'Or au parc de Gerland, 69003 et 69007 Lyon",
+  "arrondissement": "3e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.757874,
+   "lng": 4.840014
+  },
+  "horaires_osm": "24/7",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Berges+du+Rh%C3%B4ne+Du+parc+de+la+T%C3%AAte+d%27Or+au+parc+de+Gerland%2C+69003+et+69007+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/contemporain/les-berges-du-rhone",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/nos-meilleurs-spots-pour-courir-a-lyon",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/ou-se-baigner-a-lyon-et-aux-alentours",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 1,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "tram T1 Liberté (à 220 m à vol d'oiseau) ; métro D Guillotière - Gabriel Péri (à 360 m)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/sites-et-monuments/contemporain/les-berges-du-rhone",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/nos-meilleurs-spots-pour-courir-a-lyon",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/ou-se-baigner-a-lyon-et-aux-alentours"
+   ],
+   "pourquoi": {
+    "fr": "Sept kilomètres de promenade au bord de l'eau entre la Tête d'Or et Gerland.",
+    "en": "Seven kilometres of riverside path between Tête d'Or and Gerland."
+   },
+   "conseil": {
+    "fr": "À faire en Vélo'v. La baignade dans le Rhône et la Saône est interdite à Lyon.",
+    "en": "Good on a Vélo'v bike. Swimming in the Rhône and Saône is banned in Lyon."
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "apidae-canoe-sur-le-rhone",
+  "nom": "Canoë sur le Rhône",
+  "slug": "canoe-sur-le-rhone",
+  "univers": "sport",
+  "genre": "activite",
+  "adresse": "4 rue Jonas-Salk, 69007 Lyon",
+  "arrondissement": "7e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.731362,
+   "lng": 4.823157
+  },
+  "horaires_osm": "Apr 15-Oct 15: We-Su 10:00-19:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Cano%C3%AB+sur+le+Rh%C3%B4ne+4+rue+Jonas-Salk%2C+69007+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/trouver-des-animations/decouverte-de-lyon-en-canoe",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 75,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "conseillée",
+   "fermetures": "Du 16 octobre au 14 avril ; lundi et mardi",
+   "tarif_plein_eur": 18,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "À partir de 18 € l'heure ; 30 minutes offertes avec la Lyon City Card",
+   "transport": "tram T1 Halle Tony Garnier (à 40 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/trouver-des-animations/decouverte-de-lyon-en-canoe"
+   ],
+   "pourquoi": {
+    "fr": "Location de canoës pour voir la ville depuis le fleuve, en saison.",
+    "en": "Canoe hire to see the city from the river, in season."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-parc-de-gerland-et-skatepark",
+  "nom": "Parc de Gerland et skatepark",
+  "slug": "parc-de-gerland-et-skatepark",
+  "univers": "sport",
+  "genre": "parc",
+  "adresse": "24 allée Pierre-de-Coubertin, 69007 Lyon",
+  "arrondissement": "7e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.72421,
+   "lng": 4.82686
+  },
+  "horaires_osm": "Apr 15-Oct 14: 06:00-23:00; Oct 15-Apr 14: 06:00-21:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Parc+de+Gerland+et+skatepark+24+all%C3%A9e+Pierre-de-Coubertin%2C+69007+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/parc-de-gerland",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/le-skate-a-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Skatepark couvert payant dès 3 €, extérieur gratuit",
+   "transport": "métro B Stade de Gerland—Le LOU (à 420 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/parc-de-gerland",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/le-skate-a-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Parc au bord du Rhône, avec un skatepark extérieur gratuit et un autre couvert.",
+    "en": "Riverside park with a free outdoor skatepark and an indoor one."
+   },
+   "conseil": {
+    "fr": "Le skatepark couvert est fermé le lundi.",
+    "en": "The indoor skatepark is closed on Mondays."
+   }
+  },
+  "ouvertures": [
+   [
+    360,
+    1260
+   ],
+   [
+    1800,
+    2700
+   ],
+   [
+    3240,
+    4140
+   ],
+   [
+    4680,
+    5580
+   ],
+   [
+    6120,
+    7020
+   ],
+   [
+    7560,
+    8460
+   ],
+   [
+    9000,
+    9900
+   ]
+  ]
+ },
+ {
+  "id": "apidae-parc-blandan",
+  "nom": "Parc Blandan",
+  "slug": "parc-blandan-2",
+  "univers": "nature",
+  "genre": "parc",
+  "adresse": "37 rue du Repos, 69007 Lyon",
+  "arrondissement": "7e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.745211,
+   "lng": 4.854657
+  },
+  "horaires_osm": "Oct 15-Apr 14: 06:30-19:30; Apr 15-Oct 14: 06:30-22:30",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Parc+Blandan+37+rue+du+Repos%2C+69007+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/parc-blandan",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/le-skate-a-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 60,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": null,
+   "transport": "tram T4 Lycée Colbert (à 340 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/parc-blandan",
+    "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/pour-les-sportifs/le-skate-a-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Ancien fort militaire devenu parc, avec un skatepark de 1 300 m².",
+    "en": "Former military fort turned park, with a 1,300 m² skatepark."
+   },
+   "conseil": {
+    "fr": null,
+    "en": null
+   }
+  },
+  "ouvertures": [
+   [
+    390,
+    1170
+   ],
+   [
+    1830,
+    2610
+   ],
+   [
+    3270,
+    4050
+   ],
+   [
+    4710,
+    5490
+   ],
+   [
+    6150,
+    6930
+   ],
+   [
+    7590,
+    8370
+   ],
+   [
+    9030,
+    9810
+   ]
+  ]
+ },
+ {
+  "id": "apidae-visite-du-groupama-stadium",
+  "nom": "Visite du Groupama Stadium",
+  "slug": "visite-du-groupama-stadium",
+  "univers": "sport",
+  "genre": "activite",
+  "adresse": "10 avenue Simone-Veil, 69150 Décines-Charpieu",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.765362,
+   "lng": 4.982054
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Visite+du+Groupama+Stadium+10+avenue+Simone-Veil%2C+69150+D%C3%A9cines-Charpieu",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/trouver-des-animations/visite-du-groupama-stadium",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "olvallee.fr",
+    "url": "https://www.olvallee.fr/activite/stadium-tour/",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/ol-le-musee",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 90,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": "1er janvier, 1er mai, 25 décembre ; en semaine hors vacances de la zone A",
+   "tarif_plein_eur": 9,
+   "tarif_etudiant_eur": 7,
+   "note_tarif": "De 9 à 39 € selon la formule, réduit de 7 à 31 € ; musée OL 10 €, étudiants 8 €",
+   "transport": "tram T7 Décines - OL Vallée (à 380 m à vol d'oiseau)",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/lyon-pratique/organiser-un-evenement-prive/trouver-des-animations/visite-du-groupama-stadium",
+    "https://www.olvallee.fr/activite/stadium-tour/",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/ol-le-musee"
+   ],
+   "pourquoi": {
+    "fr": "Vestiaires, tunnel et bord de pelouse du stade de l'Olympique lyonnais.",
+    "en": "Dressing rooms, tunnel and pitchside at Olympique Lyonnais' stadium."
+   },
+   "conseil": {
+    "fr": "Visites le samedi et le dimanche, tous les jours pendant les vacances scolaires de la zone A.",
+    "en": "Tours on Saturday and Sunday, daily during zone A school holidays."
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-mini-world-lyon",
+  "nom": "Mini World Lyon",
+  "slug": "mini-world-lyon",
+  "univers": "loisirs",
+  "genre": "activite",
+  "adresse": "3 avenue de Bohlen, 69120 Vaulx-en-Velin",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.764788,
+   "lng": 4.923236
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Mini+World+Lyon+3+avenue+de+Bohlen%2C+69120+Vaulx-en-Velin",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "miniworldlyon.com",
+    "url": "https://miniworldlyon.com/infos-pratiques/",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "miniworldlyon.com",
+    "url": "https://miniworldlyon.com/horaires/",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/loisirs-indoor/mini-world-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 120,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": null,
+   "tarif_plein_eur": 15.9,
+   "tarif_etudiant_eur": 13.2,
+   "note_tarif": "13,20 € de 12 à 25 ans",
+   "transport": "tram T3/T7 Vaulx-en-Velin - La Soie (à 370 m à vol d'oiseau) ; métro A Vaulx-en-Velin - La Soie (à 410 m)",
+   "saison": null,
+   "sources": [
+    "https://miniworldlyon.com/infos-pratiques/",
+    "https://miniworldlyon.com/horaires/",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/loisirs-indoor/mini-world-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Mondes miniatures animés sur 3 000 m², dont un qui reproduit Lyon.",
+    "en": "Animated miniature worlds over 3,000 m², including one of Lyon."
+   },
+   "conseil": {
+    "fr": "Les jours d'ouverture changent selon la période : vérifiez le calendrier.",
+    "en": "Opening days vary: check the calendar."
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-planetarium-de-vaulx-en-velin",
+  "nom": "Planétarium de Vaulx-en-Velin",
+  "slug": "planetarium-de-vaulx-en-velin",
+  "univers": "culture",
+  "genre": "musee",
+  "adresse": "Place de la Nation, 69120 Vaulx-en-Velin",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.77801,
+   "lng": 4.921938
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Plan%C3%A9tarium+de+Vaulx-en-Velin+Place+de+la+Nation%2C+69120+Vaulx-en-Velin",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "planetariumvv.com",
+    "url": "https://www.planetariumvv.com/infos-pratiques/",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/loisirs-indoor/le-planetarium",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 120,
+   "moments": [
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": "Dimanche et lundi",
+   "tarif_plein_eur": 11,
+   "tarif_etudiant_eur": 9,
+   "note_tarif": "Visite complète ; expositions seules 7 €",
+   "transport": "bus C8, C27, 52, 57 depuis Laurent Bonnevay (métro A), arrêt Vaulx Hôtel de Ville Campus",
+   "saison": null,
+   "sources": [
+    "https://www.planetariumvv.com/infos-pratiques/",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/loisirs-indoor/le-planetarium"
+   ],
+   "pourquoi": {
+    "fr": "Séances d'astronomie sous dôme et exposition sur l'histoire de l'Univers.",
+    "en": "Dome astronomy shows and an exhibition on the history of the Universe."
+   },
+   "conseil": {
+    "fr": "Séances découvertes gratuites le premier samedi du mois.",
+    "en": "Free taster sessions on the first Saturday of the month."
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-grand-parc-miribel-jonage-plages-du-lac-des-eaux-bleues",
+  "nom": "Grand Parc Miribel-Jonage, plages du lac des Eaux bleues",
+  "slug": "grand-parc-miribel-jonage-plages-du-lac-des-eaux-bleues",
+  "univers": "nature",
+  "genre": "parc",
+  "adresse": "Chemin de la Bletta, 69120 Vaulx-en-Velin",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.800462,
+   "lng": 4.941612
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Grand+Parc+Miribel-Jonage%2C+plages+du+lac+des+Eaux+bleues+Chemin+de+la+Bletta%2C+69120+Vaulx-en-Velin",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "grand-parc.fr",
+    "url": "https://www.grand-parc.fr/activites/plage-baignade-lac-des-eaux-bleues",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/grand-parc-miribel-jonage",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/ou-se-baigner-a-lyon-et-aux-alentours",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 240,
+   "moments": [
+    "matin",
+    "midi",
+    "apres-midi",
+    "soir"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Trois plages gratuites ; plage de L'atol' 8,50 € en 2026",
+   "transport": "bus 83 d'avril à septembre depuis Laurent Bonnevay (métro A)",
+   "saison": "Baignade de juin à début septembre",
+   "sources": [
+    "https://www.grand-parc.fr/activites/plage-baignade-lac-des-eaux-bleues",
+    "https://www.visiterlyon.com/sortir/parcs-jardins-et-lieux-de-balade/grand-parc-miribel-jonage",
+    "https://www.visiterlyon.com/sortir/culture-et-loisirs/activites-loisirs-et-bien-etre/bon-plan/ou-se-baigner-a-lyon-et-aux-alentours"
+   ],
+   "pourquoi": {
+    "fr": "Lac de baignade surveillée l'été, à l'est de Lyon, avec trois plages gratuites.",
+    "en": "Lake with supervised summer swimming near Lyon, including three free beaches."
+   },
+   "conseil": {
+    "fr": "Lignes de bus saisonnières N80 à N84 l'été. Les dates de surveillance 2027 restent à annoncer.",
+    "en": "Seasonal buses N80 to N84 in summer. Lifeguard dates for 2027 are not out yet."
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-vienne-et-son-theatre-antique",
+  "nom": "Vienne et son théâtre antique",
+  "slug": "vienne-et-son-theatre-antique",
+  "univers": "patrimoine",
+  "genre": "excursion",
+  "adresse": "Théâtre antique, 38200 Vienne",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.524853,
+   "lng": 4.878913
+  },
+  "horaires_osm": "Apr-Aug: Mo-Su 09:30-12:45,13:30-18:00; Sep-Oct: Tu-Su 09:30-12:45,13:30-18:00; Nov-Mar: Tu-Su 13:00-17:30",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Vienne+et+son+th%C3%A9%C3%A2tre+antique+Th%C3%A9%C3%A2tre+antique%2C+38200+Vienne",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "alpes-isere.com",
+    "url": "https://www.alpes-isere.com/sit/theatre-antique-164219/",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/nos-idees-balades-a-la-journee-autour-de-lyon-en-train",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/les-villes-de-la-region/vienne",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 240,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Théâtre fermé le lundi de septembre à mars",
+   "tarif_plein_eur": 3,
+   "tarif_etudiant_eur": 2,
+   "note_tarif": "Prix du théâtre ; gratuit le premier dimanche du mois ; train environ 10 €",
+   "transport": "TER, gare de Vienne",
+   "saison": null,
+   "sources": [
+    "https://www.alpes-isere.com/sit/theatre-antique-164219/",
+    "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/nos-idees-balades-a-la-journee-autour-de-lyon-en-train",
+    "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/les-villes-de-la-region/vienne"
+   ],
+   "pourquoi": {
+    "fr": "Ville romaine au bord du Rhône : théâtre à flanc de colline et temple d'Auguste et de Livie.",
+    "en": "Roman town on the Rhône: hillside theatre and the temple of Augustus and Livia."
+   },
+   "conseil": {
+    "fr": "Train depuis Part-Dieu ou Jean-Macé, 15 à 30 minutes. Grand marché le samedi matin.",
+    "en": "Train from Part-Dieu or Jean-Macé, 15 to 30 minutes. Large market on Saturday mornings."
+   }
+  },
+  "ouvertures": [
+   [
+    2220,
+    2490
+   ],
+   [
+    3660,
+    3930
+   ],
+   [
+    5100,
+    5370
+   ],
+   [
+    6540,
+    6810
+   ],
+   [
+    7980,
+    8250
+   ],
+   [
+    9420,
+    9690
+   ]
+  ]
+ },
+ {
+  "id": "apidae-cite-medievale-de-perouges",
+  "nom": "Cité médiévale de Pérouges",
+  "slug": "cite-medievale-de-perouges",
+  "univers": "patrimoine",
+  "genre": "excursion",
+  "adresse": "Place du Tilleul, 01800 Pérouges",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.9034,
+   "lng": 5.179562
+  },
+  "horaires_osm": "24/7",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Cit%C3%A9+m%C3%A9di%C3%A9vale+de+P%C3%A9rouges+Place+du+Tilleul%2C+01800+P%C3%A9rouges",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/les-villes-de-la-region/perouges",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/autour-de-lyon/bons-plans/nos-balades-incontournables-dans-les-100km-autour-de-lyon",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 180,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": null,
+   "tarif_plein_eur": 0,
+   "tarif_etudiant_eur": 0,
+   "note_tarif": "Ruelles en accès libre",
+   "transport": "TER, gare de Meximieux-Pérouges",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/les-villes-de-la-region/perouges",
+    "https://www.visiterlyon.com/decouvrir/autour-de-lyon/bons-plans/nos-balades-incontournables-dans-les-100km-autour-de-lyon"
+   ],
+   "pourquoi": {
+    "fr": "Village médiéval fortifié aux rues pavées de galets, connu pour sa galette au sucre.",
+    "en": "Walled medieval village with cobbled lanes, known for its sugar galette."
+   },
+   "conseil": {
+    "fr": "À 35 minutes de Lyon par l'A42.",
+    "en": "35 minutes from Lyon on the A42 motorway."
+   }
+  },
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ]
+ },
+ {
+  "id": "apidae-couvent-de-la-tourette-et-l-arbresle",
+  "nom": "Couvent de la Tourette et L'Arbresle",
+  "slug": "couvent-de-la-tourette-et-l-arbresle",
+  "univers": "patrimoine",
+  "genre": "excursion",
+  "adresse": "Route de la Tourette, 69210 Éveux",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.819358,
+   "lng": 4.622275
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Couvent+de+la+Tourette+et+L%27Arbresle+Route+de+la+Tourette%2C+69210+%C3%89veux",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/nos-idees-balades-a-la-journee-autour-de-lyon-en-train",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 240,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": true,
+   "reservation": "conseillée",
+   "fermetures": null,
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Train de 5 à 10 €",
+   "transport": "TER, gare de L'Arbresle",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/autour-de-lyon/coups-de-caeur-de-la-region/nos-idees-balades-a-la-journee-autour-de-lyon-en-train"
+   ],
+   "pourquoi": {
+    "fr": "Couvent de Le Corbusier classé par l'Unesco, encore habité par des dominicains.",
+    "en": "Le Corbusier's Unesco-listed priory, still home to Dominican friars."
+   },
+   "conseil": {
+    "fr": "Trente minutes à pied depuis le centre de L'Arbresle. Train depuis Saint-Paul ou Part-Dieu, 27 à 35 minutes.",
+    "en": "Thirty-minute walk from central L'Arbresle. Train from Saint-Paul or Part-Dieu, 27 to 35 minutes."
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-vignobles-du-beaujolais-en-excursion-guidee",
+  "nom": "Vignobles du Beaujolais en excursion guidée",
+  "slug": "vignobles-du-beaujolais-en-excursion-guidee",
+  "univers": "nature",
+  "genre": "excursion",
+  "adresse": "Départ de Lyon ; Oingt (Val d'Oingt) pour repère",
+  "arrondissement": null,
+  "commune": null,
+  "coordonnees": {
+   "lat": 45.948814,
+   "lng": 4.582846
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Vignobles+du+Beaujolais+en+excursion+guid%C3%A9e+D%C3%A9part+de+Lyon+%3B+Oingt+%28Val+d%27Oingt%29+pour+rep%C3%A8re",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": false,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/autour-de-lyon/bons-plans/beaujolais-et-pierres-dorees-excursions-vignobles",
+    "date": "2026-12-24"
+   },
+   {
+    "nom": "visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/autour-de-lyon/bons-plans/bienvenue-dans-le-beaujolais-geoparc-mondial-unesco",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 3,
+   "duree_min": 300,
+   "moments": [
+    "matin",
+    "apres-midi"
+   ],
+   "interieur": false,
+   "reservation": "obligatoire",
+   "fermetures": null,
+   "tarif_plein_eur": 99,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Demi-journée à partir de 99 €, vendue par l'office du tourisme",
+   "transport": "départ en minibus depuis Lyon",
+   "saison": null,
+   "sources": [
+    "https://www.visiterlyon.com/decouvrir/autour-de-lyon/bons-plans/beaujolais-et-pierres-dorees-excursions-vignobles",
+    "https://www.visiterlyon.com/decouvrir/autour-de-lyon/bons-plans/bienvenue-dans-le-beaujolais-geoparc-mondial-unesco"
+   ],
+   "pourquoi": {
+    "fr": "Excursion d'une demi-journée dans les vignes au nord de Lyon, avec dégustations.",
+    "en": "Half-day trip through the vineyards north of Lyon, with tastings."
+   },
+   "conseil": {
+    "fr": "Le territoire est aussi un géoparc mondial de l'Unesco.",
+    "en": "The area is also a Unesco Global Geopark."
+   }
+  },
+  "ouvertures": null
+ },
+ {
+  "id": "apidae-puces-du-canal",
+  "nom": "Puces du Canal",
+  "slug": "puces-du-canal",
+  "univers": "manger",
+  "genre": "marche",
+  "adresse": "5 rue Eugène-Pottier, 69100 Villeurbanne",
+  "arrondissement": null,
+  "commune": "Villeurbanne",
+  "coordonnees": {
+   "lat": 45.784848,
+   "lng": 4.895966
+  },
+  "horaires_osm": "Th,Sa 07:00-13:00; Su 07:00-15:00",
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Puces+du+Canal+5+rue+Eug%C3%A8ne-Pottier%2C+69100+Villeurbanne",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": true,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "pucesducanal.com",
+    "url": "https://www.pucesducanal.com/",
+    "date": "2026-12-24"
+   }
+  ],
+  "date_maj": "2026-12-24",
+  "visite": {
+   "priorite": 2,
+   "duree_min": 120,
+   "moments": [
+    "matin"
+   ],
+   "interieur": false,
+   "reservation": "inutile",
+   "fermetures": "Lundi, mardi, mercredi et vendredi",
+   "tarif_plein_eur": null,
+   "tarif_etudiant_eur": null,
+   "note_tarif": "Entrée libre",
+   "transport": "tram T1/T4 Croix-Luizet (à 1000 m à vol d'oiseau) ; bus 7, 37",
+   "saison": null,
+   "sources": [
+    "https://www.pucesducanal.com/"
+   ],
+   "pourquoi": {
+    "fr": "Marché d'antiquités et de brocante, ouvert toute l'année.",
+    "en": "Antiques and flea market, open all year."
+   },
+   "conseil": {
+    "fr": "Le dimanche, le marché dure jusqu'à 15h.",
+    "en": "On Sundays the market runs until 3 pm."
+   }
+  },
+  "ouvertures": [
+   [
+    4740,
+    5100
+   ],
+   [
+    7620,
+    7980
+   ],
+   [
+    9060,
+    9540
+   ]
+  ]
  }
 ]
