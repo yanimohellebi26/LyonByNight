@@ -83,7 +83,7 @@ export default function SoireePage() {
 
   const box = useMemo(
     () => (step > 0 && venues.length > 0 ? boxOfVenues(venues, { margin: 70, min: 260 }) : undefined),
-    [step, venues]
+    [step, venues],
   );
   const located = venues.filter((v) => isOnPlan(v.coordonnees));
   const caption =
@@ -100,7 +100,7 @@ export default function SoireePage() {
       <div className="px-4 pb-16 pt-8 md:px-8 md:pt-10 lg:pb-24 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10">
         <h1 className="mb-6 text-5xl md:text-6xl">{t("title")}</h1>
 
-        <ol className="mb-8 flex border-b-2 border-primary">
+        <ol className="mb-8 flex border-b border-border">
           {STEPS.map((key, i) => (
             <li
               key={key}

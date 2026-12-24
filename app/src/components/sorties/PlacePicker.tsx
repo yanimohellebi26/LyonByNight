@@ -56,7 +56,13 @@ export function PlacePicker({ label, value, onChange }: PlacePickerProps) {
     setActive(-1);
   }
   const addTyped = () =>
-    add({ id: `${TYPED}${Date.now()}`, nom: query.trim().slice(0, LIMITS.lieu), adresse: null, coordonnees: null, slug: null });
+    add({
+      id: `${TYPED}${Date.now()}`,
+      nom: query.trim().slice(0, LIMITS.lieu),
+      adresse: null,
+      coordonnees: null,
+      slug: null,
+    });
   const pick = (i: number) => (i < places.length ? add(places[i]) : addTyped());
 
   function handleKeyDown(e: React.KeyboardEvent) {
@@ -78,7 +84,7 @@ export function PlacePicker({ label, value, onChange }: PlacePickerProps) {
   return (
     <div>
       {value.length > 0 && (
-        <ul className="mb-3 border-t-2 border-primary" data-testid="chosen-places">
+        <ul className="mb-3 border-t border-border" data-testid="chosen-places">
           {value.map((lieu) => (
             <li key={lieu.id} className="flex items-center gap-3 border-b py-2">
               <div className="min-w-0 flex-1">
@@ -130,7 +136,12 @@ export function PlacePicker({ label, value, onChange }: PlacePickerProps) {
               className={`${FIELD} pl-10`}
             />
             {searching && (
-              <ul id={`${id}-list`} role="listbox" aria-label={label} className="border-2 border-t-0 border-primary bg-background">
+              <ul
+                id={`${id}-list`}
+                role="listbox"
+                aria-label={label}
+                className="border-2 border-t-0 border-primary bg-background"
+              >
                 {places.map((lieu, i) => (
                   <li
                     key={lieu.id}

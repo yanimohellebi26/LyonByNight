@@ -57,6 +57,8 @@ export interface Lieu {
   readonly id: string;
   readonly nom: string;
   readonly slug: string;
+  /** A free photograph of the place, when there is one (data/photos.json). */
+  readonly photo?: PlacePhoto;
   readonly univers: Univers;
   /** Keys of `genres` in messages/*.json, the main one first. */
   readonly genres: readonly string[];
@@ -105,11 +107,31 @@ export interface Lieu {
 }
 
 /** What a line of a list shows. */
+export interface PlacePhoto {
+  readonly fichier: string;
+  readonly alt: { readonly fr: string; readonly en: string };
+}
+
+export interface PhotoCredit {
+  readonly fichier: string;
+  readonly largeur: number;
+  readonly hauteur: number;
+  readonly titre: string;
+  readonly auteur: string;
+  readonly licence: string;
+  readonly licence_url: string | null;
+  readonly source: string;
+  readonly alt_fr: string;
+  readonly alt_en: string;
+  readonly origine: string;
+}
+
 export interface LieuListe extends Pick<
   Lieu,
   | "id"
   | "nom"
   | "slug"
+  | "photo"
   | "univers"
   | "genres"
   | "adresse"

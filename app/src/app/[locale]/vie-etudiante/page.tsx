@@ -75,11 +75,15 @@ export default async function VieEtudiantePage({ searchParams }: PageProps) {
               (a, b) =>
                 Number(b.rendez_vous.length > 0) - Number(a.rendez_vous.length > 0) ||
                 Number(b.ouvert_a_tous ?? 0.5) - Number(a.ouvert_a_tous ?? 0.5) ||
-                a.nom.localeCompare(b.nom, "fr")
+                a.nom.localeCompare(b.nom, "fr"),
             );
           if (liste.length === 0) return null;
           return (
-            <section key={theme} id={theme} className="mt-12 scroll-mt-20 border-t-2 border-primary pt-5 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-8">
+            <section
+              key={theme}
+              id={theme}
+              className="mt-12 scroll-mt-20 border-t border-border pt-5 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-x-8"
+            >
               <h2 className="mb-4 text-4xl lg:sticky lg:top-20 lg:self-start">{t(`themes.${theme}`)}</h2>
               <div>
                 {lignes(liste.slice(0, montrees))}
@@ -96,11 +100,14 @@ export default async function VieEtudiantePage({ searchParams }: PageProps) {
           );
         })}
 
-        <div className="mt-14 grid gap-x-12 gap-y-6 border-t-2 border-primary pt-6 md:grid-cols-2">
+        <div className="mt-14 grid gap-x-12 gap-y-6 border-t border-border pt-6 md:grid-cols-2">
           <div>
             <h2 className="text-3xl">{t("agenda_title")}</h2>
             <p className="mt-2 max-w-[52ch]">{t("agenda_text")}</p>
-            <Link href="/evenements?cat=langues,etudiant&quand=30-jours" className={`${LIEN} inline-flex min-h-11 items-center`}>
+            <Link
+              href="/evenements?cat=langues,etudiant&quand=30-jours"
+              className={`${LIEN} inline-flex min-h-11 items-center`}
+            >
               {t("agenda_link")}
             </Link>
           </div>

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -13,6 +14,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { StickyActionBar } from "@/components/shared/StickyActionBar";
 import { getLieu } from "@/lib/data/guide";
+import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
@@ -53,7 +55,12 @@ export async function generateMetadata({ params }: LieuPageProps): Promise<Metad
   return {
     title: `${lieu.nom}, Lyon Night Guide`,
     description,
-    openGraph: { title: lieu.nom, description, type: "website" },
+    openGraph: {
+      title: lieu.nom,
+      description,
+      type: "website",
+      ...(lieu.photo && { images: [lieu.photo.fichier] }),
+    },
   };
 }
 
@@ -69,7 +76,7 @@ function Fact({ label, children }: { readonly label: string; readonly children: 
 const BOOKING = { inutile: "booking_no", conseillée: "booking_advised", obligatoire: "booking_needed" } as const;
 
 const LINK = "underline decoration-signal decoration-[3px] underline-offset-4 hover:decoration-primary";
-const BUTTON = "flex min-h-12 items-center rounded-sm px-4 font-semibold";
+const BUTTON = "flex min-h-12 items-center rounded-full px-5 font-semibold";
 
 /** "2026-05" → "mai 2026", "2024-06-04" → "4 juin 2024". */
 function dateText(date: string | null, locale: string): string | null {
@@ -120,6 +127,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const place = placeLine(lieu);
   const directions = directionsTo(lieu);
   const { all, same, others } = around(lieu);
+  const photo = photoOf(lieu.slug);
 
   /* A field of the first version of the site, not checked since */
   const indicative = (field: string) =>
@@ -251,7 +259,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
             </div>
             <div className="py-8 lg:my-auto">
               <h1
-                className={`break-words leading-[0.9] ${lieu.nom.length > 26 ? "text-5xl md:text-7xl" : lieu.nom.length > 14 ? "text-6xl md:text-8xl" : "text-7xl md:text-9xl"}`}
+                className={`break-words leading-[0.9] ${lieu.nom.length > 26 ? "text-5xl md:text-7xl" : lieu.nom.length > 14 ? "text-5xl md:text-7xl" : "text-6xl md:text-8xl"}`}
               >
                 {lieu.nom}
               </h1>
@@ -267,12 +275,30 @@ export default async function LieuPage({ params }: LieuPageProps) {
               </div>
             )}
           </div>
-          <VenuePlan
-            venue={lieu}
-            around={all.map(({ lieu: { id, nom, slug, coordonnees } }) => ({ id, nom, slug, coordonnees }))}
-            district={zoneOf(lieu)}
-            className="h-72 w-full md:h-96 lg:h-auto"
-          />
+          {photo ? (
+            <figure className="relative h-72 w-full max-lg:order-first md:h-96 lg:h-auto">
+              <Image
+                src={photo.fichier}
+                alt={lang === "en" ? photo.alt_en : photo.alt_fr}
+                fill
+                priority
+                sizes="(min-width: 1024px) 44vw, 100vw"
+                className="object-cover"
+              />
+              <figcaption className="absolute bottom-0 right-0 bg-black/65 px-2 py-0.5 text-xs text-white">
+                <a href={photo.source} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                  {t("photo_credit", { author: photo.auteur, licence: photo.licence })}
+                </a>
+              </figcaption>
+            </figure>
+          ) : (
+            <VenuePlan
+              venue={lieu}
+              around={all.map(({ lieu: { id, nom, slug, coordonnees } }) => ({ id, nom, slug, coordonnees }))}
+              district={zoneOf(lieu)}
+              className="h-72 w-full md:h-96 lg:h-auto"
+            />
+          )}
         </div>
       </header>
 
@@ -302,7 +328,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
                 >
                   {label}
                 </a>
-              )
+              ),
           )}
           <Link href={`/sortie?lieu=${lieu.slug}`} className={`${BUTTON} border border-input hover:bg-secondary`}>
             {t("organise")}
@@ -335,7 +361,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
                     <Fact key={label} label={label}>
                       {value}
                     </Fact>
-                  )
+                  ),
               )}
             </dl>
           </div>
@@ -388,13 +414,13 @@ export default async function LieuPage({ params }: LieuPageProps) {
                       {t("nearby_note")}
                     </span>
                   </h2>
-                  <ul className="border-t-2 border-primary">
+                  <ul className="border-t">
                     {places.map(({ lieu: l, distance }) => (
-                      <PlaceRow key={l.id} lieu={toListe(l, distance)} plan={false} />
+                      <PlaceRow key={l.id} lieu={toListe(l, distance)} />
                     ))}
                   </ul>
                 </section>
-              )
+              ),
           )}
         </div>
       </div>

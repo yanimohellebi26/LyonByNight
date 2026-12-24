@@ -34,10 +34,7 @@ export function DayProgramme({ day, near }: DayProgrammeProps) {
       <div className={className}>
         <h3 className="text-lg font-semibold">{title}</h3>
         {slots.map(({ hour, events }) => (
-          <div
-            key={hour}
-            className="mt-2 items-baseline gap-x-4 sm:mt-0 sm:grid sm:grid-cols-[8rem_minmax(0,1fr)]"
-          >
+          <div key={hour} className="mt-2 items-baseline gap-x-4 sm:mt-0 sm:grid sm:grid-cols-[8rem_minmax(0,1fr)]">
             <p className="font-display text-3xl font-extrabold leading-none sm:text-5xl">{formatHour(hour!, locale)}</p>
             <ul>
               {events.map((event) => (
@@ -52,7 +49,7 @@ export function DayProgramme({ day, near }: DayProgrammeProps) {
   return (
     <section
       id={dayAnchor(day.date)}
-      className="scroll-mt-16 border-t-2 border-primary py-6 md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
+      className="scroll-mt-16 border-t border-border py-6 md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
     >
       <h2 className="mb-5 flex items-end gap-3 md:sticky md:top-20 md:block md:self-start">
         <span className="text-8xl leading-[0.8] md:text-[8.5rem] lg:text-[10rem]">{date.getUTCDate()}</span>

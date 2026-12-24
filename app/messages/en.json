@@ -36,7 +36,15 @@
     "entry_explore_text": "Restaurants, museums, sport, parks, places to study",
     "to_see": "What to see first",
     "cited": "Evenings, picked by the guides",
-    "find_group": "Clubs and groups to join"
+    "find_group": "Clubs and groups to join",
+    "search_label": "Search for a place",
+    "search_placeholder": "A bar, a museum, a district",
+    "search_button": "Search",
+    "map_title": "Pick a district",
+    "map_text": "Each dot is a place. Tap a district to open its list.",
+    "map_evening": "Evening",
+    "map_day": "Daytime",
+    "ask_title": "Not sure yet?"
   },
   "lieu": {
     "music": "Music",
@@ -96,7 +104,8 @@
     "booking_advised": "advised",
     "booking_needed": "required",
     "season": "Season",
-    "organise": "Plan an outing here"
+    "organise": "Plan an outing here",
+    "photo_credit": "Photo: {author}, {licence}"
   },
   "compare": {
     "title": "Compare places",
@@ -378,7 +387,8 @@
     "groups": "My groups",
     "data_credits": "Data: © OpenStreetMap contributors (ODbL); ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0; Insee, SIRENE register, Licence Ouverte 2.0.",
     "outings": "My outings",
-    "student_life": "Find your group"
+    "student_life": "Find your group",
+    "all_photos": "All photo credits"
   },
   "error_page": {
     "title": "An error occurred",
@@ -1123,5 +1133,9 @@
     "plan": "Map of Lyon: {name}",
     "gone_title": "Event not found",
     "gone_text": "It is over, or no longer in the agenda."
+  },
+  "photos": {
+    "title": "Photo credits",
+    "intro": "Free photographs, cropped. Each link leads to the page of the picture and to its licence."
   }
 }

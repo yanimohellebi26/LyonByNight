@@ -64,8 +64,8 @@ export default function ComparerPage() {
       missing.split(",").map((id) =>
         fetch(`/api/guide/${encodeURIComponent(id)}`, { signal: controller.signal })
           .then((r) => r.json())
-          .then((json) => (json.success ? [[id, json.data as Lieu] as const] : []))
-      )
+          .then((json) => (json.success ? [[id, json.data as Lieu] as const] : [])),
+      ),
     )
       .then((found) => setKnown((prev) => new Map([...prev, ...found.flat()])))
       .catch(() => {}); // Offline: the search stays, nothing to compare.
@@ -188,7 +188,7 @@ export default function ComparerPage() {
         />
       </div>
       {(query.trim() !== "" || !facing) && matches && (
-        <ul className="mt-3 border-t-2 border-primary" data-testid="compare-matches">
+        <ul className="mt-3 border-t border-border" data-testid="compare-matches">
           {offered.map((l) => (
             <li key={l.id}>
               <button

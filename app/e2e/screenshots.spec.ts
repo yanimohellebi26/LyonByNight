@@ -6,8 +6,7 @@
  *   npm run screenshots
  *
  * Pages come from the local production build started by Playwright.
- * The map shows the street tiles when NEXT_PUBLIC_MAPBOX_TOKEN was set at build
- * time, the drawn plan otherwise.
+ * The street map comes from OpenFreeMap: the captures need the network.
  */
 import { test, type Page } from "@playwright/test";
 import { join } from "path";

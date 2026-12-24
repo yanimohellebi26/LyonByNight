@@ -27,7 +27,7 @@ const dots = (lieux: readonly Lieu[]) =>
 
 /**
  * The city as navigation: each district opens its list. Rivers are flat ink;
- * every place is a dot, red for the evening and blue for the day.
+ * every place is a dot, violet for the evening and orange for the day.
  */
 export async function LyonPlan() {
   const t = await getTranslations("home");
@@ -54,11 +54,15 @@ export async function LyonPlan() {
         <g className="pointer-events-none fill-none" strokeLinecap="round">
           <path
             d={dots(guide.filter((l) => l.univers !== "sortir"))}
-            className="stroke-primary"
+            className="stroke-[var(--univers-manger)]"
             strokeWidth={4.5}
-            opacity={0.55}
+            opacity={0.6}
           />
-          <path d={dots(guide.filter((l) => l.univers === "sortir"))} className="stroke-signal" strokeWidth={6.5} />
+          <path
+            d={dots(guide.filter((l) => l.univers === "sortir"))}
+            className="stroke-[var(--univers-sortir)]"
+            strokeWidth={6}
+          />
         </g>
         {DISTRICTS.map((d) => {
           const [dx, dy] = LABEL_SHIFT[d.id] ?? [0, 0];
@@ -66,7 +70,7 @@ export async function LyonPlan() {
             <Link key={d.id} {...target(d.id)} className="group outline-none">
               <path
                 d={d.d}
-                className="fill-transparent stroke-transparent transition-colors group-hover:fill-signal/20 group-hover:stroke-primary group-focus-visible:fill-signal/20 group-focus-visible:stroke-primary"
+                className="fill-transparent stroke-transparent transition-colors group-hover:fill-primary/15 group-hover:stroke-primary group-focus-visible:fill-primary/15 group-focus-visible:stroke-primary"
                 strokeWidth={5}
               />
               <text

@@ -143,7 +143,7 @@ export default function CartePage() {
 
   const filterPanel = (
     <div className="space-y-4">
-      <GuideFilters state={state} facettes={answer?.meta.facettes ?? null} stacked symbols />
+      <GuideFilters state={state} facettes={answer?.meta.facettes ?? null} stacked />
       <AddressSearch
         onSelect={(lat, lng) =>
           set({
@@ -295,7 +295,7 @@ export default function CartePage() {
     <div
       role="group"
       aria-label={tGuide("univers")}
-      className="scrollbar-hide flex gap-2 overflow-x-auto p-2 md:p-3 md:pl-12"
+      className="scrollbar-hide flex gap-2 overflow-x-auto p-2 md:p-3 md:pl-12 lg:gap-1.5 lg:text-[0.95rem]"
     >
       {UNIVERS.map((id) => {
         const active = filters.univers === id;
@@ -305,11 +305,11 @@ export default function CartePage() {
             type="button"
             aria-pressed={active}
             onClick={() => set({ univers: active ? null : id, genre: null })}
-            className={`flex h-10 shrink-0 items-center gap-1.5 rounded-full pl-1.5 pr-3.5 font-semibold shadow-[0_1px_4px_rgb(0_0_0/0.35)] ${
+            className={`flex h-10 shrink-0 items-center gap-1.5 rounded-full pl-1.5 pr-3 font-semibold shadow-[0_1px_4px_rgb(0_0_0/0.35)] ${
               active ? "bg-foreground text-background" : "bg-card text-foreground hover:bg-secondary"
             }`}
           >
-            <PlaceSymbol univers={id} className="size-7" />
+            <PlaceSymbol univers={id} className="size-7 lg:size-6" />
             {tUnivers(id)}
           </button>
         );
@@ -325,14 +325,14 @@ export default function CartePage() {
       {/* Beside the map from a tablet up */}
       <aside
         aria-label={t("list")}
-        className={`hidden w-[21rem] shrink-0 flex-col border-r-2 border-primary bg-background lg:w-[25rem] ${panelOpen ? "md:flex" : ""}`}
+        className={`hidden w-[21rem] shrink-0 flex-col border-r border-border bg-background lg:w-[25rem] ${panelOpen ? "md:flex" : ""}`}
       >
         <div className="flex gap-2 border-b p-3">
           {searchField}
           {filterButton}
         </div>
         <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto">
-          {filtersOpen && <div className="border-b-2 border-primary p-4">{filterPanel}</div>}
+          {filtersOpen && <div className="border-b border-border p-4">{filterPanel}</div>}
           <p aria-live="polite" className="border-b px-4 py-2 font-semibold" data-testid="map-count">
             {count}
           </p>
@@ -420,7 +420,7 @@ export default function CartePage() {
             </div>
           )}
           {/* The list, on a phone */}
-          <div className="flex flex-col border-t-2 border-primary bg-background md:hidden">
+          <div className="flex flex-col border-t border-border bg-background md:hidden">
             <button
               type="button"
               onClick={() => setSheetOpen((v) => !v)}

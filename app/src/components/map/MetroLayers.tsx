@@ -8,7 +8,7 @@ export function MetroLayers({ theme }: { readonly theme: "light" | "dark" }) {
   const paper = theme === "light" ? "#FFFFFF" : "#11141C";
   const ink = theme === "light" ? "#1B2030" : "#E9ECF4";
   return (
-    <Source id="metro" type="geojson" data={METRO_DATA} attribution="© OpenStreetMap">
+    <Source id="metro" type="geojson" data={METRO_DATA}>
       <Layer
         id="metro-edge"
         type="line"

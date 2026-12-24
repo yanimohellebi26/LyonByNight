@@ -27,6 +27,14 @@ export function quietStyle(style: StyleSpecification, theme: keyof typeof STREET
     layers: style.layers
       .filter((layer) => !NOISE.test(layer.id))
       .map((layer) => {
+        if (layer.type === "symbol" && layer.layout?.["text-field"] && !/water|shield/.test(layer.id)) {
+          layer = {
+            ...layer,
+            layout: { ...layer.layout, "text-field": ["coalesce", ["get", "name:fr"], ["get", "name"]] },
+          };
+        }
+        // From afar the guide names the quarters itself, with their number of places.
+        if (layer.id === "label_other") layer = { ...layer, minzoom: 13.6 };
         const colour = theme === "light" ? DAY[layer.id] : undefined;
         return colour
           ? ({

@@ -21,8 +21,6 @@ interface GuideFiltersProps {
   readonly stacked?: boolean;
   /** Leaves the districts to the plan on screens wide enough to show it. */
   readonly districts?: "always" | "phone";
-  /** Shows the mark of each part of the guide: beside the map, the filter is also its key. */
-  readonly symbols?: boolean;
 }
 
 const RADII = [0.5, 1, 2, 5] as const;
@@ -76,10 +74,10 @@ function Chip({
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-sm border px-2.5 text-[0.95rem] transition-colors ${
+      className={`flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[0.95rem] transition-colors ${
         active
           ? "border-signal bg-signal font-semibold text-signal-foreground"
-          : "border-input hover:border-primary hover:bg-secondary"
+          : "border-border bg-card hover:border-foreground"
       }`}
     >
       {children}
@@ -91,13 +89,7 @@ function Chip({
 }
 
 /** The parts of the guide first, then the kinds of the one chosen, then what a visitor needs. */
-export function GuideFilters({
-  state,
-  facettes,
-  stacked = false,
-  districts = "always",
-  symbols = false,
-}: GuideFiltersProps) {
+export function GuideFilters({ state, facettes, stacked = false, districts = "always" }: GuideFiltersProps) {
   const t = useTranslations("guide");
   const tUnivers = useTranslations("univers");
   const labels = useLabels();
@@ -118,7 +110,7 @@ export function GuideFilters({
 
   return (
     <div className="space-y-3" data-testid="guide-filters">
-      <Line label={t("univers")} stacked={stacked} className="gap-x-5 gap-y-1">
+      <Line label={t("univers")} stacked={stacked} className="gap-2">
         {[null, ...UNIVERS].map((id) => {
           const active = filters.univers === id;
           return (
@@ -127,13 +119,13 @@ export function GuideFilters({
               type="button"
               aria-pressed={active}
               onClick={() => set({ univers: id, genre: null })}
-              className={`flex shrink-0 items-center gap-1.5 border-b-4 pb-0.5 pt-1 font-display font-extrabold leading-tight ${stacked ? "text-2xl" : "text-[1.75rem]"} ${
+              className={`flex h-11 shrink-0 items-center gap-2 rounded-full border pr-4 font-semibold transition-colors ${id ? "pl-1.5" : "pl-4"} ${
                 active
-                  ? "border-signal"
-                  : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-card hover:border-foreground"
               }`}
             >
-              {symbols && id && <PlaceSymbol univers={id} className="size-6" />}
+              {id && <PlaceSymbol univers={id} className="size-8" />}
               {id ? tUnivers(id) : t("all")}
             </button>
           );

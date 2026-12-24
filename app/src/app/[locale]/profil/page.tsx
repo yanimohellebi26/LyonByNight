@@ -167,7 +167,7 @@ export default function ProfilPage() {
             </form>
 
             <h2 className="mb-3 mt-8 text-3xl">{t("my_activity")}</h2>
-            <ul className="border-t-2 border-primary">
+            <ul className="border-t border-border">
               {activity.map(({ href, label, count }) => (
                 <li key={href} className="border-b">
                   <Link href={href} className="flex min-h-12 items-center justify-between hover:bg-secondary">
@@ -182,9 +182,9 @@ export default function ProfilPage() {
           <section>
             <h2 className="mb-3 text-3xl">{t("favorite_venues")}</h2>
             {isHydrated && (favoriteIds.length === 0 || (lieux !== null && favorites.length === 0)) ? (
-              <p className="border-t-2 border-primary py-4">{t("no_favorites")}</p>
+              <p className="border-t border-border py-4">{t("no_favorites")}</p>
             ) : (
-              <ul className="border-t-2 border-primary">
+              <ul className="border-t border-border">
                 {favorites.map((lieu) => (
                   <PlaceRow key={lieu.id} lieu={lieu} onToggleFavorite={toggleFavorite} isFavorite />
                 ))}

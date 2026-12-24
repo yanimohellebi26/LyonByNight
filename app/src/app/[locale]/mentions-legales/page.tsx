@@ -73,18 +73,17 @@ export default function MentionsLegalesPage() {
             licence MIT.
           </p>
           <p className="mt-2">
-            Les photos de quartiers viennent de Wikimedia Commons. Elles ont été recadrées et gardent
-            chacune leur licence, citée avec l&apos;auteur en bas de page. Le plan de
-            Lyon est dessiné à partir des limites d&apos;arrondissements de l&apos;IGN (Admin Express) et des cours
-            d&apos;eau d&apos;OpenStreetMap (licence ODbL).
+            Les photos de quartiers viennent de Wikimedia Commons. Elles ont été recadrées et gardent chacune leur
+            licence, citée avec l&apos;auteur en bas de page. Le plan de Lyon est dessiné à partir des limites
+            d&apos;arrondissements de l&apos;IGN (Admin Express) et des cours d&apos;eau d&apos;OpenStreetMap (licence
+            ODbL).
           </p>
           <p className="mt-2">
-            L&apos;agenda reprend le titre, la date, le lieu et le prix des événements, avec un
-            lien vers la page d&apos;origine. Les agendas de Villeurbanne sont publiés sous
-            Licence Ouverte 2.0. Les informations du Crous de Lyon sont reprises sans but
-            lucratif et sans leurs images. La liste des sources et la date de leur dernière
-            lecture figurent en bas de l&apos;agenda. Un organisateur peut demander le retrait
-            d&apos;un événement ou d&apos;une source.
+            L&apos;agenda reprend le titre, la date, le lieu et le prix des événements, avec un lien vers la page
+            d&apos;origine. Les agendas de Villeurbanne sont publiés sous Licence Ouverte 2.0. Les informations du Crous
+            de Lyon sont reprises sans but lucratif et sans leurs images. La liste des sources et la date de leur
+            dernière lecture figurent en bas de l&apos;agenda. Un organisateur peut demander le retrait d&apos;un
+            événement ou d&apos;une source.
           </p>
         </section>
 
@@ -109,18 +108,18 @@ export default function MentionsLegalesPage() {
             la réponse. Le site ne les enregistre pas. N&apos;y indiquez pas d&apos;informations personnelles. Votre
             adresse IP est gardée en mémoire vive, un jour au plus, pour limiter le nombre de questions.
           </p>
-          <h3 className="mb-2 mt-5 text-2xl" id="sorties">Sorties par lien</h3>
+          <h3 className="mb-2 mt-5 text-2xl" id="sorties">
+            Sorties par lien
+          </h3>
           <p className="mb-2">
-            Organiser une sortie ou y répondre ne demande ni compte, ni e-mail, ni numéro. Le
-            site enregistre ce que vous écrivez (nom de la sortie, jours, lieux, mot), votre
-            prénom ou surnom, votre réponse et vos votes. Toute personne qui a le lien peut
-            les lire ; la page n&apos;est pas proposée aux moteurs de recherche.
+            Organiser une sortie ou y répondre ne demande ni compte, ni e-mail, ni numéro. Le site enregistre ce que
+            vous écrivez (nom de la sortie, jours, lieux, mot), votre prénom ou surnom, votre réponse et vos votes.
+            Toute personne qui a le lien peut les lire ; la page n&apos;est pas proposée aux moteurs de recherche.
           </p>
           <p className="mb-2">
-            Chacun peut retirer sa réponse depuis l&apos;appareil qui l&apos;a donnée, et la
-            personne qui organise peut supprimer la sortie à tout moment. Sinon, tout est
-            effacé automatiquement 30 jours après la dernière date proposée ou retenue. Votre
-            adresse IP est gardée en mémoire vive, un jour au plus, pour limiter les abus.
+            Chacun peut retirer sa réponse depuis l&apos;appareil qui l&apos;a donnée, et la personne qui organise peut
+            supprimer la sortie à tout moment. Sinon, tout est effacé automatiquement 30 jours après la dernière date
+            proposée ou retenue. Votre adresse IP est gardée en mémoire vive, un jour au plus, pour limiter les abus.
           </p>
           <p>
             Votre position n&apos;est lue que si vous touchez « Près de moi ». Elle est arrondie à une centaine de
@@ -148,10 +147,6 @@ export default function MentionsLegalesPage() {
               créées ou rejointes, avec les clés qui permettent de les modifier, et le dernier prénom saisi. Ils restent
               dans votre navigateur jusqu&apos;à ce que vous les effaciez.
             </li>
-            <li>
-              <strong>mapbox.eventData</strong> : identifiant aléatoire enregistré par Mapbox sur les pages qui
-              affichent une carte, pour compter l&apos;usage de son service.
-            </li>
             <li>Cookies de session Supabase : déposés seulement si vous vous connectez, ou en mode visiteur.</li>
           </ul>
           <p className="mt-2">
@@ -164,14 +159,15 @@ export default function MentionsLegalesPage() {
           <h2 className="mb-3 text-3xl">6. Services tiers</h2>
           <ul className="ml-4 list-disc space-y-1">
             <li>
-              <strong>Mapbox</strong> — Cartographie interactive. Soumis à la{" "}
+              <strong>OpenFreeMap</strong> (fond de carte, d&apos;après OpenStreetMap) : votre navigateur lui demande
+              les images de la carte, sans cookie ni compte. Voir sa{" "}
               <a
-                href="https://www.mapbox.com/legal/privacy"
+                href="https://openfreemap.org/privacy/"
                 className="underline underline-offset-2"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                politique de confidentialité Mapbox
+                politique de confidentialité
               </a>
               .
             </li>

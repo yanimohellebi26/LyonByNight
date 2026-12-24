@@ -18,7 +18,7 @@ export function Footer() {
   const lang = useLocale() === "en" ? "en" : "fr";
 
   return (
-    <footer className="border-t-2 border-primary">
+    <footer className="border-t border-border">
       <div className="mx-auto max-w-[84rem] space-y-3 px-4 py-8 pb-28 text-sm leading-relaxed text-muted-foreground md:px-8 md:pb-10">
         <div className="flex items-start justify-between gap-x-6">
           <ul className="flex flex-wrap gap-x-6 text-base text-foreground">
@@ -51,6 +51,10 @@ export function Footer() {
               ({q.credit.license})
             </span>
           ))}
+          .{" "}
+          <Link href="/photos" className="underline underline-offset-2 hover:text-foreground">
+            {t("all_photos")}
+          </Link>
           . {t("plan_credits")}
         </p>
       </div>

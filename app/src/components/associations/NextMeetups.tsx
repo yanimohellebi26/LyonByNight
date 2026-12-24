@@ -7,7 +7,13 @@ import { formatHour } from "@/lib/utils/event-time";
 const MONTRES = 12;
 
 /** The next occurrence of each regular meeting, a row each, grouped by day. */
-export function NextMeetups({ rendezVous, aujourdhui }: { readonly rendezVous: readonly ProchainRendezVous[]; readonly aujourdhui: string }) {
+export function NextMeetups({
+  rendezVous,
+  aujourdhui,
+}: {
+  readonly rendezVous: readonly ProchainRendezVous[];
+  readonly aujourdhui: string;
+}) {
   const t = useTranslations("student_life");
   const tEvents = useTranslations("events");
   const locale = useLocale();
@@ -16,13 +22,19 @@ export function NextMeetups({ rendezVous, aujourdhui }: { readonly rendezVous: r
   function table(liste: readonly ProchainRendezVous[]) {
     const jours = [...new Set(liste.map((r) => r.date))];
     return jours.map((date) => {
-      const proche = date === aujourdhui ? tEvents("today") : date === addDays(aujourdhui, 1) ? tEvents("tomorrow") : null;
+      const proche =
+        date === aujourdhui ? tEvents("today") : date === addDays(aujourdhui, 1) ? tEvents("tomorrow") : null;
       return (
-        <div key={date} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 border-t border-border pt-3 md:grid-cols-[13rem_minmax(0,1fr)]">
+        <div
+          key={date}
+          className="grid grid-cols-[6rem_minmax(0,1fr)] gap-x-4 border-t border-border pt-3 md:grid-cols-[13rem_minmax(0,1fr)]"
+        >
           <h3 className="flex flex-col pb-3 md:flex-row md:items-baseline md:gap-x-3">
             <span className="font-display text-5xl font-extrabold leading-none">{Number(date.slice(8))}</span>
             <span className="leading-tight">
-              <span className={`block w-fit first-letter:uppercase ${proche ? "bg-signal px-1 font-bold text-signal-foreground" : "font-semibold"}`}>
+              <span
+                className={`block w-fit first-letter:uppercase ${proche ? "bg-signal px-1 font-bold text-signal-foreground" : "font-semibold"}`}
+              >
                 {proche ?? formatDay(date, locale, { weekday: "long" })}
               </span>
               <span className="block text-muted-foreground">{formatDay(date, locale, { month: "long" })}</span>
@@ -33,7 +45,9 @@ export function NextMeetups({ rendezVous, aujourdhui }: { readonly rendezVous: r
               .filter((r) => r.date === date)
               .map(({ rendezVous: r, association: a }) => (
                 <li key={`${a.id}${r.quoi.fr}`} className="mb-3 sm:grid sm:grid-cols-[6rem_minmax(0,1fr)] sm:gap-x-4">
-                  <p className="text-lg font-bold tabular-nums">{r.heure_debut ? formatHour(r.heure_debut, locale) : ""}</p>
+                  <p className="text-lg font-bold tabular-nums">
+                    {r.heure_debut ? formatHour(r.heure_debut, locale) : ""}
+                  </p>
                   <div>
                     <p className="text-lg leading-snug">
                       <span className="font-semibold">{r.quoi[lang]}</span>
@@ -43,7 +57,9 @@ export function NextMeetups({ rendezVous, aujourdhui }: { readonly rendezVous: r
                       </a>
                     </p>
                     <p className="text-[0.95rem] text-muted-foreground">
-                      {[r.lieu, r.adresse, r.gratuit ? t("free").toLowerCase() : r.prix?.[lang], r.note?.[lang]].filter(Boolean).join(", ")}
+                      {[r.lieu, r.adresse, r.gratuit ? t("free").toLowerCase() : r.prix?.[lang], r.note?.[lang]]
+                        .filter(Boolean)
+                        .join(", ")}
                     </p>
                   </div>
                 </li>
@@ -55,7 +71,7 @@ export function NextMeetups({ rendezVous, aujourdhui }: { readonly rendezVous: r
   }
 
   return (
-    <section aria-labelledby="prochains" className="border-t-2 border-primary pt-5">
+    <section aria-labelledby="prochains" className="border-t border-border pt-5">
       <h2 id="prochains" className="text-4xl md:text-5xl">
         {t("next_title")}
       </h2>

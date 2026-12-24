@@ -15,7 +15,7 @@ export function Outings({ places }: { readonly places: readonly Place[] }) {
     <section className="mx-auto max-w-[84rem] px-4 pb-16 md:px-8" data-testid="outings">
       <h2 className="text-4xl md:text-5xl">{t("outings")}</h2>
       <p className="mb-5 mt-2 max-w-[60ch]">{t("outings_intro")}</p>
-      <ul className="border-t-2 border-primary">
+      <ul className="border-t border-border">
         {outings.map((p) => (
           <li key={p.id} className="grid gap-x-8 gap-y-1 border-b py-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
             <h3 className="font-display text-3xl font-extrabold leading-none">{p.nom}</h3>

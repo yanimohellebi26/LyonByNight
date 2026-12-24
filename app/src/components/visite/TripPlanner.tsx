@@ -90,10 +90,10 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
         const startsAt = liveDay === i && liveStart !== null ? liveStart : context.startsAt;
         return scheduleDay(
           stops.flatMap((s) => byId.get(s.id) ?? []),
-          { ...context, startsAt }
+          { ...context, startsAt },
         );
       }),
-    [days, choices, byId, liveDay, liveStart]
+    [days, choices, byId, liveDay, liveStart],
   );
   const stops = timed[dayIndex];
   const lateStart = liveDay === dayIndex ? liveStart : null;
@@ -102,11 +102,17 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
   const dayName = useCallback(
     (i: number, long = false) => {
       const { date, weekday } = dayContext(choices, i);
-      if (date) return dayLabel(date, locale, long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric" });
-      if (weekday !== null) return dayLabel(`2027-01-${String(4 + weekday).padStart(2, "0")}`, locale, { weekday: "long" });
+      if (date)
+        return dayLabel(
+          date,
+          locale,
+          long ? { weekday: "long", day: "numeric", month: "long" } : { weekday: "short", day: "numeric" },
+        );
+      if (weekday !== null)
+        return dayLabel(`2027-01-${String(4 + weekday).padStart(2, "0")}`, locale, { weekday: "long" });
       return t("day_n", { n: i + 1 });
     },
-    [choices, locale, t]
+    [choices, locale, t],
   );
   const zones = (list: readonly TimedStop[]) =>
     dayZones(list)
@@ -139,7 +145,7 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
     commit(
       { ...trip, days: setDay(move(day, from, to)) },
       t("moved", { name: byId.get(day[from].id)?.nom ?? "", position: to + 1, count: day.length }),
-      true
+      true,
     );
   }
 
@@ -148,10 +154,12 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
     commit(
       {
         ...trip,
-        days: days.map((d, i) => (i === dayIndex ? d.filter((s) => s.id !== stop.id) : i === target ? [...d, { ...stop, locked: true }] : d)),
+        days: days.map((d, i) =>
+          i === dayIndex ? d.filter((s) => s.id !== stop.id) : i === target ? [...d, { ...stop, locked: true }] : d,
+        ),
       },
       t("moved_day", { name: byId.get(stop.id)?.nom ?? "", day: dayName(target) }),
-      true
+      true,
     );
   }
 
@@ -160,7 +168,7 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
     commit(
       { ...trip, days: setDay(day.filter((s) => s.id !== id)), removed: [...removed, id] },
       t("removed", { name: byId.get(id)?.nom ?? "" }),
-      true
+      true,
     );
   }
 
@@ -170,9 +178,17 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
     const back = removed.filter((r) => r !== id);
     if (picking === "add") {
       const at = addAt();
-      commit({ ...trip, removed: back, days: setDay([...day.slice(0, at), { id, locked: true }, ...day.slice(at)]) }, t("added", { name }), true);
+      commit(
+        { ...trip, removed: back, days: setDay([...day.slice(0, at), { id, locked: true }, ...day.slice(at)]) },
+        t("added", { name }),
+        true,
+      );
     } else if (picking !== null) {
-      commit({ ...trip, removed: back, days: setDay(day.map((s, i) => (i === picking ? { id, locked: true } : s))) }, t("replaced", { name }), true);
+      commit(
+        { ...trip, removed: back, days: setDay(day.map((s, i) => (i === picking ? { id, locked: true } : s))) },
+        t("replaced", { name }),
+        true,
+      );
     }
     refocus.current = id;
   }
@@ -195,7 +211,7 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
 
   const during = useMemo(
     () => (choices.date ? highlightsDuring(highlights, choices.date, days.length) : []),
-    [choices.date, highlights, days.length]
+    [choices.date, highlights, days.length],
   );
 
   const { listRef, drag, handle } = useReorder(moveStop);
@@ -204,7 +220,8 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
   useEffect(() => {
     const id = refocus.current;
     refocus.current = null;
-    if (id) listRef.current?.querySelector<HTMLElement>(`[data-handle="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
+    if (id)
+      listRef.current?.querySelector<HTMLElement>(`[data-handle="${CSS.escape(id)}"]`)?.focus({ preventScroll: true });
   }, [trip, listRef]);
 
   /* ── Now ───────────────────────────────────────────────── */
@@ -295,7 +312,8 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
     const sums = totalsOf(list, choices.student);
     return [
       t("sum_stops", { count: list.length }),
-      sums.walkMeters > 0 && t("sum_walk", { distance: formatDistance(sums.walkMeters / 1000, locale), time: span(sums.walkMinutes) }),
+      sums.walkMeters > 0 &&
+        t("sum_walk", { distance: formatDistance(sums.walkMeters / 1000, locale), time: span(sums.walkMinutes) }),
       sums.transit > 0 && t("sum_transit", { count: sums.transit }),
       sums.entries > 0 && t("sum_entries", { price: euros(sums.entries, locale) }),
     ]
@@ -331,7 +349,10 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
           <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
           <p className="mb-6 mt-2 max-w-[52ch] text-lg">
             {t("intro")}{" "}
-            <a href="#parcours-prets" className="whitespace-nowrap underline decoration-signal decoration-[3px] underline-offset-4">
+            <a
+              href="#parcours-prets"
+              className="whitespace-nowrap underline decoration-signal decoration-[3px] underline-offset-4"
+            >
               {t("intro_presets")}
             </a>
           </p>
@@ -366,7 +387,12 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
           {missing > 0 && <p className="mb-4 border-2 border-primary p-3">{t("missing", { count: missing })}</p>}
 
           {days.length > 1 && (
-            <div role="tablist" aria-label={t("days")} onKeyDown={tabKey} className="scrollbar-hide -mx-4 mb-5 flex overflow-x-auto border-b-2 border-primary px-4 md:mx-0 md:px-0">
+            <div
+              role="tablist"
+              aria-label={t("days")}
+              onKeyDown={tabKey}
+              className="scrollbar-hide -mx-4 mb-5 flex overflow-x-auto border-b border-border px-4 md:mx-0 md:px-0"
+            >
               {days.map((_, i) => (
                 <button
                   key={i}
@@ -378,7 +404,9 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
                   tabIndex={i === dayIndex ? 0 : -1}
                   onClick={() => showDay(i)}
                   className={`min-h-12 flex-1 whitespace-nowrap border-b-4 px-3 first-letter:uppercase ${
-                    i === dayIndex ? "border-signal font-semibold" : "border-transparent text-muted-foreground hover:border-border"
+                    i === dayIndex
+                      ? "border-signal font-semibold"
+                      : "border-transparent text-muted-foreground hover:border-border"
                   }`}
                 >
                   {dayName(i)}
@@ -387,12 +415,18 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
             </div>
           )}
 
-          <div id="programme" role={days.length > 1 ? "tabpanel" : undefined} aria-labelledby={days.length > 1 ? `jour-${dayIndex}` : undefined}>
+          <div
+            id="programme"
+            role={days.length > 1 ? "tabpanel" : undefined}
+            aria-labelledby={days.length > 1 ? `jour-${dayIndex}` : undefined}
+          >
             <div className="mb-5 flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
               <h2 className="text-4xl md:text-5xl">
                 {stops.length > 0 ? zones(stops) : dayName(dayIndex, true)}
                 {choices.date && stops.length > 0 && (
-                  <span className="mt-1 block font-sans text-lg font-normal first-letter:uppercase">{dayName(dayIndex, true)}</span>
+                  <span className="mt-1 block font-sans text-lg font-normal first-letter:uppercase">
+                    {dayName(dayIndex, true)}
+                  </span>
                 )}
               </h2>
               {!live && stops.length > 0 && (
@@ -447,8 +481,18 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
                 <Button
                   variant="outline"
                   onClick={() => {
-                    const ids = reorderDay(places, day.map((s) => s.id), choices, dayIndex, lateStart);
-                    commit({ ...trip, days: setDay(ids.map((id) => day.find((s) => s.id === id)!)) }, t("reordered"), true);
+                    const ids = reorderDay(
+                      places,
+                      day.map((s) => s.id),
+                      choices,
+                      dayIndex,
+                      lateStart,
+                    );
+                    commit(
+                      { ...trip, days: setDay(ids.map((id) => day.find((s) => s.id === id)!)) },
+                      t("reordered"),
+                      true,
+                    );
                   }}
                 >
                   <Shuffle aria-hidden="true" />
@@ -464,7 +508,7 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
             )}
 
             {during.length > 0 && (
-              <ul className="mb-6 border-t-2 border-primary" data-testid="highlights">
+              <ul className="mb-6 border-t border-border" data-testid="highlights">
                 {during.map(({ highlight: h, range }) => (
                   <li key={h.nom} className="border-b py-3">
                     <p>
@@ -489,7 +533,7 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
               </ul>
             )}
 
-            {thin && <p className="mb-5 border-t-2 border-primary py-3">{t("thin")}</p>}
+            {thin && <p className="mb-5 border-t border-border py-3">{t("thin")}</p>}
 
             <ol ref={listRef} data-testid="trip-steps">
               {stops.map((stop, i) => (
@@ -516,7 +560,9 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
                   dragged={drag?.from === i ? drag.dy : null}
                   landing={drag && drag.to === i && drag.from !== i ? (drag.to < drag.from ? "before" : "after") : null}
                   onActive={setActiveId}
-                  onLock={() => commit({ ...trip, days: setDay(day.map((s, j) => (j === i ? { ...s, locked: !s.locked } : s))) })}
+                  onLock={() =>
+                    commit({ ...trip, days: setDay(day.map((s, j) => (j === i ? { ...s, locked: !s.locked } : s))) })
+                  }
                   onReplace={() => setPicking(picking === i ? null : i)}
                   onRemove={() => removeStop(i)}
                   onMove={(to) => moveStop(i, to)}
@@ -529,7 +575,9 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
                       onPick={pick}
                       onClose={() => {
                         setPicking(null);
-                        listRef.current?.querySelector<HTMLElement>(`[data-replace="${CSS.escape(stop.place.id)}"]`)?.focus();
+                        listRef.current
+                          ?.querySelector<HTMLElement>(`[data-replace="${CSS.escape(stop.place.id)}"]`)
+                          ?.focus();
                       }}
                       onActive={() => {}}
                     />
@@ -538,8 +586,12 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
               ))}
             </ol>
 
-            <div className="mt-6 flex flex-wrap gap-2 border-t-2 border-primary pt-4">
-              <Button variant="outline" onClick={() => setPicking(picking === "add" ? null : "add")} aria-expanded={picking === "add"}>
+            <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-4">
+              <Button
+                variant="outline"
+                onClick={() => setPicking(picking === "add" ? null : "add")}
+                aria-expanded={picking === "add"}
+              >
                 <Plus aria-hidden="true" />
                 {t("add")}
               </Button>
@@ -552,7 +604,13 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
               </Button>
             </div>
             {picking === "add" && (
-              <Picker title={t("add")} options={options} onPick={pick} onClose={() => setPicking(null)} onActive={() => {}} />
+              <Picker
+                title={t("add")}
+                options={options}
+                onPick={pick}
+                onClose={() => setPicking(null)}
+                onActive={() => {}}
+              />
             )}
             <p className="mt-2 max-w-[58ch] text-[0.95rem] text-muted-foreground">{t("lock_hint")}</p>
 
@@ -584,7 +642,9 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
             </div>
             <p className="mt-3 max-w-[58ch] text-[0.95rem] text-muted-foreground">{t("keep_hint")}</p>
             <p className="mt-8 max-w-[62ch] text-[0.95rem] text-muted-foreground">
-              {t(choices.date ? "assumptions_dated" : "assumptions", { sunset: clock(dayContext(choices, dayIndex).sunset, locale) })}
+              {t(choices.date ? "assumptions_dated" : "assumptions", {
+                sunset: clock(dayContext(choices, dayIndex).sunset, locale),
+              })}
             </p>
           </div>
         </div>
@@ -610,7 +670,9 @@ export function TripPlanner({ places, initial, missing, today, presets, highligh
         <PrintSheets
           printedOn={dayLabel(today, locale, { day: "numeric", month: "long", year: "numeric" })}
           sheets={timed.flatMap((list, i) =>
-            list.length ? [{ title: zones(list), subtitle: dayName(i, true), summary: summary(list), stops: list }] : []
+            list.length
+              ? [{ title: zones(list), subtitle: dayName(i, true), summary: summary(list), stops: list }]
+              : [],
           )}
         />
       )}

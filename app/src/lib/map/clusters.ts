@@ -20,7 +20,7 @@ export function clusterIndex(places: readonly LieuPoint[], radius = 58) {
       type: "Feature",
       properties: { rank },
       geometry: { type: "Point", coordinates: [lng, lat] },
-    }))
+    })),
   );
   return {
     marks: (zoom: number, bounds: Bounds = ALL): MapMark[] =>
@@ -52,7 +52,7 @@ export interface Around extends Coordonnees {
 
 const KM_PER_DEGREE = 111.32;
 
-/** A circle of `radius` km, as Mapbox wants it. */
+/** A circle of `radius` km, as GeoJSON wants it. */
 export function circle({ lat, lng }: Coordonnees, radius: number): GeoJSON.Feature<GeoJSON.Polygon> {
   const ring = Array.from({ length: 65 }, (_, i) => {
     const angle = (i / 64) * 2 * Math.PI;

@@ -1,5 +1,6 @@
 import { readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
+import { photoForList } from "./photos";
 import type { Lieu } from "@/types/guide";
 
 type Raw = Partial<Lieu> &
@@ -12,11 +13,13 @@ type Raw = Partial<Lieu> &
 function toLieu(raw: Raw): Lieu {
   const evening = raw.univers === undefined;
   const genres = raw.genres ?? (raw.genre ? [raw.genre] : []);
+  const photo = photoForList(raw.slug);
   const plainBar = evening && !genres.some((g) => g === "pub" || g === "club");
   return {
     id: raw.id,
     nom: raw.nom,
     slug: raw.slug,
+    ...(photo && { photo }),
     univers: raw.univers ?? "sortir",
     genres: plainBar ? ["bar", ...genres] : genres,
     adresse: raw.adresse ?? null,

@@ -39,6 +39,7 @@ for (const path of ["/fr", "/fr/explorer", "/fr/evenements"]) {
 
 test("the six district photos show, each with its credit", async ({ page }) => {
   const images = await imagesOf(page, "/fr");
-  expect(new Set(images.filter((i) => i.src.includes("quartiers")).map((i) => i.src)).size).toBe(6);
-  await expect(page.getByTestId("photo-credits").getByRole("link")).toHaveCount(6);
+  expect(new Set(images.flatMap((i) => /quartiers(?:%2F|\/)([a-z-]+)/.exec(i.src)?.[1] ?? [])).size).toBe(6);
+  // The six authors, and the page that credits all the others.
+  await expect(page.getByTestId("photo-credits").getByRole("link")).toHaveCount(7);
 });

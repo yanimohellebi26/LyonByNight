@@ -57,7 +57,7 @@ test("a place of the evening and one of the day have the same page, without a ra
     await expect(page.locator("h1")).toHaveText(data[0].nom);
     await expect(page.getByRole("link", { name: /Voir les avis sur Google Maps/ }).first()).toHaveAttribute(
       "href",
-      /google\.[a-z.]+\/maps/
+      /google\.[a-z.]+\/maps/,
     );
     await expect(page.getByRole("link", { name: "Signaler une erreur" })).toHaveAttribute("href", /issues\/new\?/);
     await expect(page.getByTestId("google-rating")).toHaveCount(0);
@@ -67,7 +67,7 @@ test("a place of the evening and one of the day have the same page, without a ra
 });
 
 test("places picked on the map leave for a route", async ({ page }) => {
-  await page.route(/api\.mapbox\.com/, (route) => route.abort());
+  await page.route(/tiles\.openfreemap\.org/, (route) => route.abort());
   await page.goto("/fr/carte?visite=1");
   const rows = page.getByTestId("map-row");
   await expect(rows.first()).toBeVisible();

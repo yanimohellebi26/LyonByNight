@@ -36,7 +36,15 @@
     "entry_explore_text": "Restaurants, musées, sport, parcs, lieux pour étudier",
     "to_see": "À voir en premier",
     "cited": "Le soir, d'après les guides",
-    "find_group": "Associations et groupes à rejoindre"
+    "find_group": "Associations et groupes à rejoindre",
+    "search_label": "Chercher une adresse",
+    "search_placeholder": "Un bar, un musée, un quartier",
+    "search_button": "Chercher",
+    "map_title": "Choisir un arrondissement",
+    "map_text": "Chaque point est une adresse. Touchez un arrondissement pour ouvrir sa liste.",
+    "map_evening": "Le soir",
+    "map_day": "La journée",
+    "ask_title": "Vous hésitez ?"
   },
   "lieu": {
     "music": "Musique",
@@ -96,7 +104,8 @@
     "booking_advised": "conseillée",
     "booking_needed": "obligatoire",
     "season": "Saison",
-    "organise": "Organiser une sortie ici"
+    "organise": "Organiser une sortie ici",
+    "photo_credit": "Photo : {author}, {licence}"
   },
   "compare": {
     "title": "Comparer des adresses",
@@ -378,7 +387,8 @@
     "groups": "Mes groupes",
     "data_credits": "Données : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0.",
     "outings": "Mes sorties",
-    "student_life": "Trouver son groupe"
+    "student_life": "Trouver son groupe",
+    "all_photos": "Tous les crédits des photos"
   },
   "error_page": {
     "title": "Une erreur est survenue",
@@ -1123,5 +1133,9 @@
     "plan": "Plan de Lyon : {name}",
     "gone_title": "Événement introuvable",
     "gone_text": "Il est passé, ou il n'est plus à l'agenda."
+  },
+  "photos": {
+    "title": "Crédits des photos",
+    "intro": "Photos libres, recadrées. Chaque lien mène à la page de l'image et à sa licence."
   }
 }

@@ -53,9 +53,12 @@ export function Header() {
   const displayName: string = user?.user_metadata?.display_name || user?.email?.split("@")[0] || "";
 
   return (
-    <header className="sticky top-0 z-50 h-16 border-b-2 border-primary bg-background">
+    <header className="sticky top-0 z-50 h-16 border-b bg-background">
       <div className="mx-auto flex h-full max-w-[84rem] items-center justify-between gap-2 px-4 md:px-8 lg:gap-4">
-        <Link href="/" className="whitespace-nowrap font-display text-[1.75rem] font-extrabold leading-none">
+        <Link
+          href="/"
+          className="whitespace-nowrap font-display text-[1.6rem] font-extrabold leading-none text-primary lg:text-[1.75rem]"
+        >
           Lyon Night Guide
         </Link>
 
@@ -66,7 +69,7 @@ export function Header() {
               href={href}
               aria-current={pathname === href ? "page" : undefined}
               className={`flex items-center whitespace-nowrap border-b-4 px-1 pt-1 font-semibold lg:px-2 xl:px-3.5 ${
-                pathname === href ? "border-signal" : "border-transparent hover:border-border"
+                pathname === href ? "border-primary text-primary" : "border-transparent hover:border-border"
               }`}
             >
               {t(key)}
@@ -78,7 +81,7 @@ export function Header() {
           <button
             type="button"
             onClick={openAssistant}
-            className="mr-2 hidden h-10 items-center gap-2 rounded-sm bg-primary px-3 font-semibold lg:px-3.5 text-primary-foreground md:flex"
+            className="mr-1 hidden h-10 items-center gap-2 rounded-full bg-primary px-3 lg:mr-2 lg:px-4 font-semibold text-primary-foreground md:flex"
           >
             <MessageCircleQuestion className="hidden size-[1.1rem] lg:block" aria-hidden="true" />
             {t("chat")}

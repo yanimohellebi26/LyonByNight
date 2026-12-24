@@ -24,18 +24,18 @@ export function AskBox() {
         <label htmlFor="ask" className="mb-2 block text-lg font-semibold">
           {t("ask_label")}
         </label>
-        <div className="flex border-2 border-primary bg-card focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ring">
+        <div className="flex overflow-hidden rounded-full border border-input bg-card focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-ring">
           <input
             id="ask"
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder={t("placeholder")}
             autoComplete="off"
-            className="h-14 min-w-0 flex-1 bg-transparent px-3 text-base outline-none placeholder:text-muted-foreground sm:px-4 sm:text-lg"
+            className="h-14 min-w-0 flex-1 bg-transparent px-5 text-base outline-none placeholder:text-muted-foreground sm:text-lg"
           />
           <button
             type="submit"
-            className="shrink-0 bg-signal px-4 text-lg font-bold text-signal-foreground transition-[filter] hover:brightness-95 sm:px-6"
+            className="shrink-0 bg-primary px-4 text-lg font-bold text-primary-foreground transition-[filter] hover:brightness-95 sm:px-6"
           >
             {t("ask_button")}
           </button>

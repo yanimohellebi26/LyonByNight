@@ -39,37 +39,37 @@
   --radius-3xl: var(--radius);
 }
 
-/* Ink on white paper. Blue is for what can be pressed, coral for "now" and "chosen". */
+/* Ink on white paper. Praline pink, the sweet of the city, is for what can be pressed; yellow for "now" and "chosen". */
 :root {
-  --background: #F7F7F5;
-  --foreground: #1B2030;
+  --background: #FFFFFF;
+  --foreground: #24121F;
   --card: #FFFFFF;
-  --card-foreground: #1B2030;
+  --card-foreground: #24121F;
   --popover: #FFFFFF;
-  --popover-foreground: #1B2030;
-  --primary: #2F45C5;
+  --popover-foreground: #24121F;
+  --primary: #C4124A;
   --primary-foreground: #FFFFFF;
-  --secondary: #ECEEF3;
-  --secondary-foreground: #1B2030;
-  --muted: #ECEEF3;
-  --muted-foreground: #565D70;
-  --accent: #ECEEF3;
-  --accent-foreground: #1B2030;
-  --signal: #FF6B5E;
-  --signal-foreground: #2A0D0A;
+  --secondary: #F7F0F3;
+  --secondary-foreground: #24121F;
+  --muted: #F1E7EC;
+  --muted-foreground: #695562;
+  --accent: #F7F0F3;
+  --accent-foreground: #24121F;
+  --signal: #FFC93C;
+  --signal-foreground: #24121F;
   --destructive: #B42318;
-  --border: #DADDE5;
-  --input: #848B9E;
-  --ring: #2F45C5;
-  --plan-land: #FFFFFF;
-  --plan-line: #B9BFCC;
-  --plan-water: #5B93BF;
-  --radius: 0.5rem;
-  --univers-sortir: #C2255C;
+  --border: #E6D9E0;
+  --input: #96808D;
+  --ring: #C4124A;
+  --plan-land: #FBF3F6;
+  --plan-line: #D9BFCB;
+  --plan-water: #4E9CC9;
+  --radius: 0.625rem;
+  --univers-sortir: #8B2FA8;
   --univers-manger: #D9480F;
-  --univers-culture: #7048E8;
+  --univers-culture: #4B5BD4;
   --univers-patrimoine: #8D5A2B;
-  --univers-sport: #1971C2;
+  --univers-sport: #1477B8;
   --univers-nature: #2B8A3E;
   --univers-loisirs: #0B7285;
   --univers-etudier: #495057;
@@ -78,79 +78,79 @@
 
 /* The same at night: charcoal, never pure black. */
 .dark {
-  --background: #12151D;
-  --foreground: #E9ECF4;
-  --card: #1B1F2A;
-  --card-foreground: #E9ECF4;
-  --popover: #1B1F2A;
-  --popover-foreground: #E9ECF4;
-  --primary: #A9B7FF;
-  --primary-foreground: #12151D;
-  --secondary: #262B38;
-  --secondary-foreground: #E9ECF4;
-  --muted: #262B38;
-  --muted-foreground: #A3AABC;
-  --accent: #262B38;
-  --accent-foreground: #E9ECF4;
-  --signal: #FF8A80;
-  --signal-foreground: #2A0D0A;
+  --background: #170D15;
+  --foreground: #F6EAF0;
+  --card: #231620;
+  --card-foreground: #F6EAF0;
+  --popover: #231620;
+  --popover-foreground: #F6EAF0;
+  --primary: #FF7FA3;
+  --primary-foreground: #2A0514;
+  --secondary: #30202B;
+  --secondary-foreground: #F6EAF0;
+  --muted: #30202B;
+  --muted-foreground: #BDA5B2;
+  --accent: #30202B;
+  --accent-foreground: #F6EAF0;
+  --signal: #FFD15C;
+  --signal-foreground: #24121F;
   --destructive: #FF9A94;
-  --border: #333949;
-  --input: #6F778C;
-  --ring: #A9B7FF;
-  --plan-land: #1B1F2A;
-  --plan-line: #434B5E;
-  --plan-water: #4F86B3;
+  --border: #432F3C;
+  --input: #8A7280;
+  --ring: #FF7FA3;
+  --plan-land: #231620;
+  --plan-line: #573E4D;
+  --plan-water: #4E93BD;
 }
 
 /* A dark band inside a page, in both themes. */
 .night {
-  --background: #1D2333;
-  --foreground: #F4F5F8;
-  --card: #283045;
-  --card-foreground: #F4F5F8;
-  --primary: #F4F5F8;
-  --primary-foreground: #1D2333;
-  --secondary: #313A52;
-  --secondary-foreground: #F4F5F8;
-  --muted: #313A52;
-  --muted-foreground: #B8BFD0;
-  --accent: #313A52;
-  --accent-foreground: #F4F5F8;
-  --signal: #FF7A6E;
-  --signal-foreground: #2A0D0A;
+  --background: #2B1424;
+  --foreground: #FFF6FA;
+  --card: #3A2032;
+  --card-foreground: #FFF6FA;
+  --primary: #FFF6FA;
+  --primary-foreground: #2B1424;
+  --secondary: #472A3E;
+  --secondary-foreground: #FFF6FA;
+  --muted: #472A3E;
+  --muted-foreground: #D9BFCD;
+  --accent: #472A3E;
+  --accent-foreground: #FFF6FA;
+  --signal: #FFC93C;
+  --signal-foreground: #24121F;
   --destructive: #FFB0AB;
-  --border: #404A64;
-  --input: #8E97AE;
-  --ring: #F4F5F8;
-  --plan-land: #283045;
-  --plan-line: #4E5975;
-  --plan-water: #6BA3CF;
+  --border: #5B3B50;
+  --input: #A98A9B;
+  --ring: #FFF6FA;
+  --plan-land: #3A2032;
+  --plan-line: #6B4A5E;
+  --plan-water: #5FA6D0;
   background-color: var(--background);
   color: var(--foreground);
 }
 .dark .night {
-  --background: #0C0E14;
-  --foreground: #F4F5F8;
-  --card: #161A24;
-  --card-foreground: #F4F5F8;
-  --primary: #F4F5F8;
-  --primary-foreground: #0C0E14;
-  --secondary: #222734;
-  --secondary-foreground: #F4F5F8;
-  --muted: #222734;
-  --muted-foreground: #B8BFD0;
-  --accent: #222734;
-  --accent-foreground: #F4F5F8;
-  --signal: #FF7A6E;
-  --signal-foreground: #2A0D0A;
+  --background: #0F080D;
+  --foreground: #FFF6FA;
+  --card: #1D121A;
+  --card-foreground: #FFF6FA;
+  --primary: #FFF6FA;
+  --primary-foreground: #0F080D;
+  --secondary: #2A1B25;
+  --secondary-foreground: #FFF6FA;
+  --muted: #2A1B25;
+  --muted-foreground: #D9BFCD;
+  --accent: #2A1B25;
+  --accent-foreground: #FFF6FA;
+  --signal: #FFC93C;
+  --signal-foreground: #24121F;
   --destructive: #FF9A94;
-  --border: #2C3242;
-  --input: #737B90;
-  --ring: #F4F5F8;
-  --plan-land: #161A24;
-  --plan-line: #3A4254;
-  --plan-water: #4F86B3;
+  --border: #3A2835;
+  --input: #A98A9B;
+  --ring: #FFF6FA;
+  --plan-land: #1D121A;
+  --plan-line: #6B4A5E;
+  --plan-water: #5FA6D0;
 }
 
 @layer base {
@@ -204,14 +204,11 @@
   font: inherit;
 }
 .maplibregl-ctrl-group {
-  background: var(--card) !important;
+  background: #fff !important;
 }
 .maplibregl-ctrl-group button {
   width: 40px !important;
   height: 40px !important;
-}
-.dark .maplibregl-ctrl-group button .maplibregl-ctrl-icon {
-  filter: invert(1);
 }
 @media (max-width: 767px) {
   /* Above the bar that opens the list. */

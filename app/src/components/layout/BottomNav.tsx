@@ -9,7 +9,7 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-50 flex h-16 border-t-2 border-primary bg-background md:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-50 flex h-16 border-t border-border bg-background md:hidden">
       {NAV.map(({ href, key, icon: Icon }) => (
         <Link
           key={href}

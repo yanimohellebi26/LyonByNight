@@ -125,7 +125,7 @@ export function filterGuide(
   all: readonly Lieu[],
   f: GuideFilters,
   minute: number,
-  sort: Sort = "guides"
+  sort: Sort = "guides",
 ): GuideResults {
   const kept: { lieu: Lieu; distance?: number; score: number; unknown: boolean }[] = [];
   const par: Partial<Record<Criterion, number>> = {};
@@ -152,7 +152,7 @@ export function filterGuide(
     if (f.genre.length > 0)
       check(
         "genre",
-        f.genre.some((g) => lieu.genres.includes(g))
+        f.genre.some((g) => lieu.genres.includes(g)),
       );
     const score = f.q ? searchScore(lieu, f.q) : 0;
     if (f.q) check("q", score > 0);
@@ -211,6 +211,7 @@ export function toListe(lieu: Lieu, distance?: number, withVisit = false): LieuL
     id: lieu.id,
     nom: lieu.nom,
     slug: lieu.slug,
+    ...(lieu.photo && { photo: lieu.photo }),
     univers: lieu.univers,
     genres: lieu.genres,
     adresse: lieu.adresse,

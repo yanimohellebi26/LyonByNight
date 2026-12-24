@@ -17,7 +17,10 @@ export function MesSorties({ today }: { readonly today: string }) {
   const locale = useLocale();
   const inBrowser = useInBrowser();
   const list = useMesSorties();
-  const codes = list.map((s) => s.code).sort().join(",");
+  const codes = list
+    .map((s) => s.code)
+    .sort()
+    .join(",");
 
   /* Bring the list up to date once, a few at a time. */
   useEffect(() => {
@@ -42,10 +45,15 @@ export function MesSorties({ today }: { readonly today: string }) {
   const line = (s: SortieLocale, over: boolean) => {
     const day = dayOf(s);
     const when = s.date
-      ? [formatDay(day, locale, { weekday: "long" }), s.heure && t("at_hour", { hour: formatHour(s.heure, locale) })].filter(Boolean).join(" ")
+      ? [formatDay(day, locale, { weekday: "long" }), s.heure && t("at_hour", { hour: formatHour(s.heure, locale) })]
+          .filter(Boolean)
+          .join(" ")
       : t("day_open");
     return (
-      <li key={s.code} className="group relative grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-4 border-b py-4 hover:bg-card sm:grid-cols-[6rem_minmax(0,1fr)_auto]">
+      <li
+        key={s.code}
+        className="group relative grid grid-cols-[4.5rem_minmax(0,1fr)] items-center gap-4 border-b py-4 hover:bg-card sm:grid-cols-[6rem_minmax(0,1fr)_auto]"
+      >
         <p className={`text-center leading-none ${over ? "text-muted-foreground" : ""}`}>
           <span className="block font-display text-6xl font-extrabold leading-[0.85]">{Number(day.slice(8))}</span>
           <span>{formatDay(day, locale, { month: "short" })}</span>
@@ -76,8 +84,8 @@ export function MesSorties({ today }: { readonly today: string }) {
           {t("title")}
         </Link>
       </div>
-      {inBrowser && list.length === 0 && <p className="border-t-2 border-primary py-6 text-lg">{t("mine_empty")}</p>}
-      {next.length > 0 && <ul className="border-t-2 border-primary">{next.map((s) => line(s, false))}</ul>}
+      {inBrowser && list.length === 0 && <p className="border-t border-border py-6 text-lg">{t("mine_empty")}</p>}
+      {next.length > 0 && <ul className="border-t border-border">{next.map((s) => line(s, false))}</ul>}
       {past.length > 0 && (
         <>
           <h2 className="mb-3 mt-10 text-3xl">{t("mine_past")}</h2>

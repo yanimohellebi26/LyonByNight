@@ -30,10 +30,13 @@ export function PresetList({ presets, places, pathname, onChoose }: PresetListPr
   return (
     <section id="parcours-prets" className="mx-auto max-w-[84rem] scroll-mt-20 px-4 pb-16 md:px-8">
       <h2 className="mb-5 text-4xl md:text-5xl">{t("presets")}</h2>
-      <ul className="border-t-2 border-primary md:grid md:grid-cols-2 md:gap-x-10">
+      <ul className="border-t border-border md:grid md:grid-cols-2 md:gap-x-10">
         {presets.map((preset) => {
           const lists = preset.days.map((d, i) =>
-            scheduleDay(d.flatMap((s) => places.get(s.id) ?? []), dayContext(preset.choices, i))
+            scheduleDay(
+              d.flatMap((s) => places.get(s.id) ?? []),
+              dayContext(preset.choices, i),
+            ),
           );
           const first = lists[0].map((s) => s.place);
           const count = lists.reduce((n, l) => n + l.length, 0);
@@ -66,7 +69,11 @@ export function PresetList({ presets, places, pathname, onChoose }: PresetListPr
                   </span>
                   <span className="mt-1.5 block">{t(`preset_${preset.id}_detail`)}</span>
                   <span className="mt-0.5 block text-[0.95rem] text-muted-foreground">
-                    {t("preset_sum", { count, days: lists.length, distance: formatDistance(walk / 1000 / lists.length, locale) })}
+                    {t("preset_sum", {
+                      count,
+                      days: lists.length,
+                      distance: formatDistance(walk / 1000 / lists.length, locale),
+                    })}
                   </span>
                 </span>
               </a>

@@ -31,8 +31,8 @@ for (const viewport of SIZES) {
         await page
           .locator("main section")
           .filter({ has: page.locator("h1, h2") })
-          .count()
-      ).toBeLessThanOrEqual(4);
+          .count(),
+      ).toBeLessThanOrEqual(6);
       const entries = page.getByTestId("home-entries").getByRole("link");
       await expect(entries).toHaveCount(5);
       await expect(entries.last()).toBeInViewport({ ratio: 1 });
@@ -55,7 +55,7 @@ for (const viewport of SIZES) {
         await page.goto(path);
         await expect(page.locator("h1").first()).toBeVisible();
         expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), path).toBeLessThanOrEqual(
-          0
+          0,
         );
       }
     });
@@ -84,7 +84,7 @@ test("the plan beside the list filters by district, with the keyboard too", asyn
 });
 
 test("without the street map, the drawn plan and the list still lead to a venue", async ({ page }) => {
-  await page.route(/api\.mapbox\.com/, (route) => route.abort());
+  await page.route(/tiles\.openfreemap\.org/, (route) => route.abort());
   await page.goto("/fr/carte?lieu=le-mos-maker-of-stories");
   await expect(page.getByTestId("map-popup")).toContainText("Maker of Stories");
 });
@@ -150,7 +150,7 @@ for (const viewport of [SIZES[0], SIZES[3]]) {
       route.fulfill({
         headers: { "content-type": "text/event-stream", "x-vercel-ai-ui-message-stream": "v1" },
         body: events.map((e) => `data: ${JSON.stringify(e)}\n\n`).join("") + "data: [DONE]\n\n",
-      })
+      }),
     );
     await page.goto("/fr");
     await page.getByTestId("ask-box").getByRole("listitem").first().getByRole("button").click();

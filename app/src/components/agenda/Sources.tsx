@@ -19,7 +19,10 @@ export function Sources({ etat }: { readonly etat: EtatAgenda }) {
   }).format(new Date(etat.genere_le));
 
   return (
-    <section id="sources" className="mt-14 scroll-mt-20 border-t-2 border-primary pt-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-12">
+    <section
+      id="sources"
+      className="mt-14 scroll-mt-20 border-t border-border pt-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-x-12"
+    >
       <div>
         <h2 className="text-3xl md:text-4xl">{t("sources_title")}</h2>
         <p className="mt-3 max-w-[45ch]">{t("sources_text")}</p>
@@ -43,7 +46,9 @@ export function Sources({ etat }: { readonly etat: EtatAgenda }) {
               )}
               <span className="block text-[0.95rem] text-muted-foreground">
                 {t("source_count", { count: s.nombre })}
-                {s.lu_le && <>, {t("read_on", { date: formatDay(s.lu_le, locale, { day: "numeric", month: "long" }) })}</>}
+                {s.lu_le && (
+                  <>, {t("read_on", { date: formatDay(s.lu_le, locale, { day: "numeric", month: "long" }) })}</>
+                )}
                 {s.statut === "panne" && <>. {t("source_down")}</>}
               </span>
             </li>

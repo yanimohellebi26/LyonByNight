@@ -51,18 +51,21 @@ export default async function EvenementPage({ params }: PageProps) {
   const place = await placeOfEvent(event);
   const located = place && isOnPlan(place.coordonnees) ? [place] : [];
   const part = (options: Intl.DateTimeFormatOptions) => formatDay(event.date, locale, options);
-  const sameDay = (await getEvents({ date: event.date }))
-    .filter((e) => e.id !== event.id)
-    .slice(0, 5);
+  const sameDay = (await getEvents({ date: event.date })).filter((e) => e.id !== event.id).slice(0, 5);
   const text = sentences(event.description);
   const size = event.titre.length;
 
   return (
     <div className="pb-20">
       <JsonLd data={eventJsonLd(event, place)} />
-      <header className={`night ${located.length > 0 ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]" : ""}`}>
+      <header
+        className={`night ${located.length > 0 ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]" : ""}`}
+      >
         <div className={`pb-8 pt-5 lg:flex lg:min-h-[30rem] lg:flex-col lg:justify-between lg:pb-10 ${LEFT_EDGE}`}>
-          <Link href="/evenements" className="inline-flex min-h-11 items-center self-start underline underline-offset-4 hover:no-underline">
+          <Link
+            href="/evenements"
+            className="inline-flex min-h-11 items-center self-start underline underline-offset-4 hover:no-underline"
+          >
             {t("back")}
           </Link>
           <div className="mt-4">
@@ -72,7 +75,9 @@ export default async function EvenementPage({ params }: PageProps) {
               {event.titre}
             </h1>
             <p className="mt-7 flex items-end gap-3">
-              <span className="font-display text-[6.5rem] font-extrabold leading-[0.78]">{Number(event.date.slice(8))}</span>
+              <span className="font-display text-[6.5rem] font-extrabold leading-[0.78]">
+                {Number(event.date.slice(8))}
+              </span>
               <span className="text-xl leading-snug">
                 <span className="block font-bold first-letter:uppercase">{part({ weekday: "long" })}</span>
                 <span className="block">{part({ month: "long", year: "numeric" })}</span>
@@ -114,17 +119,18 @@ export default async function EvenementPage({ params }: PageProps) {
       <div className="mx-auto grid max-w-[84rem] grid-cols-1 gap-x-16 gap-y-10 px-4 pt-8 md:px-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:pt-12">
         <div className="space-y-2 lg:order-2">
           <AddToCalendar event={event} lieu={place} />
-          <Link
-            href={`/sortie?evenement=${encodeURIComponent(event.id)}`}
-            className={`${ACTION_SECOND} w-full`}
-          >
+          <Link href={`/sortie?evenement=${encodeURIComponent(event.id)}`} className={`${ACTION_SECOND} w-full`}>
             {t("organise")}
           </Link>
           <ShareButton title={event.titre} className="min-h-12 w-full justify-center text-lg font-semibold" />
         </div>
         <div>
           <p className="text-lg text-muted-foreground">
-            {[tEvents(EVENT_TYPE_LABELS[event.type] ?? "type_other_single"), event.artiste, eventPrice(event.prix_entree, locale)]
+            {[
+              tEvents(EVENT_TYPE_LABELS[event.type] ?? "type_other_single"),
+              event.artiste,
+              eventPrice(event.prix_entree, locale),
+            ]
               .filter(Boolean)
               .join(", ")}
           </p>
@@ -141,7 +147,7 @@ export default async function EvenementPage({ params }: PageProps) {
         {sameDay.length > 0 && (
           <section className="lg:order-3 lg:col-span-2">
             <h2 className="mb-3 text-3xl md:text-4xl">{t("same_day")}</h2>
-            <ul className="border-t-2 border-primary lg:grid lg:grid-cols-2 lg:gap-x-16">
+            <ul className="border-t border-border lg:grid lg:grid-cols-2 lg:gap-x-16">
               {sameDay.map((e) => (
                 <EventLine key={e.id} event={e} className="border-b" />
               ))}

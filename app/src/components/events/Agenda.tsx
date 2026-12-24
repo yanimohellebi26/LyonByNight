@@ -97,7 +97,7 @@ export function Agenda({ events, today, showDates = true }: AgendaProps) {
       {toAgenda(events).map(({ date, slots }) => (
         <section
           key={date}
-          className={`border-t-2 border-primary ${showDates ? "mb-10 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-8" : ""}`}
+          className={`border-t border-border ${showDates ? "mb-10 md:grid md:grid-cols-[13rem_minmax(0,1fr)] md:gap-x-8" : ""}`}
         >
           {showDates && (
             <h2 className="bg-background py-3 text-3xl md:sticky md:top-16 md:self-start">

@@ -63,10 +63,10 @@ for (const theme of ["light", "dark"]) {
     await page.addInitScript((value) => localStorage.setItem("lng-theme", value), theme);
     await page.goto("/fr/carte?lieu=the-monkey-club");
     // The one of the street map: the drawn plan shows its own while the tiles load.
-    const popup = page.locator(".mapboxgl-popup-content").getByTestId("map-popup");
+    const popup = page.locator(".maplibregl-popup-content").getByTestId("map-popup");
     await expect(popup).toContainText("The Monkey Club", { timeout: 30_000 });
     const look = await popup.evaluate((el) => {
-      const box = el.closest(".mapboxgl-popup-content")!;
+      const box = el.closest(".maplibregl-popup-content")!;
       const probe = document.createElement("i");
       probe.style.background = "var(--card)";
       document.body.append(probe);

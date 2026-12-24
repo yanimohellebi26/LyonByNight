@@ -30,7 +30,9 @@ export function WhoComes({ sortie, meId, onRemove }: WhoComesProps) {
     if (p.id === sortie.organisateurId) return t("organises");
     if (!openDays || p.reponse === "non") return "";
     if (p.votes.dates.length === sortie.dates.length) return t("any_day");
-    return p.votes.dates.map((d) => formatDay(d, locale, { weekday: "short", day: "numeric" })).join(", ") || t("no_day");
+    return (
+      p.votes.dates.map((d) => formatDay(d, locale, { weekday: "short", day: "numeric" })).join(", ") || t("no_day")
+    );
   }
 
   return (
@@ -44,7 +46,7 @@ export function WhoComes({ sortie, meId, onRemove }: WhoComesProps) {
           if (people.length === 0) return null;
           return (
             <div key={reponse}>
-              <h3 className="flex items-baseline gap-2 border-b-2 border-primary pb-1 text-lg font-semibold">
+              <h3 className="flex items-baseline gap-2 border-b border-border pb-1 text-lg font-semibold">
                 <span className="font-display text-3xl font-extrabold leading-none">{people.length}</span>
                 {t(key, { count: people.length })}
               </h3>

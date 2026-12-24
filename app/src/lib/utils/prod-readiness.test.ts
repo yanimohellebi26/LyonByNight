@@ -146,7 +146,6 @@ describe("Environment example file", () => {
 
   it(".env.example documents required variables", () => {
     const raw = readFileSync(join(process.cwd(), ".env.example"), "utf-8");
-    expect(raw).toContain("MAPBOX");
     expect(raw).toContain("OPENAI");
     expect(raw).toContain("VERTEX_API_KEY");
   });

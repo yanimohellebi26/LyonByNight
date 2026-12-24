@@ -149,7 +149,7 @@ export function StepSuggestions({
         <section>
           <h2 className="text-3xl">{t("venues")}</h2>
           <p className="mb-3 mt-1 text-muted-foreground">{t("venues_note")}</p>
-          <div className="border-t-2 border-primary">
+          <div className="border-t border-border">
             {found.venues.map((l) => (
               <Pick
                 stop={selectedVenues.findIndex((v) => v.id === l.id) + 1}
@@ -171,7 +171,7 @@ export function StepSuggestions({
       {found.events.length > 0 && (
         <section>
           <h2 className="mb-3 text-3xl">{t("events")}</h2>
-          <div className="border-t-2 border-primary">
+          <div className="border-t border-border">
             {found.events.map((e) => (
               <Pick
                 key={e.id}

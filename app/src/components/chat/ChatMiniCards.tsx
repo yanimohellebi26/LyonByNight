@@ -63,7 +63,7 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
           className="night h-44 w-full"
         />
       )}
-      <ul ref={listRef} className={located.length > 1 ? "" : "border-t-2 border-primary"} data-testid="chat-venues">
+      <ul ref={listRef} className={located.length > 1 ? "" : "border-t border-border"} data-testid="chat-venues">
         {lieux.map((lieu) => (
           <li key={lieu.id} className="flex items-center gap-3 border-b py-2">
             {located.length > 1 ? (

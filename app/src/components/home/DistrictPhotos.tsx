@@ -12,16 +12,16 @@ export function DistrictPhotos() {
       {QUARTIERS.map((q) => (
         <li key={q.id}>
           <Link href={`/explorer?arrondissement=${q.arrondissement}`} className="group block">
-            <span className="relative block aspect-[3/2]">
+            <span className="relative block aspect-[3/2] overflow-hidden rounded-xl">
               <Image
                 src={`/images/quartiers/${q.id}.webp`}
                 alt={q.alt[lang]}
                 fill
                 sizes="(min-width: 768px) 33vw, 50vw"
-                className="object-cover"
+                className="object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none"
               />
             </span>
-            <span className="mt-2 block font-display text-[1.75rem] font-extrabold leading-none decoration-signal decoration-[3px] underline-offset-4 group-hover:underline">
+            <span className="mt-2 block font-display text-[1.75rem] font-extrabold leading-none group-hover:text-primary">
               {q.name[lang]}
             </span>
             <span className="mt-1 block text-[0.95rem] text-muted-foreground">{q.description[lang]}</span>

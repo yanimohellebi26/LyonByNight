@@ -3,11 +3,11 @@
 import { GitCompareArrows, Heart } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { DistrictStamp } from "@/components/plan/DistrictStamp";
 import { formatDistance } from "@/lib/geo/route";
 import { duration, placeLine } from "@/lib/guide/line";
 import type { LieuListe } from "@/types/guide";
 import { HoursBar, OpenState } from "./Hours";
+import { PlacePicture } from "./PlacePicture";
 import { useLabels } from "./useLabels";
 
 interface PlaceRowProps {
@@ -17,7 +17,7 @@ interface PlaceRowProps {
   readonly onToggleFavorite?: (id: string) => void;
   readonly isFavorite?: boolean;
   readonly active?: boolean;
-  /** The small plan beside the name: of no use where all the rows are in the same streets */
+  /** The picture beside the name */
   readonly plan?: boolean;
   readonly onActive?: (id: string | null) => void;
 }
@@ -58,10 +58,11 @@ export function PlaceRow({
       } ${active ? "bg-card" : "hover:bg-card"}`}
     >
       {plan && (
-        <DistrictStamp
-          arrondissement={lieu.arrondissement}
-          coordonnees={lieu.coordonnees}
-          className="size-[4.5rem] sm:size-24"
+        <PlacePicture
+          photo={lieu.photo}
+          univers={lieu.univers}
+          sizes="6rem"
+          className="size-[4.5rem] rounded-lg sm:size-24"
         />
       )}
 
@@ -126,7 +127,7 @@ export function PlaceRow({
 
 export function PlaceRowSkeletons({ count = 8 }: { readonly count?: number }) {
   return (
-    <ul className="border-t-2 border-primary" aria-hidden="true">
+    <ul className="border-t border-border" aria-hidden="true">
       {Array.from({ length: count }, (_, i) => (
         <li key={i} className="flex animate-pulse gap-5 border-b py-3">
           <div className="size-[4.5rem] bg-muted sm:size-24" />

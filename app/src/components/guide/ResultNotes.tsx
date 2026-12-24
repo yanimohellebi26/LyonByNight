@@ -68,7 +68,7 @@ export function EmptyResults({ state, results: { elargir } }: Props) {
   const ways = (Object.entries(elargir) as [Criterion, number][]).sort((a, b) => b[1] - a[1]);
 
   return (
-    <div className="border-t-2 border-primary py-6" data-testid="empty-results">
+    <div className="border-t border-border py-6" data-testid="empty-results">
       <p className="mb-2 text-lg">{t("no_match")}</p>
       {ways.length > 0 ? (
         <ul>

@@ -36,7 +36,7 @@ export function StepDateVibe({ date, onDateChange, vibes, counts, onToggleVibe, 
 
       <fieldset>
         <legend className="mb-2 text-lg font-semibold">{t("vibe_label")}</legend>
-        <div className="border-t-2 border-primary">
+        <div className="border-t border-border">
           {VIBES.map((vibe) => {
             const active = vibes.includes(vibe);
             return (

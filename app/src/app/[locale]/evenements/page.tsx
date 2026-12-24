@@ -19,7 +19,8 @@ import { toAgenda } from "@/lib/utils/event-time";
 
 /** Exhibitions listed at once; the others open on demand. */
 const EN_COURS_MONTRES = 8;
-const ACTION = "inline-flex min-h-11 items-center gap-2 rounded-sm border border-input px-4 font-semibold hover:bg-secondary";
+const ACTION =
+  "inline-flex min-h-11 items-center gap-2 rounded-sm border border-input px-4 font-semibold hover:bg-secondary";
 const LIEN = "font-semibold underline underline-offset-4 hover:no-underline";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -111,14 +112,18 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
           )}
           {filtres.source && <p>{choix.at(-1)}</p>}
           {choix.length > 0 && (
-            <Link href={vers({ categories: [], gratuit: false, zone: null, q: "", source: null })} scroll={false} className={`${LIEN} inline-flex min-h-11 items-center`}>
+            <Link
+              href={vers({ categories: [], gratuit: false, zone: null, q: "", source: null })}
+              scroll={false}
+              className={`${LIEN} inline-flex min-h-11 items-center`}
+            >
               {t("clear")}
             </Link>
           )}
         </div>
 
         {dates.length === 0 && (
-          <div className="border-t-2 border-primary py-8">
+          <div className="border-t border-border py-8">
             <p className="mb-3">{tEvents("no_events")}</p>
             {filtres.quand !== "30-jours" && (
               <Link href={vers({ quand: "30-jours" })} className={ACTION}>
@@ -136,7 +141,7 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
         ))}
 
         {enCours.length > 0 && (
-          <section id="en-cours" className="mt-6 scroll-mt-20 border-t-2 border-primary pt-6">
+          <section id="en-cours" className="mt-6 scroll-mt-20 border-t border-border pt-6">
             <h2 className="mb-1 text-4xl md:text-5xl">{t("ongoing_title")}</h2>
             <p className="mb-4 text-muted-foreground">{t("ongoing_text")}</p>
             {lignes(enCours.slice(0, EN_COURS_MONTRES))}
@@ -152,7 +157,10 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
         )}
 
         <div id="suivre" className="mt-10 flex scroll-mt-20 flex-wrap items-start gap-3">
-          <Subscribe chemin={`/api/events/agenda.ics${flux.size > 0 ? `?${flux}` : ""}`} resume={choix.join(", ") || t("everything")} />
+          <Subscribe
+            chemin={`/api/events/agenda.ics${flux.size > 0 ? `?${flux}` : ""}`}
+            resume={choix.join(", ") || t("everything")}
+          />
           <Link href="/evenements/proposer" className={ACTION}>
             <MessageSquarePlus className="size-5" aria-hidden="true" />
             {t("propose")}

@@ -20,7 +20,7 @@ const QUARTER_ZOOM = 13.6;
 /** From here names fit beside the marks. */
 const NAME_ZOOM = 16;
 
-const SIGNAL = { light: "#E5484D", dark: "#FF8A80" } as const;
+const SIGNAL = { light: "#C4124A", dark: "#FF7FA3" } as const;
 
 interface MapViewProps {
   readonly places: readonly LieuPoint[];

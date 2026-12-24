@@ -13,7 +13,7 @@ import {
 import type { Univers } from "@/types/guide";
 
 /** One colour and one drawing per section: the drawing alone is enough to tell them apart. */
-const ICONS: Record<Univers, LucideIcon> = {
+export const UNIVERS_ICONS: Record<Univers, LucideIcon> = {
   sortir: Martini,
   manger: Utensils,
   culture: Palette,
@@ -37,7 +37,7 @@ interface PlaceSymbolProps {
 }
 
 export function PlaceSymbol({ univers, active = false, className = "", x, y, size }: PlaceSymbolProps) {
-  const Icon = ICONS[univers];
+  const Icon = UNIVERS_ICONS[univers];
 
   return (
     <svg

@@ -4,7 +4,7 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 
 **Démo en ligne : [lyon-inky.vercel.app](https://lyon-inky.vercel.app)** (aucune installation, aucun compte requis)
 
-> **Stack** : Next.js 16 · React 19 · TypeScript · Tailwind v4 · shadcn/ui · Mapbox GL · Vercel AI SDK (Gemini / OpenAI) · Supabase
+> **Stack** : Next.js 16 · React 19 · TypeScript · Tailwind v4 · shadcn/ui · MapLibre GL · Vercel AI SDK (Gemini / OpenAI) · Supabase
 
 ![Page d'accueil](docs/screenshots/accueil.jpg)
 
@@ -22,10 +22,10 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 
 | Fonctionnalité | Détail |
 |---------|--------|
-| 🧭 Accueil | Cinq entrées : sortir ce soir, cette semaine, première visite, sortir à plusieurs, explorer. À côté, le plan dessiné de Lyon : un point rouge par adresse du soir, bleu par adresse de jour ; chaque arrondissement ouvre sa liste |
+| 🧭 Accueil | Cinq entrées : sortir ce soir, cette semaine, première visite, sortir à plusieurs, explorer. À côté, le plan dessiné de Lyon : un point violet par adresse du soir, orange par adresse de jour ; chaque arrondissement ouvre sa liste |
 | 🔍 Explorateur | Neuf rubriques, puis les types de lieux de la rubrique, puis des filtres : ouvert maintenant ou après minuit, première visite, terrasse, gratuit, Wi-Fi, accès fauteuil, cité par un guide, près de moi, arrondissement. Tout est dans l'adresse de la page. Une fiche qui ne donne pas l'information demandée n'est jamais écartée en silence : la page dit combien il y en a et propose de les afficher |
 | 📍 Fiche | Horaires de la semaine et état actuel, itinéraire, site, téléphone, médias qui citent le lieu, sources avec leur date, adresses à deux pas, lien vers les avis Google Maps, « signaler une erreur ». Ce qui n'a pas été vérifié est marqué « indicatif » |
-| 🗺️ Carte | Mapbox GL JS, une forme et une couleur par rubrique, regroupement (supercluster), mêmes filtres que l'explorateur, sélection à emporter vers un parcours (`/visiter?lieux=slug,slug`). Sans jeton Mapbox ni WebGL, le plan dessiné prend le relais |
+| 🗺️ Carte | Plan des rues (MapLibre et OpenFreeMap, sans clé), lignes de métro, quartiers nommés avec leur nombre d'adresses, une couleur par rubrique, regroupement (supercluster), mêmes filtres que l'explorateur, sélection à emporter vers un parcours (`/visiter?lieux=slug,slug`). Sans WebGL ou sans réseau, le plan dessiné prend le relais |
 | ⭐ Note Google en direct | Facultative (`GOOGLE_PLACES_API_KEY`) : demandée à l'ouverture d'une fiche, jamais enregistrée. Sans clé, rien ne s'affiche |
 | 🎉 Événements | Agenda par jour et par heure, filtres dans l'adresse, abonnement calendrier (`/api/events/agenda.ics`), collecté deux fois par semaine par une GitHub Action |
 | 🎓 Trouver son groupe | Associations, ESN, échanges de langues et clubs, avec leurs rendez-vous réguliers (`/vie-etudiante`) |
@@ -93,11 +93,10 @@ Le site est disponible sur [http://localhost:3000](http://localhost:3000).
 
 ## 🔑 Variables d'environnement
 
-Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se lance et le guide, l'agenda et le plan dessiné fonctionnent ; seuls le fond de carte Mapbox, l'assistant IA et les comptes (Supabase) restent inactifs.
+Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se lance et le guide, l'agenda, le plan dessiné et la carte fonctionnent ; seuls l'assistant IA et les comptes (Supabase) restent inactifs.
 
 | Variable | Rôle |
 |----------|------|
-| `NEXT_PUBLIC_MAPBOX_TOKEN` | Token public Mapbox (affichage de la carte) |
 | `VERTEX_API_KEY` | Assistant IA, modèle essayé en premier : Gemini par Vertex AI (clé « express » ; une clé AI Studio ne convient pas) |
 | `GEMINI_MODEL` | Optionnel : modèle Gemini (défaut `gemini-3.5-flash`) |
 | `OPENAI_API_KEY` | Assistant IA, modèle de repli (gpt-4o-mini) |
@@ -119,7 +118,7 @@ LyonByNight/
 │   │   │   ├── [locale]/         # Routes FR/EN
 │   │   │   │   ├── page.tsx      # Accueil
 │   │   │   │   ├── explorer/     # Liste + filtres
-│   │   │   │   ├── carte/        # Carte Mapbox ou plan dessiné
+│   │   │   │   ├── carte/        # Plan des rues, ou plan dessiné
 │   │   │   │   ├── lieu/[slug]/  # Fiche établissement
 │   │   │   │   ├── evenements/   # Agenda, proposer un événement
 │   │   │   │   ├── vie-etudiante/ # Trouver son groupe
@@ -213,7 +212,7 @@ Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriqu
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/guide`, en échouant à la moindre erreur de console. Une ressource tierce qui ne se charge pas est tolérée et notée dans le rapport.
 
-Les captures de ce README (`docs/screenshots/`) se régénèrent avec `npm run build && npm run screenshots` (`app/e2e/screenshots.spec.ts`, ignoré par `npm run test:e2e`). Sans `NEXT_PUBLIC_MAPBOX_TOKEN` au build, la capture de la carte montre le plan dessiné.
+Les captures de ce README (`docs/screenshots/`) se régénèrent avec `npm run build && npm run screenshots` (`app/e2e/screenshots.spec.ts`, ignoré par `npm run test:e2e`).
 
 ---
 

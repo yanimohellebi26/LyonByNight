@@ -62,7 +62,7 @@ export function ChatPanel() {
     <aside
       aria-label={t("title")}
       data-testid="chat-panel"
-      className="fixed inset-x-0 bottom-0 z-[60] flex h-[78dvh] flex-col border-t-2 border-primary bg-background md:inset-x-auto md:right-0 md:top-16 md:h-auto md:w-[26rem] md:border-l-2 md:border-t-0"
+      className="fixed inset-x-0 bottom-0 z-[60] flex h-[78dvh] flex-col border-t border-border bg-background md:inset-x-auto md:right-0 md:top-16 md:h-auto md:w-[26rem] md:border-l-2 md:border-t-0"
     >
       <div className="night flex items-center justify-between px-4 py-2.5">
         <h2 className="text-3xl">{t("title")}</h2>

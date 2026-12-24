@@ -79,7 +79,9 @@ test("reorder with the keyboard, then with the mouse", async ({ page }) => {
   await page.keyboard.press("ArrowUp");
   await expect.poll(() => ids(page)).toEqual(before);
 
-  await handle(page, 1).scrollIntoViewIfNeeded();
+  // Both stops away from the edges of the screen, where the page would scroll by itself during the drag.
+  await handle(page, 2).evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
+  await handle(page, 1).hover();
   const from = (await handle(page, 1).boundingBox())!;
   const to = (await handle(page, 2).boundingBox())!;
   await page.mouse.move(from.x + 20, from.y + 20);

@@ -19,7 +19,11 @@ export async function Practical() {
   const summary =
     "flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2 text-lg font-semibold hover:bg-card [&::-webkit-details-marker]:hidden";
   const chevron = (
-    <svg viewBox="0 0 24 24" className="size-5 shrink-0 fill-none stroke-current stroke-2 transition-transform" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      className="size-5 shrink-0 fill-none stroke-current stroke-2 transition-transform"
+      aria-hidden="true"
+    >
       <path d="m6 9 6 6 6-6" />
     </svg>
   );
@@ -38,7 +42,7 @@ export async function Practical() {
   return (
     <section className="mx-auto max-w-[84rem] px-4 pb-24 md:px-8" data-testid="practical">
       <h2 className="mb-5 text-4xl md:text-5xl">{t("practical")}</h2>
-      <div className="border-t-2 border-primary">
+      <div className="border-t border-border">
         {entries.map((e, i) => (
           <details key={e.id} open={i === 0} className={row}>
             <summary className={summary}>
@@ -50,7 +54,10 @@ export async function Practical() {
                 <p>{e[`description_${lang}`]}</p>
                 {e[`conseil_${lang}`] && <p>{e[`conseil_${lang}`]}</p>}
                 <p className="text-[0.95rem] text-muted-foreground">
-                  {links(e.sources)}. {t("practical_checked", { date: dayLabel(e.verifie_le, locale, { day: "numeric", month: "long", year: "numeric" }) })}
+                  {links(e.sources)}.{" "}
+                  {t("practical_checked", {
+                    date: dayLabel(e.verifie_le, locale, { day: "numeric", month: "long", year: "numeric" }),
+                  })}
                 </p>
               </div>
               {e.tarifs.length > 0 && (
@@ -81,7 +88,11 @@ export async function Practical() {
                     <p>
                       <strong className="font-semibold">{h.nom}</strong>
                       {", "}
-                      {range ? `${day(range.from)} – ${day(range.to)}` : <span lang="fr">{h.saison?.toLowerCase()}</span>}
+                      {range ? (
+                        `${day(range.from)} – ${day(range.to)}`
+                      ) : (
+                        <span lang="fr">{h.saison?.toLowerCase()}</span>
+                      )}
                     </p>
                     <p className="text-[0.95rem] text-muted-foreground">
                       {h.pourquoi[lang]} {links(h.sources)}

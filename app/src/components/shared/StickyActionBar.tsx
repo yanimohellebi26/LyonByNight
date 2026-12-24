@@ -17,7 +17,7 @@ export function StickyActionBar({ lieuId, lieuNom, directions }: StickyActionBar
   const t = useTranslations("lieu");
 
   return (
-    <div className="fixed inset-x-0 bottom-16 z-40 flex border-t-2 border-primary bg-background md:hidden">
+    <div className="fixed inset-x-0 bottom-16 z-40 flex border-t border-border bg-background md:hidden">
       {directions && (
         <a
           href={directions}
