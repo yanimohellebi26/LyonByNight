@@ -41,48 +41,21 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // Find group by invite code
-  const { data: group, error: groupErr } = await supabase
-    .from("groups")
-    .select("id, nom, emoji")
-    .eq("invite_code", parsed.data.invite_code.toUpperCase())
-    .single();
-
-  if (groupErr || !group) {
-    return NextResponse.json(
-      { success: false, error: "Invalid invite code" },
-      { status: 404 }
-    );
+  // The database looks the code up and adds the person: a private group is not readable before joining.
+  const { data, error } = await supabase.rpc("rejoindre_groupe", { p_code: parsed.data.invite_code });
+  if (error) {
+    console.error("[POST /api/groups/join]", error.message);
+    return NextResponse.json({ success: false, error: "Could not join the group" }, { status: 500 });
   }
 
-  // Check if already a member
-  const { data: existing } = await supabase
-    .from("group_members")
-    .select("id")
-    .eq("group_id", group.id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (existing) {
-    return NextResponse.json(
-      { success: true, data: group, already_member: true }
-    );
+  const found = (data as { id: string; nom: string; emoji: string; deja_membre: boolean }[] | null)?.[0];
+  if (!found) {
+    return NextResponse.json({ success: false, error: "Invalid invite code" }, { status: 404 });
   }
 
-  // Join as member
-  const { error: joinErr } = await supabase
-    .from("group_members")
-    .insert({ group_id: group.id, user_id: user.id, role: "member" });
-
-  if (joinErr) {
-    return NextResponse.json(
-      { success: false, error: joinErr.message },
-      { status: 500 }
-    );
-  }
-
+  const { deja_membre, ...group } = found;
   return NextResponse.json(
-    { success: true, data: group, already_member: false },
-    { status: 201 }
+    { success: true, data: group, already_member: deja_membre },
+    { status: deja_membre ? 200 : 201 }
   );
 }
