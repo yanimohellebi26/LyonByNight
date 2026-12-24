@@ -136,6 +136,8 @@ export interface EventFilters {
   readonly type?: string;
   readonly lieu_id?: string;
   readonly period?: "tonight" | "week" | "month";
+  /** Day the agenda is read from instead of today: after midnight, the evening before is not over. */
+  readonly from?: string;
 }
 
 export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]> {
@@ -149,7 +151,7 @@ export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]
     events = loadEventsFromJson();
   }
 
-  const today = parisToday();
+  const today = filters.from ?? parisToday();
   events = events.flatMap((e) => aJour(e, today) ?? []);
 
   // Period filter
