@@ -78,6 +78,7 @@ describe("categories", () => {
 
   it("sends children's and teenagers' events to the family category, out of nights out", () => {
     expect(de("Soirée jeux", [], { age_max: 17 }).categories).toEqual(["famille"]);
+    expect(de("Contes, spécial langues du monde")).toEqual({ type: "cultural", categories: ["famille", "culture"] });
     expect(de("Contes de Noël").categories).toContain("famille");
     expect(de("Atelier", ["enfants", "adultes"]).categories).not.toContain("famille");
   });

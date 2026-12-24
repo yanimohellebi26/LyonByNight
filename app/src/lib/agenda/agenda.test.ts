@@ -8,7 +8,7 @@ import { eventPrice } from "@/lib/utils/event-time";
 import type { Evenement } from "@/types";
 import { THEMES, type Association, type RendezVous } from "@/types/associations";
 import { entrees } from "./calendrier";
-import { adresseFiltres, aJour, fenetre, lireFiltres, selectionner, type FiltresAgenda } from "./filtres";
+import { adresseFiltres, aJour, correspond, fenetre, lireFiltres, selectionner, type FiltresAgenda } from "./filtres";
 import { maintenantALyon } from "./maintenant";
 import { adresseProposition, verifier, type Proposition } from "./proposition";
 import { filtrerGroupes, lireFiltresGroupes, prochaineDate, prochains } from "./rendez-vous";
@@ -214,6 +214,17 @@ describe("suggesting an event", () => {
     [{ titre: "Bal, écrire à a.b@ex.fr" }, { titre: "contact" }],
     [{ adresse: "06 12 34 56 78" }, { adresse: "contact" }],
   ])("refuses %o", (over, attendu) => expect(verifier({ ...bonne, ...over }, JEUDI.date)).toEqual(attendu));
+});
+
+describe("languages and Erasmus", () => {
+  const conte = evenement({ id: "conte", categories: ["langues", "famille"] });
+  const cafe = evenement({ id: "cafe", categories: ["langues"] });
+  const lire = (cat: string) => lireFiltres((cle) => (cle === "cat" ? cat : null));
+
+  it("leaves out story times for children, which keep their own category", () => {
+    expect([conte, cafe].filter((e) => correspond(e, lire("langues"))).map((e) => e.id)).toEqual(["cafe"]);
+    expect([conte, cafe].filter((e) => correspond(e, lire("langues,famille"))).map((e) => e.id)).toEqual(["conte", "cafe"]);
+  });
 });
 
 describe("the price in the language of the page", () => {

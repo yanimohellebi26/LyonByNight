@@ -7,13 +7,12 @@ import { Subscribe } from "@/components/agenda/Subscribe";
 import { EventLine } from "@/components/events/Agenda";
 import { DayProgramme } from "@/components/events/DayProgramme";
 import { NightStrip } from "@/components/events/NightStrip";
-import { CreateEventLink } from "@/components/agenda/CreateEventLink";
 import { PhotoBand } from "@/components/shared/PhotoBand";
 import { Link } from "@/i18n/navigation";
 import { adresseFiltres, fenetre, lireFiltres, selectionner, type FiltresAgenda } from "@/lib/agenda/filtres";
 import { maintenantALyon } from "@/lib/agenda/maintenant";
 import { addDays } from "@/lib/calendar/paris";
-import { getEtatAgenda } from "@/lib/data/agenda";
+import { getAssociations, getEtatAgenda } from "@/lib/data/agenda";
 import { ambiance } from "@/lib/data/photos";
 import { getEvents } from "@/lib/data/events";
 import { zoneName } from "@/lib/guide/line";
@@ -48,6 +47,9 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
   const { dates, enCours, enfants } = selectionner(tous, filtres, maintenant);
 
   const etat = getEtatAgenda();
+  const groupes = filtres.categories.includes("langues")
+    ? getAssociations().filter((a) => a.theme === "international")
+    : [];
 
   const { du, au } = fenetre(filtres.quand, today);
   const jours = Math.round((Date.parse(au) - Date.parse(du)) / 86_400_000) + 1;
@@ -132,6 +134,29 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
             )}
           </div>
         )}
+        {dates.length === 0 && groupes.length > 0 && (
+          <section className="mb-8 border-t border-border pt-5" data-testid="language-groups">
+            <p className="mb-2">{t("languages_groups")}</p>
+            <ul className="mb-2 lg:columns-2">
+              {groupes.map((a) => (
+                <li key={a.id} className="break-inside-avoid py-1.5">
+                  <a
+                    href={a.site ?? a.instagram ?? a.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={LIEN}
+                  >
+                    {a.nom}
+                  </a>
+                  <span className="block text-muted-foreground">{a.description[locale === "en" ? "en" : "fr"]}</span>
+                </li>
+              ))}
+            </ul>
+            <Link href="/vie-etudiante?theme=international" className={`${LIEN} inline-flex min-h-11 items-center`}>
+              {t("languages_all")}
+            </Link>
+          </section>
+        )}
         {toAgenda(dates).map((day) => (
           <DayProgramme
             key={day.date}
@@ -169,7 +194,6 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
             <UsersRound className="size-5" aria-hidden="true" />
             {t("find_group")}
           </Link>
-          <CreateEventLink />
         </div>
 
         <Sources etat={etat} />

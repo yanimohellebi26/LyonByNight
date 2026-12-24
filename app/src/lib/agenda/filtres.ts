@@ -107,7 +107,9 @@ function dansLaFenetre(s: SeanceEvenement, quand: Quand, { du, au }: { du: strin
 /** Everything but the day. */
 export function correspond(e: Evenement, { categories, gratuit, zone, q, source }: FiltresAgenda): boolean {
   if (source && !e.liens?.some((l) => l.source === source)) return false;
-  if (categories.length > 0 && !categories.some((c) => e.categories?.includes(c))) return false;
+  // "Langues et Erasmus" is where students look for people to meet: a story time in another language is not that.
+  const compte = (c: CategorieEvenement) => (e.categories?.includes(c) ?? false) && !(c === "langues" && pourEnfants(e));
+  if (categories.length > 0 && !categories.some(compte)) return false;
   if (gratuit && !e.gratuit) return false;
   if (zone && e.zone !== zone) return false;
   if (!q) return true;

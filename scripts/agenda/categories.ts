@@ -53,8 +53,14 @@ export function classer(lu: Lu, source: Pick<Source, "categories">): { type: Eve
   if (ETUDIANT.test(titre) || ETUDIANT.test(mots)) categories.add("etudiant");
   const jeune = lu.age_max != null && lu.age_max > 0 && lu.age_max <= AGE_JEUNESSE;
   if (jeune || ENFANTS.test(titre) || ENFANTS_TITRE.test(titre) || ((ENFANTS.test(mots) || ENFANTS_MOT.test(mots)) && !ADULTES.test(mots))) categories.add("famille");
-  // An opera or a children's show is not a night out.
-  if (categories.has("famille")) categories.delete("soiree");
+  // An opera or a children's show is not a night out, and a story time in another language not a meeting for students.
+  if (categories.has("famille")) {
+    categories.delete("soiree");
+    if (categories.delete("langues") && type === "erasmus") {
+      type = "cultural";
+      categories.add("culture");
+    }
+  }
 
   return { type: type ?? "autre", categories: [...categories] };
 }
