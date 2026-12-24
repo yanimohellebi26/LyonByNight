@@ -25,7 +25,10 @@ const APIDAE = brut("lieux.json", { features: [] }).features
   .filter((f) => f.geometry?.coordinates && f.properties.datemaj >= "2024")
   .map(({ properties: p, geometry: g }) => ({ nom: p.nom.trim(), p, position: { lng: g.coordinates[0], lat: g.coordinates[1] } }));
 const SIRENE = brut("sirene.json", {});
-const CITATIONS = brut("citations.json", []);
+const POSITIONS = brut("positions.json", {});
+// Trois médias relaient le même palmarès (French Bar Awards) : on ne garde que l'original. Les contenus payés sont écartés.
+const CITATIONS = brut("citations.json", []).filter((c) => !/sponsor/i.test(c.source) && !(c.source !== "French Bar Awards" && /100-meilleurs-bars|bar-awards/i.test(c.url)));
+const ANNUAIRE = /r[eé]pertoire/i; // dit qu'un lieu existe, pas qu'il est conseillé
 const INCONTOURNABLES = brut("incontournables.json", []);
 
 // ── Aides ──────────────────────────────────────────────────────────────────
@@ -59,6 +62,12 @@ function arrondissement({ lat, lng }) {
   return null;
 }
 
+/** Lyon (et son arrondissement) ou Villeurbanne ; null ailleurs. */
+const commune = (position, adresse) => (arrondissement(position) ? "Lyon" : /villeurbanne|69100/i.test(adresse ?? "") ? "Villeurbanne" : null);
+const INVERSE = brut("inverse.json", {});
+const clePosition = ({ lat, lng }) => `${lat.toFixed(5)},${lng.toFixed(5)}`;
+const precise = (adresse) => /\d+.*[a-z]{4}.*,/i.test(adresse ?? "") && !/^lyon/i.test(adresse);
+
 const adresseOsm = (t) => {
   const v = (k) => t[`addr:${k}`] ?? t[`contact:${k}`];
   if (!v("street")) return null;
@@ -79,9 +88,10 @@ const unique = (s) => { let x = s || "lieu", n = 2; while (slugs.has(x)) x = `${
 /** Champs communs à toutes les fiches, avec la source de chacun choisie dans un ordre fixe. */
 function commun({ nom, position, o, a, adresse }) {
   const t = o?.t ?? {}, p = a?.p ?? {};
-  const adr = (o && adresseOsm(t)) ?? (a && adresseApidae(p)) ?? adresse ?? null;
+  const connues = [o && adresseOsm(t), a && adresseApidae(p), adresse?.replace(/, France$/, "").replace(/ Lyon \S+ Arrondissement$/, " Lyon")].filter(Boolean);
+  const adr = connues.find(precise) ?? INVERSE[clePosition(position)] ?? connues[0] ?? null;
   return {
-    adresse: adr, arrondissement: arrondissement(position), coordonnees: { lat: +position.lat.toFixed(6), lng: +position.lng.toFixed(6) },
+    adresse: adr, arrondissement: arrondissement(position), commune: commune(position, adr), coordonnees: { lat: +position.lat.toFixed(6), lng: +position.lng.toFixed(6) },
     horaires_osm: t.opening_hours ?? null, horaires_texte: t.opening_hours ? null : propre(p.ouvertureenclair),
     site_web: lien(t.website ?? t["contact:website"] ?? contact(p, "Site web (URL)")),
     instagram: lien(t["contact:instagram"]?.replace(/^@/, "instagram.com/") ?? contact(p, "Instagram")),
@@ -121,29 +131,31 @@ const NOCTURNE = APIDAE.filter((a) => a.p.theme.includes("Nocturne"));
 const anciens = lire(`${RACINE}data/premiere-liste.json`);
 
 const pris = new Set(), nuit = [], ecartes = [];
+const citees = new Set();
+/** Citations d'un lieu : même nom, et même adresse ou position proche quand le média les donne. */
 const citationsDe = (nom, position, adresse) => CITATIONS.filter((c) => {
-  const r = ressemblance(c.nom, nom);
-  if (r > 0.9 && (!c.adresse || !adresse)) return true;
-  return r > 0.72 && c.adresse && adresse && memeAdresse(c.adresse, adresse);
+  const r = ressemblance(c.nom, nom), p = POSITIONS[c.adresse];
+  return p ? (r > 0.72 && metres(p, position) < 120) || (r > 0.92 && metres(p, position) < 400) : r > 0.92 || (r > 0.72 && c.adresse && adresse && memeAdresse(c.adresse, adresse));
 });
 
-function ajouterNuit({ nom, position, o, a, ancien, sirene }) {
-  const base = commun({ nom, position, o, a, adresse: ancien?.adresse });
+function ajouterNuit({ nom, position, o, a, ancien, sirene, adresse }) {
+  const base = commun({ nom, position, o, a, adresse: adresse ?? ancien?.adresse });
   const cit = citationsDe(nom, position, base.adresse);
+  cit.forEach((c) => citees.add(c));
   const ferme = cit.some((c) => c.fermé === true);
   if (ferme) return ecartes.push({ nom, raison: "fermeture signalée dans la presse" });
   const t = o?.t ?? {}, genres = genresNuit(o, cit, ancien);
   const main = ancien && !ancien.sources.includes("liste4");
-  const guides = [...new Map(cit.map((c) => [c.source, { nom: c.source, url: c.url, date: c.date_article ?? null }])).values()];
-  const sources = [o && srcOsm(o), a && srcApidae(a), sirene?.etat === "ouvert" && srcSirene(sirene)].filter(Boolean);
+  const guides = [...new Map(cit.filter((c) => !ANNUAIRE.test(c.source)).map((c) => [c.source, { nom: c.source, url: c.url, date: c.date_article ?? null }])).values()];
+  const sources = [o && srcOsm(o), a && srcApidae(a), sirene?.etat === "ouvert" && srcSirene(sirene), ...cit.filter((c) => ANNUAIRE.test(c.source)).slice(0, 1).map((c) => ({ nom: "ONLYLYON Tourisme", url: c.url, date: c.date_article ?? null }))].filter(Boolean);
   // Le registre seul dit qu'une entreprise est ouverte, pas que c'est un bar : son activité doit le confirmer.
   if (!o && !a && !guides.length && sources.length && !/^(56\.30|93\.2|90\.0)/.test(sirene.activite)) return ecartes.push({ nom, raison: "restaurant ou commerce d'après le registre" });
   if (!sources.length && !guides.length) return ecartes.push({ nom, raison: "aucune source ouverte ne le confirme" });
   nuit.push({
     id: ancien?.id ?? `osm-${o?.ref.replace("/", "-") ?? slug(nom)}`, nom, slug: unique(ancien?.slug ?? slug(nom)),
     type: genres.includes("club") ? "club" : "bar", genres, ...base, quartier: ancien?.quartier ?? null,
-    description: a ? premiere(a.p.descrcourtfr) : null,
-    terrasse: oui(t.outdoor_seating), wifi: t.internet_access ? oui(t.internet_access) : null, manger: t.food || t.cuisine ? t.food !== "no" : null,
+    description: a ? premiere(a.p.descrcourtfr) : null, ambiance: [...new Set(cit.flatMap((c) => c.ambiance ?? []))].filter((m) => !/incontournable|meilleur|top/i.test(m)).slice(0, 5),
+    terrasse: oui(t.outdoor_seating) ?? (cit.some((c) => c.ambiance?.includes("terrasse")) ? true : null), wifi: t.internet_access ? oui(t.internet_access) : null, manger: t.food || t.cuisine ? t.food !== "no" : null,
     cuisine: t.cuisine?.split(";").map((c) => c.trim()) ?? [], happy_hours_osm: t.happy_hours ?? null,
     prix: main && ancien.prix ? { pinte: ancien.prix.pinte_moy, cocktail: ancien.prix.cocktail_moy } : { pinte: null, cocktail: null },
     musique: main ? ancien.musique : [],
@@ -167,6 +179,17 @@ for (const l of anciens) {
 for (const o of ACTIFS) if (!pris.has(o.ref) && !nuit.some((n) => ressemblance(n.nom, o.nom) > 0.85 && metres(n.coordonnees, o.position) < 80)) {
   pris.add(o.ref);
   ajouterNuit({ nom: o.nom, position: o.position, o, a: trouver(o.nom, o.position, NOCTURNE) });
+}
+
+// Lieux cités récemment par un guide, absents des cartes comme de l'ancienne liste.
+for (const c of CITATIONS) {
+  const p = POSITIONS[c.adresse];
+  if (citees.has(c) || !p || !commune(p, p.adresse)) continue;
+  const groupe = citationsDe(c.nom, p, c.adresse);
+  if (!groupe.some((g) => (g.date_article ?? "") >= "2024") || nuit.some((n) => ressemblance(n.nom, c.nom) > 0.8 && metres(n.coordonnees, p) < 150)) continue;
+  const o = trouver(c.nom, p, TOUS);
+  if (o) { if (pris.has(o.ref)) continue; pris.add(o.ref); }
+  ajouterNuit({ nom: o?.nom ?? c.nom, position: o?.position ?? p, o, a: trouver(c.nom, p, NOCTURNE), adresse: p.adresse });
 }
 
 // ── Le jour ────────────────────────────────────────────────────────────────
@@ -249,10 +272,14 @@ for (const i of INCONTOURNABLES) {
 
 for (const f of [...nuit, ...jour]) f.ouvertures = plages(f.horaires_osm);
 
+// Positions dont l'adresse reste vague, à demander à la Base Adresse Nationale (geocoder.mjs), puis on relance.
+ecrire(`${SRC}/a-situer.json`, [...nuit, ...jour.filter((j) => !/^(sport|nature)$/.test(j.univers))].filter((l) => !precise(l.adresse)).map((l) => clePosition(l.coordonnees)));
 ecrire(`${RACINE}data/lieux.json`, nuit);
 ecrire(`${RACINE}data/adresses.json`, jour);
 const par = (l, k) => Object.fromEntries(Object.entries(Object.groupBy(l, k)).map(([a, b]) => [a, b.length]).sort((a, b) => b[1] - a[1]));
-console.log("SOIR", nuit.length, "| horaires", nuit.filter((l) => l.horaires_osm).length, "dont lisibles", nuit.filter((l) => l.ouvertures).length, "| cités par un guide", nuit.filter((l) => l.guides.length).length, "| nouveaux", nuit.filter((l) => l.id.startsWith("osm-")).length);
+console.log("SOIR", nuit.length, "| horaires", nuit.filter((l) => l.horaires_osm).length, "dont lisibles", nuit.filter((l) => l.ouvertures).length, "| cités par un guide", nuit.filter((l) => l.guides.length).length, "dont par deux au moins", nuit.filter((l) => l.guides.length > 1).length, "| nouveaux", nuit.filter((l) => l.id.startsWith("osm-")).length);
+const seules = [...new Set(CITATIONS.filter((c) => !citees.has(c)).map((c) => c.nom))];
+console.log("  cités mais non rattachés", seules.length, seules.slice(0, 60).join(", "));
 console.log("  genres", par(nuit.flatMap((l) => l.genres), (g) => g));
 console.log("JOUR", jour.length, "| horaires", jour.filter((l) => l.horaires_osm || l.horaires_texte).length, "| incontournables", jour.filter((l) => l.visite).length, `(rattachés ${rattaches})`);
 console.log("  univers", par(jour, (j) => `${j.univers}/${j.genre}`));
