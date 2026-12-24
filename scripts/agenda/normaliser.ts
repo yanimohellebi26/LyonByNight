@@ -85,6 +85,7 @@ export function normaliser(
     ...(coordonnees && { coordonnees }),
     ...(seances && seances.length > 1 && { seances }),
     ...periode,
+    ...(lu.regulier && { regulier: lu.regulier }),
     source: source.id,
     url,
     liens: [lien],

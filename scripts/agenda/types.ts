@@ -22,6 +22,7 @@ export interface Lu {
   mots?: string[];
   age_max?: number | null;
   type?: EventType;
+  regulier?: Evenement["regulier"];
   categories?: CategorieEvenement[];
   /** Day the event's own page was read, for sources that have one page per event. */
   lu_le?: string;

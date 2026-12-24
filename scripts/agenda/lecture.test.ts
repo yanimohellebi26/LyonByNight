@@ -7,7 +7,7 @@ import { lireIcs } from "./lecteurs/ics";
 import { lireJsonLd } from "./lecteurs/json-ld";
 import { lireOpenAgenda } from "./lecteurs/openagenda";
 import { lireOuvertures } from "./lecteurs/ouvertures";
-import { lireAssociations } from "./sources/associations";
+import { datesRegulieres, lireAssociations } from "./sources/associations";
 import { crous } from "./sources/crous";
 import * as lyonFr from "./sources/lyon-fr";
 import * as visiterLyon from "./sources/visiter-lyon";
@@ -178,18 +178,27 @@ describe("pages", () => {
 });
 
 describe("associations", () => {
-  it("gives the agenda announced dates only, never a weekly meeting", () => {
+  it("gives the agenda the announced dates, and the regular ones whose rhythm is stated", () => {
     const quoi = { fr: "Concert de printemps", en: "" };
     const base = {
       id: "x", nom: "Chœur Test", theme: "culture", description: quoi, ouvert_a_tous: true, site: null, instagram: null,
       source: "https://exemple.org", verifie_le: "2026-12-24",
     } as const;
     const lus = lireAssociations([
-      { ...base, rendez_vous: [{ quoi, dates: ["2027-04-02"], gratuit: true }, { quoi, jours: [2], frequence: "semaine" }] },
-    ]);
+      { ...base, rendez_vous: [{ quoi, dates: ["2027-04-02"], gratuit: true }, { quoi, jours: [2] }] },
+    ], "2027-01-28");
     expect(lus.map((e) => [e.titre, e.seances, e.prix])).toEqual([
       ["Concert de printemps, Chœur Test", [{ date: "2027-04-02", heure_debut: "", heure_fin: undefined }], "Gratuit"],
     ]);
+
+    // Every Tuesday, until the holidays of February 13th; none in between, then it starts again.
+    const mardi = { quoi: { fr: "Répétition", en: "" }, jours: [2], frequence: "semaine" } as const;
+    const [regulier] = lireAssociations([{ ...base, rendez_vous: [mardi] }], "2027-01-28");
+    expect(regulier).toMatchObject({ titre: "Répétition, Chœur Test", url: "https://exemple.org", regulier: { frequence: "semaine", jours: [2] } });
+    expect(regulier.seances?.map((x) => x.date)).toEqual(["2027-02-02", "2027-02-09", "2027-03-02", "2027-03-09", "2027-03-16", "2027-03-23"]);
+    expect(datesRegulieres({ ...mardi, frequence: "mois", semaines: [1] }, "2027-01-28")).toEqual(["2027-02-02", "2027-03-02"]);
+    // A site that asks for an agreement is not relayed.
+    expect(lireAssociations([{ ...base, source: "https://www.mjcjeanmace.com/", rendez_vous: [mardi] }], "2027-01-28")).toEqual([]);
   });
 });
 
