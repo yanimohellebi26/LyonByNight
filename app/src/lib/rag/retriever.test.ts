@@ -149,8 +149,7 @@ describe("retrieveLieux", () => {
   it("gives the model no rating, and says what is only indicative", async () => {
     const context = formatRetrievalForContext(await retrieveLieux(["un bar à cocktails"]));
     expect(context).not.toMatch(/★|€€|note|undefined|null|NaN/i);
-    const unchecked = getLieu("les-muses-de-l-opera")!;
-    expect(unchecked.non_verifie).toContain("prix");
+    expect(getLieu("les-muses-de-l-opera")!.non_verifie).toContain("musique");
     expect(formatRetrievalForContext(await retrieveLieux(["Les Muses de l'Opéra"]))).toMatch(/\(indicatif\)/);
   });
 });

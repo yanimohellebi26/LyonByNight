@@ -1,12 +1,14 @@
 import { haversineDistance } from "@/lib/utils/geo";
 import { UNIVERS, type Lieu, type LieuListe, type LieuPoint, type Univers } from "@/types/guide";
 import { universOf } from "./genres";
-import { isOpenAt, isOpenLate } from "./hours";
+import { isOpenAt, isOpenLate, lyonDate, weekMinute } from "./hours";
 import { zoneOf } from "./line";
 import { searchScore } from "./search";
+import { PINTE_MAX, estRecent, happyHourA } from "./tarifs";
+import { soireeDouteuse } from "@/lib/soir/soiree";
 
 /** Yes/no filters, each one a `=1` parameter of the address. */
-export const TOGGLES = ["visite", "terrasse", "gratuit", "wifi", "fauteuil", "cite"] as const;
+export const TOGGLES = ["visite", "terrasse", "gratuit", "wifi", "fauteuil", "cite", "pinte", "happy", "happy_maintenant"] as const;
 export type Toggle = (typeof TOGGLES)[number];
 export const OPENINGS = ["maintenant", "tard"] as const;
 export type Opening = (typeof OPENINGS)[number];
@@ -27,6 +29,10 @@ export interface GuideFilters {
   readonly wifi: boolean;
   readonly fauteuil: boolean;
   readonly cite: boolean;
+  /** A pint at PINTE_MAX euros or less, outside the happy hour. */
+  readonly pinte: boolean;
+  readonly happy: boolean;
+  readonly happy_maintenant: boolean;
   /** One of ZONES: a district of Lyon, or Villeurbanne. */
   readonly arrondissement: string | null;
   readonly pres: { readonly lat: number; readonly lng: number } | null;
@@ -68,6 +74,9 @@ export function parseFilters(params: Pick<URLSearchParams, "get">): GuideFilters
     wifi: on("wifi"),
     fauteuil: on("fauteuil"),
     cite: on("cite"),
+    pinte: on("pinte"),
+    happy: on("happy"),
+    happy_maintenant: on("happy_maintenant"),
     arrondissement: params.get("arrondissement"),
     pres,
     rayon: pres && rayon > 0 ? rayon : null,
@@ -76,9 +85,19 @@ export function parseFilters(params: Pick<URLSearchParams, "get">): GuideFilters
   };
 }
 
-/** True, false, or null when nothing is known about it. */
-export function toggleValue(lieu: Lieu, toggle: Toggle): boolean | null {
+/** True, false, or null when nothing is known about it. `minute` is one of the week, `today` the date in Lyon. */
+export function toggleValue(lieu: Lieu, toggle: Toggle, minute = weekMinute(), today = lyonDate()): boolean | null {
+  // Nobody looks for the price of a pint in a museum: only the evening can be silent about it.
+  const unknown = lieu.univers === "sortir" ? null : false;
+  const tarif = lieu.tarif && estRecent(lieu.tarif, today) ? lieu.tarif : null;
   switch (toggle) {
+    case "pinte":
+      return tarif?.pinte === undefined ? unknown : tarif.pinte <= PINTE_MAX;
+    case "happy":
+      return tarif?.happy_hours ? true : unknown;
+    case "happy_maintenant":
+      if (!tarif?.happy_hours || !lieu.ouvertures || soireeDouteuse(today)) return unknown;
+      return happyHourA(lieu, minute) !== null;
     case "visite":
       return lieu.visite !== null;
     case "terrasse":
@@ -126,6 +145,7 @@ export function filterGuide(
   f: GuideFilters,
   minute: number,
   sort: Sort = "guides",
+  today: string = lyonDate(),
 ): GuideResults {
   const kept: { lieu: Lieu; distance?: number; score: number; unknown: boolean }[] = [];
   const par: Partial<Record<Criterion, number>> = {};
@@ -158,7 +178,7 @@ export function filterGuide(
     if (f.q) check("q", score > 0);
     if (f.arrondissement) check("arrondissement", zone === f.arrondissement);
     if (f.ouvert) check("ouvert", (f.ouvert === "tard" ? isOpenLate : isOpenAt)(lieu.ouvertures, minute));
-    for (const key of TOGGLES) if (f[key]) check(key, toggleValue(lieu, key));
+    for (const key of TOGGLES) if (f[key]) check(key, toggleValue(lieu, key, minute, today));
     const distance = f.pres
       ? haversineDistance(f.pres.lat, f.pres.lng, lieu.coordonnees.lat, lieu.coordonnees.lng)
       : undefined;
@@ -169,7 +189,7 @@ export function filterGuide(
     if (misses.every((m) => m === "univers" || m === "genre")) universOf(lieu).forEach((u) => add(univers, u));
     if (misses.every((m) => m === "genre")) lieu.genres.forEach((g) => add(genres, g));
     if (zone && misses.every((m) => m === "arrondissement")) add(arrondissements, zone);
-    if (misses.length === 0) for (const key of TOGGLES) if (toggleValue(lieu, key)) filtres[key]++;
+    if (misses.length === 0) for (const key of TOGGLES) if (toggleValue(lieu, key, minute, today)) filtres[key]++;
 
     if (fails.length > 0) continue;
     if (unknown.length > 0) {
@@ -220,6 +240,7 @@ export function toListe(lieu: Lieu, distance?: number, withVisit = false): LieuL
     coordonnees: lieu.coordonnees,
     ouvertures: lieu.ouvertures,
     prix: lieu.prix,
+    ...(lieu.tarif && estRecent(lieu.tarif, lyonDate()) && { tarif: lieu.tarif }),
     gratuit: lieu.gratuit,
     tarif_min: lieu.tarif_min,
     cuisine: lieu.cuisine.slice(0, 3),

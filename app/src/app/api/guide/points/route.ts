@@ -11,7 +11,7 @@ export function GET(request: NextRequest) {
     return NextResponse.json(
       { success: true, data: lieux.map(({ lieu }) => packPoint(lieu)) },
       // What is open changes with the clock; the rest only with a deployment.
-      { headers: { "Cache-Control": filters.ouvert ? "no-store" : "public, max-age=300, s-maxage=3600" } }
+      { headers: { "Cache-Control": filters.ouvert || filters.happy_maintenant ? "no-store" : "public, max-age=300, s-maxage=3600" } }
     );
   } catch (err) {
     console.error("[GET /api/guide/points] failed:", err);

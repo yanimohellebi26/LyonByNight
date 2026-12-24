@@ -14,6 +14,7 @@ import { boxOfVenues } from "@/lib/geo/plan-view";
 import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGuidePoints } from "@/hooks/useGuidePoints";
+import { formatDay } from "@/lib/calendar/paris";
 import { euros, placeLine } from "@/lib/guide/line";
 import type { Lieu, LieuListe } from "@/types/guide";
 
@@ -107,8 +108,9 @@ export default function ComparerPage() {
     setActiveId(null);
   }
 
-  const indicative = (l: Lieu, field: string) => (l.non_verifie.includes(field) ? ` (${tGuide("indicative")})` : "");
-  const price = (l: Lieu, value: number | null) => value && `${euros(value, locale)}${indicative(l, "prix")}`;
+  const pint = ({ tarif }: Lieu) =>
+    tarif?.pinte &&
+    `${euros(tarif.pinte, locale)} (${tGuide("read_on", { date: formatDay(tarif.releve_le, locale, { month: "long", year: "numeric" }) })})`;
   const yesNo = (value: boolean | null) => value !== null && tLieu(value ? "yes" : "no");
   const rows: Row[] = [
     {
@@ -118,13 +120,8 @@ export default function ComparerPage() {
     },
     {
       label: t("pint"),
-      value: (l) => price(l, l.prix.pinte),
+      value: (l) => pint(l),
       best: best(selected, (l) => l.prix.pinte ?? Infinity),
-    },
-    {
-      label: t("cocktail"),
-      value: (l) => price(l, l.prix.cocktail),
-      best: best(selected, (l) => l.prix.cocktail ?? Infinity),
     },
     {
       label: tLieu("fee"),
