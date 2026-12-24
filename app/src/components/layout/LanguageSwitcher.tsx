@@ -17,7 +17,7 @@ export function LanguageSwitcher() {
       lang={other}
       aria-label={NAMES[other]}
       className="font-semibold"
-      onClick={() => router.replace(pathname, { locale: other })}
+      onClick={() => router.replace(`${pathname}${window.location.search}`, { locale: other })}
     >
       {other.toUpperCase()}
     </HeaderButton>
