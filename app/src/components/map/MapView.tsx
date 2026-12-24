@@ -1,21 +1,19 @@
 "use client";
 
-import { useRef, useState, useCallback, useEffect, useMemo } from "react";
-import Map, { Marker, Popup, NavigationControl, GeolocateControl, Source, Layer } from "react-map-gl/mapbox";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Map, { Layer, Marker, NavigationControl, Source } from "react-map-gl/mapbox";
 import type { MapRef } from "react-map-gl/mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
-import Supercluster from "supercluster";
-import type { Lieu } from "@/types";
-import { LieuMiniCard } from "@/components/cards/LieuMiniCard";
+import { useTranslations } from "next-intl";
+import { PlaceSymbol } from "@/components/guide/PlaceSymbol";
 import { useTheme } from "@/hooks/useTheme";
+import { circle, clusterIndex, type Around, type Bounds } from "@/lib/map/clusters";
 import { inkFor } from "@/lib/map/ink";
+import type { LieuPoint } from "@/types/guide";
 import { DrawnMap } from "./DrawnMap";
-import { MapPinShape } from "./MapPinShape";
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
-
-/* Lyon center coordinates */
-const LYON_CENTER = { latitude: 45.7578, longitude: 4.832, zoom: 13 };
+const LYON = { latitude: 45.7578, longitude: 4.832, zoom: 12.6 };
 
 /* The red ink of each theme, for the layers Mapbox paints itself */
 const SIGNAL = { light: "#FF4A4A", dark: "#FF7B74" } as const;
@@ -29,123 +27,43 @@ function canDrawStreets(): boolean {
   }
 }
 
-/* Generate a GeoJSON circle polygon (64 points) */
-function createCircleGeoJSON(lat: number, lng: number, radiusKm: number): GeoJSON.Feature<GeoJSON.Polygon> {
-  const points = 64;
-  const coords: [number, number][] = [];
-  const kmPerDegreeLat = 111.32;
-  const kmPerDegreeLng = 111.32 * Math.cos((lat * Math.PI) / 180);
-
-  for (let i = 0; i <= points; i++) {
-    const angle = (i / points) * 2 * Math.PI;
-    coords.push([
-      lng + (radiusKm / kmPerDegreeLng) * Math.cos(angle),
-      lat + (radiusKm / kmPerDegreeLat) * Math.sin(angle),
-    ]);
-  }
-
-  return {
-    type: "Feature",
-    properties: {},
-    geometry: { type: "Polygon", coordinates: [coords] },
-  };
-}
-
-interface RadiusCircle {
-  readonly lat: number;
-  readonly lng: number;
-  readonly radiusKm: number;
-}
+const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 interface MapViewProps {
-  readonly lieux: readonly Lieu[];
-  readonly hoveredId?: string | null;
-  readonly onHover?: (id: string | null) => void;
+  readonly places: readonly LieuPoint[];
+  /** Picked for a route, in order. */
+  readonly chosen: readonly LieuPoint[];
+  readonly selected: LieuPoint | null;
+  readonly onSelect: (place: LieuPoint | null) => void;
+  /** The place pointed at in the list. */
+  readonly activeId: string | null;
+  readonly around: Around | null;
+  readonly district: string | null;
   readonly className?: string;
-  readonly radiusCircle?: RadiusCircle | null;
-  /** Pushes the zoom and locate buttons down, below an overlay drawn over the map's top edge. */
-  readonly controlsOffsetTop?: number;
-  /** Slug of a venue to open and centre once the map is ready. */
-  readonly focusSlug?: string | null;
-  /** Classes that keep the drawn plan clear of what is laid over the map. */
-  readonly drawnInset?: string;
 }
 
-type LieuPointProperties = {
-  id: string;
-  type: string;
-  cluster: false;
-};
-
-type LieuPoint = GeoJSON.Feature<GeoJSON.Point, LieuPointProperties>;
-
-export function MapView({
-  lieux,
-  hoveredId,
-  onHover,
-  className,
-  radiusCircle,
-  controlsOffsetTop = 0,
-  focusSlug,
-  drawnInset,
-}: MapViewProps) {
+/** Every place on the streets of Lyon, grouped where they would overlap. */
+export function MapView(props: MapViewProps) {
+  const { places, chosen, selected, onSelect, activeId, around, district, className = "" } = props;
+  const t = useTranslations("map");
   const { theme } = useTheme();
+  const mapRef = useRef<MapRef>(null);
   const [ready, setReady] = useState(false);
   const [streets, setStreets] = useState(MAPBOX_TOKEN !== "");
-  const focused = useRef<string | null>(null);
-  const mapRef = useRef<MapRef>(null);
-  const [selectedLieu, setSelectedLieu] = useState<Lieu | null>(null);
-  const [viewport, setViewport] = useState({
-    zoom: LYON_CENTER.zoom,
-    bounds: undefined as [number, number, number, number] | undefined,
-  });
+  const [view, setView] = useState<{ zoom: number; bounds: Bounds } | null>(null);
 
-  /* Filter to only lieux with coordinates */
-  const geoLieux = useMemo(
-    () => lieux.filter((l): l is Lieu & { coordonnees: NonNullable<Lieu["coordonnees"]> } => l.coordonnees != null),
-    [lieux]
+  const index = useMemo(() => clusterIndex(places), [places]);
+  const marks = useMemo(() => (view ? index.marks(view.zoom, view.bounds) : []), [index, view]);
+  const pointed = places.find((p) => p.id === activeId) ?? null;
+  // Shown even when the map has it inside a group
+  const lit = [selected, pointed].filter(
+    (p, i, all): p is LieuPoint => p !== null && all.findIndex((q) => q?.id === p.id) === i
   );
 
-  /* Build GeoJSON points for supercluster */
-  const points: LieuPoint[] = useMemo(
-    () =>
-      geoLieux.map((l) => ({
-        type: "Feature" as const,
-        properties: { id: l.id, type: l.type, cluster: false as const },
-        geometry: {
-          type: "Point" as const,
-          coordinates: [l.coordonnees.lng, l.coordonnees.lat],
-        },
-      })),
-    [geoLieux]
-  );
-
-  /* Create supercluster index */
-  const superclusterIndex = useMemo(() => {
-    const index = new Supercluster<LieuPointProperties>({
-      radius: 60,
-      maxZoom: 16,
-    });
-    index.load(points);
-    return index;
-  }, [points]);
-
-  /* Get clusters for current viewport */
-  const clusters = useMemo(() => {
-    if (!viewport.bounds) return [];
-    return superclusterIndex.getClusters(viewport.bounds, Math.floor(viewport.zoom));
-  }, [superclusterIndex, viewport]);
-
-  /* Update viewport bounds on move */
-  const handleMoveEnd = useCallback(() => {
+  const readView = useCallback(() => {
     const map = mapRef.current;
-    if (!map) return;
-    const b = map.getBounds();
-    if (!b) return;
-    setViewport({
-      zoom: map.getZoom(),
-      bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()],
-    });
+    const b = map?.getBounds();
+    if (map && b) setView({ zoom: map.getZoom(), bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()] });
   }, []);
 
   /* Mapbox's greys become the inks of the site, each time a style arrives */
@@ -161,39 +79,40 @@ export function MapView({
     }
   }, [theme]);
 
-  const handleMarkerClick = useCallback((lieu: Lieu) => {
-    setSelectedLieu(lieu);
-    if (lieu.coordonnees && mapRef.current) {
-      mapRef.current.flyTo({
-        center: [lieu.coordonnees.lng, lieu.coordonnees.lat],
-        zoom: 15,
-        duration: 800,
-      });
-    }
+  const goTo = useCallback((lat: number, lng: number, zoom: number, offset: [number, number] = [0, 0]) => {
+    const map = mapRef.current;
+    map?.flyTo({ center: [lng, lat], zoom: Math.max(zoom, map.getZoom()), duration: still() ? 0 : 700, offset });
   }, []);
 
-  /* Fly to hovered lieu */
   useEffect(() => {
-    if (!hoveredId || !mapRef.current) return;
-    const lieu = geoLieux.find((l) => l.id === hoveredId);
-    if (lieu?.coordonnees) {
-      mapRef.current.flyTo({
-        center: [lieu.coordonnees.lng, lieu.coordonnees.lat],
-        zoom: 15,
-        duration: 600,
-      });
-    }
-  }, [hoveredId, geoLieux]);
+    if (!ready || !selected) return;
+    // On a phone the card covers the lower half: the place goes above it.
+    const low = window.innerWidth < 768;
+    goTo(selected.coordonnees.lat, selected.coordonnees.lng, 15, low ? [0, -140] : [0, 0]);
+  }, [ready, selected, goTo]);
 
-  /* Open the venue asked for in the address, once */
   useEffect(() => {
-    if (!ready || !focusSlug || focused.current === focusSlug) return;
-    const lieu = geoLieux.find((l) => l.slug === focusSlug);
-    if (!lieu) return;
-    focused.current = focusSlug;
-    const id = requestAnimationFrame(() => handleMarkerClick(lieu));
-    return () => cancelAnimationFrame(id);
-  }, [ready, focusSlug, geoLieux, handleMarkerClick]);
+    if (ready && around) goTo(around.lat, around.lng, around.radius ? 15.2 - Math.log2(around.radius * 2) : 15);
+  }, [ready, around, goTo]);
+
+  /* A district chosen: its places fill the map. Only then, or typing a name would shake it. */
+  const framed = useRef<string | null>(null);
+  useEffect(() => {
+    if (!ready || places.length === 0 || framed.current === district) return;
+    framed.current = district;
+    if (!district) return;
+    const inside = places.filter((p) => p.zone === district);
+    if (inside.length === 0) return;
+    const lats = inside.map((p) => p.coordonnees.lat);
+    const lngs = inside.map((p) => p.coordonnees.lng);
+    mapRef.current?.fitBounds(
+      [
+        [Math.min(...lngs), Math.min(...lats)],
+        [Math.max(...lngs), Math.max(...lats)],
+      ],
+      { padding: 50, maxZoom: 15, duration: still() ? 0 : 700 }
+    );
+  }, [ready, places, district]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -202,41 +121,23 @@ export function MapView({
     return () => cancelAnimationFrame(id);
   }, []);
 
-  /* Without the street map, a venue asked for in the address opens on the drawn plan */
-  const asked = !streets && focusSlug ? (geoLieux.find((l) => l.slug === focusSlug) ?? null) : null;
-  const [dismissed, setDismissed] = useState(false);
-  const drawnSelection = selectedLieu ?? (dismissed ? null : asked);
-  const drawn = (
-    <DrawnMap
-      lieux={geoLieux}
-      selected={drawnSelection}
-      onSelect={(lieu) => {
-        setSelectedLieu(lieu);
-        setDismissed(true);
-      }}
-      hoveredId={hoveredId ?? null}
-      onHover={onHover}
-      inset={drawnInset}
-      className="h-full w-full"
-    />
-  );
-
-  if (!streets) return <div className={`overflow-hidden ${className ?? ""}`}>{drawn}</div>;
+  const drawn = <DrawnMap {...props} className="h-full w-full" />;
+  if (!streets) return <div className={`overflow-hidden ${className}`}>{drawn}</div>;
 
   return (
-    <div className={`relative overflow-hidden ${className ?? ""}`}>
+    <div className={`relative overflow-hidden ${className}`}>
       {/* The streets take a few seconds to arrive: the plan holds the place, not a white page. */}
       {!ready && <div className="absolute inset-0">{drawn}</div>}
       <Map
         ref={mapRef}
-        initialViewState={LYON_CENTER}
+        initialViewState={LYON}
         style={{ width: "100%", height: "100%" }}
         mapStyle={theme === "dark" ? "mapbox://styles/mapbox/dark-v11" : "mapbox://styles/mapbox/light-v11"}
         mapboxAccessToken={MAPBOX_TOKEN}
         performanceMetricsCollection={false}
-        onClick={() => setSelectedLieu(null)}
+        onClick={() => onSelect(null)}
         onLoad={() => {
-          handleMoveEnd();
+          readView();
           setReady(true);
         }}
         onStyleData={paintStreets}
@@ -245,121 +146,119 @@ export function MapView({
           const status = (error as Error & { status?: number }).status;
           if (status === 401 || status === 403 || /webgl/i.test(error.message)) setStreets(false);
         }}
-        onMoveEnd={handleMoveEnd}
+        onMoveEnd={readView}
       >
-        <NavigationControl
-          position="top-right"
-          style={controlsOffsetTop ? { marginTop: controlsOffsetTop } : undefined}
-        />
-        <GeolocateControl position="top-right" />
+        <NavigationControl position="top-right" showCompass={false} />
 
-        {clusters.map((feature) => {
-          const [lng, lat] = feature.geometry.coordinates;
-          const props = feature.properties;
+        {around?.radius && (
+          <Source id="around" type="geojson" data={circle(around, around.radius)}>
+            <Layer id="around-fill" type="fill" paint={{ "fill-color": SIGNAL[theme], "fill-opacity": 0.08 }} />
+            <Layer
+              id="around-line"
+              type="line"
+              paint={{ "line-color": SIGNAL[theme], "line-width": 2, "line-dasharray": [3, 2] }}
+            />
+          </Source>
+        )}
+        {around && (
+          <Marker latitude={around.lat} longitude={around.lng} anchor="center">
+            <span className="block size-5 rounded-full border-4 border-signal bg-background" title={t("my_location")} />
+          </Marker>
+        )}
 
-          /* ─── Cluster marker ─── */
-          if (props.cluster) {
-            const count = props.point_count;
-            const size = count < 10 ? 36 : count < 50 ? 44 : 52;
-
+        {marks.map((mark) => {
+          if (mark.kind === "group") {
+            const size = mark.count < 10 ? 34 : mark.count < 100 ? 42 : 52;
             return (
-              <Marker
-                key={`cluster-${feature.id}`}
-                latitude={lat}
-                longitude={lng}
-                anchor="center"
-                onClick={(e) => {
-                  e.originalEvent.stopPropagation();
-                  const zoom = superclusterIndex.getClusterExpansionZoom(feature.id as number);
-                  mapRef.current?.flyTo({
-                    center: [lng, lat],
-                    zoom,
-                    duration: 500,
-                  });
-                }}
-              >
-                <div
-                  className="flex cursor-pointer items-center justify-center rounded-full border-2 border-background bg-primary text-sm font-bold text-primary-foreground transition-transform hover:scale-110"
+              <Marker key={`group-${mark.id}`} latitude={mark.at.lat} longitude={mark.at.lng} anchor="center">
+                <button
+                  type="button"
+                  data-testid="map-group"
+                  aria-label={t("open_group", { count: mark.count })}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    goTo(mark.at.lat, mark.at.lng, index.opensAt(mark.id));
+                  }}
+                  className="grid place-items-center rounded-full border-2 border-background bg-primary font-bold text-primary-foreground hover:bg-signal hover:text-signal-foreground"
                   style={{ width: size, height: size }}
                 >
-                  {count}
-                </div>
+                  {mark.count}
+                </button>
               </Marker>
             );
           }
-
-          /* ─── Individual marker ─── */
-          const lieu = geoLieux.find((l) => l.id === props.id);
-          if (!lieu) return null;
-
-          const isHovered = lieu.id === hoveredId;
-
+          const { place } = mark;
+          if (lit.some((p) => p.id === place.id)) return null;
           return (
-            <Marker
-              key={lieu.id}
-              latitude={lat}
-              longitude={lng}
-              anchor="bottom"
-              onClick={(e) => {
-                e.originalEvent.stopPropagation();
-                handleMarkerClick(lieu);
-              }}
-            >
-              <div
-                className="cursor-pointer"
-                onMouseEnter={() => onHover?.(lieu.id)}
-                onMouseLeave={() => onHover?.(null)}
+            <Marker key={place.id} latitude={mark.at.lat} longitude={mark.at.lng} anchor="center">
+              <button
+                type="button"
+                data-testid="map-place"
+                aria-label={place.nom}
+                title={place.nom}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  onSelect(place);
+                }}
               >
-                <MapPinShape type={lieu.type} active={isHovered || lieu.id === selectedLieu?.id} />
-              </div>
+                <PlaceSymbol univers={place.univers} className="size-8 hover:size-9" />
+              </button>
             </Marker>
           );
         })}
 
-        {selectedLieu?.coordonnees && (
-          <Popup
-            latitude={selectedLieu.coordonnees.lat}
-            longitude={selectedLieu.coordonnees.lng}
-            anchor="bottom"
-            offset={40}
-            closeOnClick={false}
-            onClose={() => setSelectedLieu(null)}
-            maxWidth="none"
-            className="lieu-popup"
-          >
-            <div className="w-64 font-sans text-base text-foreground [&>a]:border-b-0" data-testid="map-popup">
-              <LieuMiniCard lieu={selectedLieu} />
-            </div>
-          </Popup>
-        )}
-
-        {/* Radius circle overlay */}
-        {radiusCircle && (
+        {chosen.length > 1 && (
           <Source
-            id="radius-circle"
+            id="route"
             type="geojson"
-            data={createCircleGeoJSON(radiusCircle.lat, radiusCircle.lng, radiusCircle.radiusKm)}
+            data={{
+              type: "Feature",
+              properties: {},
+              geometry: { type: "LineString", coordinates: chosen.map((p) => [p.coordonnees.lng, p.coordonnees.lat]) },
+            }}
           >
-            <Layer
-              id="radius-fill"
-              type="fill"
-              paint={{
-                "fill-color": SIGNAL[theme],
-                "fill-opacity": 0.08,
-              }}
-            />
-            <Layer
-              id="radius-border"
-              type="line"
-              paint={{
-                "line-color": SIGNAL[theme],
-                "line-width": 2,
-                "line-opacity": 0.5,
-                "line-dasharray": [3, 2],
-              }}
-            />
+            <Layer id="route-line" type="line" paint={{ "line-color": SIGNAL[theme], "line-width": 3 }} />
           </Source>
         )}
+        {chosen.map((place, i) => (
+          <Marker
+            key={`chosen-${place.id}`}
+            latitude={place.coordonnees.lat}
+            longitude={place.coordonnees.lng}
+            anchor="center"
+            style={{ zIndex: 3 }}
+          >
+            <button
+              type="button"
+              aria-label={place.nom}
+              title={place.nom}
+              onClick={(e) => {
+                e.stopPropagation();
+                onSelect(place);
+              }}
+              className="grid size-8 place-items-center rounded-full border-2 border-background bg-signal font-bold text-signal-foreground"
+            >
+              {i + 1}
+            </button>
+          </Marker>
+        ))}
+
+        {lit.map((place) => (
+          <Marker
+            key={`lit-${place.id}`}
+            latitude={place.coordonnees.lat}
+            longitude={place.coordonnees.lng}
+            anchor="center"
+            style={{ zIndex: 2 }}
+          >
+            <span className="relative block">
+              <PlaceSymbol univers={place.univers} active className="size-11" />
+              <span className="absolute left-1/2 top-full -translate-x-1/2 whitespace-nowrap bg-background px-1.5 font-display text-xl font-extrabold leading-tight text-foreground">
+                {place.nom}
+              </span>
+            </span>
+          </Marker>
+        ))}
       </Map>
     </div>
   );

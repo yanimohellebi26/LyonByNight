@@ -260,14 +260,24 @@
     "search_examples": "jazz|techno|rooftop|Bellecour"
   },
   "map": {
-    "results_count": "{count} results",
-    "search_proximity": "Search by proximity",
-    "radius": "Radius",
-    "venues_on_map": "{count} venues on map",
     "my_location": "My location",
     "hide_list": "Hide the list",
     "show_list": "Show the list",
-    "plan_label": "Map of Lyon, {count} venues. The list beside it leads to each one."
+    "plan_label": "Map of Lyon, {count} places. The list beside it leads to each one.",
+    "list": "List of places",
+    "loading": "Loading…",
+    "address": "Around an address",
+    "address_clear": "Clear the address",
+    "whole_city": "All of Lyon",
+    "open_group": "{count} places here: zoom in",
+    "choose": "Add to the route",
+    "unchoose": "Remove from the route",
+    "choose_named": "Add {name} to the route",
+    "unchoose_named": "Remove {name} from the route",
+    "chosen": "{count, plural, one {# place chosen} other {# places chosen}}",
+    "make_route": "Make it a route",
+    "more": "{count, plural, one {Show the last one} other {Show # more places}}",
+    "see": "{count, plural, =0 {No place} one {See the place} other {See the # places}}"
   },
   "footer": {
     "disclaimer": "Hours and prices are indicative: check with the venue before you go.",
@@ -658,6 +668,7 @@
     "away": "{distance} away",
     "google_rating": "{rating} out of 5, {count, plural, one {# review} other {# reviews}}",
     "google_policy": "reviews are not verified",
-    "filter_visite": "First visit"
+    "filter_visite": "First visit",
+    "within": "within {distance}"
   }
 }

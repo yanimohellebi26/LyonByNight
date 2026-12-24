@@ -2,13 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import { LocateFixed } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import type { GuideFiltersState } from "@/hooks/useGuideFilters";
 import { useNearMe } from "@/hooks/useNearMe";
 import { OPENINGS, TOGGLES, type GuideResults } from "@/lib/guide/filters";
+import { formatDistance } from "@/lib/geo/route";
 import { GENRES } from "@/lib/guide/genres";
 import { VILLEURBANNE, ZONES, zoneName } from "@/lib/guide/line";
 import { UNIVERS } from "@/types/guide";
+import { PlaceSymbol } from "./PlaceSymbol";
 import { useLabels } from "./useLabels";
 
 interface GuideFiltersProps {
@@ -19,7 +21,11 @@ interface GuideFiltersProps {
   readonly stacked?: boolean;
   /** Leaves the districts to the plan on screens wide enough to show it. */
   readonly districts?: "always" | "phone";
+  /** Shows the mark of each part of the guide: beside the map, the filter is also its key. */
+  readonly symbols?: boolean;
 }
+
+const RADII = [0.5, 1, 2, 5] as const;
 
 /** One group of choices. On a phone it runs on one line, opened on the choice already made. */
 function Line({
@@ -85,10 +91,17 @@ function Chip({
 }
 
 /** The parts of the guide first, then the kinds of the one chosen, then what a visitor needs. */
-export function GuideFilters({ state, facettes, stacked = false, districts = "always" }: GuideFiltersProps) {
+export function GuideFilters({
+  state,
+  facettes,
+  stacked = false,
+  districts = "always",
+  symbols = false,
+}: GuideFiltersProps) {
   const t = useTranslations("guide");
   const tUnivers = useTranslations("univers");
   const labels = useLabels();
+  const locale = useLocale();
   const { params, filters, set } = state;
   const near = useNearMe((pres) => set({ pres, tri: "distance" }));
 
@@ -96,9 +109,10 @@ export function GuideFilters({ state, facettes, stacked = false, districts = "al
     const next = filters.genre.includes(genre) ? filters.genre.filter((g) => g !== genre) : [...filters.genre, genre];
     set({ genre: next.join(",") || null });
   };
-  const kinds = (filters.univers ? GENRES[filters.univers] : []).filter(
-    (g) => filters.genre.includes(g) || !facettes || facettes.genres[g]
-  );
+  // A must-see can be of a kind from another part: a park among the sports, a view among the leisure.
+  const usual = filters.univers ? GENRES[filters.univers] : [];
+  const others = filters.univers && facettes ? Object.keys(facettes.genres).filter((g) => !usual.includes(g)) : [];
+  const kinds = [...usual, ...others].filter((g) => filters.genre.includes(g) || !facettes || facettes.genres[g]);
   // A filter that would leave nothing is not offered.
   const toggles = TOGGLES.filter((key) => filters[key] || (facettes?.filtres[key] ?? 0) > 0);
 
@@ -113,12 +127,13 @@ export function GuideFilters({ state, facettes, stacked = false, districts = "al
               type="button"
               aria-pressed={active}
               onClick={() => set({ univers: id, genre: null })}
-              className={`shrink-0 border-b-4 pb-0.5 pt-1 font-display font-extrabold leading-tight ${stacked ? "text-2xl" : "text-[1.75rem]"} ${
+              className={`flex shrink-0 items-center gap-1.5 border-b-4 pb-0.5 pt-1 font-display font-extrabold leading-tight ${stacked ? "text-2xl" : "text-[1.75rem]"} ${
                 active
                   ? "border-signal"
                   : "border-transparent text-muted-foreground hover:border-border hover:text-foreground"
               }`}
             >
+              {symbols && id && <PlaceSymbol univers={id} className="size-6" />}
               {id ? tUnivers(id) : t("all")}
             </button>
           );
@@ -162,6 +177,20 @@ export function GuideFilters({ state, facettes, stacked = false, districts = "al
         <p role="status" className="text-[0.95rem]">
           {t(`near_${near.state}`)}
         </p>
+      )}
+
+      {filters.pres && (
+        <Line label={t("radius")} stacked={stacked}>
+          {RADII.map((km) => (
+            <Chip
+              key={km}
+              active={filters.rayon === km}
+              onClick={() => set({ rayon: filters.rayon === km ? null : String(km) })}
+            >
+              {t("within", { distance: formatDistance(km, locale) })}
+            </Chip>
+          ))}
+        </Line>
       )}
 
       <Line

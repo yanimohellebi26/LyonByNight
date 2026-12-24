@@ -36,6 +36,8 @@ interface CityPlanProps {
   /** For a plan only a few centimetres tall: dots and numbers drawn larger. */
   readonly small?: boolean;
   readonly testId?: string;
+  /** Drawn over the dots, for the stretch of plan shown at this instant. */
+  readonly overlay?: (box: PlanBox) => React.ReactNode;
 }
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -91,6 +93,7 @@ export function CityPlan({
   className = "",
   small = false,
   testId = "city-plan",
+  overlay,
 }: CityPlanProps) {
   const box = useSlidingBox(target);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -229,6 +232,8 @@ export function CityPlan({
           <NeighbourName k={k} count={districts.counts?.get(NEIGHBOUR.id)} />
         </g>
       )}
+
+      {overlay?.(box)}
 
       <g className="pointer-events-none">
         {route && marks.length > 1 && (

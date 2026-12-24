@@ -3,7 +3,7 @@ import en from "../../../messages/en.json";
 import fr from "../../../messages/fr.json";
 import { getGuide, getLieu } from "@/lib/data/guide";
 import { UNIVERS } from "@/types/guide";
-import { GENRES, MUST_SEE, universOf } from "./genres";
+import { GENRES, MUST_SEE } from "./genres";
 
 const guide = getGuide();
 
@@ -24,10 +24,7 @@ describe("the guide's data", () => {
     for (const lieu of guide) {
       expect(lieu.genres.length, lieu.slug).toBeGreaterThan(0);
       for (const genre of lieu.genres) {
-        expect(
-          genre === MUST_SEE || universOf(lieu).some((u) => GENRES[u].includes(genre)),
-          `${lieu.slug}: ${genre}`
-        ).toBe(true);
+        expect(fr.genres, lieu.slug).toHaveProperty(genre);
       }
     }
     for (const labels of [fr, en]) {

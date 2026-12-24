@@ -3,7 +3,8 @@
 import Map, { Marker } from "react-map-gl/mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
 import { useTheme } from "@/hooks/useTheme";
-import { MapPinShape } from "./MapPinShape";
+import { PlaceSymbol } from "@/components/guide/PlaceSymbol";
+import type { Univers } from "@/types/guide";
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
 
@@ -13,10 +14,11 @@ export const hasStreetMap = MAPBOX_TOKEN !== "";
 interface MiniMapProps {
   readonly lat: number;
   readonly lng: number;
+  readonly univers: Univers;
   readonly className?: string;
 }
 
-export function MiniMap({ lat, lng, className = "h-48" }: MiniMapProps) {
+export function MiniMap({ lat, lng, univers, className = "h-48" }: MiniMapProps) {
   const { theme } = useTheme();
 
   return (
@@ -29,8 +31,8 @@ export function MiniMap({ lat, lng, className = "h-48" }: MiniMapProps) {
         performanceMetricsCollection={false}
         interactive={false}
       >
-        <Marker latitude={lat} longitude={lng} anchor="bottom">
-          <MapPinShape type="bar" active />
+        <Marker latitude={lat} longitude={lng} anchor="center">
+          <PlaceSymbol univers={univers} active className="size-9" />
         </Marker>
       </Map>
     </div>

@@ -1,304 +1,399 @@
 "use client";
 
-import { useEffect, useState, useCallback } from "react";
-import { useSearchParams } from "next/navigation";
-import { useTranslations, useLocale } from "next-intl";
-import { Search, Loader2, ChevronRight, ChevronLeft, SlidersHorizontal, X, Navigation } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
-import { Slider } from "@/components/ui/slider";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Check, ChevronLeft, ChevronRight, ChevronUp, Plus, Search, SlidersHorizontal } from "lucide-react";
+import { parseAsArrayOf, parseAsString, useQueryState } from "nuqs";
+import { useLocale, useTranslations } from "next-intl";
+import { GuideFilters } from "@/components/guide/GuideFilters";
+import { OpenState } from "@/components/guide/Hours";
+import { PlaceSymbol } from "@/components/guide/PlaceSymbol";
+import { EmptyResults, UnknownNote } from "@/components/guide/ResultNotes";
+import { useLabels } from "@/components/guide/useLabels";
 import { MapView } from "@/components/map/MapView";
-import { LieuMiniCard } from "@/components/cards/LieuMiniCard";
+import { PlaceCard } from "@/components/map/PlaceCard";
 import { AddressSearch } from "@/components/shared/AddressSearch";
-import { QuickFilters, type QuickFiltersValue } from "@/components/filters/QuickFilters";
-import { translateLieu } from "@/lib/utils/translations";
-import type { Lieu } from "@/types";
+import { useDebounce } from "@/hooks/useDebounce";
+import { useGuideFilters } from "@/hooks/useGuideFilters";
+import { useGuidePoints } from "@/hooks/useGuidePoints";
+import { Link } from "@/i18n/navigation";
+import { formatDistance } from "@/lib/geo/route";
+import { TOGGLES, type GuideResults } from "@/lib/guide/filters";
+import { placeLine } from "@/lib/guide/line";
+import type { LieuListe, LieuPoint } from "@/types/guide";
 
-const EMPTY_FILTERS: QuickFiltersValue = {
-  type: null,
-  musique: null,
-  fourchette: null,
-  arrondissement: null,
-};
+const PAGE_SIZE = 30;
+/** A day out rarely holds more. */
+const MAX_CHOSEN = 8;
+
+interface Answer {
+  readonly query: string;
+  readonly data: readonly LieuListe[];
+  readonly page: number;
+  readonly meta: Omit<GuideResults, "lieux"> & { readonly total: number; readonly pages: number };
+}
+
+const ICON_BUTTON = "grid size-11 shrink-0 place-items-center rounded-sm";
 
 export default function CartePage() {
-  const t = useTranslations("nav");
-  const tCommon = useTranslations("common");
-  const tFilters = useTranslations("filters");
-  const tMap = useTranslations("map");
+  const t = useTranslations("map");
+  const tNav = useTranslations("nav");
+  const tGuide = useTranslations("guide");
   const locale = useLocale();
-  const focusSlug = useSearchParams().get("lieu");
+  const labels = useLabels();
 
-  const [lieux, setLieux] = useState<Lieu[]>([]);
+  const state = useGuideFilters();
+  const { params, filters, set, query, active: hasFilter } = state;
+  const [focusSlug, setFocusSlug] = useQueryState("lieu", parseAsString);
+  const [chosen, setChosen] = useQueryState("choix", parseAsArrayOf(parseAsString).withDefault([]));
+
+  const [answer, setAnswer] = useState<Answer | null>(null);
   const [loading, setLoading] = useState(true);
-  const [search, setSearch] = useState("");
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
-  const [panelOpen, setPanelOpen] = useState(focusSlug === null);
+  const [error, setError] = useState(false);
+  const [page, setPage] = useState(1);
+  const [search, setSearch] = useState(params.q ?? "");
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const [panelOpen, setPanelOpen] = useState(true);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [filters, setFilters] = useState<QuickFiltersValue>(EMPTY_FILTERS);
+  const debounced = useDebounce(search, 300);
 
-  /* Geo search state */
-  const [geoCenter, setGeoCenter] = useState<{
-    lat: number;
-    lng: number;
-    label: string;
-  } | null>(null);
-  const [radiusKm, setRadiusKm] = useState(2);
-
-  const activeFilterCount =
-    (filters.type ? 1 : 0) +
-    (filters.musique?.split(",").length ?? 0) +
-    (filters.fourchette ? 1 : 0) +
-    (filters.arrondissement ? 1 : 0);
-
-  /* Build query params from filters */
-  const buildParams = useCallback(() => {
-    const params = new URLSearchParams({ limit: "1000" });
-    if (search) params.set("q", search);
-    if (filters.type) params.set("type", filters.type);
-    if (filters.musique) params.set("musique", filters.musique);
-    if (filters.fourchette) params.set("fourchette", filters.fourchette);
-    if (filters.arrondissement) params.set("arrondissement", filters.arrondissement);
-    if (geoCenter) {
-      params.set("lat", geoCenter.lat.toString());
-      params.set("lng", geoCenter.lng.toString());
-      params.set("rayon_km", radiusKm.toString());
-      params.set("sort", "distance");
-    }
-    return params;
-  }, [search, filters, geoCenter, radiusKm]);
+  const mapQuery = query(["page", "tri"]);
+  const listQuery = query(["page"]);
+  const { points } = useGuidePoints(mapQuery);
 
   useEffect(() => {
+    if (debounced !== (params.q ?? "")) set({ q: debounced || null });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [debounced]);
+
+  const wanted = answer?.query === listQuery ? page : 1;
+  useEffect(() => {
+    const controller = new AbortController();
     async function load() {
       setLoading(true);
+      setError(false);
       try {
-        const res = await fetch(`/api/lieux?${buildParams().toString()}`);
+        const res = await fetch(`/api/guide?${listQuery}&limit=${PAGE_SIZE}&page=${wanted}`, {
+          signal: controller.signal,
+        });
         const json = await res.json();
-        if (json.success) setLieux(json.data.map((l: Lieu) => translateLieu(l, locale)));
+        if (!json.success) throw new Error("api");
+        setAnswer((before) => ({
+          query: listQuery,
+          page: wanted,
+          meta: json.meta,
+          data: wanted > 1 && before?.query === listQuery ? [...before.data, ...json.data] : json.data,
+        }));
+        if (wanted === 1) setPage(1);
+        setLoading(false);
       } catch {
-        /* noop */
-      } finally {
+        if (controller.signal.aborted) return;
+        setError(true);
         setLoading(false);
       }
     }
-    load();
-  }, [buildParams, locale]);
+    if (!(answer?.query === listQuery && answer.page >= wanted)) void load();
+    return () => controller.abort();
+    // `answer` only says what is already here
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [listQuery, wanted]);
 
-  const geoLieux = lieux.filter((l) => l.coordonnees != null);
+  /* The place in the address is the one shown: a link to it can be shared. */
+  const selected = useMemo(() => points.find((p) => p.slug === focusSlug) ?? null, [points, focusSlug]);
+  const select = useCallback(
+    (place: Pick<LieuPoint, "slug"> | null) => {
+      void setFocusSlug(place?.slug ?? null);
+      if (place) setSheetOpen(false);
+    },
+    [setFocusSlug]
+  );
+  const [seen, setSeen] = useState<ReadonlyMap<string, LieuPoint>>(new Map());
+  const fresh = points.filter((p) => chosen.includes(p.slug) && !seen.has(p.slug));
+  // A filter can hide a chosen place: it stays in the route all the same.
+  if (fresh.length > 0) setSeen(new Map([...seen, ...fresh.map((p) => [p.slug, p] as const)]));
+  const picked = useMemo(() => chosen.flatMap((slug) => seen.get(slug) ?? []), [chosen, seen]);
+  const toggleChosen = (slug: string) =>
+    void setChosen(
+      chosen.includes(slug)
+        ? chosen.length > 1
+          ? chosen.filter((s) => s !== slug)
+          : null
+        : chosen.length < MAX_CHOSEN
+          ? [...chosen, slug]
+          : chosen
+    );
 
-  return (
-    <div className="relative h-[calc(100dvh-8rem)] overflow-hidden md:h-[calc(100dvh-4rem)]">
-      <h1 className="sr-only">{t("map")}</h1>
+  const around = useMemo(
+    () => (filters.pres ? { ...filters.pres, radius: filters.rayon } : null),
+    [filters.pres, filters.rayon]
+  );
+  const filterCount =
+    TOGGLES.filter((k) => filters[k]).length +
+    [filters.univers, filters.genre.length, filters.ouvert, filters.arrondissement, filters.pres].filter(Boolean)
+      .length;
+  const total = answer?.meta.total;
+  const listRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    listRef.current?.scrollTo({ top: 0 });
+  }, [listQuery]);
 
-      {/* ── Filter bar (top overlay) ──
-          Spans the full width but lets clicks through its empty space,
-          so the side panel's fold button underneath stays clickable. */}
-      <div className="pointer-events-none absolute left-0 right-0 top-0 z-20 flex items-center gap-2 px-3 py-2 [&>*]:pointer-events-auto">
-        <Button
-          variant={filtersOpen ? "default" : "outline"}
-          size="sm"
-          className={`h-10 gap-1.5 px-3 text-base ${filtersOpen ? "" : "bg-background"}`}
-          onClick={() => setFiltersOpen((v) => !v)}
-        >
-          <SlidersHorizontal className="h-4 w-4" />
-          {tFilters("title")}
-          {activeFilterCount > 0 && (
-            <span className="flex h-5 w-5 items-center justify-center rounded-full bg-primary-foreground text-[10px] font-bold text-primary">
-              {activeFilterCount}
-            </span>
-          )}
-        </Button>
-
-        {activeFilterCount > 0 && (
-          <Button
-            variant="ghost"
-            size="sm"
-            className="h-10 gap-1 bg-background text-base"
-            onClick={() => setFilters(EMPTY_FILTERS)}
-          >
-            <X className="h-3.5 w-3.5" />
-            {tFilters("clear")}
-          </Button>
-        )}
-
-        <Button
-          variant="outline"
-          size="sm"
-          className="ml-auto h-10 gap-1.5 bg-background px-3 text-base"
+  const filterPanel = (
+    <div className="space-y-4">
+      <GuideFilters state={state} facettes={answer?.meta.facettes ?? null} stacked symbols />
+      <AddressSearch
+        onSelect={(lat, lng) => set({ pres: `${lat.toFixed(4)},${lng.toFixed(4)}`, rayon: "1", tri: "distance" })}
+        onClear={() => set({ pres: null, rayon: null, tri: null })}
+        placeholder={t("address")}
+      />
+      {hasFilter && (
+        <button
+          type="button"
           onClick={() => {
-            if (navigator.geolocation) {
-              navigator.geolocation.getCurrentPosition(
-                (pos) => {
-                  setGeoCenter({
-                    lat: pos.coords.latitude,
-                    lng: pos.coords.longitude,
-                    label: tMap("my_location"),
-                  });
-                  setRadiusKm(2);
-                },
-                () => {
-                  /* permission denied or error */
-                }
-              );
-            }
+            state.clear();
+            setSearch("");
           }}
+          className="min-h-9 underline underline-offset-4 hover:no-underline"
         >
-          <Navigation className="h-4 w-4" />
-          <span className="hidden sm:inline">{tMap("my_location")}</span>
-        </Button>
-      </div>
+          {tGuide("clear")}
+        </button>
+      )}
+    </div>
+  );
 
-      {/* ── Filter panel dropdown ── */}
-      {filtersOpen && (
-        <div className="absolute left-3 top-12 z-20 w-80 max-h-[calc(100%-4rem)] max-w-[calc(100%-1.5rem)] space-y-4 overflow-y-auto rounded-sm border-2 border-primary bg-background p-4">
-          <QuickFilters
-            stacked
-            filters={filters}
-            onFilterChange={(updates) => setFilters((prev) => ({ ...prev, ...updates }))}
-          />
-
-          <p className="text-sm text-muted-foreground">{tMap("results_count", { count: geoLieux.length })}</p>
-
-          {/* Geo search */}
-          <div className="border-t pt-3">
-            <p className="mb-1.5 text-sm font-medium text-muted-foreground">{tMap("search_proximity")}</p>
-            <AddressSearch
-              onSelect={(lat, lng, label) => setGeoCenter({ lat, lng, label })}
-              onClear={() => setGeoCenter(null)}
-              placeholder={tFilters("address_placeholder")}
-              className="mb-2"
-            />
-            {geoCenter && (
-              <div>
-                <p className="mb-1 text-sm text-muted-foreground">
-                  {tMap("radius")} : <span className="text-foreground font-medium">{radiusKm} km</span>
-                </p>
-                <Slider
-                  min={0.5}
-                  max={10}
-                  step={0.5}
-                  value={[radiusKm]}
-                  onValueChange={(v) => setRadiusKm(Array.isArray(v) ? (v[0] ?? 2) : 2)}
-                  className="py-2"
-                />
-                <div className="flex justify-between text-[10px] text-muted-foreground">
-                  <span>0.5 km</span>
-                  <span>10 km</span>
-                </div>
-              </div>
-            )}
-          </div>
+  const list = (
+    <>
+      {answer && !error && answer.meta.inconnus.total > 0 && (
+        <div className="px-4 pt-3">
+          <UnknownNote state={state} results={answer.meta} />
         </div>
       )}
-
-      {/* ── Side panel: sidebar on desktop, bottom sheet on mobile ── */}
-      {/* Desktop sidebar */}
-      <div
-        className={`absolute left-0 top-0 z-10 hidden h-full transition-transform duration-300 md:flex ${
-          // Slide by the panel's width (w-80) only, so the fold button stays on screen.
-          panelOpen ? "translate-x-0" : "-translate-x-80"
-        }`}
-      >
-        <div className="flex h-full w-80 flex-col border-r-2 border-r-primary bg-background">
-          <div className="border-b p-3 pt-16">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder={tFilters("search_placeholder")}
-                aria-label={tFilters("search_label")}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-9"
-              />
-            </div>
-            <p className="mt-2 text-sm text-muted-foreground">{tMap("venues_on_map", { count: geoLieux.length })}</p>
-          </div>
-          <div className="flex-1 overflow-y-auto">
-            {loading ? (
-              <div className="flex justify-center py-10">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
-              </div>
-            ) : geoLieux.length === 0 ? (
-              <p className="py-10 text-center text-sm text-muted-foreground">{tCommon("no_results")}</p>
-            ) : (
-              geoLieux.map((lieu) => (
-                <LieuMiniCard key={lieu.id} lieu={lieu} isActive={hoveredId === lieu.id} onHover={setHoveredId} />
-              ))
-            )}
-          </div>
+      {error ? (
+        <p role="alert" className="px-4 py-6">
+          {tGuide("error_loading")}
+        </p>
+      ) : answer && answer.data.length === 0 ? (
+        <div className="px-4">
+          <EmptyResults state={state} results={answer.meta} />
         </div>
-
-        {/* Toggle button */}
-        <button
-          onClick={() => setPanelOpen((v) => !v)}
-          aria-label={panelOpen ? tMap("hide_list") : tMap("show_list")}
-          aria-expanded={panelOpen}
-          className="mt-16 flex h-10 w-6 items-center justify-center border-2 border-l-0 border-primary bg-background text-muted-foreground hover:text-foreground"
-        >
-          {panelOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
-        </button>
-      </div>
-
-      {/* Mobile bottom sheet */}
-      <div
-        className={`absolute bottom-0 left-0 right-0 z-10 flex flex-col md:hidden transition-transform duration-300 ${
-          panelOpen ? "translate-y-0" : "translate-y-[calc(100%-2.5rem)]"
-        }`}
-      >
-        {/* Drag handle */}
-        <button
-          onClick={() => setPanelOpen((v) => !v)}
-          aria-label={panelOpen ? tMap("hide_list") : tMap("show_list")}
-          aria-expanded={panelOpen}
-          className="flex h-10 items-center justify-center gap-2 border-t-2 border-primary bg-background font-semibold"
-        >
-          <ChevronRight
-            className={`size-4 transition-transform ${panelOpen ? "rotate-90" : "-rotate-90"}`}
-            aria-hidden="true"
-          />
-          {panelOpen ? tMap("hide_list") : tMap("show_list")}
-        </button>
-        <div className="flex h-[38dvh] flex-col border-t bg-background">
-          <div className="border-b px-3 py-2">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                placeholder={tFilters("search_placeholder")}
-                aria-label={tFilters("search_label")}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                className="pl-9"
-              />
-            </div>
-            <p className="mt-1 text-sm text-muted-foreground">{tMap("venues_on_map", { count: geoLieux.length })}</p>
-          </div>
-          <div className="flex-1 overflow-y-auto">
-            {loading ? (
-              <div className="flex justify-center py-6">
-                <Loader2 className="h-6 w-6 animate-spin text-primary" />
-              </div>
-            ) : geoLieux.length === 0 ? (
-              <p className="py-6 text-center text-sm text-muted-foreground">{tCommon("no_results")}</p>
-            ) : (
-              geoLieux.map((lieu) => (
-                <LieuMiniCard key={lieu.id} lieu={lieu} isActive={hoveredId === lieu.id} onHover={setHoveredId} />
-              ))
-            )}
-          </div>
+      ) : (
+        <ul className={`transition-opacity ${loading && wanted === 1 ? "opacity-50" : ""}`}>
+          {answer?.data.map((lieu) => {
+            const isChosen = chosen.includes(lieu.slug);
+            return (
+              <li
+                key={lieu.id}
+                data-testid="map-row"
+                onMouseEnter={() => setActiveId(lieu.id)}
+                onMouseLeave={() => setActiveId(null)}
+                className={`flex items-start gap-1 border-b py-1 pl-4 pr-2 ${
+                  lieu.slug === focusSlug ? "bg-secondary" : "hover:bg-secondary"
+                }`}
+              >
+                <button
+                  type="button"
+                  onClick={() => select(lieu)}
+                  onFocus={() => setActiveId(lieu.id)}
+                  onBlur={() => setActiveId(null)}
+                  className="flex min-w-0 flex-1 gap-3 py-1.5 text-left"
+                >
+                  <PlaceSymbol univers={lieu.univers} className="mt-0.5 size-7" />
+                  <span className="min-w-0">
+                    <span className="block font-display text-2xl font-extrabold leading-none">{lieu.nom}</span>
+                    <span className="mt-1 block text-[0.95rem]">
+                      {[labels.kind(lieu), labels.price(lieu)].filter(Boolean).join(", ")}
+                    </span>
+                    <span className="block text-[0.95rem] text-muted-foreground">
+                      {[
+                        lieu.distance !== undefined &&
+                          tGuide("away", { distance: formatDistance(lieu.distance, locale) }),
+                        placeLine(lieu),
+                      ]
+                        .filter(Boolean)
+                        .join(", ")}
+                    </span>
+                    <span className="block text-[0.95rem]">
+                      <OpenState lieu={lieu} />
+                    </span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={isChosen}
+                  aria-label={t(isChosen ? "unchoose_named" : "choose_named", { name: lieu.nom })}
+                  disabled={!isChosen && chosen.length >= MAX_CHOSEN}
+                  onClick={() => toggleChosen(lieu.slug)}
+                  className={`${ICON_BUTTON} disabled:opacity-40 ${
+                    isChosen ? "bg-signal text-signal-foreground" : "text-muted-foreground hover:bg-background"
+                  }`}
+                >
+                  {isChosen ? <Check className="size-5" /> : <Plus className="size-5" />}
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+      {answer && answer.page < answer.meta.pages && !error && (
+        <div className="p-4">
+          <button
+            type="button"
+            disabled={loading}
+            onClick={() => setPage(answer.page + 1)}
+            className="min-h-11 w-full rounded-sm border border-input font-semibold hover:bg-secondary"
+          >
+            {t("more", { count: Math.min(PAGE_SIZE, answer.meta.total - answer.data.length) })}
+          </button>
         </div>
-      </div>
+      )}
+    </>
+  );
 
-      {/* ── Map ── */}
-      <MapView
-        lieux={lieux}
-        hoveredId={hoveredId}
-        onHover={setHoveredId}
-        className="h-full w-full"
-        focusSlug={focusSlug}
-        drawnInset={panelOpen ? "pb-[calc(38dvh+2.5rem)] md:pb-0 md:pl-80" : "pb-10 md:pb-0"}
-        controlsOffsetTop={56} // below the filter bar, which covered the zoom-in button
-        radiusCircle={geoCenter ? { lat: geoCenter.lat, lng: geoCenter.lng, radiusKm } : null}
+  const searchField = (
+    <div className="relative min-w-0 flex-1">
+      <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+      <input
+        type="search"
+        aria-label={tGuide("search_label")}
+        placeholder={tGuide("search_placeholder")}
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+        className="h-11 w-full rounded-sm border border-input bg-card pl-9 pr-3 text-base placeholder:text-muted-foreground"
       />
+    </div>
+  );
+  const filterButton = (
+    <button
+      type="button"
+      aria-expanded={filtersOpen}
+      onClick={() => setFiltersOpen((v) => !v)}
+      className={`flex h-11 shrink-0 items-center gap-2 rounded-sm border px-3 font-semibold ${
+        filterCount > 0 ? "border-signal bg-signal text-signal-foreground" : "border-input bg-card hover:bg-secondary"
+      }`}
+    >
+      <SlidersHorizontal className="size-4" aria-hidden="true" />
+      {tGuide("filters")}
+      {filterCount > 0 && <span className="tabular-nums">{filterCount}</span>}
+    </button>
+  );
+  const count = total === undefined ? t("loading") : tGuide("results", { count: total });
+
+  return (
+    <div className="relative flex h-[calc(100dvh-8rem)] overflow-hidden md:h-[calc(100dvh-4rem)]">
+      <h1 className="sr-only">{tNav("map")}</h1>
+
+      {/* Beside the map from a tablet up */}
+      <aside
+        aria-label={t("list")}
+        className={`hidden w-[21rem] shrink-0 flex-col border-r-2 border-primary bg-background lg:w-[25rem] ${panelOpen ? "md:flex" : ""}`}
+      >
+        <div className="flex gap-2 border-b p-3">
+          {searchField}
+          {filterButton}
+        </div>
+        <div ref={listRef} className="min-h-0 flex-1 overflow-y-auto">
+          {filtersOpen && <div className="border-b-2 border-primary p-4">{filterPanel}</div>}
+          <p aria-live="polite" className="border-b px-4 py-2 font-semibold" data-testid="map-count">
+            {count}
+          </p>
+          {list}
+        </div>
+      </aside>
+
+      <div className="relative min-w-0 flex-1">
+        <MapView
+          places={points}
+          chosen={picked}
+          selected={selected}
+          onSelect={select}
+          activeId={activeId}
+          around={around}
+          district={filters.arrondissement}
+          className="h-full w-full"
+        />
+
+        <button
+          type="button"
+          onClick={() => setPanelOpen((v) => !v)}
+          aria-label={t(panelOpen ? "hide_list" : "show_list")}
+          aria-expanded={panelOpen}
+          className="absolute left-0 top-3 z-10 hidden h-11 w-8 place-items-center border-2 border-l-0 border-primary bg-background hover:bg-secondary md:grid"
+        >
+          {panelOpen ? <ChevronLeft className="size-5" /> : <ChevronRight className="size-5" />}
+        </button>
+
+        {/* Over the map on a phone */}
+        <div className="absolute inset-x-0 top-0 z-20 flex gap-2 bg-background p-2 md:hidden">
+          {searchField}
+          {filterButton}
+        </div>
+        {filtersOpen && (
+          <div className="absolute inset-0 top-[3.75rem] z-20 flex flex-col bg-background md:hidden">
+            <div className="min-h-0 flex-1 overflow-y-auto border-t p-4">{filterPanel}</div>
+            <div className="border-t p-3">
+              <button
+                type="button"
+                onClick={() => setFiltersOpen(false)}
+                className="min-h-12 w-full rounded-sm bg-primary font-semibold text-primary-foreground"
+              >
+                {t("see", { count: total ?? 0 })}
+              </button>
+            </div>
+          </div>
+        )}
+
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2 [&>*]:pointer-events-auto">
+          {selected && !sheetOpen && (
+            <div className="mx-3 md:mb-1 md:ml-auto md:mr-6 md:w-80">
+              <PlaceCard
+                key={selected.id}
+                place={selected}
+                chosen={chosen.includes(selected.slug)}
+                onChoose={() => toggleChosen(selected.slug)}
+                onClose={() => select(null)}
+              />
+            </div>
+          )}
+          {chosen.length > 0 && !sheetOpen && (
+            <div
+              className="mx-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-2 border-primary bg-background py-1.5 pl-3 pr-1.5 md:mb-6 md:ml-auto md:mr-6 md:w-80"
+              data-testid="map-choice"
+            >
+              <p>
+                {t("chosen", { count: chosen.length })}{" "}
+                <button
+                  type="button"
+                  onClick={() => void setChosen(null)}
+                  className="min-h-9 underline underline-offset-4 hover:no-underline"
+                >
+                  {tGuide("compare_clear")}
+                </button>
+              </p>
+              <Link
+                href={`/visiter?lieux=${chosen.join(",")}`}
+                className="flex min-h-10 items-center rounded-sm bg-primary px-3 font-semibold text-primary-foreground"
+              >
+                {t("make_route")}
+              </Link>
+            </div>
+          )}
+          {/* The list, on a phone */}
+          <div className="flex flex-col border-t-2 border-primary bg-background md:hidden">
+            <button
+              type="button"
+              onClick={() => setSheetOpen((v) => !v)}
+              aria-expanded={sheetOpen}
+              className="flex min-h-12 items-center justify-between px-4 font-semibold"
+            >
+              {count}
+              <span className="flex items-center gap-1 font-normal">
+                {t(sheetOpen ? "hide_list" : "show_list")}
+                <ChevronUp className={`size-5 transition-transform ${sheetOpen ? "rotate-180" : ""}`} />
+              </span>
+            </button>
+            {sheetOpen && <div className="h-[52dvh] overflow-y-auto border-t">{list}</div>}
+          </div>
+        </div>
+      </div>
     </div>
   );
 }

@@ -4,7 +4,9 @@ import { useState, useRef, useEffect, useCallback } from "react";
 import { MapPin, Loader2, X, LocateFixed } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { useGeolocation } from "@/hooks/useGeolocation";
+import { useTranslations } from "next-intl";
+import { parsePoint } from "@/lib/guide/filters";
+import { useNearMe } from "@/hooks/useNearMe";
 
 interface AddressResult {
   readonly display_name: string;
@@ -19,12 +21,7 @@ interface AddressSearchProps {
   readonly className?: string;
 }
 
-export function AddressSearch({
-  onSelect,
-  onClear,
-  placeholder = "Adresse ou lieu…",
-  className,
-}: AddressSearchProps) {
+export function AddressSearch({ onSelect, onClear, placeholder, className }: AddressSearchProps) {
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<AddressResult[]>([]);
   const [loading, setLoading] = useState(false);
@@ -32,15 +29,21 @@ export function AddressSearch({
   const [selectedLabel, setSelectedLabel] = useState<string | null>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const geo = useGeolocation();
+  const t = useTranslations("map");
+  const near = useNearMe((point) => {
+    const at = parsePoint(point);
+    if (!at) return;
+    const label = t("my_location");
+    setSelectedLabel(label);
+    setQuery(label);
+    setOpen(false);
+    onSelect(at.lat, at.lng, label);
+  });
 
   /* Close dropdown on outside click */
   useEffect(() => {
     function handleClick(e: MouseEvent) {
-      if (
-        containerRef.current &&
-        !containerRef.current.contains(e.target as Node)
-      ) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     }
@@ -65,10 +68,9 @@ export function AddressSearch({
           limit: "5",
           addressdetails: "1",
         });
-        const res = await fetch(
-          `https://nominatim.openstreetmap.org/search?${params}`,
-          { headers: { "Accept-Language": "fr" } }
-        );
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?${params}`, {
+          headers: { "Accept-Language": "fr" },
+        });
         const data: AddressResult[] = await res.json();
         setResults(data);
         setOpen(data.length > 0);
@@ -96,16 +98,6 @@ export function AddressSearch({
     onSelect(lat, lng, label);
   };
 
-  const handleGeolocate = () => {
-    if (geo.latitude != null && geo.longitude != null) {
-      const label = document.documentElement.lang === "en" ? "My location" : "Ma position";
-      setSelectedLabel(label);
-      setQuery(label);
-      setOpen(false);
-      onSelect(geo.latitude, geo.longitude, label);
-    }
-  };
-
   const handleClear = () => {
     setQuery("");
     setSelectedLabel(null);
@@ -121,7 +113,8 @@ export function AddressSearch({
           <Input
             value={query}
             onChange={(e) => handleInputChange(e.target.value)}
-            placeholder={placeholder}
+            placeholder={placeholder ?? t("address")}
+            aria-label={placeholder ?? t("address")}
             className="pl-9 pr-8"
           />
           {loading && (
@@ -131,7 +124,7 @@ export function AddressSearch({
             <button
               onClick={handleClear}
               className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
-              aria-label="Clear address"
+              aria-label={t("address_clear")}
             >
               <X className="h-3.5 w-3.5" />
             </button>
@@ -141,10 +134,10 @@ export function AddressSearch({
           variant="outline"
           size="icon"
           className="shrink-0"
-          onClick={handleGeolocate}
-          disabled={geo.loading || geo.error != null}
-          title="Utiliser ma position"
-          aria-label="Use my location"
+          onClick={near.locate}
+          disabled={near.state === "asking"}
+          title={t("my_location")}
+          aria-label={t("my_location")}
         >
           <LocateFixed className="h-4 w-4" />
         </Button>
@@ -160,9 +153,7 @@ export function AddressSearch({
               className="flex w-full items-start gap-2 px-3 py-2.5 text-left text-sm hover:bg-secondary transition-colors first:rounded-t-xl last:rounded-b-xl"
             >
               <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-              <span className="line-clamp-2">
-                {r.display_name.split(",").slice(0, 3).join(",")}
-              </span>
+              <span className="line-clamp-2">{r.display_name.split(",").slice(0, 3).join(",")}</span>
             </button>
           ))}
         </div>

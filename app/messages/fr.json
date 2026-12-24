@@ -260,14 +260,24 @@
     "search_examples": "jazz|techno|rooftop|Bellecour"
   },
   "map": {
-    "results_count": "{count} résultats",
-    "search_proximity": "Recherche par proximité",
-    "radius": "Rayon",
-    "venues_on_map": "{count} lieux sur la carte",
     "my_location": "Ma position",
     "hide_list": "Masquer la liste",
     "show_list": "Afficher la liste",
-    "plan_label": "Plan de Lyon, {count} lieux. La liste à côté mène à chacun."
+    "plan_label": "Plan de Lyon, {count} adresses. La liste à côté mène à chacune.",
+    "list": "Liste des adresses",
+    "loading": "Chargement…",
+    "address": "Autour d'une adresse",
+    "address_clear": "Effacer l'adresse",
+    "whole_city": "Tout Lyon",
+    "open_group": "{count} adresses ici : zoomer",
+    "choose": "Ajouter au parcours",
+    "unchoose": "Retirer du parcours",
+    "choose_named": "Ajouter {name} au parcours",
+    "unchoose_named": "Retirer {name} du parcours",
+    "chosen": "{count, plural, one {# adresse choisie} other {# adresses choisies}}",
+    "make_route": "En faire un parcours",
+    "more": "{count, plural, one {Afficher la dernière} other {Afficher # adresses de plus}}",
+    "see": "{count, plural, =0 {Aucune adresse} one {Voir l'adresse} other {Voir les # adresses}}"
   },
   "footer": {
     "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",
@@ -658,6 +668,7 @@
     "away": "à {distance}",
     "google_rating": "{rating} sur 5, {count, plural, one {# avis} other {# avis}}",
     "google_policy": "avis non vérifiés",
-    "filter_visite": "Première visite"
+    "filter_visite": "Première visite",
+    "within": "à moins de {distance}"
   }
 }

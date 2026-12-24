@@ -20,7 +20,6 @@ export const GENRES: Record<Univers, readonly string[]> = {
     "peniche",
     "lgbt",
     "etudiant",
-    "vue",
   ],
   manger: ["bouchon", "restaurant", "vegetarien", "boulangerie", "marche", "chocolatier", "glacier"],
   culture: ["musee", "theatre", "salle", "cinema", "galerie", "bibliotheque", "centre-culturel"],
