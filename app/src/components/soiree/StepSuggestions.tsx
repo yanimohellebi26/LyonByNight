@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { LieuRowSkeletons } from "@/components/cards/LieuRow";
+import { NightBar } from "@/components/night/NightBar";
 import { Button } from "@/components/ui/button";
+import { orderStops } from "@/lib/geo/route";
 import type { VibeKey } from "@/lib/soiree/vibes";
 import { formatHour } from "@/lib/utils/event-time";
 import { cityOf, drinkPrice, rating, streetOf } from "@/lib/utils/lieu-line";
@@ -18,6 +20,8 @@ interface StepSuggestionsProps {
   readonly onSelectedVenuesChange: (venues: Lieu[]) => void;
   readonly selectedEvents: readonly Evenement[];
   readonly onSelectedEventsChange: (events: Evenement[]) => void;
+  /** The venue under the pointer, named on the plan */
+  readonly onActive: (id: string | null) => void;
   readonly onNext: () => void;
   readonly onBack: () => void;
 }
@@ -26,33 +30,42 @@ interface PickProps {
   readonly name: string;
   readonly detail: string;
   readonly picked: boolean;
+  /** Place on the route drawn on the plan */
+  readonly stop?: number;
   readonly onToggle: () => void;
+  readonly onActive?: (active: boolean) => void;
   readonly testId: string;
+  readonly children?: React.ReactNode;
 }
 
-function Pick({ name, detail, picked, onToggle, testId }: PickProps) {
+function Pick({ name, detail, picked, stop, onToggle, onActive, testId, children }: PickProps) {
   return (
     <button
       type="button"
+      onMouseEnter={() => onActive?.(true)}
+      onMouseLeave={() => onActive?.(false)}
+      onFocus={() => onActive?.(true)}
+      onBlur={() => onActive?.(false)}
       data-testid={testId}
       aria-pressed={picked}
       onClick={onToggle}
-      className="flex w-full items-center gap-4 border-b py-3 text-left hover:bg-secondary"
+      className="flex w-full items-center gap-4 border-b py-3 text-left hover:bg-card"
     >
       <span
         aria-hidden="true"
-        className={`ml-1 grid size-6 shrink-0 place-items-center rounded-sm border-2 ${
+        className={`ml-1 grid size-9 shrink-0 place-items-center border-2 font-bold ${stop ? "rounded-full" : "rounded-sm"} ${
           picked ? "border-signal bg-signal text-signal-foreground" : "border-input"
         }`}
       >
-        {picked && <Check className="size-4" strokeWidth={3} />}
+        {picked && (stop ?? <Check className="size-5" strokeWidth={3} />)}
       </span>
-      <span className="min-w-0">
-        <span data-testid="name" className="block font-display text-2xl font-extrabold leading-none">
+      <span className="min-w-0 flex-1">
+        <span data-testid="name" className="block font-display text-[1.75rem] font-extrabold leading-none">
           {name}
         </span>
         <span className="mt-1 block text-[0.95rem] text-muted-foreground">{detail}</span>
       </span>
+      {children}
     </button>
   );
 }
@@ -72,6 +85,7 @@ export function StepSuggestions({
   onSelectedVenuesChange,
   selectedEvents,
   onSelectedEventsChange,
+  onActive,
   onNext,
   onBack,
 }: StepSuggestionsProps) {
@@ -89,7 +103,7 @@ export function StepSuggestions({
       })
       .then(([rawVenues, rawEvents]) => {
         if (cancelled) return;
-        const venues = rawVenues.map((l) => translateLieu(l, locale));
+        const venues = orderStops(rawVenues.map((l) => translateLieu(l, locale)));
         setFound({ venues, events: rawEvents.map((e) => translateEvent(e, locale)) });
         // Start from the whole list: the visitor removes what they do not want.
         if (selectedVenues.length === 0) onSelectedVenuesChange(venues);
@@ -100,6 +114,9 @@ export function StepSuggestions({
     // Only fetch on mount / when vibes or date change
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date, vibes]);
+
+  const day = new Date(`${date}T12:00:00Z`).getUTCDay();
+  const closed = <span className="text-[0.95rem] font-semibold">{t("closed_that_day")}</span>;
 
   if (!found) {
     return (
@@ -125,10 +142,13 @@ export function StepSuggestions({
     <div className="space-y-8">
       {found.venues.length > 0 && (
         <section>
-          <h2 className="mb-3 text-3xl">{t("venues")}</h2>
+          <h2 className="text-3xl">{t("venues")}</h2>
+          <p className="mb-3 mt-1 text-muted-foreground">{t("venues_note")}</p>
           <div className="border-t-2 border-primary">
             {found.venues.map((l) => (
               <Pick
+                stop={selectedVenues.findIndex((v) => v.id === l.id) + 1}
+                onActive={(active) => onActive(active ? l.id : null)}
                 key={l.id}
                 testId="venue-suggestion"
                 name={l.nom}
@@ -142,7 +162,9 @@ export function StepSuggestions({
                   .join(", ")}
                 picked={selectedVenues.some((v) => v.id === l.id)}
                 onToggle={() => onSelectedVenuesChange(toggled(selectedVenues, l))}
-              />
+              >
+                <NightBar horaires={l.horaires} day={day} fallback={closed} className="hidden w-36 shrink-0 sm:block" />
+              </Pick>
             ))}
           </div>
         </section>

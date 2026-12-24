@@ -24,13 +24,18 @@ const TYPE_LABELS: Record<string, string> = {
   sport: "type_sport_single",
 };
 
-function EventLine({ event }: { readonly event: Evenement }) {
+interface EventLineProps {
+  readonly event: Evenement;
+  readonly className?: string;
+}
+
+export function EventLine({ event, className = "border-b last:border-b-0" }: EventLineProps) {
   const t = useTranslations("events");
   // Several sources only give the city: that says nothing in a guide to Lyon.
   const venue = event.lieu_nom && !/^lyon$/i.test(event.lieu_nom) ? event.lieu_nom : null;
 
   return (
-    <li className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 border-b py-3 last:border-b-0">
+    <li className={`grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 py-3 ${className}`}>
       <div className="min-w-0">
         <h3 className="font-display text-[1.6rem] font-extrabold leading-[1.05]">
           {event.url ? (

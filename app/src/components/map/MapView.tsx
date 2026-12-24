@@ -1,20 +1,15 @@
 "use client";
 
 import { useRef, useState, useCallback, useEffect, useMemo } from "react";
-import Map, {
-  Marker,
-  Popup,
-  NavigationControl,
-  GeolocateControl,
-  Source,
-  Layer,
-} from "react-map-gl/mapbox";
+import Map, { Marker, Popup, NavigationControl, GeolocateControl, Source, Layer } from "react-map-gl/mapbox";
 import type { MapRef } from "react-map-gl/mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
 import Supercluster from "supercluster";
 import type { Lieu } from "@/types";
 import { LieuMiniCard } from "@/components/cards/LieuMiniCard";
 import { useTheme } from "@/hooks/useTheme";
+import { inkFor } from "@/lib/map/ink";
+import { DrawnMap } from "./DrawnMap";
 import { MapPinShape } from "./MapPinShape";
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
@@ -25,12 +20,17 @@ const LYON_CENTER = { latitude: 45.7578, longitude: 4.832, zoom: 13 };
 /* The red ink of each theme, for the layers Mapbox paints itself */
 const SIGNAL = { light: "#FF4A4A", dark: "#FF7B74" } as const;
 
+/** Mapbox draws with WebGL 2: without it (old or locked browsers), its canvas stays blank. */
+function canDrawStreets(): boolean {
+  try {
+    return document.createElement("canvas").getContext("webgl2") !== null;
+  } catch {
+    return false;
+  }
+}
+
 /* Generate a GeoJSON circle polygon (64 points) */
-function createCircleGeoJSON(
-  lat: number,
-  lng: number,
-  radiusKm: number
-): GeoJSON.Feature<GeoJSON.Polygon> {
+function createCircleGeoJSON(lat: number, lng: number, radiusKm: number): GeoJSON.Feature<GeoJSON.Polygon> {
   const points = 64;
   const coords: [number, number][] = [];
   const kmPerDegreeLat = 111.32;
@@ -67,6 +67,8 @@ interface MapViewProps {
   readonly controlsOffsetTop?: number;
   /** Slug of a venue to open and centre once the map is ready. */
   readonly focusSlug?: string | null;
+  /** Classes that keep the drawn plan clear of what is laid over the map. */
+  readonly drawnInset?: string;
 }
 
 type LieuPointProperties = {
@@ -85,9 +87,11 @@ export function MapView({
   radiusCircle,
   controlsOffsetTop = 0,
   focusSlug,
+  drawnInset,
 }: MapViewProps) {
   const { theme } = useTheme();
   const [ready, setReady] = useState(false);
+  const [streets, setStreets] = useState(MAPBOX_TOKEN !== "");
   const focused = useRef<string | null>(null);
   const mapRef = useRef<MapRef>(null);
   const [selectedLieu, setSelectedLieu] = useState<Lieu | null>(null);
@@ -98,11 +102,7 @@ export function MapView({
 
   /* Filter to only lieux with coordinates */
   const geoLieux = useMemo(
-    () =>
-      lieux.filter(
-        (l): l is Lieu & { coordonnees: NonNullable<Lieu["coordonnees"]> } =>
-          l.coordonnees != null
-      ),
+    () => lieux.filter((l): l is Lieu & { coordonnees: NonNullable<Lieu["coordonnees"]> } => l.coordonnees != null),
     [lieux]
   );
 
@@ -133,10 +133,7 @@ export function MapView({
   /* Get clusters for current viewport */
   const clusters = useMemo(() => {
     if (!viewport.bounds) return [];
-    return superclusterIndex.getClusters(
-      viewport.bounds,
-      Math.floor(viewport.zoom)
-    );
+    return superclusterIndex.getClusters(viewport.bounds, Math.floor(viewport.zoom));
   }, [superclusterIndex, viewport]);
 
   /* Update viewport bounds on move */
@@ -151,19 +148,29 @@ export function MapView({
     });
   }, []);
 
-  const handleMarkerClick = useCallback(
-    (lieu: Lieu) => {
-      setSelectedLieu(lieu);
-      if (lieu.coordonnees && mapRef.current) {
-        mapRef.current.flyTo({
-          center: [lieu.coordonnees.lng, lieu.coordonnees.lat],
-          zoom: 15,
-          duration: 800,
-        });
+  /* Mapbox's greys become the inks of the site, each time a style arrives */
+  const paintStreets = useCallback(() => {
+    const map = mapRef.current?.getMap();
+    if (!map) return;
+    for (const layer of map.getStyle()?.layers ?? []) {
+      for (const [property, colour] of inkFor(layer, theme)) {
+        if (map.getPaintProperty(layer.id, property as "fill-color") !== colour) {
+          map.setPaintProperty(layer.id, property as "fill-color", colour);
+        }
       }
-    },
-    []
-  );
+    }
+  }, [theme]);
+
+  const handleMarkerClick = useCallback((lieu: Lieu) => {
+    setSelectedLieu(lieu);
+    if (lieu.coordonnees && mapRef.current) {
+      mapRef.current.flyTo({
+        center: [lieu.coordonnees.lng, lieu.coordonnees.lat],
+        zoom: 15,
+        duration: 800,
+      });
+    }
+  }, []);
 
   /* Fly to hovered lieu */
   useEffect(() => {
@@ -188,16 +195,38 @@ export function MapView({
     return () => cancelAnimationFrame(id);
   }, [ready, focusSlug, geoLieux, handleMarkerClick]);
 
-  if (!MAPBOX_TOKEN) {
-    return (
-      <div className={`flex items-center justify-center bg-card p-6 ${className ?? ""}`}>
-        <p className="max-w-[40ch] text-center">Ajoutez NEXT_PUBLIC_MAPBOX_TOKEN dans .env.local</p>
-      </div>
-    );
-  }
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      if (!canDrawStreets()) setStreets(false);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  /* Without the street map, a venue asked for in the address opens on the drawn plan */
+  const asked = !streets && focusSlug ? (geoLieux.find((l) => l.slug === focusSlug) ?? null) : null;
+  const [dismissed, setDismissed] = useState(false);
+  const drawnSelection = selectedLieu ?? (dismissed ? null : asked);
+  const drawn = (
+    <DrawnMap
+      lieux={geoLieux}
+      selected={drawnSelection}
+      onSelect={(lieu) => {
+        setSelectedLieu(lieu);
+        setDismissed(true);
+      }}
+      hoveredId={hoveredId ?? null}
+      onHover={onHover}
+      inset={drawnInset}
+      className="h-full w-full"
+    />
+  );
+
+  if (!streets) return <div className={`overflow-hidden ${className ?? ""}`}>{drawn}</div>;
 
   return (
-    <div className={`overflow-hidden ${className ?? ""}`}>
+    <div className={`relative overflow-hidden ${className ?? ""}`}>
+      {/* The streets take a few seconds to arrive: the plan holds the place, not a white page. */}
+      {!ready && <div className="absolute inset-0">{drawn}</div>}
       <Map
         ref={mapRef}
         initialViewState={LYON_CENTER}
@@ -209,6 +238,12 @@ export function MapView({
         onLoad={() => {
           handleMoveEnd();
           setReady(true);
+        }}
+        onStyleData={paintStreets}
+        onError={({ error }) => {
+          // A refused token or a lost canvas: nothing will ever be drawn.
+          const status = (error as Error & { status?: number }).status;
+          if (status === 401 || status === 403 || /webgl/i.test(error.message)) setStreets(false);
         }}
         onMoveEnd={handleMoveEnd}
       >
@@ -235,9 +270,7 @@ export function MapView({
                 anchor="center"
                 onClick={(e) => {
                   e.originalEvent.stopPropagation();
-                  const zoom = superclusterIndex.getClusterExpansionZoom(
-                    feature.id as number
-                  );
+                  const zoom = superclusterIndex.getClusterExpansionZoom(feature.id as number);
                   mapRef.current?.flyTo({
                     center: [lng, lat],
                     zoom,
@@ -305,11 +338,7 @@ export function MapView({
           <Source
             id="radius-circle"
             type="geojson"
-            data={createCircleGeoJSON(
-              radiusCircle.lat,
-              radiusCircle.lng,
-              radiusCircle.radiusKm
-            )}
+            data={createCircleGeoJSON(radiusCircle.lat, radiusCircle.lng, radiusCircle.radiusKm)}
           >
             <Layer
               id="radius-fill"

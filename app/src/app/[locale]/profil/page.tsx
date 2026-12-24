@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import { LieuRow } from "@/components/cards/LieuRow";
+import { GuideRow } from "@/components/cards/GuideRow";
+import { CityPlan } from "@/components/plan/CityPlan";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { isDemoUser } from "@/lib/demo-user";
 import { useFavorites } from "@/hooks/useFavorites";
@@ -14,11 +15,6 @@ import { Link } from "@/i18n/navigation";
 import { translateLieu } from "@/lib/utils/translations";
 import type { Lieu } from "@/types";
 
-interface Profile {
-  display_name: string;
-  avatar_url: string | null;
-}
-
 export default function ProfilPage() {
   const t = useTranslations("auth");
   const locale = useLocale();
@@ -28,13 +24,12 @@ export default function ProfilPage() {
   const tVisitor = useTranslations("visitor");
   const { favoriteIds, isHydrated, toggleFavorite } = useFavorites();
 
-  const [profile, setProfile] = useState<Profile | null>(null);
   const [displayName, setDisplayName] = useState("");
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [eventCount, setEventCount] = useState(0);
   const [groupCount, setGroupCount] = useState(0);
-  const [favoriteLieux, setFavoriteLieux] = useState<Lieu[]>([]);
+  const [lieux, setLieux] = useState<Lieu[] | null>(null);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -48,14 +43,11 @@ export default function ProfilPage() {
     const supabase = createClient();
     supabase
       .from("profiles")
-      .select("display_name, avatar_url")
+      .select("display_name")
       .eq("user_id", user.id)
       .maybeSingle()
       .then(({ data }) => {
-        if (data) {
-          setProfile(data);
-          setDisplayName(data.display_name);
-        }
+        if (data) setDisplayName(data.display_name);
       });
 
     supabase
@@ -71,28 +63,20 @@ export default function ProfilPage() {
       .then(({ count }) => setGroupCount(count ?? 0));
   }, [user]);
 
-  // Fetch favorite venues
   useEffect(() => {
-    if (!isHydrated || favoriteIds.length === 0) {
-      setFavoriteLieux([]);
-      return;
-    }
+    const controller = new AbortController();
+    fetch("/api/lieux?limit=1000", { signal: controller.signal })
+      .then((r) => r.json())
+      .then((json) => setLieux(json.success ? (json.data as Lieu[]) : []))
+      .catch(() => {}); // Offline: the list stays empty, the rest of the page works.
+    return () => controller.abort();
+  }, []);
 
-    async function fetchFavorites() {
-      try {
-        const res = await fetch("/api/lieux?limit=1000");
-        const json = await res.json();
-        if (json.success) {
-          const matched = (json.data as Lieu[]).filter((l) => favoriteIds.includes(l.id));
-          setFavoriteLieux(matched.map((l) => translateLieu(l, locale)));
-        }
-      } catch {
-        /* ignore */
-      }
-    }
-
-    void fetchFavorites();
-  }, [isHydrated, favoriteIds, locale]);
+  const favorites = useMemo(
+    () => (lieux ?? []).filter((l) => favoriteIds.includes(l.id)).map((l) => translateLieu(l, locale)),
+    [lieux, favoriteIds, locale]
+  );
+  const [activeId, setActiveId] = useState<string | null>(null);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
@@ -136,63 +120,77 @@ export default function ProfilPage() {
   ] as const;
 
   return (
-    <div className="mx-auto max-w-[84rem] px-4 pb-24 pt-8 md:px-8 md:pt-10">
-      <h1 className="text-5xl md:text-6xl">{t("profile")}</h1>
-      <p className="mb-8 mt-2 text-muted-foreground">
-        {user.email}
-        {memberSince && <>, {t("member_since", { date: memberSince })}</>}
-      </p>
-
-      <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
-        <div>
-          <form onSubmit={handleSave}>
-            <label htmlFor="displayName" className="mb-2 block font-semibold">
-              {t("display_name")}
-            </label>
-            <div className="flex gap-2">
-              <Input
-                id="displayName"
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                minLength={2}
-                maxLength={50}
-                required
-                readOnly={visitor}
-              />
-              <Button type="submit" disabled={saving || visitor}>
-                {saving ? t("loading") : t("save")}
-              </Button>
-            </div>
-            <p role="status" className="mt-2 text-[0.95rem] text-muted-foreground">
-              {visitor ? tVisitor("profile_read_only") : saved && t("saved")}
-            </p>
-          </form>
-
-          <h2 className="mb-3 mt-8 text-3xl">{t("my_activity")}</h2>
-          <ul className="border-t-2 border-primary">
-            {activity.map(({ href, label, count }) => (
-              <li key={href} className="border-b">
-                <Link href={href} className="flex min-h-12 items-center justify-between hover:bg-secondary">
-                  <span>{label}</span>
-                  <span className="text-xl font-bold tabular-nums">{count}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+    <div className="pb-24">
+      <header className="night lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,46vw)]">
+        <div className="self-end px-4 py-8 md:px-8 md:py-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))]">
+          <h1 className="text-6xl md:text-8xl">{t("profile")}</h1>
+          <p className="mt-3 text-lg">
+            {user.email}
+            {memberSince && <>, {t("member_since", { date: memberSince })}</>}
+          </p>
         </div>
+        <CityPlan
+          venues={favorites}
+          others={lieux ?? []}
+          activeId={activeId}
+          onActive={setActiveId}
+          label={t("favorites_plan", { count: favorites.length })}
+          className="h-72 w-full md:h-96 lg:h-[27rem]"
+        />
+      </header>
 
-        <section>
-          <h2 className="mb-3 text-3xl">{t("favorite_venues")}</h2>
-          {isHydrated && favoriteLieux.length === 0 ? (
-            <p className="border-t-2 border-primary py-4">{t("no_favorites")}</p>
-          ) : (
+      <div className="mx-auto max-w-[84rem] px-4 pt-10 md:px-8">
+        <div className="grid gap-x-12 gap-y-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]">
+          <div>
+            <form onSubmit={handleSave}>
+              <label htmlFor="displayName" className="mb-2 block font-semibold">
+                {t("display_name")}
+              </label>
+              <div className="flex gap-2">
+                <Input
+                  id="displayName"
+                  value={displayName}
+                  onChange={(e) => setDisplayName(e.target.value)}
+                  minLength={2}
+                  maxLength={50}
+                  required
+                  readOnly={visitor}
+                />
+                <Button type="submit" disabled={saving || visitor}>
+                  {saving ? t("loading") : t("save")}
+                </Button>
+              </div>
+              <p role="status" className="mt-2 text-[0.95rem] text-muted-foreground">
+                {visitor ? tVisitor("profile_read_only") : saved && t("saved")}
+              </p>
+            </form>
+
+            <h2 className="mb-3 mt-8 text-3xl">{t("my_activity")}</h2>
             <ul className="border-t-2 border-primary">
-              {favoriteLieux.map((lieu) => (
-                <LieuRow key={lieu.id} lieu={lieu} onToggleFavorite={toggleFavorite} isFavorite />
+              {activity.map(({ href, label, count }) => (
+                <li key={href} className="border-b">
+                  <Link href={href} className="flex min-h-12 items-center justify-between hover:bg-secondary">
+                    <span>{label}</span>
+                    <span className="text-xl font-bold tabular-nums">{count}</span>
+                  </Link>
+                </li>
               ))}
             </ul>
-          )}
-        </section>
+          </div>
+
+          <section>
+            <h2 className="mb-3 text-3xl">{t("favorite_venues")}</h2>
+            {isHydrated && (favoriteIds.length === 0 || (lieux !== null && favorites.length === 0)) ? (
+              <p className="border-t-2 border-primary py-4">{t("no_favorites")}</p>
+            ) : (
+              <ul className="border-t-2 border-primary">
+                {favorites.map((lieu) => (
+                  <GuideRow key={lieu.id} lieu={lieu} onToggleFavorite={toggleFavorite} isFavorite />
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
       </div>
     </div>
   );

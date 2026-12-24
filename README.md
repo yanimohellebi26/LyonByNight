@@ -22,13 +22,14 @@ Bars et clubs de Lyon avec leurs prix, leur musique et leur adresse, l'agenda de
 
 | Fonctionnalité | Détail |
 |---------|--------|
-| 🧭 Plan de Lyon | Accueil : plan dessiné des neuf arrondissements, un point par lieu ; chaque arrondissement ouvre sa liste |
-| 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation ; `/carte?lieu=<slug>` ouvre un lieu |
+| 🧭 Plan de Lyon | Accueil : plan dessiné des neuf arrondissements, un point par lieu ; chaque arrondissement ouvre sa liste. Il revient partout : filtre par arrondissement dans l'explorateur, position sur chaque fiche, trajet d'une soirée |
+| 🗺️ Carte interactive | Mapbox GL JS, regroupement des marqueurs (supercluster), géolocalisation ; `/carte?lieu=<slug>` ouvre un lieu. Le plan dessiné tient la place pendant le chargement, ou sans jeton Mapbox ni WebGL |
+| 🕕 Horaires | Quand ils sont connus, montrés sur une frise de 18 h à 6 h |
 | 🔍 Filtres | Type, musique, prix, arrondissement, note minimale, « ouvert ce soir », favoris |
 | 🎉 Événements | Agenda par jour et par heure, collecté chaque semaine par une GitHub Action (`scripts/scrape-events.ts`) |
 | 🤖 Assistant IA | `/api/chat` : recherche des lieux locaux selon les critères de la conversation (type, secteur, prix, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
-| ⚖️ Comparateur | Jusqu'à 4 établissements côte à côte, la sélection est dans l'adresse |
-| 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions, partage |
+| ⚖️ Comparateur | Jusqu'à 4 établissements face à face, avec le plan et la distance ; la sélection est dans l'adresse |
+| 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions, trajet numéroté avec les distances à vol d'oiseau, à partager |
 | 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
 | 🌍 i18n | Français (défaut) et anglais via next-intl |
 | 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
@@ -141,7 +142,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 19 fichiers, 237 tests
+# Tests unitaires (Vitest) : 22 fichiers, 289 tests
 npm test
 
 # Mode watch

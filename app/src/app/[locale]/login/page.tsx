@@ -54,82 +54,75 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center">
-          <h1 className="text-5xl md:text-6xl">{t("login_title")}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t("login_subtitle")}
-          </p>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-5xl md:text-6xl">{t("login_title")}</h1>
+        <p className="mt-2 text-muted-foreground">{t("login_subtitle")}</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <label htmlFor="email" className="font-semibold">
+            {t("email")}
+          </label>
+          <Input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder={t("email_placeholder")}
+            required
+            autoComplete="email"
+          />
         </div>
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="email" className="text-sm font-medium">
-              {t("email")}
-            </label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("email_placeholder")}
-              required
-              autoComplete="email"
-            />
-          </div>
-
-          <div className="space-y-2">
-            <label htmlFor="password" className="text-sm font-medium">
-              {t("password")}
-            </label>
-            <Input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={t("password_placeholder")}
-              required
-              autoComplete="current-password"
-              minLength={6}
-            />
-          </div>
-
-          {error && (
-            <p className="text-sm text-destructive">{error}</p>
-          )}
-
-          <Button
-            type="submit"
-            className="w-full"
-            size="lg"
-            disabled={loading}
-          >
-            {loading ? t("loading") : t("login_button")}
-          </Button>
-        </form>
 
         <div className="space-y-2">
-          {/* A plain link: /auth/visiteur is a route handler that sets the session cookies */}
-          <a
-            href={`/auth/visiteur?locale=${locale}`}
-            className="flex h-12 w-full items-center justify-center rounded-sm border border-input font-semibold hover:bg-secondary"
-          >
-            {tVisitor("button")}
-          </a>
-          <p className="text-center text-sm text-muted-foreground">{tVisitor("button_hint")}</p>
+          <label htmlFor="password" className="font-semibold">
+            {t("password")}
+          </label>
+          <Input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder={t("password_placeholder")}
+            required
+            autoComplete="current-password"
+            minLength={6}
+          />
         </div>
 
-        <p className="text-center text-sm text-muted-foreground">
-          {t("no_account")}{" "}
-          <Link
-            href="/register"
-            className="font-medium text-primary hover:underline"
-          >
-            {t("register_link")}
-          </Link>
-        </p>
+        {error && (
+          <p role="alert" className="text-destructive">
+            {error}
+          </p>
+        )}
+
+        <Button type="submit" className="w-full" size="lg" disabled={loading}>
+          {loading ? t("loading") : t("login_button")}
+        </Button>
+      </form>
+
+      <div className="space-y-2">
+        {/* A plain link: /auth/visiteur is a route handler that sets the session cookies */}
+        <a
+          href={`/auth/visiteur?locale=${locale}`}
+          className="flex h-12 w-full items-center justify-center rounded-sm border border-input font-semibold hover:bg-secondary"
+        >
+          {tVisitor("button")}
+        </a>
+        <p className="text-muted-foreground">{tVisitor("button_hint")}</p>
       </div>
+
+      <p className="text-muted-foreground">
+        {t("no_account")}{" "}
+        <Link
+          href="/register"
+          className="font-semibold text-primary underline decoration-signal decoration-[3px] underline-offset-4 hover:decoration-primary"
+        >
+          {t("register_link")}
+        </Link>
+      </p>
     </div>
   );
 }

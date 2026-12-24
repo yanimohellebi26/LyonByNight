@@ -52,7 +52,8 @@
     "previous": "Previous",
     "next": "Next",
     "compare_count": "{count, plural, one {# venue} other {# venues}} to compare",
-    "compare_clear": "Clear"
+    "compare_clear": "Clear",
+    "more": "Music and rating"
   },
   "sort": {
     "label": "Sort",
@@ -108,7 +109,13 @@
     "cocktail_price": "Cocktail around {price}",
     "hours_unknown": "Not known, check with the venue",
     "phone": "Phone",
-    "see_on_map": "See on the map"
+    "see_on_map": "See on the map",
+    "nearby": "Around the corner",
+    "plan_around": "Map around {name}, with {count} other venues nearby",
+    "plan_unknown": "Map of Lyon. The exact position of this venue is not known.",
+    "nearby_note": "Straight-line distances",
+    "similar_note": "Same kind of venue or same music",
+    "position_unknown": "Exact address not known: the map shows the district."
   },
   "compare": {
     "title": "Compare venues",
@@ -118,7 +125,11 @@
     "unknown": "not known",
     "best": "best of the selection",
     "pint": "Pint",
-    "cocktail": "Cocktail"
+    "cocktail": "Cocktail",
+    "second": "And against {name}?",
+    "apart": "{distance} apart in a straight line",
+    "plan": "Map of Lyon with {names}",
+    "plan_pick": "Map of Lyon with the suggested venues"
   },
   "chat": {
     "title": "Assistant",
@@ -138,7 +149,8 @@
     "ask_button": "Ask",
     "input_label": "Your question",
     "send": "Send",
-    "on_map": "See on the map"
+    "on_map": "See on the map",
+    "plan": "Map of Lyon with {names}"
   },
   "events": {
     "today": "Today",
@@ -186,7 +198,12 @@
     "retry": "Retry",
     "page_title": "Lyon agenda",
     "period": "Period",
-    "type_label": "Type of event"
+    "type_label": "Type of event",
+    "by_day": "Go to a day",
+    "day_events": "{day}, {count, plural, =0 {no event} one {# event} other {# events}}",
+    "evening": "In the evening",
+    "daytime": "During the day",
+    "unknown_times": "Check the time on the event's page"
   },
   "common": {
     "loading": "Loading…",
@@ -213,7 +230,8 @@
     "venues_on_map": "{count} venues on map",
     "my_location": "My location",
     "hide_list": "Hide the list",
-    "show_list": "Show the list"
+    "show_list": "Show the list",
+    "plan_label": "Map of Lyon, {count} venues. The list beside it leads to each one."
   },
   "footer": {
     "disclaimer": "Hours and prices are indicative: check with the venue before you go.",
@@ -292,7 +310,9 @@
     "stats_favorites": "Favorites",
     "favorite_venues": "My favorite venues",
     "no_favorites": "No favorites yet",
-    "account_menu": "My account"
+    "account_menu": "My account",
+    "plan_note": "Every bar and club in the guide. Pick a district to see its venues.",
+    "favorites_plan": "{count, plural, =0 {Map of Lyon, no favourites} one {Map of Lyon, # favourite venue} other {Map of Lyon, # favourite venues}}"
   },
   "transport": {
     "tcl": "TCL (Public transit)",
@@ -366,7 +386,16 @@
     "events": "Events that day",
     "back": "Back",
     "share": "Share",
-    "text_title": "Our evening on"
+    "text_title": "Our evening on",
+    "closed_that_day": "Closed that day",
+    "vibe_count": "{count} venues",
+    "venues_note": "Remove the ones you don't fancy: the route on the map follows.",
+    "plan_label": "Map of Lyon with the venues of the evening",
+    "plan_hint": "Choose a mood: the venues that fit light up on the map.",
+    "plan_lit": "{count, plural, one {# venue fits} other {# venues fit}} your choice.",
+    "plan_route": "{count} stops, {distance} in a straight line from first to last.",
+    "plan_route_hint": "Keep at least two venues to see the route.",
+    "move_up": "Move {name} up"
   },
   "pwa": {
     "install_title": "Install Lyon Night Guide",
@@ -385,5 +414,14 @@
     "leave": "Leave",
     "unavailable": "The demo account is not available right now. Please try again in a minute.",
     "profile_read_only": "The demo account's profile cannot be changed."
+  },
+  "night": {
+    "hours": "{from} to {to}",
+    "tonight": "Tonight,",
+    "closed_tonight": "Closed tonight"
+  },
+  "explorer": {
+    "pick_district": "Pick a district on the map to list only its venues.",
+    "whole_city": "Back to the whole city"
   }
 }

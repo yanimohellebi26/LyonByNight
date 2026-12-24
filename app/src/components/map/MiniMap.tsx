@@ -2,30 +2,22 @@
 
 import Map, { Marker } from "react-map-gl/mapbox";
 import "mapbox-gl/dist/mapbox-gl.css";
-import { LieuPlan } from "@/components/shared/LieuPhoto";
 import { useTheme } from "@/hooks/useTheme";
 import { MapPinShape } from "./MapPinShape";
 
 const MAPBOX_TOKEN = process.env.NEXT_PUBLIC_MAPBOX_TOKEN ?? "";
 
+/** Without a token the page does without the street map: the drawn plan is above. */
+export const hasStreetMap = MAPBOX_TOKEN !== "";
+
 interface MiniMapProps {
   readonly lat: number;
   readonly lng: number;
-  readonly name: string;
   readonly className?: string;
 }
 
-export function MiniMap({ lat, lng, name, className = "h-48" }: MiniMapProps) {
+export function MiniMap({ lat, lng, className = "h-48" }: MiniMapProps) {
   const { theme } = useTheme();
-
-  // Without a Mapbox token, the drawn plan still says where the venue is.
-  if (!MAPBOX_TOKEN) {
-    return (
-      <div className={`relative overflow-hidden ${className}`}>
-        <LieuPlan lieu={{ nom: name, photo_cover: null, coordonnees: { lat, lng } }} wide />
-      </div>
-    );
-  }
 
   return (
     <div className={`overflow-hidden ${className}`}>

@@ -52,7 +52,8 @@
     "previous": "Précédent",
     "next": "Suivant",
     "compare_count": "{count, plural, one {# lieu} other {# lieux}} à comparer",
-    "compare_clear": "Vider"
+    "compare_clear": "Vider",
+    "more": "Musique et note"
   },
   "sort": {
     "label": "Trier",
@@ -108,7 +109,13 @@
     "cocktail_price": "Cocktail autour de {price}",
     "hours_unknown": "Non communiqués, à vérifier auprès du lieu",
     "phone": "Téléphone",
-    "see_on_map": "Voir sur la carte"
+    "see_on_map": "Voir sur la carte",
+    "nearby": "À deux pas",
+    "plan_around": "Plan autour de {name}, avec {count} autres lieux à proximité",
+    "plan_unknown": "Plan de Lyon. L'emplacement exact de ce lieu n'est pas connu.",
+    "nearby_note": "Distances à vol d'oiseau",
+    "similar_note": "Même type de lieu ou même musique",
+    "position_unknown": "Adresse exacte non connue : le plan montre l'arrondissement."
   },
   "compare": {
     "title": "Comparer des lieux",
@@ -118,7 +125,11 @@
     "unknown": "non connu",
     "best": "le mieux placé",
     "pint": "Pinte",
-    "cocktail": "Cocktail"
+    "cocktail": "Cocktail",
+    "second": "Et face à {name} ?",
+    "apart": "{distance} à vol d'oiseau entre les deux",
+    "plan": "Plan de Lyon avec {names}",
+    "plan_pick": "Plan de Lyon avec les lieux proposés"
   },
   "chat": {
     "title": "Assistant",
@@ -138,7 +149,8 @@
     "ask_button": "Demander",
     "input_label": "Votre question",
     "send": "Envoyer",
-    "on_map": "Voir sur la carte"
+    "on_map": "Voir sur la carte",
+    "plan": "Plan de Lyon avec {names}"
   },
   "events": {
     "today": "Aujourd'hui",
@@ -186,7 +198,12 @@
     "retry": "Réessayer",
     "page_title": "Agenda de Lyon",
     "period": "Période",
-    "type_label": "Type d'événement"
+    "type_label": "Type d'événement",
+    "by_day": "Aller à un jour",
+    "day_events": "{day}, {count, plural, =0 {aucun événement} one {# événement} other {# événements}}",
+    "evening": "En soirée",
+    "daytime": "En journée",
+    "unknown_times": "Horaire à vérifier sur la page de l'événement"
   },
   "common": {
     "loading": "Chargement…",
@@ -213,7 +230,8 @@
     "venues_on_map": "{count} lieux sur la carte",
     "my_location": "Ma position",
     "hide_list": "Masquer la liste",
-    "show_list": "Afficher la liste"
+    "show_list": "Afficher la liste",
+    "plan_label": "Plan de Lyon, {count} lieux. La liste à côté mène à chacun."
   },
   "footer": {
     "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",
@@ -292,7 +310,9 @@
     "stats_favorites": "Favoris",
     "favorite_venues": "Mes lieux favoris",
     "no_favorites": "Aucun favori pour le moment",
-    "account_menu": "Mon compte"
+    "account_menu": "Mon compte",
+    "plan_note": "Tous les bars et clubs du guide. Choisissez un arrondissement pour voir les siens.",
+    "favorites_plan": "{count, plural, =0 {Plan de Lyon, aucun favori} one {Plan de Lyon, # lieu favori} other {Plan de Lyon, # lieux favoris}}"
   },
   "transport": {
     "tcl": "TCL (Transports en commun)",
@@ -366,7 +386,16 @@
     "events": "Événements du jour",
     "back": "Retour",
     "share": "Partager",
-    "text_title": "Notre soirée du"
+    "text_title": "Notre soirée du",
+    "closed_that_day": "Fermé ce jour-là",
+    "vibe_count": "{count} lieux",
+    "venues_note": "Retirez ceux qui ne vous tentent pas : le trajet se redessine sur le plan.",
+    "plan_label": "Plan de Lyon avec les lieux de la soirée",
+    "plan_hint": "Choisissez une ambiance : les lieux qui vont avec s'allument sur le plan.",
+    "plan_lit": "{count, plural, one {# lieu correspond} other {# lieux correspondent}} à votre choix.",
+    "plan_route": "{count} étapes, {distance} à vol d'oiseau du premier au dernier lieu.",
+    "plan_route_hint": "Gardez au moins deux lieux pour voir le trajet.",
+    "move_up": "Avancer {name}"
   },
   "pwa": {
     "install_title": "Installer Lyon Night Guide",
@@ -385,5 +414,14 @@
     "leave": "Quitter",
     "unavailable": "Le compte de démonstration n'est pas disponible pour le moment. Réessayez dans une minute.",
     "profile_read_only": "Le profil du compte de démonstration ne se modifie pas."
+  },
+  "night": {
+    "hours": "{from} à {to}",
+    "tonight": "Ce soir, de",
+    "closed_tonight": "Fermé ce soir"
+  },
+  "explorer": {
+    "pick_district": "Choisissez un arrondissement sur le plan pour n'afficher que ses adresses.",
+    "whole_city": "Revenir à tout Lyon"
   }
 }

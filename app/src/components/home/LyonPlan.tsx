@@ -1,13 +1,7 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { DISTRICTS, PLAN_HEIGHT, PLAN_WIDTH, RIVERS, isOnPlan, project } from "@/lib/geo/lyon-plan";
+import { DISTRICTS, LABEL_SHIFT, PLAN_HEIGHT, PLAN_WIDTH, RIVERS, isOnPlan, project } from "@/lib/geo/lyon-plan";
 import type { Lieu } from "@/types";
-
-/** Where each district's label sits when its centre falls on a river or on dense dots. */
-const LABEL_SHIFT: Record<string, readonly [number, number]> = {
-  "2e": [-4, 40],
-  "5e": [-60, 0],
-};
 
 /**
  * The city as navigation: each district opens its list. Rivers are flat ink,

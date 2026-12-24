@@ -1,10 +1,11 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Heart, Moon, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
-import { LieuRow, LieuRowSkeletons } from "@/components/cards/LieuRow";
+import { GuideRow, GuideRowSkeletons } from "@/components/cards/GuideRow";
+import { NightPanel } from "@/components/explorer/NightPanel";
 import { QuickFilters } from "@/components/filters/QuickFilters";
 import { useCompare } from "@/hooks/useCompare";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -24,7 +25,12 @@ interface ApiResponse {
 
 const FIELD = "h-11 rounded-sm border border-input bg-card px-3 text-base";
 
-function Toggle({ active, onClick, icon: Icon, children }: {
+function Toggle({
+  active,
+  onClick,
+  icon: Icon,
+  children,
+}: {
   readonly active: boolean;
   readonly onClick: () => void;
   readonly icon: typeof Moon;
@@ -65,6 +71,7 @@ export default function ExplorerPage() {
   const [tonightMode, setTonightMode] = useState(false);
   const [favoritesMode, setFavoritesMode] = useState(false);
   const [fetchKey, setFetchKey] = useState(0);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const debouncedSearch = useDebounce(searchInput, 300);
   // Only a list limited to the favourites has to change when one is added.
   const favoriteKey = favoritesMode && isHydrated ? favoriteIds.join(",") : null;
@@ -77,6 +84,18 @@ export default function ExplorerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
+  /* Everything but the district and the page: the plan shows the matches of the whole city. */
+  const cityQuery = useMemo(() => {
+    const params = new URLSearchParams();
+    if (filters.type) params.set("type", filters.type);
+    if (filters.musique) params.set("musique", filters.musique);
+    if (filters.fourchette) params.set("fourchette", filters.fourchette);
+    if (filters.note_min) params.set("note_min", String(filters.note_min));
+    if (filters.q) params.set("q", filters.q);
+    if (tonightMode) params.set("tonight", "true");
+    return params.toString();
+  }, [filters.type, filters.musique, filters.fourchette, filters.note_min, filters.q, tonightMode]);
+
   /* ── Fetch data when filters change ── */
   useEffect(() => {
     const controller = new AbortController();
@@ -84,15 +103,9 @@ export default function ExplorerPage() {
     async function fetchLieux() {
       setLoading(true);
       setError(false);
-      const params = new URLSearchParams();
-      if (filters.type) params.set("type", filters.type);
+      const params = new URLSearchParams(cityQuery);
       if (filters.arrondissement) params.set("arrondissement", filters.arrondissement);
-      if (filters.musique) params.set("musique", filters.musique);
-      if (filters.fourchette) params.set("fourchette", filters.fourchette);
-      if (filters.note_min) params.set("note_min", String(filters.note_min));
-      if (filters.q) params.set("q", filters.q);
       if (filters.sort) params.set("sort", filters.sort);
-      if (tonightMode) params.set("tonight", "true");
       // Favourites live in the browser: filter the whole list, not one page of it.
       params.set("page", favoriteKey === null ? filters.page : "1");
       params.set("limit", favoriteKey === null ? String(PAGE_SIZE) : "1000");
@@ -115,20 +128,7 @@ export default function ExplorerPage() {
 
     void fetchLieux();
     return () => controller.abort();
-  }, [
-    filters.type,
-    filters.arrondissement,
-    filters.musique,
-    filters.fourchette,
-    filters.note_min,
-    filters.q,
-    filters.sort,
-    filters.page,
-    tonightMode,
-    favoriteKey,
-    locale,
-    fetchKey,
-  ]);
+  }, [cityQuery, filters.arrondissement, filters.sort, filters.page, favoriteKey, locale, fetchKey]);
 
   const handleCompare = useCallback(
     (id: string) => (isInCompare(id) ? removeFromCompare(id) : addToCompare(id)),
@@ -150,148 +150,171 @@ export default function ExplorerPage() {
   };
 
   return (
-    <div className="mx-auto max-w-[84rem] px-4 pb-24 pt-8 md:px-8 md:pt-10">
-      <h1 className="mb-6 text-5xl md:text-6xl">{t("page_title")}</h1>
+    <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,38vw)]">
+      <div className="px-4 pb-24 pt-8 md:px-8 md:pt-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))]">
+        <h1 className="mb-6 text-5xl md:text-6xl">{t("page_title")}</h1>
 
-      <div className="mb-4 flex flex-wrap gap-2">
-        <div className="relative w-full sm:w-auto sm:min-w-72 sm:flex-1 lg:max-w-lg">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <input
-            type="search"
-            aria-label={t("search_label")}
-            placeholder={t("search_placeholder")}
-            value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
-            className={`${FIELD} w-full pl-9 placeholder:text-muted-foreground`}
-          />
+        <div className="mb-4 flex flex-wrap gap-2">
+          <div className="relative w-full sm:w-auto sm:min-w-64 sm:flex-1">
+            <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+            <input
+              type="search"
+              aria-label={t("search_label")}
+              placeholder={t("search_placeholder")}
+              value={searchInput}
+              onChange={(e) => setSearchInput(e.target.value)}
+              className={`${FIELD} w-full pl-9 placeholder:text-muted-foreground`}
+            />
+          </div>
+          <Toggle
+            active={tonightMode}
+            icon={Moon}
+            onClick={() => {
+              setTonightMode((v) => !v);
+              setFavoritesMode(false);
+              void setFilters({ page: "1" });
+            }}
+          >
+            {t("open_tonight")}
+          </Toggle>
+          <Toggle
+            active={favoritesMode}
+            icon={Heart}
+            onClick={() => {
+              setFavoritesMode((v) => !v);
+              setTonightMode(false);
+              void setFilters({ page: "1" });
+            }}
+          >
+            {tNav("favorites")}
+          </Toggle>
         </div>
-        <Toggle
-          active={tonightMode}
-          icon={Moon}
-          onClick={() => {
-            setTonightMode((v) => !v);
-            setFavoritesMode(false);
-            void setFilters({ page: "1" });
-          }}
-        >
-          {t("open_tonight")}
-        </Toggle>
-        <Toggle
-          active={favoritesMode}
-          icon={Heart}
-          onClick={() => {
-            setFavoritesMode((v) => !v);
-            setTonightMode(false);
-            void setFilters({ page: "1" });
-          }}
-        >
-          {tNav("favorites")}
-        </Toggle>
-      </div>
 
-      <QuickFilters filters={filters} onFilterChange={(updates) => setFilters({ ...updates, page: "1" })} />
+        <QuickFilters
+          filters={filters}
+          onFilterChange={(updates) => setFilters({ ...updates, page: "1" })}
+          extraActive={filters.note_min !== null}
+          extra={
+            <select
+              aria-label={t("rating")}
+              value={filters.note_min ?? ""}
+              onChange={(e) => setFilters({ note_min: e.target.value ? Number(e.target.value) : null, page: "1" })}
+              className={`${FIELD} h-10 pr-1`}
+            >
+              <option value="">{t("any_rating")}</option>
+              {NOTES.map((n) => (
+                <option key={n} value={n}>
+                  {t("rating_from", { note: locale === "en" ? String(n) : String(n).replace(".", ",") })}
+                </option>
+              ))}
+            </select>
+          }
+        />
 
-      <div className="mb-3 mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-        <p aria-live="polite">
-          <span data-testid="result-count" className="font-semibold">
-            {loading ? tCommon("loading") : t("results", { count: total })}
-          </span>
-          {hasFilter && (
-            <button type="button" onClick={reset} className="ml-3 min-h-9 underline underline-offset-4 hover:no-underline">
-              {t("clear")}
+        <div className="mb-3 mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+          <p aria-live="polite">
+            <span data-testid="result-count" className="font-semibold">
+              {loading ? tCommon("loading") : t("results", { count: total })}
+            </span>
+            {hasFilter && (
+              <button
+                type="button"
+                onClick={reset}
+                className="ml-3 min-h-9 underline underline-offset-4 hover:no-underline"
+              >
+                {t("clear")}
+              </button>
+            )}
+          </p>
+          <div className="flex gap-2">
+            <select
+              aria-label={tSort("label")}
+              value={filters.sort}
+              onChange={(e) => setFilters({ sort: e.target.value, page: "1" })}
+              className={`${FIELD} h-10 pr-1`}
+            >
+              {(["note", "price", "name"] as const).map((key) => (
+                <option key={key} value={key}>
+                  {tSort(key)}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        {loading && lieux.length === 0 ? (
+          <GuideRowSkeletons />
+        ) : error ? (
+          <div role="alert" className="border-t-2 border-primary py-8">
+            <p className="mb-3">{t("error_loading")}</p>
+            <button
+              type="button"
+              onClick={() => setFetchKey((k) => k + 1)}
+              className="min-h-11 rounded-sm bg-primary px-4 font-semibold text-primary-foreground"
+            >
+              {t("retry")}
             </button>
-          )}
-        </p>
-        <div className="flex gap-2">
-          <select
-            aria-label={t("rating")}
-            value={filters.note_min ?? ""}
-            onChange={(e) => setFilters({ note_min: e.target.value ? Number(e.target.value) : null, page: "1" })}
-            className={`${FIELD} h-10 pr-1`}
-          >
-            <option value="">{t("any_rating")}</option>
-            {NOTES.map((n) => (
-              <option key={n} value={n}>
-                {t("rating_from", { note: locale === "en" ? String(n) : String(n).replace(".", ",") })}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label={tSort("label")}
-            value={filters.sort}
-            onChange={(e) => setFilters({ sort: e.target.value, page: "1" })}
-            className={`${FIELD} h-10 pr-1`}
-          >
-            {(["note", "price", "name"] as const).map((key) => (
-              <option key={key} value={key}>
-                {tSort(key)}
-              </option>
-            ))}
-          </select>
-        </div>
+          </div>
+        ) : lieux.length === 0 ? (
+          <p className="border-t-2 border-primary py-8">
+            {favoritesMode && favoriteIds.length === 0 ? t("no_favorites") : t("no_match")}
+          </p>
+        ) : (
+          <>
+            <ul className={`border-t-2 border-primary transition-opacity ${loading ? "opacity-50" : ""}`}>
+              {lieux.map((lieu) => (
+                <GuideRow
+                  key={lieu.id}
+                  lieu={lieu}
+                  onCompare={handleCompare}
+                  isCompared={isInCompare(lieu.id)}
+                  onToggleFavorite={toggleFavorite}
+                  isFavorite={isHydrated && isFavorite(lieu.id)}
+                  active={activeId === lieu.id}
+                  onActive={setActiveId}
+                />
+              ))}
+            </ul>
+
+            {totalPages > 1 && (
+              <nav aria-label={t("pages")} className="mt-6 flex items-center gap-4">
+                <button
+                  type="button"
+                  disabled={currentPage <= 1}
+                  onClick={() => goTo(currentPage - 1)}
+                  className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
+                >
+                  {t("previous")}
+                </button>
+                <button
+                  type="button"
+                  disabled={currentPage >= totalPages}
+                  onClick={() => goTo(currentPage + 1)}
+                  className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
+                >
+                  {t("next")}
+                </button>
+                <p className="text-muted-foreground">
+                  {t("showing_range", {
+                    from: (currentPage - 1) * PAGE_SIZE + 1,
+                    to: Math.min(currentPage * PAGE_SIZE, total),
+                    total,
+                  })}
+                </p>
+              </nav>
+            )}
+          </>
+        )}
       </div>
 
-      {loading && lieux.length === 0 ? (
-        <LieuRowSkeletons />
-      ) : error ? (
-        <div role="alert" className="border-t-2 border-primary py-8">
-          <p className="mb-3">{t("error_loading")}</p>
-          <button
-            type="button"
-            onClick={() => setFetchKey((k) => k + 1)}
-            className="min-h-11 rounded-sm bg-primary px-4 font-semibold text-primary-foreground"
-          >
-            {t("retry")}
-          </button>
-        </div>
-      ) : lieux.length === 0 ? (
-        <p className="border-t-2 border-primary py-8">
-          {favoritesMode && favoriteIds.length === 0 ? t("no_favorites") : t("no_match")}
-        </p>
-      ) : (
-        <>
-          <ul className={`border-t-2 border-primary transition-opacity ${loading ? "opacity-50" : ""}`}>
-            {lieux.map((lieu) => (
-              <LieuRow
-                key={lieu.id}
-                lieu={lieu}
-                onCompare={handleCompare}
-                isCompared={isInCompare(lieu.id)}
-                onToggleFavorite={toggleFavorite}
-                isFavorite={isHydrated && isFavorite(lieu.id)}
-              />
-            ))}
-          </ul>
-
-          {totalPages > 1 && (
-            <nav aria-label={t("pages")} className="mt-6 flex items-center gap-4">
-              <button
-                type="button"
-                disabled={currentPage <= 1}
-                onClick={() => goTo(currentPage - 1)}
-                className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
-              >
-                {t("previous")}
-              </button>
-              <button
-                type="button"
-                disabled={currentPage >= totalPages}
-                onClick={() => goTo(currentPage + 1)}
-                className="min-h-11 rounded-sm border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
-              >
-                {t("next")}
-              </button>
-              <p className="text-muted-foreground">
-                {t("showing_range", {
-                  from: (currentPage - 1) * PAGE_SIZE + 1,
-                  to: Math.min(currentPage * PAGE_SIZE, total),
-                  total,
-                })}
-              </p>
-            </nav>
-          )}
-        </>
-      )}
+      <NightPanel
+        query={cityQuery}
+        onlyIds={favoriteKey}
+        district={filters.arrondissement}
+        onDistrict={(arrondissement) => setFilters({ arrondissement, page: "1" })}
+        activeId={activeId}
+        onActive={setActiveId}
+      />
 
       {compareIds.length > 0 && (
         <div className="fixed inset-x-0 bottom-16 z-40 border-t-2 border-primary bg-background md:bottom-0">

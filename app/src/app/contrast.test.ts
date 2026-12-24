@@ -42,9 +42,21 @@ const TEXT = [
 const GRAPHICS = [
   ["input", "background"],
   ["plan-water", "background"],
+  ["ring", "background"],
 ] as const;
 
-for (const [name, selector] of [["day", ":root"], ["night", ".dark"]] as const) {
+/** Red dots on the solid blue sheet; on white paper they come with a name or a list. */
+const NIGHT_GRAPHICS = [
+  ["signal", "background"],
+  ["signal", "plan-land"],
+] as const;
+
+for (const [name, selector] of [
+  ["day", ":root"],
+  ["night", ".dark"],
+  ["night sheet, day", ".night"],
+  ["night sheet, night", ".dark .night"],
+] as const) {
   describe(`${name} theme contrast`, () => {
     const c = tokens(selector);
     for (const [fg, bg] of TEXT) {
@@ -52,7 +64,7 @@ for (const [name, selector] of [["day", ":root"], ["night", ".dark"]] as const) 
         expect(contrast(c[fg], c[bg])).toBeGreaterThanOrEqual(4.5);
       });
     }
-    for (const [fg, bg] of GRAPHICS) {
+    for (const [fg, bg] of selector.includes(".night") ? [...GRAPHICS, ...NIGHT_GRAPHICS] : GRAPHICS) {
       it(`${fg} stands out from ${bg}`, () => {
         expect(contrast(c[fg], c[bg])).toBeGreaterThanOrEqual(3);
       });

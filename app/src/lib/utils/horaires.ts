@@ -1,15 +1,7 @@
 import type { Horaires } from "@/types";
 
 /** Days of the week in French, indexed 0=dimanche through 6=samedi */
-const JOURS_SEMAINE = [
-  "dimanche",
-  "lundi",
-  "mardi",
-  "mercredi",
-  "jeudi",
-  "vendredi",
-  "samedi",
-] as const;
+const JOURS_SEMAINE = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"] as const;
 
 /** Abbreviated day names used in horaires.texte */
 const JOURS_ABREV: Record<string, readonly number[]> = {
@@ -22,7 +14,7 @@ const JOURS_ABREV: Record<string, readonly number[]> = {
   dim: [0],
 };
 
-interface TimeRange {
+export interface TimeRange {
   readonly open: number; // minutes since midnight
   readonly close: number; // minutes since midnight (can exceed 1440 for after-midnight)
 }
@@ -83,12 +75,19 @@ function isTousLesJours(text: string): boolean {
  *  - "Mar-Sam 18h-2h"
  */
 function parseHorairesTexte(texte: string): Map<number, TimeRange> {
+  return readHours(texte).week;
+}
+
+/** The week read in the text; `complete` is false when a part of it was not understood. */
+function readHours(texte: string): { week: Map<number, TimeRange>; complete: boolean } {
   const result = new Map<number, TimeRange>();
+  let complete = true;
 
   // Split by comma or semicolon
   const segments = texte.split(/[,;]/).map((s) => s.trim());
 
   for (const segment of segments) {
+    if (/^[a-zà-ÿ]{3}(\s*-\s*[a-zà-ÿ]{3})?\s+fermé$/i.test(segment)) continue;
     let days: number[];
     let timeStr: string;
 
@@ -97,21 +96,23 @@ function parseHorairesTexte(texte: string): Map<number, TimeRange> {
       timeStr = segment.replace(/tous\s+les\s+jours/i, "").trim();
     } else {
       // Match "Xxx-Yyy HHh-HHh" or "Xxx HHh-HHh"
-      const match = segment.match(
-        /^([A-Za-zÀ-ÿ]{3}(?:\s*-\s*[A-Za-zÀ-ÿ]{3})?)\s+(.+)$/
-      );
-      if (!match) continue;
+      const match = segment.match(/^([A-Za-zÀ-ÿ]{3}(?:\s*-\s*[A-Za-zÀ-ÿ]{3})?)\s+(.+)$/);
+      if (!match) {
+        complete = false;
+        continue;
+      }
       days = expandDayRange(match[1]);
       timeStr = match[2].trim();
     }
 
     // Parse "18h-2h" or "18h00-02h30"
     const timeParts = timeStr.split("-").map((s) => s.trim());
-    if (timeParts.length !== 2) continue;
-
     const openTime = parseTime(timeParts[0]);
-    const closeTime = parseTime(timeParts[1]);
-    if (openTime === null || closeTime === null) continue;
+    const closeTime = parseTime(timeParts[1] ?? "");
+    if (timeParts.length !== 2 || openTime === null || closeTime === null || days.length === 0) {
+      complete = false;
+      continue;
+    }
 
     // If close < open, it means closing is after midnight
     const adjustedClose = closeTime <= openTime ? closeTime + 1440 : closeTime;
@@ -121,7 +122,17 @@ function parseHorairesTexte(texte: string): Map<number, TimeRange> {
     }
   }
 
-  return result;
+  return { week: result, complete: complete && result.size > 0 };
+}
+
+/**
+ * Opening hours by day of the week (0 = Sunday), or null unless the whole text
+ * is understood: "Mar-Sam" or "17h-1h (2h ven-sam)" must not be drawn as hours.
+ */
+export function openingHours(horaires: Horaires | null): ReadonlyMap<number, TimeRange> | null {
+  if (!horaires?.texte) return null;
+  const { week, complete } = readHours(horaires.texte);
+  return complete ? week : null;
 }
 
 /**
@@ -131,55 +142,34 @@ function parseHorairesTexte(texte: string): Map<number, TimeRange> {
  * "closing_soon" = closing within the next 60 minutes
  */
 export function getOpenStatus(
-  horaires: Horaires | null
+  horaires: Horaires | null,
+  now = new Date()
 ): "open" | "closing_soon" | "closed" | "unknown" {
   if (!horaires) return "unknown";
 
-  const now = new Date();
   const dayOfWeek = now.getDay(); // 0=Sun, 1=Mon...6=Sat
   const currentMinutes = now.getHours() * 60 + now.getMinutes();
+  const { week, complete } = readHours(horaires.texte ?? "");
 
-  // Try structured horaires first (lundi, mardi, etc.)
-  const dayKey = JOURS_SEMAINE[dayOfWeek];
-  const structuredHours = horaires[dayKey as keyof Horaires];
+  // Structured hours of a day (lundi, mardi, etc.) come before the text
+  const rangeOf = (day: number): TimeRange | null => {
+    const structured = horaires[JOURS_SEMAINE[day]];
+    return (structured && parseTimeRangeFromString(structured)) || week.get(day) || null;
+  };
+  const statusIn = (range: TimeRange | null, minutes: number) =>
+    range && minutes >= range.open && minutes < range.close
+      ? range.close - minutes <= 60
+        ? "closing_soon"
+        : "open"
+      : null;
 
-  if (structuredHours && structuredHours !== horaires.texte) {
-    // Structured: parse "18h-2h" format
-    const timeRange = parseTimeRangeFromString(structuredHours);
-    if (timeRange) {
-      return checkTimeRange(timeRange, currentMinutes);
-    }
-  }
-
-  // Try freeform texte
-  if (horaires.texte) {
-    const parsed = parseHorairesTexte(horaires.texte);
-
-    // Check current day
-    const todayRange = parsed.get(dayOfWeek);
-    if (todayRange) {
-      return checkTimeRange(todayRange, currentMinutes);
-    }
-
-    // Check if we're in the after-midnight window of yesterday's hours
-    const yesterday = (dayOfWeek + 6) % 7;
-    const yesterdayRange = parsed.get(yesterday);
-    if (yesterdayRange && yesterdayRange.close > 1440) {
-      // Yesterday's venue is still open into today
-      const adjustedClose = yesterdayRange.close - 1440;
-      if (currentMinutes < adjustedClose) {
-        const minutesLeft = adjustedClose - currentMinutes;
-        return minutesLeft <= 60 ? "closing_soon" : "open";
-      }
-    }
-
-    // If parsed has entries but today isn't one of them → closed today
-    if (parsed.size > 0) {
-      return "closed";
-    }
-  }
-
-  return "unknown";
+  const today = rangeOf(dayOfWeek);
+  // After midnight, the night in progress is the day before's.
+  return (
+    statusIn(rangeOf((dayOfWeek + 6) % 7), currentMinutes + 1440) ??
+    statusIn(today, currentMinutes) ??
+    (today || complete ? "closed" : "unknown")
+  );
 }
 
 function parseTimeRangeFromString(timeStr: string): TimeRange | null {
@@ -189,25 +179,6 @@ function parseTimeRangeFromString(timeStr: string): TimeRange | null {
   const close = parseTime(parts[1]);
   if (open === null || close === null) return null;
   return { open, close: close <= open ? close + 1440 : close };
-}
-
-function checkTimeRange(
-  range: TimeRange,
-  currentMinutes: number
-): "open" | "closing_soon" | "closed" {
-  // Check if currently within range
-  if (currentMinutes >= range.open && currentMinutes < range.close) {
-    const minutesLeft = range.close - currentMinutes;
-    return minutesLeft <= 60 ? "closing_soon" : "open";
-  }
-
-  // Check after-midnight case: currentMinutes is early morning, range extends past midnight
-  if (range.close > 1440 && currentMinutes < range.close - 1440) {
-    const minutesLeft = range.close - 1440 - currentMinutes;
-    return minutesLeft <= 60 ? "closing_soon" : "open";
-  }
-
-  return "closed";
 }
 
 /**

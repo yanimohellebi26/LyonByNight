@@ -3,15 +3,7 @@
 import { useEffect, useState, useCallback } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslations, useLocale } from "next-intl";
-import {
-  Search,
-  Loader2,
-  ChevronRight,
-  ChevronLeft,
-  SlidersHorizontal,
-  X,
-  Navigation,
-} from "lucide-react";
+import { Search, Loader2, ChevronRight, ChevronLeft, SlidersHorizontal, X, Navigation } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
@@ -66,8 +58,7 @@ export default function CartePage() {
     if (filters.type) params.set("type", filters.type);
     if (filters.musique) params.set("musique", filters.musique);
     if (filters.fourchette) params.set("fourchette", filters.fourchette);
-    if (filters.arrondissement)
-      params.set("arrondissement", filters.arrondissement);
+    if (filters.arrondissement) params.set("arrondissement", filters.arrondissement);
     if (geoCenter) {
       params.set("lat", geoCenter.lat.toString());
       params.set("lng", geoCenter.lng.toString());
@@ -145,7 +136,9 @@ export default function CartePage() {
                   });
                   setRadiusKm(2);
                 },
-                () => { /* permission denied or error */ }
+                () => {
+                  /* permission denied or error */
+                }
               );
             }
           }}
@@ -158,21 +151,19 @@ export default function CartePage() {
       {/* ── Filter panel dropdown ── */}
       {filtersOpen && (
         <div className="absolute left-3 top-12 z-20 w-80 max-h-[calc(100%-4rem)] max-w-[calc(100%-1.5rem)] space-y-4 overflow-y-auto rounded-sm border-2 border-primary bg-background p-4">
-          <QuickFilters stacked filters={filters} onFilterChange={(updates) => setFilters((prev) => ({ ...prev, ...updates }))} />
+          <QuickFilters
+            stacked
+            filters={filters}
+            onFilterChange={(updates) => setFilters((prev) => ({ ...prev, ...updates }))}
+          />
 
-          <p className="text-sm text-muted-foreground">
-            {tMap("results_count", { count: geoLieux.length })}
-          </p>
+          <p className="text-sm text-muted-foreground">{tMap("results_count", { count: geoLieux.length })}</p>
 
           {/* Geo search */}
           <div className="border-t pt-3">
-            <p className="mb-1.5 text-sm font-medium text-muted-foreground">
-              {tMap("search_proximity")}
-            </p>
+            <p className="mb-1.5 text-sm font-medium text-muted-foreground">{tMap("search_proximity")}</p>
             <AddressSearch
-              onSelect={(lat, lng, label) =>
-                setGeoCenter({ lat, lng, label })
-              }
+              onSelect={(lat, lng, label) => setGeoCenter({ lat, lng, label })}
               onClear={() => setGeoCenter(null)}
               placeholder={tFilters("address_placeholder")}
               className="mb-2"
@@ -187,9 +178,7 @@ export default function CartePage() {
                   max={10}
                   step={0.5}
                   value={[radiusKm]}
-                  onValueChange={(v) =>
-                    setRadiusKm(Array.isArray(v) ? (v[0] ?? 2) : 2)
-                  }
+                  onValueChange={(v) => setRadiusKm(Array.isArray(v) ? (v[0] ?? 2) : 2)}
                   className="py-2"
                 />
                 <div className="flex justify-between text-[10px] text-muted-foreground">
@@ -222,9 +211,7 @@ export default function CartePage() {
                 className="pl-9"
               />
             </div>
-            <p className="mt-2 text-sm text-muted-foreground">
-              {tMap("venues_on_map", { count: geoLieux.length })}
-            </p>
+            <p className="mt-2 text-sm text-muted-foreground">{tMap("venues_on_map", { count: geoLieux.length })}</p>
           </div>
           <div className="flex-1 overflow-y-auto">
             {loading ? (
@@ -232,17 +219,10 @@ export default function CartePage() {
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
               </div>
             ) : geoLieux.length === 0 ? (
-              <p className="py-10 text-center text-sm text-muted-foreground">
-                {tCommon("no_results")}
-              </p>
+              <p className="py-10 text-center text-sm text-muted-foreground">{tCommon("no_results")}</p>
             ) : (
               geoLieux.map((lieu) => (
-                <LieuMiniCard
-                  key={lieu.id}
-                  lieu={lieu}
-                  isActive={hoveredId === lieu.id}
-                  onHover={setHoveredId}
-                />
+                <LieuMiniCard key={lieu.id} lieu={lieu} isActive={hoveredId === lieu.id} onHover={setHoveredId} />
               ))
             )}
           </div>
@@ -255,11 +235,7 @@ export default function CartePage() {
           aria-expanded={panelOpen}
           className="mt-16 flex h-10 w-6 items-center justify-center border-2 border-l-0 border-primary bg-background text-muted-foreground hover:text-foreground"
         >
-          {panelOpen ? (
-            <ChevronLeft className="h-4 w-4" />
-          ) : (
-            <ChevronRight className="h-4 w-4" />
-          )}
+          {panelOpen ? <ChevronLeft className="h-4 w-4" /> : <ChevronRight className="h-4 w-4" />}
         </button>
       </div>
 
@@ -276,7 +252,10 @@ export default function CartePage() {
           aria-expanded={panelOpen}
           className="flex h-10 items-center justify-center gap-2 border-t-2 border-primary bg-background font-semibold"
         >
-          <ChevronRight className={`size-4 transition-transform ${panelOpen ? "rotate-90" : "-rotate-90"}`} aria-hidden="true" />
+          <ChevronRight
+            className={`size-4 transition-transform ${panelOpen ? "rotate-90" : "-rotate-90"}`}
+            aria-hidden="true"
+          />
           {panelOpen ? tMap("hide_list") : tMap("show_list")}
         </button>
         <div className="flex h-[38dvh] flex-col border-t bg-background">
@@ -291,9 +270,7 @@ export default function CartePage() {
                 className="pl-9"
               />
             </div>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {tMap("venues_on_map", { count: geoLieux.length })}
-            </p>
+            <p className="mt-1 text-sm text-muted-foreground">{tMap("venues_on_map", { count: geoLieux.length })}</p>
           </div>
           <div className="flex-1 overflow-y-auto">
             {loading ? (
@@ -301,17 +278,10 @@ export default function CartePage() {
                 <Loader2 className="h-6 w-6 animate-spin text-primary" />
               </div>
             ) : geoLieux.length === 0 ? (
-              <p className="py-6 text-center text-sm text-muted-foreground">
-                {tCommon("no_results")}
-              </p>
+              <p className="py-6 text-center text-sm text-muted-foreground">{tCommon("no_results")}</p>
             ) : (
               geoLieux.map((lieu) => (
-                <LieuMiniCard
-                  key={lieu.id}
-                  lieu={lieu}
-                  isActive={hoveredId === lieu.id}
-                  onHover={setHoveredId}
-                />
+                <LieuMiniCard key={lieu.id} lieu={lieu} isActive={hoveredId === lieu.id} onHover={setHoveredId} />
               ))
             )}
           </div>
@@ -325,12 +295,9 @@ export default function CartePage() {
         onHover={setHoveredId}
         className="h-full w-full"
         focusSlug={focusSlug}
+        drawnInset={panelOpen ? "pb-[calc(38dvh+2.5rem)] md:pb-0 md:pl-80" : "pb-10 md:pb-0"}
         controlsOffsetTop={56} // below the filter bar, which covered the zoom-in button
-        radiusCircle={
-          geoCenter
-            ? { lat: geoCenter.lat, lng: geoCenter.lng, radiusKm }
-            : null
-        }
+        radiusCircle={geoCenter ? { lat: geoCenter.lat, lng: geoCenter.lng, radiusKm } : null}
       />
     </div>
   );

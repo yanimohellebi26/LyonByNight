@@ -2,21 +2,25 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Copy, Share2 } from "lucide-react";
+import { ArrowUp, Check, Copy, Share2 } from "lucide-react";
 import type { SoireePlan } from "@/app/[locale]/soiree/page";
-import { LieuRow } from "@/components/cards/LieuRow";
 import { Agenda } from "@/components/events/Agenda";
+import { NightBar } from "@/components/night/NightBar";
 import { Button } from "@/components/ui/button";
+import { Link } from "@/i18n/navigation";
+import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { formatHour } from "@/lib/utils/event-time";
-import { cityOf, streetOf } from "@/lib/utils/lieu-line";
+import { cityOf, drinkPrice, streetOf } from "@/lib/utils/lieu-line";
+import type { Lieu } from "@/types";
 
 interface StepSharePlanProps {
   readonly plan: SoireePlan;
+  readonly onVenuesChange: (venues: Lieu[]) => void;
   readonly onRestart: () => void;
   readonly onBack: () => void;
 }
 
-export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
+export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepSharePlanProps) {
   const t = useTranslations("soiree");
   const tEvents = useTranslations("events");
   const locale = useLocale();
@@ -29,10 +33,18 @@ export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
     timeZone: "UTC",
   });
 
+  const weekday = new Date(`${plan.date}T12:00:00Z`).getUTCDay();
+
+  function moveUp(i: number) {
+    const next = [...plan.venues];
+    [next[i - 1], next[i]] = [next[i], next[i - 1]];
+    onVenuesChange(next);
+  }
+
   /** The plan as plain text, for a message to friends. */
   function planText(): string {
     const venues = plan.venues.map(
-      (v) => `- ${[v.nom, streetOf(v.adresse), cityOf(v.arrondissement)].filter(Boolean).join(", ")}`
+      (v, i) => `${i + 1}. ${[v.nom, streetOf(v.adresse), cityOf(v.arrondissement)].filter(Boolean).join(", ")}`
     );
     const events = plan.events.map(
       (e) =>
@@ -77,11 +89,59 @@ export function StepSharePlan({ plan, onRestart, onBack }: StepSharePlanProps) {
       </h2>
 
       {plan.venues.length > 0 && (
-        <ul className="border-t-2 border-primary">
-          {plan.venues.map((venue) => (
-            <LieuRow key={venue.id} lieu={venue} />
-          ))}
-        </ul>
+        <ol data-testid="route">
+          {plan.venues.map((venue, i) => {
+            const leg = i > 0 ? distanceBetween(plan.venues[i - 1], venue) : null;
+            return (
+              <li key={venue.id}>
+                {i > 0 && (
+                  <p className="ml-[1.375rem] border-l-4 border-signal py-3 pl-8 text-[0.95rem] text-muted-foreground">
+                    {leg === null ? "" : formatDistance(leg, locale)}
+                  </p>
+                )}
+                <div className="flex items-start gap-4">
+                  <span
+                    className="grid size-12 shrink-0 place-items-center rounded-full bg-signal text-xl font-bold text-signal-foreground"
+                    aria-hidden="true"
+                  >
+                    {i + 1}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h3 className="font-display text-4xl font-extrabold leading-none">
+                      <Link
+                        href={`/lieu/${venue.slug}`}
+                        className="decoration-signal decoration-[3px] underline-offset-4 hover:underline"
+                      >
+                        {venue.nom}
+                      </Link>
+                    </h3>
+                    <p className="mt-1 text-muted-foreground">
+                      {[streetOf(venue.adresse), cityOf(venue.arrondissement)].filter(Boolean).join(", ") || "Lyon"}
+                    </p>
+                    <p>{[venue.prix.fourchette, drinkPrice(venue.prix, locale)].filter(Boolean).join(", ")}</p>
+                    <NightBar
+                      horaires={venue.horaires}
+                      day={weekday}
+                      fallback={<span className="font-semibold">{t("closed_that_day")}</span>}
+                      className="mt-2 max-w-56"
+                    />
+                  </div>
+                  {i > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => moveUp(i)}
+                      aria-label={t("move_up", { name: venue.nom })}
+                      title={t("move_up", { name: venue.nom })}
+                      className="grid size-11 shrink-0 place-items-center rounded-sm border border-input hover:bg-secondary"
+                    >
+                      <ArrowUp className="size-5" aria-hidden="true" />
+                    </button>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       )}
       {plan.events.length > 0 && <Agenda events={plan.events} today={plan.date} showDates={false} />}
 

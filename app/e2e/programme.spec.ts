@@ -55,6 +55,34 @@ test("a district of the drawn map opens its list", async ({ page }) => {
   await expect(page.getByTestId("result-count")).toHaveText(/^94 résultats/);
 });
 
+test("the plan beside the list filters by district, with the keyboard too", async ({ page }) => {
+  await page.goto("/fr/explorer");
+  const district = page.getByTestId("city-plan").getByRole("button", { name: /^4e/ });
+  await district.focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/arrondissement=4e/);
+  await expect(district).toHaveAttribute("aria-pressed", "true");
+});
+
+test("without the street map, the drawn plan and the list still lead to a venue", async ({ page }) => {
+  await page.route(/api\.mapbox\.com/, (route) => route.abort());
+  await page.goto("/fr/carte?lieu=le-mos-maker-of-stories");
+  await expect(page.getByTestId("map-popup")).toContainText("Le MOS");
+});
+
+test("an evening is a numbered route whose stops can be moved", async ({ page }) => {
+  await page.goto("/fr/soiree", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: /^Chill/ }).click();
+  await page.getByRole("button", { name: "Suivant" }).click();
+  await expect(page.getByTestId("venue-suggestion").first()).toBeVisible();
+  await page.getByRole("button", { name: "Suivant" }).click();
+  const names = page.getByTestId("route").getByRole("heading");
+  const [first, second] = await names.allInnerTexts();
+  await page.getByRole("button", { name: `Avancer ${second}` }).click();
+  await expect(names.first()).toHaveText(second);
+  await expect(names.nth(1)).toHaveText(first);
+});
+
 test("two venues chosen in the list are compared", async ({ page }) => {
   await page.goto("/fr/explorer");
   const add = page.getByTestId("lieu-row").getByRole("button", { name: "Comparer" });

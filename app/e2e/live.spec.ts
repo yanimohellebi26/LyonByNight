@@ -63,7 +63,8 @@ for (const theme of ["light", "dark"]) {
   test(`a venue opened on the map is readable, ${theme} theme`, async ({ page }) => {
     await page.addInitScript((value) => localStorage.setItem("lng-theme", value), theme);
     await page.goto("/fr/carte?lieu=the-soda-club");
-    const popup = page.getByTestId("map-popup");
+    // The one of the street map: the drawn plan shows its own while the tiles load.
+    const popup = page.locator(".mapboxgl-popup-content").getByTestId("map-popup");
     await expect(popup).toContainText("The Soda Club", { timeout: 30_000 });
     const look = await popup.evaluate((el) => {
       const box = el.closest(".mapboxgl-popup-content")!;

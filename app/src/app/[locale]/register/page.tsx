@@ -35,11 +35,7 @@ export default function RegisterPage() {
     });
 
     if (authError) {
-      setError(
-        authError.message.includes("already registered")
-          ? t("email_taken")
-          : t("register_error")
-      );
+      setError(authError.message.includes("already registered") ? t("email_taken") : t("register_error"));
       setLoading(false);
       return;
     }
@@ -58,114 +54,102 @@ export default function RegisterPage() {
 
   if (confirmEmail) {
     return (
-      <div className="flex min-h-[60vh] items-center justify-center px-4 py-12">
-        <div className="w-full max-w-sm space-y-6 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
-            <svg className="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-            </svg>
-          </div>
-          <h1 className="text-5xl md:text-6xl">{t("check_email_title")}</h1>
-          <p className="text-muted-foreground">
-            {t("check_email_description", { email })}
-          </p>
-          <Link
-            href="/login"
-            className="inline-block text-sm font-medium text-primary hover:underline"
-          >
-            {t("back_to_login")}
-          </Link>
+      <div className="space-y-6">
+        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-secondary">
+          <svg className="h-8 w-8 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
+            />
+          </svg>
         </div>
+        <h1 className="text-5xl md:text-6xl">{t("check_email_title")}</h1>
+        <p className="text-muted-foreground">{t("check_email_description", { email })}</p>
+        <Link href="/login" className="inline-block text-sm font-medium text-primary hover:underline">
+          {t("back_to_login")}
+        </Link>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-[60vh] items-center justify-center px-4 py-12">
-      <div className="w-full max-w-sm space-y-6">
-        <div className="text-center">
-          <h1 className="text-5xl md:text-6xl">{t("register_title")}</h1>
-          <p className="mt-2 text-sm text-muted-foreground">
-            {t("register_subtitle")}
-          </p>
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-5xl md:text-6xl">{t("register_title")}</h1>
+        <p className="mt-2 text-muted-foreground">{t("register_subtitle")}</p>
+      </div>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="space-y-2">
+          <label htmlFor="displayName" className="font-semibold">
+            {t("display_name")}
+          </label>
+          <Input
+            id="displayName"
+            type="text"
+            value={displayName}
+            onChange={(e) => setDisplayName(e.target.value)}
+            placeholder={t("display_name_placeholder")}
+            required
+            autoComplete="name"
+            minLength={2}
+            maxLength={50}
+          />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div className="space-y-2">
-            <label htmlFor="displayName" className="text-sm font-medium">
-              {t("display_name")}
-            </label>
-            <Input
-              id="displayName"
-              type="text"
-              value={displayName}
-              onChange={(e) => setDisplayName(e.target.value)}
-              placeholder={t("display_name_placeholder")}
-              required
-              autoComplete="name"
-              minLength={2}
-              maxLength={50}
-            />
-          </div>
+        <div className="space-y-2">
+          <label htmlFor="email" className="font-semibold">
+            {t("email")}
+          </label>
+          <Input
+            id="email"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder={t("email_placeholder")}
+            required
+            autoComplete="email"
+          />
+        </div>
 
-          <div className="space-y-2">
-            <label htmlFor="email" className="text-sm font-medium">
-              {t("email")}
-            </label>
-            <Input
-              id="email"
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder={t("email_placeholder")}
-              required
-              autoComplete="email"
-            />
-          </div>
+        <div className="space-y-2">
+          <label htmlFor="password" className="font-semibold">
+            {t("password")}
+          </label>
+          <Input
+            id="password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            placeholder={t("password_placeholder")}
+            required
+            autoComplete="new-password"
+            minLength={6}
+          />
+          <p className="text-sm text-muted-foreground">{t("password_hint")}</p>
+        </div>
 
-          <div className="space-y-2">
-            <label htmlFor="password" className="text-sm font-medium">
-              {t("password")}
-            </label>
-            <Input
-              id="password"
-              type="password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder={t("password_placeholder")}
-              required
-              autoComplete="new-password"
-              minLength={6}
-            />
-            <p className="text-sm text-muted-foreground">
-              {t("password_hint")}
-            </p>
-          </div>
+        {error && (
+          <p role="alert" className="text-destructive">
+            {error}
+          </p>
+        )}
 
-          {error && (
-            <p className="text-sm text-destructive">{error}</p>
-          )}
+        <Button type="submit" className="w-full" size="lg" disabled={loading}>
+          {loading ? t("loading") : t("register_button")}
+        </Button>
+      </form>
 
-          <Button
-            type="submit"
-            className="w-full"
-            size="lg"
-            disabled={loading}
-          >
-            {loading ? t("loading") : t("register_button")}
-          </Button>
-        </form>
-
-        <p className="text-center text-sm text-muted-foreground">
-          {t("has_account")}{" "}
-          <Link
-            href="/login"
-            className="font-medium text-primary hover:underline"
-          >
-            {t("login_link")}
-          </Link>
-        </p>
-      </div>
+      <p className="text-muted-foreground">
+        {t("has_account")}{" "}
+        <Link
+          href="/login"
+          className="font-semibold text-primary underline decoration-signal decoration-[3px] underline-offset-4 hover:decoration-primary"
+        >
+          {t("login_link")}
+        </Link>
+      </p>
     </div>
   );
 }

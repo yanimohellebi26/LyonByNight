@@ -10,11 +10,13 @@ interface StepDateVibeProps {
   readonly date: string;
   readonly onDateChange: (date: string) => void;
   readonly vibes: readonly VibeKey[];
+  /** Number of venues each mood covers, once known */
+  readonly counts?: ReadonlyMap<VibeKey, number>;
   readonly onToggleVibe: (vibe: VibeKey) => void;
   readonly onNext: () => void;
 }
 
-export function StepDateVibe({ date, onDateChange, vibes, onToggleVibe, onNext }: StepDateVibeProps) {
+export function StepDateVibe({ date, onDateChange, vibes, counts, onToggleVibe, onNext }: StepDateVibeProps) {
   const t = useTranslations("soiree");
 
   return (
@@ -43,12 +45,19 @@ export function StepDateVibe({ date, onDateChange, vibes, onToggleVibe, onNext }
                 type="button"
                 aria-pressed={active}
                 onClick={() => onToggleVibe(vibe)}
-                className={`flex w-full flex-wrap items-baseline gap-x-4 border-b px-3 py-3 text-left ${
-                  active ? "bg-signal text-signal-foreground" : "hover:bg-secondary"
+                className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 border-b px-3 py-4 text-left ${
+                  active ? "bg-signal text-signal-foreground" : "hover:bg-card"
                 }`}
               >
-                <span className="w-full font-display text-3xl font-extrabold leading-none sm:w-40">{t(`vibe_${vibe}`)}</span>
-                <span>{t(`vibe_${vibe}_desc`)}</span>
+                <span>
+                  <span className="block font-display text-4xl font-extrabold leading-none">{t(`vibe_${vibe}`)}</span>
+                  <span className="mt-1 block">{t(`vibe_${vibe}_desc`)}</span>
+                </span>
+                {counts && (
+                  <span className="text-[0.95rem] tabular-nums">
+                    {t("vibe_count", { count: counts.get(vibe) ?? 0 })}
+                  </span>
+                )}
               </button>
             );
           })}

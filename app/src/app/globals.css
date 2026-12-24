@@ -95,6 +95,57 @@
   --plan-water: #5464C8;
 }
 
+/* The city after dark: a sheet printed solid blue, paper left bare for the text.
+   Anything inside a .night block takes these colours, in both themes. */
+.night {
+  --background: #18226F;
+  --foreground: #EDEFEE;
+  --card: #202C8C;
+  --card-foreground: #EDEFEE;
+  --primary: #EDEFEE;
+  --primary-foreground: #18226F;
+  --secondary: #2B389F;
+  --secondary-foreground: #EDEFEE;
+  --muted: #2B389F;
+  --muted-foreground: #BAC3F0;
+  --accent: #2B389F;
+  --accent-foreground: #EDEFEE;
+  --signal: #FF5F5A;
+  --signal-foreground: #230E2E;
+  --destructive: #FFB0AB;
+  --border: #3E4BB4;
+  --input: #8490E0;
+  --ring: #EDEFEE;
+  --plan-land: #212D90;
+  --plan-line: #4655BF;
+  --plan-water: #7F8CE2;
+  background-color: var(--background);
+  color: var(--foreground);
+}
+.dark .night {
+  --background: #090C22;
+  --foreground: #E3E7FC;
+  --card: #12173A;
+  --card-foreground: #E3E7FC;
+  --primary: #D6DCFA;
+  --primary-foreground: #090C22;
+  --secondary: #1C2350;
+  --secondary-foreground: #E3E7FC;
+  --muted: #1C2350;
+  --muted-foreground: #A5B0E4;
+  --accent: #1C2350;
+  --accent-foreground: #E3E7FC;
+  --signal: #FF7B74;
+  --signal-foreground: #1C0B25;
+  --destructive: #FF9A94;
+  --border: #2C3569;
+  --input: #6572BD;
+  --ring: #D6DCFA;
+  --plan-land: #131942;
+  --plan-line: #35407F;
+  --plan-water: #5464C8;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

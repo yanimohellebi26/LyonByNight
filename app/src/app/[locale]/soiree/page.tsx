@@ -1,11 +1,16 @@
 "use client";
 
-import { useState } from "react";
-import { useTranslations } from "next-intl";
+import { useEffect, useMemo, useState } from "react";
+import { useLocale, useTranslations } from "next-intl";
+import { CityPlan } from "@/components/plan/CityPlan";
 import { StepDateVibe } from "@/components/soiree/StepDateVibe";
 import { StepSuggestions } from "@/components/soiree/StepSuggestions";
 import { StepSharePlan } from "@/components/soiree/StepSharePlan";
-import type { VibeKey } from "@/lib/soiree/vibes";
+import { isPlaced } from "@/lib/geo/lyon-plan";
+import { boxOfVenues } from "@/lib/geo/plan-view";
+import { formatDistance, orderStops, routeLength } from "@/lib/geo/route";
+import { rankByKeywords } from "@/lib/search/keywords";
+import { VIBE_KEYS, VIBE_KEYWORDS, vibeFields, type VibeKey } from "@/lib/soiree/vibes";
 import type { Lieu, Evenement } from "@/types";
 
 export interface SoireePlan {
@@ -19,14 +24,43 @@ const today = () => new Date().toISOString().split("T")[0];
 
 export default function SoireePage() {
   const t = useTranslations("soiree");
+  const locale = useLocale();
   const [step, setStep] = useState(0);
   const [date, setDate] = useState(today);
   const [vibes, setVibes] = useState<VibeKey[]>([]);
   const [venues, setVenues] = useState<Lieu[]>([]);
   const [events, setEvents] = useState<Evenement[]>([]);
+  const [city, setCity] = useState<Lieu[]>([]);
+  const [activeId, setActiveId] = useState<string | null>(null);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch("/api/lieux?limit=1000", { signal: controller.signal })
+      .then((r) => r.json())
+      .then((json) => json.success && setCity(json.data as Lieu[]))
+      .catch(() => {}); // The plan stays without dots; the steps work without it.
+    return () => controller.abort();
+  }, []);
+
+  /* The same ranking as /api/search, to light on the plan what each mood covers */
+  const byVibe = useMemo(
+    () =>
+      new Map(VIBE_KEYS.map((v) => [v, rankByKeywords(city, VIBE_KEYWORDS[v], vibeFields).map(({ lieu }) => lieu)])),
+    [city]
+  );
+  const lit = useMemo(
+    () => [...new Map(vibes.flatMap((v) => byVibe.get(v) ?? []).map((l) => [l.id, l])).values()],
+    [vibes, byVibe]
+  );
+
+  function goTo(next: number) {
+    setStep(next);
+    setActiveId(null);
+    window.scrollTo({ top: 0 });
+  }
 
   function restart() {
-    setStep(0);
+    goTo(0);
     setVibes([]);
     setVenues([]);
     setEvents([]);
@@ -44,42 +78,91 @@ export default function SoireePage() {
     setVenues([]);
   }
 
+  const box = useMemo(
+    () => (step > 0 && venues.length > 0 ? boxOfVenues(venues, { margin: 70, min: 260 }) : undefined),
+    [step, venues]
+  );
+  const located = venues.filter((v) => isPlaced(v.coordonnees));
+  const caption =
+    step === 0
+      ? vibes.length > 0
+        ? t("plan_lit", { count: lit.length })
+        : t("plan_hint")
+      : located.length > 1
+        ? t("plan_route", { count: located.length, distance: formatDistance(routeLength(located), locale) })
+        : t("plan_route_hint");
+
   return (
-    <div className="mx-auto max-w-[84rem] px-4 pb-24 pt-8 md:px-8 md:pt-10">
-      <h1 className="mb-6 text-5xl md:text-6xl">{t("title")}</h1>
+    <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,46vw)]">
+      <div className="px-4 pb-16 pt-8 md:px-8 md:pt-10 lg:pb-24 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10">
+        <h1 className="mb-6 text-5xl md:text-6xl">{t("title")}</h1>
 
-      <ol className="mb-8 flex max-w-3xl border-b-2 border-primary">
-        {STEPS.map((key, i) => (
-          <li
-            key={key}
-            aria-current={i === step ? "step" : undefined}
-            className={`flex-1 border-b-4 py-2 pr-2 leading-tight ${
-              i === step ? "border-signal font-semibold" : "border-transparent text-muted-foreground"
-            }`}
-          >
-            {i + 1}. {t(key)}
-          </li>
-        ))}
-      </ol>
+        <ol className="mb-8 flex border-b-2 border-primary">
+          {STEPS.map((key, i) => (
+            <li
+              key={key}
+              aria-current={i === step ? "step" : undefined}
+              className={`flex-1 border-b-4 py-2 pr-2 leading-tight ${
+                i === step ? "border-signal font-semibold" : "border-transparent text-muted-foreground"
+              }`}
+            >
+              {i + 1}. {t(key)}
+            </li>
+          ))}
+        </ol>
 
-      <div className="max-w-3xl">
         {step === 0 && (
-          <StepDateVibe date={date} onDateChange={changeDate} vibes={vibes} onToggleVibe={toggleVibe} onNext={() => setStep(1)} />
+          <StepDateVibe
+            date={date}
+            onDateChange={changeDate}
+            vibes={vibes}
+            counts={city.length > 0 ? new Map([...byVibe].map(([v, list]) => [v, list.length])) : undefined}
+            onToggleVibe={toggleVibe}
+            onNext={() => goTo(1)}
+          />
         )}
         {step === 1 && (
           <StepSuggestions
             date={date}
             vibes={vibes}
             selectedVenues={venues}
-            onSelectedVenuesChange={setVenues}
+            onSelectedVenuesChange={(list) => setVenues(orderStops(list))}
             selectedEvents={events}
             onSelectedEventsChange={setEvents}
-            onNext={() => setStep(2)}
-            onBack={() => setStep(0)}
+            onActive={setActiveId}
+            onNext={() => goTo(2)}
+            onBack={() => goTo(0)}
           />
         )}
-        {step === 2 && <StepSharePlan plan={{ date, venues, events }} onRestart={restart} onBack={() => setStep(1)} />}
+        {step === 2 && (
+          <StepSharePlan
+            plan={{ date, venues, events }}
+            onVenuesChange={setVenues}
+            onRestart={restart}
+            onBack={() => goTo(1)}
+          />
+        )}
       </div>
+
+      {/* On a phone the finished evening opens on its route. */}
+      <aside
+        className={`night flex h-96 flex-col md:h-[32rem] lg:sticky lg:top-16 lg:order-none lg:h-[calc(100dvh-4rem)] ${step === 2 ? "order-first" : ""}`}
+      >
+        <CityPlan
+          venues={step === 0 ? lit : []}
+          others={step === 0 ? city : []}
+          stops={step === 0 ? [] : venues}
+          route
+          box={box}
+          activeId={activeId}
+          onActive={setActiveId}
+          label={t("plan_label")}
+          className="min-h-0 w-full flex-1"
+        />
+        <p className="border-t px-6 py-4 text-lg" aria-live="polite">
+          {caption}
+        </p>
+      </aside>
     </div>
   );
 }
