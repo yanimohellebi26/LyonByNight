@@ -2,11 +2,12 @@ name: Collecte
 
 # Reads the sources of the site, and publishes the data only.
 #
-#   main    what is online: Vercel deploys it. This workflow starts from it, so
-#           the data it tests and publishes go with the code already online.
-#   master  the work in progress. It receives the same data afterwards.
+#   main    the last code whose data were collected and tested. This workflow
+#           starts from it. Vercel only makes a preview of it.
+#   master  what is online: Vercel deploys it. It receives the same data at the
+#           end of the run, and that push updates the site.
 #
-# To publish code: git push origin master:main
+# To publish code: git push origin HEAD:master HEAD:main
 
 on:
   schedule:
@@ -125,7 +126,7 @@ jobs:
           name: donnees
           path: data
 
-      - name: Commit the data on what is online
+      - name: Commit the data on the code they were tested with
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -135,7 +136,7 @@ jobs:
           # Not forced: if main moved since the tests, this data was not tested with it.
           git push origin HEAD:main
 
-      - name: Bring them to master
+      - name: Bring them to master, which is online
         run: |
           donnees=$(git rev-parse HEAD)
           git fetch origin master
@@ -144,7 +145,7 @@ jobs:
             git push origin master
           else
             git merge --abort
-            echo "::warning::The data are online, but master edits the same lines: merge main into master by hand."
+            echo "::error::The data are not online: master edits the same lines. Merge main into master by hand."
           fi
 
   signaler:
