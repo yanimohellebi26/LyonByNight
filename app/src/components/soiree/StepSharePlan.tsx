@@ -5,17 +5,18 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowUp, Check, Copy, Share2 } from "lucide-react";
 import type { SoireePlan } from "@/app/[locale]/soiree/page";
 import { Agenda } from "@/components/events/Agenda";
-import { NightBar } from "@/components/night/NightBar";
+import { HoursBar } from "@/components/guide/Hours";
+import { useLabels } from "@/components/guide/useLabels";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { formatHour } from "@/lib/utils/event-time";
-import { cityOf, drinkPrice, streetOf } from "@/lib/utils/lieu-line";
-import type { Lieu } from "@/types";
+import { placeLine } from "@/lib/guide/line";
+import type { LieuListe } from "@/types/guide";
 
 interface StepSharePlanProps {
   readonly plan: SoireePlan;
-  readonly onVenuesChange: (venues: Lieu[]) => void;
+  readonly onVenuesChange: (venues: LieuListe[]) => void;
   readonly onRestart: () => void;
   readonly onBack: () => void;
 }
@@ -24,6 +25,7 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
   const t = useTranslations("soiree");
   const tEvents = useTranslations("events");
   const locale = useLocale();
+  const labels = useLabels();
   const [copied, setCopied] = useState(false);
 
   const day = new Date(`${plan.date}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
@@ -33,7 +35,8 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
     timeZone: "UTC",
   });
 
-  const weekday = new Date(`${plan.date}T12:00:00Z`).getUTCDay();
+  /** 0 = Monday */
+  const weekday = (new Date(`${plan.date}T12:00:00Z`).getUTCDay() + 6) % 7;
 
   function moveUp(i: number) {
     const next = [...plan.venues];
@@ -43,9 +46,7 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
 
   /** The plan as plain text, for a message to friends. */
   function planText(): string {
-    const venues = plan.venues.map(
-      (v, i) => `${i + 1}. ${[v.nom, streetOf(v.adresse), cityOf(v.arrondissement)].filter(Boolean).join(", ")}`
-    );
+    const venues = plan.venues.map((v, i) => `${i + 1}. ${[v.nom, placeLine(v)].filter(Boolean).join(", ")}`);
     const events = plan.events.map(
       (e) =>
         `- ${[e.titre, e.heure_debut ? formatHour(e.heure_debut, locale) : tEvents("time_unknown"), e.lieu_nom].filter(Boolean).join(", ")}`
@@ -116,15 +117,10 @@ export function StepSharePlan({ plan, onVenuesChange, onRestart, onBack }: StepS
                       </Link>
                     </h3>
                     <p className="mt-1 text-muted-foreground">
-                      {[streetOf(venue.adresse), cityOf(venue.arrondissement)].filter(Boolean).join(", ") || "Lyon"}
+                      {[labels.kind(venue), placeLine(venue)].filter(Boolean).join(", ")}
                     </p>
-                    <p>{[venue.prix.fourchette, drinkPrice(venue.prix, locale)].filter(Boolean).join(", ")}</p>
-                    <NightBar
-                      horaires={venue.horaires}
-                      day={weekday}
-                      fallback={<span className="font-semibold">{t("closed_that_day")}</span>}
-                      className="mt-2 max-w-56"
-                    />
+                    {labels.price(venue) && <p>{labels.price(venue)}</p>}
+                    <HoursBar lieu={venue} day={weekday} className="mt-2 max-w-56" />
                   </div>
                   {i > 0 && (
                     <button

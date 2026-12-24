@@ -4,7 +4,6 @@ import { ExternalLink } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { ShareToGroupButton } from "@/components/groups/ShareToGroupButton";
 import { Link } from "@/i18n/navigation";
-import { describe } from "@/lib/utils/lieu-line";
 import { formatHour, toAgenda } from "@/lib/utils/event-time";
 import type { Evenement } from "@/types";
 
@@ -46,7 +45,10 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
               className="decoration-signal decoration-[3px] underline-offset-4 hover:underline"
             >
               {event.titre}
-              <ExternalLink className="ml-1.5 inline size-4 align-baseline text-muted-foreground" aria-label={t("view_original")} />
+              <ExternalLink
+                className="ml-1.5 inline size-4 align-baseline text-muted-foreground"
+                aria-label={t("view_original")}
+              />
             </a>
           ) : (
             event.titre
@@ -69,7 +71,7 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
           {event.artiste && <>, {event.artiste}</>}
         </p>
         {event.description && (
-          <p className="mt-1 line-clamp-2 max-w-[65ch] text-[0.95rem]">{describe(event.description)}</p>
+          <p className="mt-1 line-clamp-2 max-w-[65ch] text-[0.95rem]">{sentences(event.description)}</p>
         )}
       </div>
       <div className="flex items-start gap-3 text-right">
@@ -82,6 +84,13 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
     </li>
   );
 }
+
+/** The descriptions of the agenda often start without a capital. */
+const sentences = (text: string) =>
+  text
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
+    .join(" ");
 
 interface AgendaProps {
   readonly events: readonly Evenement[];
@@ -99,10 +108,17 @@ export function Agenda({ events, today, showDates = true }: AgendaProps) {
   function dayName(date: string): string {
     if (date === today) return t("today");
     if (date === tomorrow) return t("tomorrow");
-    return new Date(`${date}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", { weekday: "long", timeZone: "UTC" });
+    return new Date(`${date}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
+      weekday: "long",
+      timeZone: "UTC",
+    });
   }
   const dayNumber = (date: string) =>
-    new Date(`${date}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
+    new Date(`${date}T12:00:00Z`).toLocaleDateString(locale === "en" ? "en-GB" : "fr-FR", {
+      day: "numeric",
+      month: "long",
+      timeZone: "UTC",
+    });
 
   return (
     <div>
@@ -120,7 +136,9 @@ export function Agenda({ events, today, showDates = true }: AgendaProps) {
           <div>
             {slots.map(({ hour, events: list }) => (
               <div key={hour ?? "unknown"} className="border-b sm:grid sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-4">
-                <p className={`pt-3.5 ${hour ? "text-xl font-bold tabular-nums" : "text-sm leading-tight text-muted-foreground"}`}>
+                <p
+                  className={`pt-3.5 ${hour ? "text-xl font-bold tabular-nums" : "text-sm leading-tight text-muted-foreground"}`}
+                >
                   {hour ? formatHour(hour, locale) : t("time_unknown")}
                 </p>
                 <ul>

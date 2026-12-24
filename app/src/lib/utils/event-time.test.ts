@@ -1,6 +1,5 @@
 import { describe, it, expect } from "vitest";
 import { compareEvents, formatHour, toAgenda } from "@/lib/utils/event-time";
-import type { Evenement } from "@/types";
 
 const at = (date: string, heure_debut: string) => ({ date, heure_debut });
 

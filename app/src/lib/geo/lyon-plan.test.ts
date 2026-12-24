@@ -1,10 +1,9 @@
 import { describe, it, expect } from "vitest";
-import { existsSync, readFileSync } from "fs";
+import { existsSync } from "fs";
 import { join } from "path";
 import { DISTRICTS, isOnPlan, project } from "./lyon-plan";
-import { getDataFilePath } from "@/lib/utils/data-path";
+import { getGuide } from "@/lib/data/guide";
 import { QUARTIERS } from "@/lib/quartiers";
-import type { Lieu } from "@/types";
 
 /** Ray casting on the straight-line paths written by build-lyon-plan.mjs. */
 function contains(d: string, { x, y }: { x: number; y: number }): boolean {
@@ -19,8 +18,6 @@ function contains(d: string, { x, y }: { x: number; y: number }): boolean {
   return inside;
 }
 
-const lieux = JSON.parse(readFileSync(getDataFilePath("merged-geocoded.json"), "utf-8")) as Lieu[];
-
 describe("plan of Lyon", () => {
   it("draws the nine districts", () => {
     expect(DISTRICTS.map((d) => d.id)).toEqual(["1er", "2e", "3e", "4e", "5e", "6e", "7e", "8e", "9e"]);
@@ -32,12 +29,12 @@ describe("plan of Lyon", () => {
     expect(contains(DISTRICTS[6].d, bellecour)).toBe(false);
   });
 
-  it("puts nearly all geocoded venues inside the district on their record", () => {
-    const placed = lieux.filter((l) => isOnPlan(l.coordonnees) && DISTRICTS.some((d) => d.id === l.arrondissement));
+  it("puts nearly every place inside the district on their record", () => {
+    const placed = getGuide().filter((l) => isOnPlan(l.coordonnees) && DISTRICTS.some((d) => d.id === l.arrondissement));
     const right = placed.filter((l) =>
-      contains(DISTRICTS.find((d) => d.id === l.arrondissement)!.d, project(l.coordonnees!))
+      contains(DISTRICTS.find((d) => d.id === l.arrondissement)!.d, project(l.coordonnees))
     );
-    expect(placed.length).toBeGreaterThan(700);
+    expect(placed.length).toBeGreaterThan(getGuide().length / 2);
     expect(right.length / placed.length).toBeGreaterThan(0.9);
   });
 });

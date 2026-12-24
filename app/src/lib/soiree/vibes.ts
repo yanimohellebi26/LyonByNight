@@ -1,5 +1,7 @@
-import type { Lieu } from "@/types";
-import { rankByKeywords } from "@/lib/search/keywords";
+import { DAY, isHoliday, rangesOfDay } from "@/lib/guide/hours";
+import { haversineDistance } from "@/lib/utils/geo";
+import { keywordPattern, normalizeText } from "@/lib/search/keywords";
+import type { Lieu } from "@/types/guide";
 
 export const VIBE_KEYS = ["chill", "party", "culture", "discover"] as const;
 export type VibeKey = (typeof VIBE_KEYS)[number];
@@ -9,57 +11,88 @@ export function isVibeKey(value: string): value is VibeKey {
 }
 
 /**
- * Keywords per vibe, in the words the venue data really uses (French, plus the
- * English Yelp labels). vibes.test.ts checks that each one finds a venue.
+ * What a mood looks for: kinds of places, and words of the music and of the
+ * atmosphere as the data writes them. vibes.test.ts checks that each finds a place.
  */
-export const VIBE_KEYWORDS: Record<VibeKey, readonly string[]> = {
-  chill: ["jazz", "terrasse", "bar à vin", "wine bar", "cosy", "lounge", "chill", "calme", "intimiste"],
-  party: ["club", "dance club", "dj", "techno", "electro", "house", "festif", "festive", "dansant", "discothèque"],
-  culture: ["concert", "live", "théâtre", "expo", "culturel", "spectacle", "galerie", "music venue", "performing arts", "comedy club"],
-  discover: ["insolite", "péniche", "speakeasy", "rooftop", "jeux", "karaoké", "caché", "concept"],
+export const VIBES: Record<VibeKey, { readonly genres: readonly string[]; readonly words: readonly string[] }> = {
+  chill: { genres: ["vins"], words: ["jazz", "chill", "lounge", "cosy", "intimiste", "tamisé", "feutré", "terrasse"] },
+  party: { genres: ["club", "karaoke"], words: ["DJ", "techno", "electro", "house", "disco", "festif", "salsa"] },
+  culture: { genres: ["concert", "theatre", "salle"], words: ["concert", "live", "jam"] },
+  discover: {
+    genres: ["peniche", "rooftop", "jeux"],
+    words: ["speakeasy", "clandestin", "arcade", "pétanque", "fléchettes", "rétro", "cabinet de curiosités"],
+  },
 };
 
-/**
- * What a venue says about itself. `categorie` is left out on purpose: it lumps
- * several kinds together ("Rooftops & Bars à vins"), so every wine bar would
- * count as a rooftop.
- */
-export function vibeFields(lieu: Lieu): readonly string[] {
-  return [
-    lieu.nom,
-    ...(lieu.sous_categories ?? []),
-    ...(lieu.musique ?? []),
-    ...(lieu.specificites ?? []),
-  ];
+/** How many of the things a mood looks for a place has; 0 when it does not fit. */
+export function vibeScore(lieu: Lieu, vibe: VibeKey): number {
+  const { genres, words } = VIBES[vibe];
+  const said = [...lieu.musique, ...lieu.ambiance].map(normalizeText);
+  return (
+    genres.filter((g) => lieu.genres.includes(g)).length +
+    words.filter((w) => said.some((s) => keywordPattern(w).test(s))).length +
+    // A terrace is worth knowing in the sources that say it with a tag, too.
+    (vibe === "chill" && lieu.terrasse ? 0.5 : 0)
+  );
+}
+
+/** Places that fit a mood, the best first. */
+export function placesFor(lieux: readonly Lieu[], vibe: VibeKey): readonly Lieu[] {
+  return lieux
+    .map((lieu) => ({ lieu, score: vibeScore(lieu, vibe) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score || b.lieu.guides.length - a.lieu.guides.length)
+    .map(({ lieu }) => lieu);
+}
+
+const EVENING = 18 * 60;
+/** Km: farther than this from the first place, an evening is spent in the metro. */
+const WALK = 1.5;
+
+/** Open that evening? Null when the hours are not known, or on a public holiday. */
+export function opensOn(lieu: Lieu, date: string): boolean | null {
+  if (!lieu.ouvertures || isHoliday(date)) return null;
+  const day = (new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7;
+  return rangesOfDay(lieu.ouvertures, day).some(([from, to]) => to > EVENING + 60 && from < DAY);
 }
 
 /**
- * Venues for an evening. Every selected vibe gets its share: the lists are
- * interleaved, and a venue that fits several of the vibes comes first.
+ * Places for an evening. Every selected mood gets its share: the lists are
+ * interleaved, and a place that fits several of them comes first. A place known
+ * to be closed that evening is left out; one whose hours are known goes before
+ * one that does not say, and one within walking distance of the first before the rest.
  */
 export function suggestVenues(
   lieux: readonly Lieu[],
   vibes: readonly VibeKey[],
+  date: string,
   limit = 5
-): Lieu[] {
-  const rankings = [...new Set(vibes)].map((v) => rankByKeywords(lieux, VIBE_KEYWORDS[v], vibeFields));
+): readonly Lieu[] {
+  const opening = new Map(lieux.map((l) => [l.id, opensOn(l, date)]));
+  const free = lieux.filter((l) => opening.get(l.id) !== false);
+  const rankings = [...new Set(vibes)].map((v) => placesFor(free, v));
 
   const vibeCount = new Map<string, number>();
-  for (const { lieu } of rankings.flat()) {
-    vibeCount.set(lieu.id, (vibeCount.get(lieu.id) ?? 0) + 1);
-  }
-  // Stable sort: within the same number of vibes, the keyword ranking holds.
-  const queues = rankings.map((ranking) =>
-    [...ranking].sort((a, b) => vibeCount.get(b.lieu.id)! - vibeCount.get(a.lieu.id)!)
+  for (const { id } of rankings.flat()) vibeCount.set(id, (vibeCount.get(id) ?? 0) + 1);
+  // Stable sort: all else equal, the order of the mood holds.
+  const ordered = rankings.map((ranking) =>
+    [...ranking].sort(
+      (a, b) =>
+        vibeCount.get(b.id)! - vibeCount.get(a.id)! || Number(opening.get(b.id) ?? 0) - Number(opening.get(a.id) ?? 0)
+    )
   );
+
+  const start = ordered.find((q) => q.length > 0)?.[0].coordonnees;
+  const near = ({ coordonnees: { lat, lng } }: Lieu) =>
+    start !== undefined && haversineDistance(start.lat, start.lng, lat, lng) <= WALK;
+  const queues = ordered.map((q) => [...q.filter(near), ...q.filter((l) => !near(l))]);
 
   const picked = new Map<string, Lieu>();
   const longest = Math.max(0, ...queues.map((q) => q.length));
   for (let i = 0; i < longest; i++) {
     for (const queue of queues) {
       if (picked.size >= limit) return [...picked.values()];
-      const next = queue[i];
-      if (next) picked.set(next.lieu.id, next.lieu);
+      if (queue[i]) picked.set(queue[i].id, queue[i]);
     }
   }
   return [...picked.values()];

@@ -1,10 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { isOnPlan, project } from "./lyon-plan";
 import { boxAround, boxOfDistrict, boxOfVenues, CITY_BOX, nearest } from "./plan-view";
-import { distanceBetween, formatDistance, orderStops, routeLength } from "./route";
-import type { LieuType } from "@/types";
+import { formatDistance, orderStops, routeLength } from "./route";
 
-const at = (id: string, lat: number, lng: number, type: LieuType = "bar") => ({ id, type, coordonnees: { lat, lng } });
+const at = (id: string, lat: number, lng: number, genre = "bar") => ({ id, genres: [genre], coordonnees: { lat, lng } });
 
 describe("windows on the plan", () => {
   it("shows the city by default and zooms on a district", () => {
@@ -52,7 +51,7 @@ describe("the evening as a route", () => {
   });
 
   it("keeps venues without a position, at the end", () => {
-    const lost = { id: "x", type: "bar" as const, coordonnees: null };
+    const lost = { id: "x", genres: ["bar"], coordonnees: null };
     expect(orderStops([lost, a]).map((s) => s.id)).toEqual(["a", "x"]);
     expect(routeLength([a, lost])).toBe(0);
   });

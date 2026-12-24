@@ -1,16 +1,15 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Plus, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { useAuth } from "@/components/auth/AuthProvider";
-import { LieuRowSkeletons } from "@/components/cards/LieuRow";
+import { PlaceRowSkeletons } from "@/components/guide/PlaceRow";
 import { DayProgramme } from "@/components/events/DayProgramme";
 import { NightStrip } from "@/components/events/NightStrip";
 import { useDebounce } from "@/hooks/useDebounce";
 import { toAgenda } from "@/lib/utils/event-time";
-import { translateEvent } from "@/lib/utils/translations";
 import type { Evenement } from "@/types";
 
 const EVENT_TYPES = [
@@ -44,7 +43,6 @@ export default function EvenementsPage() {
   const t = useTranslations("events");
   const tCreate = useTranslations("create_event");
   const tCommon = useTranslations("common");
-  const locale = useLocale();
   const { user } = useAuth();
 
   const [events, setEvents] = useState<Evenement[]>([]);
@@ -70,7 +68,7 @@ export default function EvenementsPage() {
         const res = await fetch(`/api/events?${params}`, { signal: controller.signal });
         const json = await res.json();
         if (!json.success) throw new Error("api");
-        setEvents((json.data as Evenement[]).map((e) => translateEvent(e, locale)));
+        setEvents(json.data as Evenement[]);
         setLoading(false);
       } catch {
         if (controller.signal.aborted) return;
@@ -81,7 +79,7 @@ export default function EvenementsPage() {
 
     void load();
     return () => controller.abort();
-  }, [period, typeFilter, locale, debouncedSearch, fetchKey]);
+  }, [period, typeFilter, debouncedSearch, fetchKey]);
 
   const agenda = useMemo(() => toAgenda(events), [events]);
   const counts = useMemo(() => {
@@ -160,7 +158,7 @@ export default function EvenementsPage() {
         </div>
 
         {loading && events.length === 0 ? (
-          <LieuRowSkeletons count={8} />
+          <PlaceRowSkeletons count={8} />
         ) : error ? (
           <div role="alert" className="border-t-2 border-primary py-8">
             <p className="mb-3">{t("error_loading")}</p>

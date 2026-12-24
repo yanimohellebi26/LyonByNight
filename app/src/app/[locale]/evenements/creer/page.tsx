@@ -60,9 +60,8 @@ export default function CreateEventPage() {
     if (heureFin) payload.heure_fin = heureFin;
     if (prixEntree) payload.prix_entree = prixEntree;
 
-    if (lieuId) {
-      payload.lieu_id = lieuId;
-    } else if (customNom) {
+    // The guide lives in a file, not in the database: the event keeps the name and the address.
+    if (customNom) {
       payload.lieu_custom_nom = customNom;
       if (customAdresse) payload.lieu_custom_adresse = customAdresse;
     }
@@ -216,8 +215,8 @@ export default function CreateEventPage() {
             if (lieu) {
               setLieuId(lieu.id);
               setLieuName(lieu.nom);
-              setCustomNom("");
-              setCustomAdresse("");
+              setCustomNom(lieu.nom);
+              setCustomAdresse(lieu.adresse);
             } else {
               setLieuId(undefined);
               setLieuName("");

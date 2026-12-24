@@ -1,15 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import { Agenda } from "@/components/events/Agenda";
-import { translateEvent } from "@/lib/utils/translations";
 import type { Evenement } from "@/types";
 
 /** The venue's events of the month; nothing at all when there are none. */
 export function LieuEvents({ lieuId }: { readonly lieuId: string }) {
   const t = useTranslations("lieu");
-  const locale = useLocale();
   const [events, setEvents] = useState<Evenement[]>([]);
   const [today] = useState(() => new Date().toISOString().slice(0, 10));
 
@@ -17,10 +15,10 @@ export function LieuEvents({ lieuId }: { readonly lieuId: string }) {
     fetch(`/api/events?lieu_id=${encodeURIComponent(lieuId)}&period=month`)
       .then((r) => r.json())
       .then((json) => {
-        if (json.success) setEvents((json.data as Evenement[]).map((e) => translateEvent(e, locale)));
+        if (json.success) setEvents(json.data as Evenement[]);
       })
       .catch(() => setEvents([]));
-  }, [lieuId, locale]);
+  }, [lieuId]);
 
   if (events.length === 0) return null;
 

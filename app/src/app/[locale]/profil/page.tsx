@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { useRouter } from "next/navigation";
-import { GuideRow } from "@/components/cards/GuideRow";
+import { PlaceRow } from "@/components/guide/PlaceRow";
 import { CityPlan } from "@/components/plan/CityPlan";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { isDemoUser } from "@/lib/demo-user";
@@ -12,8 +12,8 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Link } from "@/i18n/navigation";
-import { translateLieu } from "@/lib/utils/translations";
-import type { Lieu } from "@/types";
+import { useGuidePoints } from "@/hooks/useGuidePoints";
+import type { LieuListe } from "@/types/guide";
 
 export default function ProfilPage() {
   const t = useTranslations("auth");
@@ -29,7 +29,7 @@ export default function ProfilPage() {
   const [saved, setSaved] = useState(false);
   const [eventCount, setEventCount] = useState(0);
   const [groupCount, setGroupCount] = useState(0);
-  const [lieux, setLieux] = useState<Lieu[] | null>(null);
+  const [lieux, setLieux] = useState<readonly LieuListe[] | null>(null);
 
   useEffect(() => {
     if (!authLoading && !user) {
@@ -63,19 +63,20 @@ export default function ProfilPage() {
       .then(({ count }) => setGroupCount(count ?? 0));
   }, [user]);
 
+  // The whole guide as quiet dots, behind the favourites.
+  const { points } = useGuidePoints("univers=sortir");
+  const wanted = favoriteIds.slice(0, 100).join(",");
   useEffect(() => {
+    if (!wanted) return;
     const controller = new AbortController();
-    fetch("/api/lieux?limit=1000", { signal: controller.signal })
+    fetch(`/api/guide?limit=100&tri=nom&ids=${encodeURIComponent(wanted)}`, { signal: controller.signal })
       .then((r) => r.json())
-      .then((json) => setLieux(json.success ? (json.data as Lieu[]) : []))
+      .then((json) => setLieux(json.success ? json.data : []))
       .catch(() => {}); // Offline: the list stays empty, the rest of the page works.
     return () => controller.abort();
-  }, []);
+  }, [wanted]);
 
-  const favorites = useMemo(
-    () => (lieux ?? []).filter((l) => favoriteIds.includes(l.id)).map((l) => translateLieu(l, locale)),
-    [lieux, favoriteIds, locale]
-  );
+  const favorites = useMemo(() => (lieux ?? []).filter((l) => favoriteIds.includes(l.id)), [lieux, favoriteIds]);
   const [activeId, setActiveId] = useState<string | null>(null);
 
   async function handleSave(e: React.FormEvent) {
@@ -131,7 +132,7 @@ export default function ProfilPage() {
         </div>
         <CityPlan
           venues={favorites}
-          others={lieux ?? []}
+          others={points}
           activeId={activeId}
           onActive={setActiveId}
           label={t("favorites_plan", { count: favorites.length })}
@@ -185,7 +186,7 @@ export default function ProfilPage() {
             ) : (
               <ul className="border-t-2 border-primary">
                 {favorites.map((lieu) => (
-                  <GuideRow key={lieu.id} lieu={lieu} onToggleFavorite={toggleFavorite} isFavorite />
+                  <PlaceRow key={lieu.id} lieu={lieu} onToggleFavorite={toggleFavorite} isFavorite />
                 ))}
               </ul>
             )}

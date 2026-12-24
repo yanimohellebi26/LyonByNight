@@ -9,13 +9,14 @@ import { StepSharePlan } from "@/components/soiree/StepSharePlan";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { formatDistance, orderStops, routeLength } from "@/lib/geo/route";
-import { rankByKeywords } from "@/lib/search/keywords";
-import { VIBE_KEYS, VIBE_KEYWORDS, vibeFields, type VibeKey } from "@/lib/soiree/vibes";
-import type { Lieu, Evenement } from "@/types";
+import { unpackPoint, type PackedPoint } from "@/lib/guide/filters";
+import type { VibeKey } from "@/lib/soiree/vibes";
+import type { Evenement } from "@/types";
+import type { LieuListe, LieuPoint } from "@/types/guide";
 
 export interface SoireePlan {
   readonly date: string;
-  readonly venues: readonly Lieu[];
+  readonly venues: readonly LieuListe[];
   readonly events: readonly Evenement[];
 }
 
@@ -28,30 +29,30 @@ export default function SoireePage() {
   const [step, setStep] = useState(0);
   const [date, setDate] = useState(today);
   const [vibes, setVibes] = useState<VibeKey[]>([]);
-  const [venues, setVenues] = useState<Lieu[]>([]);
+  const [venues, setVenues] = useState<LieuListe[]>([]);
   const [events, setEvents] = useState<Evenement[]>([]);
-  const [city, setCity] = useState<Lieu[]>([]);
+  const [city, setCity] = useState<readonly LieuPoint[]>([]);
+  /** The places each mood covers, lit on the plan as it is picked. */
+  const [byVibe, setByVibe] = useState<ReadonlyMap<VibeKey, readonly string[]>>(new Map());
   const [activeId, setActiveId] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/lieux?limit=1000", { signal: controller.signal })
+    fetch("/api/soiree", { signal: controller.signal })
       .then((r) => r.json())
-      .then((json) => json.success && setCity(json.data as Lieu[]))
+      .then((json) => {
+        if (!json.success) return;
+        setCity((json.data.points as PackedPoint[]).map(unpackPoint));
+        setByVibe(new Map(Object.entries(json.data.vibes) as [VibeKey, string[]][]));
+      })
       .catch(() => {}); // The plan stays without dots; the steps work without it.
     return () => controller.abort();
   }, []);
 
-  /* The same ranking as /api/search, to light on the plan what each mood covers */
-  const byVibe = useMemo(
-    () =>
-      new Map(VIBE_KEYS.map((v) => [v, rankByKeywords(city, VIBE_KEYWORDS[v], vibeFields).map(({ lieu }) => lieu)])),
-    [city]
-  );
-  const lit = useMemo(
-    () => [...new Map(vibes.flatMap((v) => byVibe.get(v) ?? []).map((l) => [l.id, l])).values()],
-    [vibes, byVibe]
-  );
+  const lit = useMemo(() => {
+    const ids = new Set(vibes.flatMap((v) => byVibe.get(v) ?? []));
+    return city.filter((l) => ids.has(l.id));
+  }, [city, vibes, byVibe]);
 
   function goTo(next: number) {
     setStep(next);
@@ -69,7 +70,9 @@ export default function SoireePage() {
 
   function changeDate(next: string) {
     setDate(next);
-    setEvents([]); // picked for the previous date
+    // Both were picked for the previous date.
+    setEvents([]);
+    setVenues([]);
   }
 
   function toggleVibe(vibe: VibeKey) {

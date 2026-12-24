@@ -4,27 +4,19 @@ import { useState, useEffect, useRef } from "react";
 import { useTranslations } from "next-intl";
 import { Input } from "@/components/ui/input";
 import { MapPin, Search, X } from "lucide-react";
+import { placeLine } from "@/lib/guide/line";
+import type { LieuListe } from "@/types/guide";
 
-interface LieuOption {
-  readonly id: string;
-  readonly nom: string;
-  readonly adresse: string;
-  readonly slug: string;
-}
+type LieuOption = Pick<LieuListe, "id" | "nom" | "adresse" | "arrondissement" | "commune">;
 
 interface LieuSelectorProps {
-  readonly onSelect: (lieu: { id: string; nom: string } | null) => void;
+  readonly onSelect: (lieu: { id: string; nom: string; adresse: string } | null) => void;
   readonly onCustom: (custom: { nom: string; adresse: string }) => void;
   readonly selectedId?: string;
   readonly selectedName?: string;
 }
 
-export function LieuSelector({
-  onSelect,
-  onCustom,
-  selectedId,
-  selectedName,
-}: LieuSelectorProps) {
+export function LieuSelector({ onSelect, onCustom, selectedId, selectedName }: LieuSelectorProps) {
   const t = useTranslations("create_event");
   const [query, setQuery] = useState(selectedName || "");
   const [results, setResults] = useState<LieuOption[]>([]);
@@ -40,20 +32,10 @@ export function LieuSelector({
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
-        const res = await fetch(
-          `/api/search?q=${encodeURIComponent(query)}`,
-          { signal: controller.signal }
-        );
+        const res = await fetch(`/api/guide?limit=8&q=${encodeURIComponent(query)}`, { signal: controller.signal });
         const json = await res.json();
         if (json.success) {
-          setResults(
-            (json.data as LieuOption[]).map((l) => ({
-              id: l.id,
-              nom: l.nom,
-              adresse: l.adresse,
-              slug: l.slug,
-            }))
-          );
+          setResults(json.data);
           setOpen(true);
         }
       } catch {
@@ -83,7 +65,7 @@ export function LieuSelector({
     setQuery(lieu.nom);
     setOpen(false);
     setIsCustom(false);
-    onSelect({ id: lieu.id, nom: lieu.nom });
+    onSelect({ id: lieu.id, nom: lieu.nom, adresse: placeLine(lieu) });
   }
 
   function handleUseCustom() {
@@ -140,7 +122,7 @@ export function LieuSelector({
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 <div>
                   <p className="font-medium">{lieu.nom}</p>
-                  <p className="text-sm text-muted-foreground">{lieu.adresse}</p>
+                  <p className="text-sm text-muted-foreground">{placeLine(lieu)}</p>
                 </div>
               </button>
             ))}
@@ -159,11 +141,7 @@ export function LieuSelector({
         {/* When no results found */}
         {open && query.length >= 2 && results.length === 0 && (
           <div className="absolute z-50 mt-1 w-full rounded-sm border bg-background p-3">
-            <button
-              type="button"
-              onClick={handleUseCustom}
-              className="flex items-center gap-2 text-sm text-primary"
-            >
+            <button type="button" onClick={handleUseCustom} className="flex items-center gap-2 text-sm text-primary">
               <MapPin className="h-4 w-4" />
               {t("lieu_custom", { name: query })}
             </button>
@@ -174,9 +152,7 @@ export function LieuSelector({
       {/* Custom address field */}
       {isCustom && (
         <div className="space-y-1">
-          <label className="text-sm text-muted-foreground">
-            {t("lieu_adresse")}
-          </label>
+          <label className="text-sm text-muted-foreground">{t("lieu_adresse")}</label>
           <Input
             value={customAdresse}
             onChange={(e) => {

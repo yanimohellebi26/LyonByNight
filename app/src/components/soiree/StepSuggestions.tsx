@@ -3,21 +3,22 @@
 import { useEffect, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check } from "lucide-react";
-import { LieuRowSkeletons } from "@/components/cards/LieuRow";
-import { NightBar } from "@/components/night/NightBar";
+import { HoursBar } from "@/components/guide/Hours";
+import { PlaceRowSkeletons } from "@/components/guide/PlaceRow";
+import { useLabels } from "@/components/guide/useLabels";
 import { Button } from "@/components/ui/button";
 import { orderStops } from "@/lib/geo/route";
 import type { VibeKey } from "@/lib/soiree/vibes";
 import { formatHour } from "@/lib/utils/event-time";
-import { cityOf, drinkPrice, rating, streetOf } from "@/lib/utils/lieu-line";
-import { translateEvent, translateLieu } from "@/lib/utils/translations";
-import type { Evenement, Lieu } from "@/types";
+import { placeLine } from "@/lib/guide/line";
+import type { Evenement } from "@/types";
+import type { LieuListe } from "@/types/guide";
 
 interface StepSuggestionsProps {
   readonly date: string;
   readonly vibes: readonly VibeKey[];
-  readonly selectedVenues: readonly Lieu[];
-  readonly onSelectedVenuesChange: (venues: Lieu[]) => void;
+  readonly selectedVenues: readonly LieuListe[];
+  readonly onSelectedVenuesChange: (venues: LieuListe[]) => void;
   readonly selectedEvents: readonly Evenement[];
   readonly onSelectedEventsChange: (events: Evenement[]) => void;
   /** The venue under the pointer, named on the plan */
@@ -92,19 +93,23 @@ export function StepSuggestions({
   const t = useTranslations("soiree");
   const tEvents = useTranslations("events");
   const locale = useLocale();
-  const [found, setFound] = useState<{ venues: Lieu[]; events: Evenement[] } | null>(null);
+  const labels = useLabels();
+  const [found, setFound] = useState<{ venues: LieuListe[]; events: Evenement[] } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([load<Lieu>(`/api/search?vibes=${vibes.join(",")}`), load<Evenement>(`/api/events?date=${date}`)])
-      .catch((err): [Lieu[], Evenement[]] => {
+    Promise.all([
+      load<LieuListe>(`/api/soiree?vibes=${vibes.join(",")}&date=${date}`),
+      load<Evenement>(`/api/events?date=${date}`),
+    ])
+      .catch((err): [LieuListe[], Evenement[]] => {
         console.error("Failed to fetch suggestions:", err);
         return [[], []];
       })
       .then(([rawVenues, rawEvents]) => {
         if (cancelled) return;
-        const venues = orderStops(rawVenues.map((l) => translateLieu(l, locale)));
-        setFound({ venues, events: rawEvents.map((e) => translateEvent(e, locale)) });
+        const venues = orderStops(rawVenues);
+        setFound({ venues, events: rawEvents });
         // Start from the whole list: the visitor removes what they do not want.
         if (selectedVenues.length === 0) onSelectedVenuesChange(venues);
       });
@@ -115,14 +120,14 @@ export function StepSuggestions({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [date, vibes]);
 
-  const day = new Date(`${date}T12:00:00Z`).getUTCDay();
-  const closed = <span className="text-[0.95rem] font-semibold">{t("closed_that_day")}</span>;
+  /** 0 = Monday */
+  const day = (new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7;
 
   if (!found) {
     return (
       <div role="status">
         <p className="mb-4">{t("searching")}</p>
-        <LieuRowSkeletons count={5} />
+        <PlaceRowSkeletons count={5} />
       </div>
     );
   }
@@ -152,18 +157,11 @@ export function StepSuggestions({
                 key={l.id}
                 testId="venue-suggestion"
                 name={l.nom}
-                detail={[
-                  [streetOf(l.adresse), cityOf(l.arrondissement)].filter(Boolean).join(", "),
-                  l.prix.fourchette,
-                  drinkPrice(l.prix, locale),
-                  l.note !== null && `${rating(l.note, locale)}/5`,
-                ]
-                  .filter(Boolean)
-                  .join(", ")}
+                detail={[labels.kind(l), placeLine(l), labels.price(l)].filter(Boolean).join(", ")}
                 picked={selectedVenues.some((v) => v.id === l.id)}
                 onToggle={() => onSelectedVenuesChange(toggled(selectedVenues, l))}
               >
-                <NightBar horaires={l.horaires} day={day} fallback={closed} className="hidden w-36 shrink-0 sm:block" />
+                <HoursBar lieu={l} day={day} className="hidden w-36 shrink-0 sm:block" />
               </Pick>
             ))}
           </div>

@@ -1,78 +1,55 @@
-import { describe, it, expect } from "vitest";
-import { readFileSync } from "fs";
-import { join } from "path";
-import type { Lieu } from "@/types";
-import { keywordPattern, normalizeText, rankByKeywords, searchVenues } from "@/lib/search/keywords";
-import { VIBE_KEYS, VIBE_KEYWORDS, suggestVenues, vibeFields, type VibeKey } from "@/lib/soiree/vibes";
+import { describe, expect, it } from "vitest";
+import { getGuide } from "@/lib/data/guide";
+import { keywordPattern, normalizeText } from "@/lib/search/keywords";
+import { VIBES, VIBE_KEYS, opensOn, placesFor, suggestVenues, vibeScore } from "./vibes";
 
-const lieux = JSON.parse(
-  readFileSync(join(process.cwd(), "..", "data", "merged-geocoded.json"), "utf-8")
-) as Lieu[];
+const guide = getGuide();
+/** A Friday and a Monday without a holiday. */
+const FRIDAY = "2027-01-15";
+const MONDAY = "2027-01-18";
 
-const fits = (l: Lieu, vibe: VibeKey) =>
-  rankByKeywords([l], VIBE_KEYWORDS[vibe], vibeFields).length > 0;
-
-describe("keywordPattern", () => {
-  const matches = (keyword: string, text: string) =>
-    keywordPattern(keyword).test(normalizeText(text));
-
-  it("matches whole words, singular or plural, without accents", () => {
-    expect(matches("vin", "Vins nature")).toBe(true);
-    expect(matches("bar à vin", "Bars à vins")).toBe(true);
-    expect(matches("théâtre", "spectacles de theatre")).toBe(true);
-    expect(matches("club", "club/bar")).toBe(true);
+describe("evening suggestions", () => {
+  it.each(VIBE_KEYS)("everything %s looks for exists in the data", (vibe) => {
+    const said = guide.flatMap((l) => [...l.musique, ...l.ambiance]).map(normalizeText);
+    expect(VIBES[vibe].genres.filter((g) => !guide.some((l) => l.genres.includes(g)))).toEqual([]);
+    expect(VIBES[vibe].words.filter((w) => !said.some((s) => keywordPattern(w).test(s)))).toEqual([]);
   });
 
-  it("does not match inside another word", () => {
-    expect(matches("vin", "vinyles")).toBe(false);
-    expect(matches("expo", "exposé plein sud")).toBe(false);
-  });
-});
-
-describe("soirée suggestions", () => {
-  it.each(VIBE_KEYS)("every keyword of %s finds at least one venue", (vibe) => {
-    const useless = VIBE_KEYWORDS[vibe].filter(
-      (k) => rankByKeywords(lieux, [k], vibeFields).length === 0
-    );
-    expect(useless).toEqual([]);
-  });
-
-  it.each(VIBE_KEYS)("%s suggests 5 venues that fit", (vibe) => {
-    const venues = suggestVenues(lieux, [vibe]);
-    expect(venues).toHaveLength(5);
-    expect(venues.every((v) => fits(v, vibe))).toBe(true);
+  it.each(VIBE_KEYS)("%s suggests 5 places that fit, none closed that evening", (vibe) => {
+    for (const date of [FRIDAY, MONDAY]) {
+      const places = suggestVenues(guide, [vibe], date);
+      expect(places).toHaveLength(5);
+      expect(places.every((l) => vibeScore(l, vibe) > 0)).toBe(true);
+      expect(places.every((l) => opensOn(l, date) !== false)).toBe(true);
+    }
   });
 
   const pairs = VIBE_KEYS.flatMap((a, i) => VIBE_KEYS.slice(i + 1).map((b) => [a, b] as const));
-  it.each(pairs)("%s + %s: both vibes are represented, no duplicate", (a, b) => {
-    const venues = suggestVenues(lieux, [a, b]);
-    expect(new Set(venues.map((v) => v.id)).size).toBe(5);
-    expect(venues.filter((v) => fits(v, a)).length).toBeGreaterThanOrEqual(2);
-    expect(venues.filter((v) => fits(v, b)).length).toBeGreaterThanOrEqual(2);
+  it.each(pairs)("%s + %s: both moods are represented, no duplicate", (a, b) => {
+    const places = suggestVenues(guide, [a, b], FRIDAY);
+    expect(new Set(places.map((l) => l.id)).size).toBe(5);
+    expect(places.filter((l) => vibeScore(l, a) > 0).length).toBeGreaterThanOrEqual(2);
+    expect(places.filter((l) => vibeScore(l, b) > 0).length).toBeGreaterThanOrEqual(2);
   });
 
-  it("the last of the four vibes still counts", () => {
-    const venues = suggestVenues(lieux, VIBE_KEYS);
-    for (const vibe of VIBE_KEYS) expect(venues.some((v) => fits(v, vibe))).toBe(true);
+  it("the last of the four moods still counts", () => {
+    const places = suggestVenues(guide, VIBE_KEYS, FRIDAY);
+    for (const vibe of VIBE_KEYS) expect(places.some((l) => vibeScore(l, vibe) > 0)).toBe(true);
   });
 
-  it("returns nothing without a vibe", () => {
-    expect(suggestVenues(lieux, [])).toEqual([]);
-  });
-});
-
-describe("free-text search", () => {
-  it("puts the venue with the exact name first", () => {
-    expect(searchVenues(lieux, "Le Petit Salon", 10)[0].nom).toBe("Le Petit Salon");
+  it("puts the best fit first, and gives nothing without a mood", () => {
+    const [first, second] = placesFor(guide, "party");
+    expect(vibeScore(first, "party")).toBeGreaterThanOrEqual(vibeScore(second, "party"));
+    expect(suggestVenues(guide, [], FRIDAY)).toEqual([]);
   });
 
-  it("finds venues when only the separate words match", () => {
-    const results = searchVenues(lieux, "Bars jazz", 10);
-    expect(results.length).toBeGreaterThanOrEqual(3);
-    expect(results.slice(0, 3).every((l) => vibeFields(l).some((f) => /jazz/i.test(f)))).toBe(true);
-  });
-
-  it("returns nothing for gibberish", () => {
-    expect(searchVenues(lieux, "xyzzzqqq wwww999", 10)).toEqual([]);
+  it("knows an evening from an afternoon, and does not trust a holiday", () => {
+    // Friday, from 18:00 to 02:00, then from 09:00 to 18:00.
+    const at = (from: number, to: number) => ({ ...guide[0], ouvertures: [[4 * 1440 + from, 4 * 1440 + to] as const] });
+    expect(opensOn(at(1080, 1560), FRIDAY)).toBe(true);
+    expect(opensOn(at(540, 1080), FRIDAY)).toBe(false);
+    expect(opensOn(at(1080, 1560), MONDAY)).toBe(false);
+    expect(opensOn(at(1080, 1560), "2026-12-25")).toBeNull();
+    expect(opensOn({ ...guide[0], ouvertures: null }, FRIDAY)).toBeNull();
   });
 });

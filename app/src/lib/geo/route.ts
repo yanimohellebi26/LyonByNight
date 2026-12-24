@@ -1,17 +1,18 @@
 import { haversineDistance } from "@/lib/utils/geo";
 import { isOnPlan } from "./lyon-plan";
-import type { Lieu } from "@/types";
+import type { Coordonnees } from "@/types";
 
-type Stop = Pick<Lieu, "id" | "type" | "coordonnees">;
+type Located = { readonly coordonnees: Coordonnees | null };
+type Stop = Located & { readonly genres: readonly string[] };
 
 /** Distance in km as the crow flies, or null when one of the two has no position of its own. */
-export function distanceBetween(a: Pick<Lieu, "coordonnees">, b: Pick<Lieu, "coordonnees">): number | null {
+export function distanceBetween(a: Located, b: Located): number | null {
   if (!isOnPlan(a.coordonnees) || !isOnPlan(b.coordonnees)) return null;
   return haversineDistance(a.coordonnees.lat, a.coordonnees.lng, b.coordonnees.lat, b.coordonnees.lng);
 }
 
 /** Sum of the known legs, in km. */
-export function routeLength(stops: readonly Pick<Lieu, "coordonnees">[]): number {
+export function routeLength(stops: readonly Located[]): number {
   return stops.slice(1).reduce((sum, stop, i) => sum + (distanceBetween(stops[i], stop) ?? 0), 0);
 }
 
@@ -28,8 +29,8 @@ function permutations<T>(items: readonly T[]): T[][] {
  */
 export function orderStops<T extends Stop>(stops: readonly T[]): T[] {
   const located = stops.filter((s) => isOnPlan(s.coordonnees));
-  const bars = located.filter((s) => s.type !== "club");
-  const clubs = located.filter((s) => s.type === "club");
+  const bars = located.filter((s) => !s.genres.includes("club"));
+  const clubs = located.filter((s) => s.genres.includes("club"));
   let best: T[] = [...bars, ...clubs];
   if (located.length <= 6) {
     let shortest = routeLength(best);

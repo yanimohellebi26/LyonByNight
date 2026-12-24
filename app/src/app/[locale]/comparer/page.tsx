@@ -4,21 +4,21 @@ import { useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { parseAsArrayOf, parseAsString, useQueryState } from "nuqs";
 import { Search, X } from "lucide-react";
-import { NightBar } from "@/components/night/NightBar";
+import { HoursBar, OpenState } from "@/components/guide/Hours";
+import { useLabels } from "@/components/guide/useLabels";
 import { CityPlan } from "@/components/plan/CityPlan";
 import { DistrictStamp } from "@/components/plan/DistrictStamp";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { Link } from "@/i18n/navigation";
-import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { distanceBetween, formatDistance } from "@/lib/geo/route";
-import { openingHours } from "@/lib/utils/horaires";
-import { cityOf, describe, euros, rating, streetOf } from "@/lib/utils/lieu-line";
-import { translateLieu } from "@/lib/utils/translations";
-import type { Lieu } from "@/types";
+import { useDebounce } from "@/hooks/useDebounce";
+import { useGuidePoints } from "@/hooks/useGuidePoints";
+import { euros, placeLine } from "@/lib/guide/line";
+import type { Lieu, LieuListe } from "@/types/guide";
 
 const MAX = 4;
-const PRICES = ["€", "€€", "€€€"];
+const OFFERED = 6;
 
 /** Ids of the venues with the lowest score, unless they all share it or one of them is not known. */
 function best(lieux: readonly Lieu[], score: (l: Lieu) => number): ReadonlySet<string> {
@@ -29,62 +29,74 @@ function best(lieux: readonly Lieu[], score: (l: Lieu) => number): ReadonlySet<s
   return new Set(ids.length === lieux.length ? [] : ids);
 }
 
-/** What is offered before a name is typed: the best rated, or the neighbours of the first choice. */
-function suggestions(lieux: readonly Lieu[], first: Lieu | undefined): readonly Lieu[] {
-  if (!first || !isOnPlan(first.coordonnees)) return lieux;
-  return lieux
-    .filter((l) => l.type === first.type && isOnPlan(l.coordonnees))
-    .sort((a, b) => distanceBetween(first, a)! - distanceBetween(first, b)!);
-}
-
 interface Row {
   readonly label: string;
   /** Null when the venue does not say; a row nobody fills is not shown. */
   readonly value: (l: Lieu) => React.ReactNode;
   readonly best?: ReadonlySet<string>;
   /** Drawn under the value */
-  readonly drawing?: (l: Lieu, mirrored: boolean) => React.ReactNode;
-}
-
-/** A share of a whole. Face to face, the left one grows leftwards. */
-function Bar({ share, mirrored }: { readonly share: number; readonly mirrored: boolean }) {
-  return (
-    <span className={`mt-2 flex h-2.5 bg-secondary ${mirrored ? "justify-end" : ""}`} aria-hidden="true">
-      <span className="bg-primary" style={{ width: `${share * 100}%` }} />
-    </span>
-  );
+  readonly drawing?: (l: Lieu) => React.ReactNode;
 }
 
 export default function ComparerPage() {
   const t = useTranslations("compare");
   const tLieu = useTranslations("lieu");
-  const tNight = useTranslations("night");
+  const tGuide = useTranslations("guide");
   const tCommon = useTranslations("common");
   const locale = useLocale();
+  const labels = useLabels();
   // The address holds the selection: a comparison is shared as a link.
   const [ids, setIds] = useQueryState("ids", parseAsArrayOf(parseAsString).withDefault([]));
-  const [lieux, setLieux] = useState<Lieu[]>([]);
+  const [known, setKnown] = useState<ReadonlyMap<string, Lieu>>(new Map());
   const [query, setQuery] = useState("");
+  const [matches, setMatches] = useState<readonly LieuListe[] | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
 
+  // Only the records compared are loaded, whole, and kept once they are.
+  const missing = ids
+    .slice(0, MAX)
+    .filter((id) => !known.has(id))
+    .join(",");
   useEffect(() => {
-    fetch("/api/lieux?limit=1000")
-      .then((r) => r.json())
-      .then((json) => {
-        if (json.success) setLieux((json.data as Lieu[]).map((l) => translateLieu(l, locale)));
-      })
-      .catch(() => setLieux([]));
-  }, [locale]);
+    if (!missing) return;
+    const controller = new AbortController();
+    Promise.all(
+      missing.split(",").map((id) =>
+        fetch(`/api/guide/${encodeURIComponent(id)}`, { signal: controller.signal })
+          .then((r) => r.json())
+          .then((json) => (json.success ? [[id, json.data as Lieu] as const] : []))
+      )
+    )
+      .then((found) => setKnown((prev) => new Map([...prev, ...found.flat()])))
+      .catch(() => {}); // Offline: the search stays, nothing to compare.
+    return () => controller.abort();
+  }, [missing]);
 
-  const selected = useMemo(() => ids.flatMap((id) => lieux.find((l) => l.id === id) ?? []).slice(0, MAX), [ids, lieux]);
+  const selected = useMemo(() => ids.slice(0, MAX).flatMap((id) => known.get(id) ?? []), [ids, known]);
   const facing = selected.length >= 2;
   const duel = selected.length === 2;
-  const term = query.trim().toLowerCase();
-  const matches = useMemo(() => {
-    const free = lieux.filter((l) => !ids.includes(l.id));
-    const found = term ? free.filter((l) => l.nom.toLowerCase().includes(term)) : suggestions(free, selected[0]);
-    return found.slice(0, 6);
-  }, [lieux, ids, term, selected]);
+
+  // By name; before anything is typed, the most cited places or the neighbours of the first choice.
+  const term = useDebounce(query.trim(), 250);
+  const first = selected[0];
+  const params = new URLSearchParams({ limit: String(OFFERED + MAX) });
+  if (term) params.set("q", term);
+  else if (first) {
+    params.set("univers", first.univers);
+    params.set("pres", `${first.coordonnees.lat},${first.coordonnees.lng}`);
+    params.set("tri", "distance");
+  }
+  const asked = params.toString();
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`/api/guide?${asked}`, { signal: controller.signal })
+      .then((r) => r.json())
+      .then((json) => setMatches(json.success ? json.data : []))
+      .catch(() => {});
+    return () => controller.abort();
+  }, [asked]);
+  const offered = (matches ?? []).filter((l) => !selected.some((s) => s.id === l.id)).slice(0, OFFERED);
+  const { points } = useGuidePoints(facing ? null : "");
 
   const box = useMemo(() => boxOfVenues(selected, { margin: 90, min: 300 }), [selected]);
   const apart = duel ? distanceBetween(selected[0], selected[1]) : null;
@@ -95,55 +107,52 @@ export default function ComparerPage() {
     setActiveId(null);
   }
 
+  const indicative = (l: Lieu, field: string) => (l.non_verifie.includes(field) ? ` (${tGuide("indicative")})` : "");
+  const price = (l: Lieu, value: number | null) => value && `${euros(value, locale)}${indicative(l, "prix")}`;
+  const yesNo = (value: boolean | null) => value !== null && tLieu(value ? "yes" : "no");
   const rows: Row[] = [
     {
-      label: tLieu("rating"),
-      value: (l) => l.note !== null && `${rating(l.note, locale)}/5`,
-      best: best(selected, (l) => (l.note === null ? Infinity : -l.note)),
-      drawing: (l, mirrored) => l.note !== null && <Bar share={l.note / 5} mirrored={mirrored} />,
-    },
-    {
-      label: tLieu("price"),
-      value: (l) => l.prix.fourchette,
-      best: best(selected, (l) => PRICES.indexOf(l.prix.fourchette)),
-      drawing: (l, mirrored) => <Bar share={(PRICES.indexOf(l.prix.fourchette) + 1) / 3} mirrored={mirrored} />,
+      label: tLieu("cited_by"),
+      value: (l) => l.guides.length > 0 && t("guides", { count: l.guides.length }),
+      best: best(selected, (l) => -l.guides.length),
     },
     {
       label: t("pint"),
-      value: (l) => l.prix.pinte_moy && euros(l.prix.pinte_moy, locale),
-      best: best(selected, (l) => l.prix.pinte_moy ?? Infinity),
+      value: (l) => price(l, l.prix.pinte),
+      best: best(selected, (l) => l.prix.pinte ?? Infinity),
     },
     {
       label: t("cocktail"),
-      value: (l) => l.prix.cocktail_moy && euros(l.prix.cocktail_moy, locale),
-      best: best(selected, (l) => l.prix.cocktail_moy ?? Infinity),
+      value: (l) => price(l, l.prix.cocktail),
+      best: best(selected, (l) => l.prix.cocktail ?? Infinity),
+    },
+    {
+      label: tLieu("fee"),
+      value: (l) => {
+        const fee = l.visite?.tarif_plein_eur ?? l.tarif_min;
+        return l.gratuit ? tLieu("free") : fee && euros(fee, locale);
+      },
     },
     {
       label: tLieu("hours"),
-      value: (l) => !openingHours(l.horaires) && l.horaires?.texte,
+      value: (l) => !l.ouvertures && l.horaires_texte,
       drawing: (l) =>
-        openingHours(l.horaires) && (
-          <NightBar
-            horaires={l.horaires}
-            fallback={<span className="font-semibold">{tNight("closed_tonight")}</span>}
-          />
+        l.ouvertures && (
+          <span className="block">
+            <OpenState lieu={l} />
+            <HoursBar lieu={l} className="mt-2" />
+          </span>
         ),
     },
+    { label: tLieu("terrace"), value: (l) => yesNo(l.terrasse) },
+    { label: tLieu("food"), value: (l) => yesNo(l.manger) },
+    { label: tGuide("filter_wifi"), value: (l) => yesNo(l.wifi) },
+    { label: tLieu("wheelchair"), value: (l) => yesNo(l.acces_fauteuil) },
     { label: tLieu("music"), value: (l) => l.musique.join(", ") },
-    {
-      label: tLieu("address"),
-      value: (l) => [streetOf(l.adresse), cityOf(l.arrondissement)].filter(Boolean).join(", ") || "Lyon",
-    },
-    {
-      label: tLieu("features"),
-      value: (l) =>
-        l.specificites
-          .slice(0, 4)
-          .map((s) => describe(s))
-          .join(", "),
-    },
+    { label: tLieu("mood"), value: (l) => l.ambiance.join(", ") },
+    { label: tLieu("address"), value: (l) => placeLine(l) },
   ];
-  const known = rows.filter((row) => selected.some((l) => row.value(l) || row.drawing?.(l, false)));
+  const filled = rows.filter((row) => selected.some((l) => row.value(l) || row.drawing?.(l)));
 
   // Two venues face each other across the labels; three or four stand side by side.
   const columns = duel
@@ -178,9 +187,9 @@ export default function ComparerPage() {
           className="h-12 w-full rounded-sm border border-input bg-card pl-9 pr-3 text-base placeholder:text-muted-foreground"
         />
       </div>
-      {(term !== "" || !facing) && lieux.length > 0 && (
+      {(query.trim() !== "" || !facing) && matches && (
         <ul className="mt-3 border-t-2 border-primary" data-testid="compare-matches">
-          {matches.map((l) => (
+          {offered.map((l) => (
             <li key={l.id}>
               <button
                 type="button"
@@ -195,19 +204,13 @@ export default function ComparerPage() {
                 <span className="min-w-0 flex-1">
                   <span className="block font-display text-[1.75rem] font-extrabold leading-none">{l.nom}</span>
                   <span className="mt-1 block text-[0.95rem] text-muted-foreground">
-                    {[streetOf(l.adresse), cityOf(l.arrondissement)].filter(Boolean).join(", ") || "Lyon"}
+                    {[labels.kind(l), placeLine(l)].filter(Boolean).join(", ")}
                   </span>
-                </span>
-                <span className="shrink-0 pr-1 text-right">
-                  <span className="block font-semibold">{l.prix.fourchette}</span>
-                  {l.note !== null && (
-                    <span className="block text-[0.95rem] tabular-nums">{rating(l.note, locale)}/5</span>
-                  )}
                 </span>
               </button>
             </li>
           ))}
-          {matches.length === 0 && <li className="py-3">{tCommon("no_results")}</li>}
+          {offered.length === 0 && <li className="py-3">{tCommon("no_results")}</li>}
         </ul>
       )}
     </div>
@@ -242,10 +245,10 @@ export default function ComparerPage() {
         </div>
         <aside className="night h-80 md:h-[30rem] lg:sticky lg:top-16 lg:h-[calc(100dvh-4rem)]">
           <CityPlan
-            venues={matches}
-            others={lieux}
+            venues={offered}
+            others={points}
             stops={selected}
-            box={selected.length > 0 ? boxOfVenues([...selected, ...matches], { margin: 40, min: 220 }) : undefined}
+            box={selected.length > 0 ? boxOfVenues([...selected, ...offered], { margin: 40, min: 220 }) : undefined}
             activeId={activeId}
             onActive={setActiveId}
             onPick={add}
@@ -308,11 +311,7 @@ export default function ComparerPage() {
                   >
                     {l.nom}
                   </Link>
-                  <span className="mt-2 text-muted-foreground">
-                    {[l.type === "club" ? tLieu("type_club") : tLieu("type_bar"), cityOf(l.arrondissement)]
-                      .filter(Boolean)
-                      .join(", ")}
-                  </span>
+                  <span className="mt-2 text-muted-foreground">{labels.kind(l)}</span>
                 </th>
               ))}
             </tr>
@@ -323,7 +322,7 @@ export default function ComparerPage() {
                 <td className="block">{t("apart", { distance: formatDistance(apart, locale) })}</td>
               </tr>
             )}
-            {known.map(({ label, value, best: winners, drawing }) => (
+            {filled.map(({ label, value, best: winners, drawing }) => (
               <tr key={label} className={`grid items-start gap-x-4 gap-y-1 border-b py-4 md:gap-x-8 ${columns}`}>
                 <th
                   scope="row"
@@ -333,7 +332,7 @@ export default function ComparerPage() {
                 </th>
                 {selected.map((l, i) => {
                   const text = value(l);
-                  const drawn = drawing?.(l, duel && i === 0);
+                  const drawn = drawing?.(l);
                   return (
                     <td key={l.id} className={`min-w-0 ${side(i)}`}>
                       {text && (
