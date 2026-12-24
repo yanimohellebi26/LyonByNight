@@ -1,4 +1,5 @@
 import { ArrowLeft } from "lucide-react";
+import { CONTACT } from "@/lib/guide/links";
 import { Link } from "@/i18n/navigation";
 
 export const metadata = {
@@ -68,8 +69,12 @@ export default function MentionsLegalesPage() {
             La base obtenue est elle-même disponible sous licence ODbL dans le dépôt du projet. Chaque fiche cite ses
             sources avec leur date, ainsi que les médias qui recommandent le lieu : seuls leur nom et le lien vers
             l&apos;article sont repris. Les prix marqués « indicatif » viennent d&apos;une liste plus ancienne et
-            n&apos;ont pas été vérifiés depuis. Le site n&apos;enregistre ni note, ni avis, ni photo
-            d&apos;établissement. Les marques citées appartiennent à leurs propriétaires. Le code source est sous
+            n&apos;ont pas été vérifiés depuis. Le site n&apos;enregistre ni note ni avis. Quand une fiche a une photo,
+            celle-ci est sous licence libre et son auteur est cité sur la page des{" "}
+            <Link href="/photos" className="underline underline-offset-2">
+              crédits
+            </Link>
+            . Les marques citées appartiennent à leurs propriétaires. Le code source est sous
             licence MIT.
           </p>
           <p className="mt-2">
@@ -89,19 +94,15 @@ export default function MentionsLegalesPage() {
 
         <section>
           <h2 className="mb-3 text-3xl">4. Données personnelles (RGPD)</h2>
+          <p className="mb-2">Le site n&apos;a pas de comptes : tout s&apos;utilise sans inscription.</p>
           <p className="mb-2">
-            Le guide se consulte sans compte. Un compte n&apos;est nécessaire que pour les groupes, les votes et la
-            création d&apos;événements. Dans ce cas, sont enregistrés :
-          </p>
-          <ul className="mb-2 ml-4 list-disc space-y-1">
-            <li>votre adresse e-mail et votre mot de passe (sous forme chiffrée) ;</li>
-            <li>votre nom affiché, visible par les membres de vos groupes ;</li>
-            <li>les groupes que vous créez ou rejoignez, vos sorties partagées et vos votes ;</li>
-            <li>les événements que vous créez, qui sont publics.</li>
-          </ul>
-          <p className="mb-2">
-            Ces données servent uniquement à faire fonctionner ces fonctions. Pour les consulter, les corriger ou les
-            faire supprimer, voir la section Contact.
+            Une version précédente proposait des comptes et des groupes. Si vous en aviez un, votre adresse e-mail,
+            votre nom affiché, vos groupes, vos votes et vos événements sont encore dans la base de données. Ils ne sont
+            plus utilisés, et sont effacés si vous le demandez par la{" "}
+            <a href={CONTACT} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              page de contact
+            </a>
+            .
           </p>
           <p className="mb-2">
             Les messages envoyés à l&apos;assistant sont transmis à un fournisseur d&apos;IA (section 6) pour produire
@@ -147,7 +148,12 @@ export default function MentionsLegalesPage() {
               créées ou rejointes, avec les clés qui permettent de les modifier, et le dernier prénom saisi. Ils restent
               dans votre navigateur jusqu&apos;à ce que vous les effaciez.
             </li>
-            <li>Cookies de session Supabase : déposés seulement si vous vous connectez, ou en mode visiteur.</li>
+            <li>
+              Des fichiers du site, pour l&apos;afficher plus vite et prévenir quand vous êtes hors ligne : programmes,
+              styles, icônes et page « Vous êtes hors ligne ». Le contenu des sorties, les pages que vous lisez et les
+              réponses des autres sites n&apos;en font pas partie. Ces fichiers disparaissent quand vous effacez les
+              données du site.
+            </li>
           </ul>
           <p className="mt-2">
             Aucun cookie publicitaire ni de mesure d&apos;audience n&apos;est utilisé. Ce stockage sert aux fonctions
@@ -213,8 +219,7 @@ export default function MentionsLegalesPage() {
               .
             </li>
             <li>
-              <strong>Supabase</strong> — Base de données et connexion : comptes, profils, groupes, votes, événements
-              créés et sorties par lien. Voir sa{" "}
+              <strong>Supabase</strong> — Base de données : sorties par lien, et données des anciens comptes. Voir sa{" "}
               <a
                 href="https://supabase.com/privacy"
                 className="underline underline-offset-2"
@@ -231,8 +236,12 @@ export default function MentionsLegalesPage() {
         <section>
           <h2 className="mb-3 text-3xl">7. Contact</h2>
           <p>
-            Pour toute question, erreur ou demande de retrait d&apos;information concernant un établissement, utilisez «
-            Signaler une erreur » au bas de sa fiche, ou ouvrez une demande sur GitHub.
+            Pour une question, une erreur, le retrait d&apos;une information ou l&apos;effacement de vos données,
+            écrivez par la{" "}
+            <a href={CONTACT} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              page de contact
+            </a>
+            . Aucun compte n&apos;est nécessaire.
           </p>
         </section>
 

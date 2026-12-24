@@ -9,6 +9,21 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // The accounts and the groups are gone (December 2026): their addresses may still be in a message or a bookmark.
+  async redirects() {
+    const moved = { groupes: "/sortie", "evenements/creer": "/sortie", login: "", register: "", profil: "" };
+    return [
+      ...Object.entries(moved).flatMap(([from, to]) => {
+        // Only the groups had pages below them.
+        const source = from === "groupes" ? `${from}/:path*` : from;
+        return [
+          { source: `/:locale(fr|en)/${source}`, destination: `/:locale${to}`, permanent: false },
+          { source: `/${source}`, destination: to || "/", permanent: false },
+        ];
+      }),
+      { source: "/auth/:path*", destination: "/", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

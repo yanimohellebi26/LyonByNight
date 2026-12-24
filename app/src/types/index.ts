@@ -72,8 +72,6 @@ export interface Evenement {
   readonly url?: string;
   /** Venue name for external events not linked to a venue in DB */
   readonly lieu_nom?: string;
-  /** Supabase UUID (when different from id, which may be old_id) */
-  readonly _supabase_id?: string;
 
   // Written by the collector (scripts/agenda). `date` and `heure_debut` above are the next ones to come.
   readonly categories?: readonly CategorieEvenement[];

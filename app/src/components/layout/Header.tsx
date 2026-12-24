@@ -1,9 +1,8 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { LogIn, LogOut, MessageCircleQuestion, Search, User, Users } from "lucide-react";
-import { useAuth } from "@/components/auth/AuthProvider";
+import { MessageCircleQuestion, Search } from "lucide-react";
 import { useAssistant } from "@/components/chat/ChatProvider";
 import { SearchOverlay } from "@/components/shared/SearchOverlay";
 import { Link, usePathname } from "@/i18n/navigation";
@@ -12,28 +11,12 @@ import { NAV } from "./nav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
-const MENU_ITEM = "flex min-h-11 w-full items-center gap-2 px-3 hover:bg-secondary";
-
 export function Header() {
   const t = useTranslations("nav");
-  const tAuth = useTranslations("auth");
-  const tGroups = useTranslations("groups");
   const tCommon = useTranslations("common");
   const pathname = usePathname();
-  const { user, loading, signOut } = useAuth();
   const { open: openAssistant } = useAssistant();
-  const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const menuRef = useRef<HTMLDivElement>(null);
-
-  // Close menu on outside click
-  useEffect(() => {
-    function handleClick(e: MouseEvent) {
-      if (menuRef.current && !menuRef.current.contains(e.target as Node)) setMenuOpen(false);
-    }
-    if (menuOpen) document.addEventListener("mousedown", handleClick);
-    return () => document.removeEventListener("mousedown", handleClick);
-  }, [menuOpen]);
 
   // Open search overlay with Cmd+K / Ctrl+K
   useEffect(() => {
@@ -48,9 +31,6 @@ export function Header() {
   }, []);
 
   const closeSearch = useCallback(() => setSearchOpen(false), []);
-  const closeMenu = () => setMenuOpen(false);
-
-  const displayName: string = user?.user_metadata?.display_name || user?.email?.split("@")[0] || "";
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b bg-background">
@@ -95,55 +75,6 @@ export function Header() {
           {/* On a phone it is at the foot of the page. */}
           <ThemeToggle className="hidden sm:grid" />
           <LanguageSwitcher />
-
-          {!loading &&
-            (user ? (
-              <div className="relative" ref={menuRef}>
-                <HeaderButton
-                  onClick={() => setMenuOpen(!menuOpen)}
-                  aria-expanded={menuOpen}
-                  aria-label={tAuth("account_menu")}
-                >
-                  <span className="grid size-7 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
-                    {displayName.charAt(0).toUpperCase()}
-                  </span>
-                </HeaderButton>
-
-                {menuOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-sm border-2 border-primary bg-background">
-                    <p className="truncate border-b px-3 py-2 text-muted-foreground">{displayName}</p>
-                    <Link href="/profil" className={MENU_ITEM} onClick={closeMenu}>
-                      <User className="size-4" aria-hidden="true" />
-                      {tAuth("profile")}
-                    </Link>
-                    <Link href="/groupes" className={MENU_ITEM} onClick={closeMenu}>
-                      <Users className="size-4" aria-hidden="true" />
-                      {tGroups("title")}
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        closeMenu();
-                        void signOut();
-                      }}
-                      className={MENU_ITEM}
-                    >
-                      <LogOut className="size-4" aria-hidden="true" />
-                      {tAuth("logout")}
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link
-                href="/login"
-                aria-label={tAuth("login_button")}
-                title={tAuth("login_button")}
-                className="grid size-10 shrink-0 place-items-center rounded-sm hover:bg-secondary"
-              >
-                <LogIn className="size-5" />
-              </Link>
-            ))}
         </div>
       </div>
       <SearchOverlay open={searchOpen} onClose={closeSearch} />

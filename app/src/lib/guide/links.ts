@@ -1,6 +1,9 @@
 import type { Lieu } from "@/types/guide";
 import { placeLine, streetOf } from "./line";
 
+/** The contact form of the owner: no account needed. */
+export const CONTACT = "https://www.yanimohellebi.tech/contact";
+
 export const REPO = "https://github.com/yanimohellebi26/LyonByNight";
 
 /** Google Maps route: to the address when there is a street, else to the position. */

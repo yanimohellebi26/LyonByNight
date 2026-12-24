@@ -10,8 +10,6 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { ChatPanel } from "@/components/chat/ChatPanel";
 import { ChatProvider } from "@/components/chat/ChatProvider";
 import { ThemeSync } from "@/components/layout/ThemeSync";
-import { AuthProvider } from "@/components/auth/AuthProvider";
-import { VisitorBanner } from "@/components/auth/VisitorBanner";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 // Sofia Sans (OFL) ships with the site: the build does not depend on Google Fonts.
@@ -62,7 +60,6 @@ export default async function LocaleLayout({
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
           <NuqsAdapter>
-          <AuthProvider>
           <ChatProvider>
             <ThemeSync />
             <a
@@ -72,7 +69,6 @@ export default async function LocaleLayout({
               {t("skip_to_content")}
             </a>
             <Header />
-            <VisitorBanner />
             <main id="main-content" className="min-h-screen pb-16 md:pb-0">{children}</main>
             <Footer />
             <BottomNav />
@@ -80,7 +76,6 @@ export default async function LocaleLayout({
             <ServiceWorkerRegister />
             <InstallPrompt />
           </ChatProvider>
-          </AuthProvider>
           </NuqsAdapter>
         </NextIntlClientProvider>
       </body>

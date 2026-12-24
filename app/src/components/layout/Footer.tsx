@@ -9,7 +9,6 @@ const LINKS = [
   ["/soiree", "evening"],
   ["/mes-sorties", "outings"],
   ["/vie-etudiante", "student_life"],
-  ["/groupes", "groups"],
   ["/mentions-legales", "legal"],
 ] as const;
 

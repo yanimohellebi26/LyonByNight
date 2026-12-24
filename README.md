@@ -34,12 +34,11 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 | 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions ouvertes ce soir-là et proches les unes des autres, trajet numéroté avec les distances à vol d'oiseau, à partager |
 | 🔗 Sorties par lien | `/sortie` : un événement, un lieu ou une idée, un ou plusieurs jours, et un lien à envoyer (partage, WhatsApp, QR code). Les invités répondent et votent avec leur prénom, sans compte. La clé de gestion reste sur l'appareil ; tout s'efface 30 jours après la date |
 | 📅 Agenda personnel | Événements et sorties : fichier `.ics`, Google Agenda, Outlook ; abonnement `webcal` pour suivre les changements d'une sortie. Chaque événement a sa page `/evenement/[id]` et son image de partage |
-| 👥 Groupes | Groupes avec code d'invitation et votes (comptes Supabase) |
 | 🌍 i18n | Français (défaut) et anglais via next-intl |
 | 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
-Le guide compte 625 adresses du soir (`data/lieux.json`, dont 173 citées par au moins un média) et 2267 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux comptes, aux groupes et aux événements des membres.
+Le guide compte 625 adresses du soir (`data/lieux.json`, dont 173 citées par au moins un média) et 2267 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux sorties par lien. Les tables des anciens comptes et groupes (migrations 003 à 009) restent en base, sans page qui les utilise.
 
 ### D'où viennent les données
 
@@ -93,17 +92,17 @@ Le site est disponible sur [http://localhost:3000](http://localhost:3000).
 
 ## 🔑 Variables d'environnement
 
-Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se lance et le guide, l'agenda, le plan dessiné et la carte fonctionnent ; seuls l'assistant IA et les comptes (Supabase) restent inactifs.
+Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se lance et le guide, l'agenda, le plan dessiné et la carte fonctionnent ; seul l'assistant IA reste inactif, et les sorties par lien demandent `SORTIES_STOCKAGE=memoire`.
 
 | Variable | Rôle |
 |----------|------|
 | `VERTEX_API_KEY` | Assistant IA, modèle essayé en premier : Gemini par Vertex AI (clé « express » ; une clé AI Studio ne convient pas) |
 | `GEMINI_MODEL` | Optionnel : modèle Gemini (défaut `gemini-3.5-flash`) |
 | `OPENAI_API_KEY` | Assistant IA, modèle de repli (gpt-4o-mini) |
-| `DATA_SOURCE` | Agenda seulement : `json` (défaut, lit `data/events.json`) ou `supabase` (tables `evenements` et `user_events`) |
-| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Comptes et groupes ; requis si `DATA_SOURCE=supabase` |
+| `DATA_SOURCE` | Agenda seulement : `json` (défaut, lit `data/events.json`) ou `supabase` (table `evenements`) |
+| `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Sorties par lien ; requis si `DATA_SOURCE=supabase` |
 | `GOOGLE_PLACES_API_KEY` | Optionnel : note Google Maps en direct sur les fiches (« Places API (New) ») |
-| `SUPABASE_SERVICE_ROLE_KEY` | Côté serveur seulement : sorties par lien (`/sortie`, migration `010_sorties.sql`), mode visiteur, script `run-migrations.ts` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Côté serveur seulement : sorties par lien (`/sortie`, migration `010_sorties.sql`), script `run-migrations.ts` |
 | `SORTIES_STOCKAGE` | Optionnel : `memoire` garde les sorties en mémoire (développement et tests) |
 
 ---
@@ -127,10 +126,9 @@ LyonByNight/
 │   │   │   │   ├── visiter/      # Visiter Lyon : parcours d'un jour à une semaine
 │   │   │   │   ├── sortie/, mes-sorties/ # Sorties par lien, sans compte
 │   │   │   │   ├── evenement/[id]/ # Page d'un événement
-│   │   │   │   ├── groupes/      # Groupes et votes
-│   │   │   │   └── login/, register/, profil/, mentions-legales/
-│   │   │   └── api/              # guide, soiree, avis-google, events, sorties, places, chat, groups, user-events
-│   │   ├── components/           # layout, guide, map, plan, chat, events, soiree, groups…
+│   │   │   │   └── mentions-legales/
+│   │   │   └── api/              # guide, soiree, avis-google, events, sorties, places, chat
+│   │   ├── components/           # layout, guide, map, plan, chat, events, soiree…
 │   │   └── lib/
 │   │       ├── chat/             # Modèles de l'assistant, repli, limite par IP
 │   │       ├── rag/              # Recherche des lieux pour l'assistant, et son évaluation
@@ -202,13 +200,14 @@ Tests unitaires :
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
 | `app/src/lib/search/events.test.ts`, `app/src/lib/data/events.test.ts` | Agenda : événements à venir, source et date de chacun, rattachement à une adresse du guide |
 | `app/src/lib/search/keywords.test.ts` | Mots entiers, au singulier ou au pluriel, sans accents |
-| `app/src/lib/demo.test.ts` | Mode visiteur : seul le compte de démonstration est reconnu, les écritures répondent 403 avec un message lisible |
+| `app/src/lib/guide/find.test.ts` | Recherche : mots courants (« boîte de nuit », « pas cher »), quartiers, jours, fautes de frappe |
+| `app/src/lib/soiree/plan.test.ts` | Préparer une soirée : ordre et heures, chaque étape ouverte à son heure |
 | `app/src/lib/sorties/*.test.ts` | Sorties : personne ne modifie la réponse d'un autre, clés jamais lisibles, limites, textes sans lien ni coordonnées, lieux |
 | `app/src/lib/calendar/ics.test.ts` | Fichiers `.ics` : heure de Paris, identifiant stable, échappement, lignes pliées ; liens Google et Outlook |
 | `app/src/app/contrast.test.ts` | Couleurs des deux thèmes : contraste AA de chaque texte, 3:1 pour les éléments graphiques |
 | `app/src/lib/utils/` | Dates de l'agenda, distances, mêmes clés de traduction dans les deux langues, configuration Vercel et PWA |
 
-Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `visiter.spec.ts` compose un parcours, le modifie, le partage par son adresse, l'exporte et l'imprime. `sorties.spec.ts` crée une sortie, y répond depuis un second navigateur, vote, tranche et télécharge le `.ics`. `agenda.spec.ts` couvre les filtres de l'agenda, l'abonnement, la proposition d'événement et « Trouver son groupe ». `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `visiter.spec.ts` compose un parcours, le modifie, le partage par son adresse, l'exporte et l'imprime. `sorties.spec.ts` crée une sortie, y répond depuis un second navigateur, vote, tranche et télécharge le `.ics`. `agenda.spec.ts` couvre les filtres de l'agenda, l'abonnement, la proposition d'événement et « Trouver son groupe ». `correctifs.spec.ts` rejoue les défauts de l'audit de décembre 2026 et les redirections des pages retirées. `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/guide`, en échouant à la moindre erreur de console. Une ressource tierce qui ne se charge pas est tolérée et notée dans le rapport.
 

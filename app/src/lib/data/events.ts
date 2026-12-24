@@ -54,7 +54,6 @@ export function isAt(event: Pick<Evenement, "lieu_id" | "lieu_nom">, lieu: Pick<
 function rowToEvenement(row: Record<string, unknown>, lieuData?: { nom: string; old_id: string } | null): Evenement {
   return {
     id: (row.old_id as string) || (row.id as string),
-    _supabase_id: row.id as string,
     lieu_id: lieuData?.old_id || (row.lieu_id as string) || "",
     titre: (row.titre as string) || "",
     description: (row.description as string) || "",
@@ -90,43 +89,6 @@ async function fetchEventsFromSupabase(): Promise<Evenement[]> {
   });
 }
 
-// ── Fetch user-created events (Supabase only) ────────────
-
-async function fetchUserEventsFromSupabase(): Promise<Evenement[]> {
-  const db = getDbClient();
-  const { data, error } = await db
-    .from("user_events")
-    .select("*, lieux(nom, slug, old_id)")
-    .eq("status", "published")
-    .order("date", { ascending: true })
-    .order("heure_debut", { ascending: true });
-
-  if (error) {
-    console.warn("[events] user_events fetch failed:", error.message);
-    return [];
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  return ((data ?? []) as any[]).map((row) => {
-    const lieu = row.lieux as { nom: string; slug: string; old_id: string } | null;
-    return {
-      id: row.id as string,
-      _supabase_id: row.id as string,
-      lieu_id: lieu?.old_id || "",
-      titre: (row.titre as string) || "",
-      description: (row.description as string) || "",
-      date: (row.date as string) || "",
-      heure_debut: (row.heure_debut as string) || "",
-      heure_fin: (row.heure_fin as string) || undefined,
-      type: (row.type as EventType) || "autre",
-      prix_entree: (row.prix_entree as string) || undefined,
-      image: (row.image as string) || undefined,
-      source: "user" as const,
-      lieu_nom: (row.lieu_custom_nom as string) || lieu?.nom || undefined,
-    } satisfies Evenement;
-  });
-}
-
 // ── Public API ────────────────────────────────────────────────
 
 export interface EventFilters {
@@ -142,9 +104,7 @@ export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]
   let events: Evenement[];
 
   if (USE_SUPABASE) {
-    // Fetch scraped + user events in parallel, then merge
-    const [scraped, userCreated] = await Promise.all([fetchEventsFromSupabase(), fetchUserEventsFromSupabase()]);
-    events = [...scraped, ...userCreated];
+    events = await fetchEventsFromSupabase();
   } else {
     events = loadEventsFromJson();
   }

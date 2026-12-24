@@ -3,7 +3,6 @@
 import { useLocale, useTranslations } from "next-intl";
 import { EventDetails } from "@/components/agenda/EventDetails";
 import { AddToCalendar } from "@/components/events/AddToCalendar";
-import { ShareToGroupButton } from "@/components/groups/ShareToGroupButton";
 import { PlacePicture } from "@/components/guide/PlacePicture";
 import { Link } from "@/i18n/navigation";
 import { eventPrice, formatHour, sentences, toAgenda } from "@/lib/utils/event-time";
@@ -66,10 +65,6 @@ export function EventLine({ event, className = "border-b last:border-b-0" }: Eve
       <div className="-my-1.5 flex items-start gap-1 text-right">
         {event.prix_entree && <span className="mr-1 py-2 font-semibold">{eventPrice(event.prix_entree, locale)}</span>}
         <AddToCalendar event={event} compact />
-        <ShareToGroupButton
-          evenementId={event.source !== "user" ? event._supabase_id : undefined}
-          userEventId={event.source === "user" ? event._supabase_id : undefined}
-        />
       </div>
     </li>
   );

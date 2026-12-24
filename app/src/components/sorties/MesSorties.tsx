@@ -93,15 +93,6 @@ export function MesSorties({ today }: { readonly today: string }) {
         </>
       )}
       <p className="mt-8 max-w-[62ch] text-muted-foreground">{t("mine_note")}</p>
-      <p className="mt-2 max-w-[62ch] text-muted-foreground">
-        {t.rich("groups_option", {
-          a: (text) => (
-            <Link href="/groupes" className="underline underline-offset-2">
-              {text}
-            </Link>
-          ),
-        })}
-      </p>
     </div>
   );
 }
