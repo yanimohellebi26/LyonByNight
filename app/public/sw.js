@@ -1,4 +1,4 @@
-const CACHE_VERSION = "lyon-night-v4";
+const CACHE_VERSION = "lyon-night-v5";
 const PRECACHE_URLS = [
   "/offline.html",
   "/manifest.json",
@@ -58,25 +58,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // External images (venue and event photos): stale-while-revalidate
-  if (url.origin !== self.location.origin) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        const fetchPromise = fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              const clone = response.clone();
-              caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
-            }
-            return response;
-          })
-          .catch(() => cached);
-        return cached || fetchPromise;
-      })
-    );
-    return;
-  }
-
   // Navigation requests: network-first with offline fallback
   if (request.mode === "navigate") {
     event.respondWith(
@@ -87,18 +68,8 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // All other same-origin: network-first, fallback to cache
-  event.respondWith(
-    fetch(request)
-      .then((response) => {
-        if (response.ok) {
-          const clone = response.clone();
-          caches.open(CACHE_VERSION).then((cache) => cache.put(request, clone));
-        }
-        return response;
-      })
-      .catch(() => caches.match(request))
-  );
+  // Everything else goes to the network and is never kept: pages of private
+  // outings, answers of other sites, photographs (the browser has its own cache).
 });
 
 // Listen for skip-waiting message from client
