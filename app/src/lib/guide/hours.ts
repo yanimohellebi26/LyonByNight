@@ -102,6 +102,13 @@ export function isHoliday(iso: string): boolean {
   return days === 1 || days === 39 || days === 50;
 }
 
+/** Whether `minute`, the next one of its kind after `now` (both minutes of the week), falls on a public holiday. */
+export function holidayAt(minute: number, now: number, today: string): boolean {
+  const midnight = Math.floor(now / DAY) * DAY;
+  const days = Math.floor(((minute < now ? minute + WEEK : minute) - midnight) / DAY);
+  return isHoliday(new Date(Date.parse(today) + days * 86_400_000).toISOString().slice(0, 10));
+}
+
 /** Today's date in Lyon, YYYY-MM-DD. */
 export const lyonDate = (date: Date = new Date()): string =>
   new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Paris" }).format(date);

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Ouverture } from "@/types/guide";
-import { isHoliday, isOpenAt, isOpenLate, lyonDate, openParts, openStatus, rangesOfDay, weekMinute } from "./hours";
+import { holidayAt, isHoliday, isOpenAt, isOpenLate, lyonDate, openParts, openStatus, rangesOfDay, weekMinute } from "./hours";
 
 const at = (day: number, h: number, m = 0) => day * 1440 + h * 60 + m;
 /** Friday 18:00-03:00 and Sunday 20:00-02:00 */
@@ -46,6 +46,14 @@ describe("opening hours", () => {
       [at(5, 0), at(5, 4)],
     ];
     expect(openStatus(split, at(4, 20))).toEqual({ state: "open", until: at(5, 4) });
+  });
+
+  it("sees that the next opening falls on a public holiday", () => {
+    const today = "2026-12-24"; // a Thursday
+    expect(holidayAt(at(4, 18), at(3, 17), today)).toBe(true); // Christmas Day
+    expect(holidayAt(at(3, 18), at(3, 17), today)).toBe(false); // tonight
+    expect(holidayAt(at(5, 18), at(3, 17), today)).toBe(false);
+    expect(holidayAt(at(4, 18), at(6, 17), "2026-12-27")).toBe(true); // the week after: New Year's Day
   });
 
   it("cuts the week by day", () => {

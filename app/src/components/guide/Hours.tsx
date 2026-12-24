@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { useWeekMinute } from "@/hooks/useWeekMinute";
-import { DAY, openParts, openStatus, rangesOfDay } from "@/lib/guide/hours";
+import { DAY, openParts, holidayAt, openStatus, rangesOfDay } from "@/lib/guide/hours";
 import { clock, isEvening, weekday } from "@/lib/guide/line";
 import type { Lieu, Ouverture } from "@/types/guide";
 
@@ -99,10 +99,13 @@ export function OpenState({ lieu, className = "" }: { readonly lieu: Place; read
   else if (now.holiday) text = t("state_holiday");
   else if (status.state === "closed") {
     const sameDay = Math.floor(status.from / DAY) === Math.floor(now.minute / DAY) && status.from > now.minute;
-    text = sameDay
+    const day = weekday(Math.floor(status.from / DAY), locale);
+    text = holidayAt(status.from, now.minute, now.date)
+      ? t("state_opens_holiday", { day })
+      : sameDay
       ? t("state_opens", { time: clock(status.from, locale) })
       : t("state_opens_day", {
-          day: weekday(Math.floor(status.from / DAY), locale),
+          day,
           time: clock(status.from, locale),
         });
   } else if (status.until === null) text = t("state_always");

@@ -7,6 +7,7 @@ import { ThemeToggle } from "./ThemeToggle";
 const LINKS = [
   ["/comparer", "compare"],
   ["/soiree", "evening"],
+  ["/mes-sorties", "outings"],
   ["/groupes", "groups"],
   ["/mentions-legales", "legal"],
 ] as const;

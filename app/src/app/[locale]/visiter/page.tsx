@@ -4,8 +4,10 @@ import { TripPlanner } from "@/components/visite/TripPlanner";
 import { Practical } from "@/components/visite/Practical";
 import { decodeTrip } from "@/lib/visite/address";
 import { generateTrip } from "@/lib/visite/generate";
-import { loadHighlights, loadPlaces } from "@/lib/visite/load";
+import { loadCodes, loadHighlights, loadPlaces, withChosen } from "@/lib/visite/load";
 import { PRESETS } from "@/lib/visite/presets";
+import { readSelection, tripOf } from "@/lib/visite/selection";
+import { getLieu } from "@/lib/data/guide";
 import type { PresetTrip } from "@/components/visite/PresetList";
 import "./visiter.css";
 
@@ -25,23 +27,32 @@ const lyonToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Par
 
 export default async function VisitPage({ searchParams }: VisitPageProps) {
   const locale = await getLocale();
-  const places = loadPlaces(locale);
+  const base = loadPlaces(locale);
   const params = new URLSearchParams(
     Object.entries(await searchParams).flatMap(([k, v]) => (typeof v === "string" ? [[k, v]] : []))
   );
-  const { choices, days, removed, missing } = decodeTrip(params, places);
+  const { choices, days, removed, missing } = decodeTrip(params, loadCodes());
+
+  // Places picked on the map, unless the address already holds a trip.
+  const slugs = days ? [] : readSelection(params.get("lieux"));
+  const picked = [...new Set(slugs.flatMap((slug) => getLieu(slug)?.id ?? []))];
+  const places = withChosen(base, days ? days.flat().map((s) => s.id) : picked, locale);
+  const initial =
+    picked.length > 0
+      ? tripOf(places, picked)
+      : { choices, days: days ?? generateTrip(places, choices, { locked: [], removed }), removed };
 
   let presets = presetTrips.get(locale);
   if (!presets) {
-    presets = PRESETS.map((p) => ({ id: p.id, choices: p.choices, days: generateTrip(places, p.choices) }));
+    presets = PRESETS.map((p) => ({ id: p.id, choices: p.choices, days: generateTrip(base, p.choices) }));
     presetTrips.set(locale, presets);
   }
 
   return (
     <TripPlanner
       places={places}
-      initial={{ choices, days: days ?? generateTrip(places, choices, { locked: [], removed }), removed }}
-      missing={missing}
+      initial={initial}
+      missing={missing + slugs.length - picked.length}
       today={lyonToday()}
       presets={presets}
       highlights={loadHighlights()}

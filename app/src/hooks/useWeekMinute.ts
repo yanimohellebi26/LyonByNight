@@ -6,6 +6,8 @@ import { isHoliday, lyonDate, weekMinute } from "@/lib/guide/hours";
 export interface LyonClock {
   /** Minutes since Monday 00:00 in Lyon */
   readonly minute: number;
+  /** YYYY-MM-DD in Lyon */
+  readonly date: string;
   /** A public holiday: the usual hours may not hold. */
   readonly holiday: boolean;
 }
@@ -15,10 +17,15 @@ let current: LyonClock | null = null;
 let timer: ReturnType<typeof setInterval> | undefined;
 const listeners = new Set<() => void>();
 
+const at = (minute: number): LyonClock => {
+  const date = lyonDate();
+  return { minute, date, holiday: isHoliday(date) };
+};
+
 const tick = () => {
   const minute = weekMinute();
   if (current?.minute === minute) return;
-  current = { minute, holiday: isHoliday(lyonDate()) };
+  current = at(minute);
   listeners.forEach((notify) => notify());
 };
 
@@ -32,8 +39,7 @@ function subscribe(notify: () => void) {
 }
 
 const read = () => {
-  if (!current) current = { minute: weekMinute(), holiday: isHoliday(lyonDate()) };
-  return current;
+  return (current ??= at(weekMinute()));
 };
 
 /** The time in Lyon, minute by minute; null on the server, which does not share the visitor's clock. */

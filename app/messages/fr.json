@@ -94,7 +94,8 @@
     "booking_no": "inutile",
     "booking_advised": "conseillée",
     "booking_needed": "obligatoire",
-    "season": "Saison"
+    "season": "Saison",
+    "organise": "Organiser une sortie ici"
   },
   "compare": {
     "title": "Comparer des adresses",
@@ -230,7 +231,8 @@
     "compare": "Comparer des adresses",
     "evening": "Préparer une soirée",
     "groups": "Mes groupes",
-    "data_credits": "Données : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0."
+    "data_credits": "Données : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0.",
+    "outings": "Mes sorties"
   },
   "error_page": {
     "title": "Une erreur est survenue",
@@ -610,7 +612,8 @@
     "google_rating": "{rating} sur 5, {count, plural, one {# avis} other {# avis}}",
     "google_policy": "avis non vérifiés",
     "filter_visite": "Première visite",
-    "within": "à moins de {distance}"
+    "within": "à moins de {distance}",
+    "state_opens_holiday": "{day} est férié, horaires à vérifier"
   },
   "visiter": {
     "title": "Visiter Lyon",

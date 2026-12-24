@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import type { Highlight } from "./highlights";
 import { belongs, toPlace, type GuideRecord, type LineWorks } from "./places";
+import { codeOf } from "./address";
 import type { Place } from "./types";
 
 function read<T>(file: string): T[] {
@@ -31,17 +32,38 @@ export const loadPractical = () => (practical ??= read<PracticalEntry>("pratique
 let highlights: readonly Highlight[] | null = null;
 export const loadHighlights = () => (highlights ??= read<Highlight>("temps-forts.json"));
 
+let records: readonly GuideRecord[] | null = null;
+const loadRecords = () => (records ??= [...read<GuideRecord>("adresses.json"), ...read<GuideRecord>("lieux.json")]);
+const loadWorks = () => loadPractical().flatMap((p) => p.fermetures ?? []);
+
 const cache = new Map<string, readonly Place[]>();
 
 /** The places a trip can use, in one language. */
 export function loadPlaces(locale: string): readonly Place[] {
   let places = cache.get(locale);
   if (!places) {
-    const works = loadPractical().flatMap((p) => p.fermetures ?? []);
-    places = [...read<GuideRecord>("adresses.json"), ...read<GuideRecord>("lieux.json")]
+    const works = loadWorks();
+    places = loadRecords()
       .filter(belongs)
       .map((r) => toPlace(r, locale, works));
     cache.set(locale, places);
   }
   return places;
+}
+
+/** Every place of the guide by its code, those the generator can use last: they win if two codes meet. */
+export const loadCodes = (): readonly Pick<Place, "id" | "code">[] =>
+  [...loadRecords()].sort((a, b) => Number(belongs(a)) - Number(belongs(b))).map(({ id }) => ({ id, code: codeOf(id) }));
+
+/** The generator's places, with those the visitor chose elsewhere in the guide: it never proposes these by itself. */
+export function withChosen(places: readonly Place[], ids: readonly string[], locale: string): readonly Place[] {
+  const missing = new Set(ids.filter((id) => !places.some((p) => p.id === id)));
+  if (missing.size === 0) return places;
+  const works = loadWorks();
+  return [
+    ...places,
+    ...loadRecords()
+      .filter((r) => missing.has(r.id))
+      .map((r) => ({ ...toPlace(r, locale, works), auto: false })),
+  ];
 }

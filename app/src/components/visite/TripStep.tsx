@@ -3,6 +3,7 @@
 import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { ChevronDown, GripVertical, Lock, LockOpen, ArrowLeftRight, TriangleAlert, X } from "lucide-react";
+import { Link } from "@/i18n/navigation";
 import { clock } from "@/lib/guide/line";
 import { mapsLeg } from "@/lib/visite/export";
 import type { Place, TimedStop } from "@/lib/visite/types";
@@ -140,7 +141,11 @@ export function TripStep({
               {stop.meal ? t(stop.meal) : place.minutesKnown ? span(place.minutes) : t("about", { time: span(place.minutes) })}
             </span>
           </p>
-          <h3 className="mt-0.5 font-display text-[2rem] font-extrabold leading-[0.95] sm:text-4xl">{place.nom}</h3>
+          <h3 className="mt-0.5 font-display text-[2rem] font-extrabold leading-[0.95] sm:text-4xl">
+            <Link href={`/lieu/${place.slug}`} className="decoration-signal decoration-[3px] underline-offset-4 hover:underline">
+              {place.nom}
+            </Link>
+          </h3>
           {place.why && <p className="mt-1.5 max-w-[58ch]">{place.why}</p>}
           <p className="mt-1.5 max-w-[58ch] text-[0.95rem] text-muted-foreground">{facts.join(" · ")}</p>
           {warnings.map((w) => (

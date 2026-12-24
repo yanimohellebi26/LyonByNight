@@ -94,7 +94,8 @@
     "booking_no": "not needed",
     "booking_advised": "advised",
     "booking_needed": "required",
-    "season": "Season"
+    "season": "Season",
+    "organise": "Plan an outing here"
   },
   "compare": {
     "title": "Compare places",
@@ -230,7 +231,8 @@
     "compare": "Compare places",
     "evening": "Plan an evening",
     "groups": "My groups",
-    "data_credits": "Data: © OpenStreetMap contributors (ODbL); ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0; Insee, SIRENE register, Licence Ouverte 2.0."
+    "data_credits": "Data: © OpenStreetMap contributors (ODbL); ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0; Insee, SIRENE register, Licence Ouverte 2.0.",
+    "outings": "My outings"
   },
   "error_page": {
     "title": "An error occurred",
@@ -610,7 +612,8 @@
     "google_rating": "{rating} out of 5, {count, plural, one {# review} other {# reviews}}",
     "google_policy": "reviews are not verified",
     "filter_visite": "First visit",
-    "within": "within {distance}"
+    "within": "within {distance}",
+    "state_opens_holiday": "{day} is a public holiday, check the hours"
   },
   "visiter": {
     "title": "Visit Lyon",
