@@ -1,315 +1,5 @@
 [
  {
-  "id": "la-vie-en-vrai-avec-anne-sylvestre-fe6105",
-  "titre": "La Vie en vrai (avec Anne Sylvestre)",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "16:30",
-  "heure_fin": "17:35",
-  "type": "theater",
-  "categories": [
-   "culture"
-  ],
-  "prix_entree": "9 à 29 €",
-  "gratuit": false,
-  "lieu_id": "",
-  "lieu_nom": "Les Célestins - Théâtre de Lyon",
-  "adresse": "Place des Célestins, 69002 Lyon",
-  "zone": "2e",
-  "seances": [
-   {
-    "date": "2026-12-24",
-    "heure_debut": "16:30",
-    "heure_fin": "17:35"
-   },
-   {
-    "date": "2026-12-24",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-26",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-27",
-    "heure_debut": "15:00",
-    "heure_fin": "16:05"
-   },
-   {
-    "date": "2026-12-28",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-29",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-30",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "16:30",
-    "heure_fin": "17:35"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "the-after-shopping-session-7739fe",
-  "titre": "THE AFTER SHOPPING SESSION",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "17:30",
-  "type": "concert",
-  "categories": [
-   "concert",
-   "soiree"
-  ],
-  "lieu_id": "l3-11",
-  "lieu_nom": "La Clef de Voûte",
-  "adresse": "1 place Chardonnet, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.770881,
-   "lng": 4.834358
-  },
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/17h30-the-after-shopping-session/",
-  "liens": [
-   {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/17h30-the-after-shopping-session/"
-   }
-  ],
-  "heure_fin": "19:00"
- },
- {
-  "id": "le-divan-soiree-reveillon-noel-e600c1",
-  "titre": "Le Divan - soirée Réveillon Noel",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "19:00",
-  "heure_fin": "20:15",
-  "type": "soiree_theme",
-  "categories": [
-   "soiree",
-   "culture"
-  ],
-  "prix_entree": "28 à 30 €",
-  "gratuit": false,
-  "lieu_id": "apidae-sitraLOI319151",
-  "lieu_nom": "Acte 2 Théâtre",
-  "adresse": "32 Quai Arloing, 69009 Lyon",
-  "zone": "9e",
-  "coordonnees": {
-   "lat": 45.77104,
-   "lng": 4.811761
-  },
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-divan-soiree-reveillon-noel",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-divan-soiree-reveillon-noel",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "the-before-dinner-session-d9e1ce",
-  "titre": "THE BEFORE DINNER SESSION",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "19:00",
-  "type": "concert",
-  "categories": [
-   "concert",
-   "soiree"
-  ],
-  "lieu_id": "l3-11",
-  "lieu_nom": "La Clef de Voûte",
-  "adresse": "1 place Chardonnet, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.770881,
-   "lng": 4.834358
-  },
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/",
-  "liens": [
-   {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/19h-the-before-dinner-session/"
-   }
-  ],
-  "heure_fin": "20:30",
-  "seances": [
-   {
-    "date": "2026-12-24",
-    "heure_debut": "19:00",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "20:30",
-    "heure_fin": "22:00"
-   }
-  ]
- },
- {
-  "id": "christmas-with-friends-6c2d65",
-  "titre": "CHRISTMAS WITH FRIENDS",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "20:30",
-  "type": "concert",
-  "categories": [
-   "concert",
-   "soiree"
-  ],
-  "lieu_id": "l3-11",
-  "lieu_nom": "La Clef de Voûte",
-  "adresse": "1 place Chardonnet, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.770881,
-   "lng": 4.834358
-  },
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-christmas-with-friends/",
-  "liens": [
-   {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-christmas-with-friends/"
-   }
-  ],
-  "heure_fin": "23:30"
- },
- {
-  "id": "direction-donjon-b63745",
-  "titre": "Direction Donjon !",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "",
-  "type": "theater",
-  "categories": [
-   "culture"
-  ],
-  "prix_entree": "12 à 13 €",
-  "gratuit": false,
-  "lieu_id": "apidae-sitraLOI319151",
-  "lieu_nom": "Acte 2 Théâtre",
-  "adresse": "32 quai Arloing, 69009 Lyon",
-  "zone": "9e",
-  "coordonnees": {
-   "lat": 45.77104,
-   "lng": 4.811761
-  },
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/direction-donjon",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/direction-donjon",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "marche-de-noel-de-lyon-d440cf",
-  "titre": "Marché de Noël de Lyon",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "",
-  "type": "autre",
-  "categories": [],
-  "prix_entree": "Gratuit",
-  "gratuit": true,
-  "lieu_id": "",
-  "lieu_nom": "Place Carnot",
-  "adresse": "Place Carnot, 69002 Lyon",
-  "zone": "2e",
-  "du": "2026-11-20",
-  "au": "2026-12-24",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/bon-plan/les-marches-de-noel-de-la-metropole/marche-de-noel-de-lyon",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/bon-plan/les-marches-de-noel-de-la-metropole/marche-de-noel-de-lyon",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "noel-croix-roussien-b65047",
-  "titre": "Noël Croix-Roussien",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "",
-  "type": "autre",
-  "categories": [],
-  "lieu_id": "",
-  "adresse": "Grande rue de la Croix-Rousse Place de la Croix-Rousse, 69004 Lyon",
-  "zone": "4e",
-  "du": "2026-12-12",
-  "au": "2026-12-24",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/fetes/noel-croix-roussien",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/fetes/noel-croix-roussien",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "supermarche-de-noel-746ada",
-  "titre": "Supermarché de Noël",
-  "description": "",
-  "date": "2026-12-24",
-  "heure_debut": "",
-  "type": "autre",
-  "categories": [],
-  "prix_entree": "Gratuit",
-  "gratuit": true,
-  "lieu_id": "",
-  "lieu_nom": "Les Halles de la Martinière",
-  "adresse": "23 rue de la Martinière, 69001 Lyon",
-  "zone": "1er",
-  "du": "2026-12-03",
-  "au": "2026-12-24",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/fetes/supermarche-de-noel",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/fetes/supermarche-de-noel",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
   "id": "freesport-yoga-fa5d2c",
   "titre": "Freesport Yoga",
   "description": "",
@@ -409,7 +99,6 @@
   "description": "",
   "date": "2026-12-26",
   "heure_debut": "18:00",
-  "heure_fin": "19:05",
   "type": "theater",
   "categories": [
    "culture"
@@ -424,6 +113,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petits-secrets-entre-amis",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petits-secrets-entre-amis",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "19:05",
   "seances": [
    {
     "date": "2026-12-26",
@@ -435,14 +134,69 @@
     "heure_debut": "18:00",
     "heure_fin": "19:05"
    }
+  ]
+ },
+ {
+  "id": "la-vie-en-vrai-avec-anne-sylvestre-fe6105",
+  "titre": "La Vie en vrai (avec Anne Sylvestre)",
+  "description": "",
+  "date": "2026-12-26",
+  "heure_debut": "19:30",
+  "type": "theater",
+  "categories": [
+   "culture"
   ],
+  "prix_entree": "9 à 29 €",
+  "gratuit": false,
+  "lieu_id": "",
+  "lieu_nom": "Les Célestins - Théâtre de Lyon",
+  "adresse": "Place des Célestins, 69002 Lyon",
+  "zone": "2e",
   "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petits-secrets-entre-amis",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
   "liens": [
    {
     "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petits-secrets-entre-amis",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
     "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "20:35",
+  "seances": [
+   {
+    "date": "2026-12-26",
+    "heure_debut": "19:30",
+    "heure_fin": "20:35"
+   },
+   {
+    "date": "2026-12-27",
+    "heure_debut": "15:00",
+    "heure_fin": "16:05"
+   },
+   {
+    "date": "2026-12-28",
+    "heure_debut": "19:30",
+    "heure_fin": "20:35"
+   },
+   {
+    "date": "2026-12-29",
+    "heure_debut": "19:30",
+    "heure_fin": "20:35"
+   },
+   {
+    "date": "2026-12-30",
+    "heure_debut": "19:30",
+    "heure_fin": "20:35"
+   },
+   {
+    "date": "2026-12-31",
+    "heure_debut": "16:30",
+    "heure_fin": "17:35"
+   },
+   {
+    "date": "2026-12-31",
+    "heure_debut": "19:30",
+    "heure_fin": "20:35"
    }
   ]
  },
@@ -483,7 +237,6 @@
   "description": "",
   "date": "2026-12-26",
   "heure_debut": "20:30",
-  "heure_fin": "22:30",
   "type": "sport",
   "categories": [
    "sport"
@@ -499,7 +252,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:30"
  },
  {
   "id": "thomas-blaisel-68d940",
@@ -747,7 +501,6 @@
   "description": "",
   "date": "2026-12-27",
   "heure_debut": "17:00",
-  "heure_fin": "18:30",
   "type": "theater",
   "categories": [
    "culture"
@@ -762,6 +515,16 @@
    "lat": 45.762476,
    "lng": 4.836709
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-machine-de-turing",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-machine-de-turing",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "18:30",
   "seances": [
    {
     "date": "2026-12-27",
@@ -772,15 +535,6 @@
     "date": "2027-01-10",
     "heure_debut": "17:00",
     "heure_fin": "18:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-machine-de-turing",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-machine-de-turing",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -901,7 +655,6 @@
   "description": "",
   "date": "2026-12-28",
   "heure_debut": "10:30",
-  "heure_fin": "11:00",
   "type": "theater",
   "categories": [
    "famille",
@@ -917,6 +670,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/riquiquis",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/riquiquis",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:00",
   "seances": [
    {
     "date": "2026-12-28",
@@ -943,15 +706,6 @@
     "heure_debut": "10:30",
     "heure_fin": "11:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/riquiquis",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/riquiquis",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -960,7 +714,6 @@
   "description": "",
   "date": "2026-12-28",
   "heure_debut": "14:30",
-  "heure_fin": "15:15",
   "type": "theater",
   "categories": [
    "famille",
@@ -976,6 +729,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "15:15",
   "seances": [
    {
     "date": "2026-12-28",
@@ -997,15 +760,6 @@
     "heure_debut": "14:30",
     "heure_fin": "15:15"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -1014,7 +768,6 @@
   "description": "",
   "date": "2026-12-28",
   "heure_debut": "19:00",
-  "heure_fin": "20:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -1033,7 +786,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/the-sounds-of-soul-gospel-music-tour",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:00"
  },
  {
   "id": "freesport-bootcamp-23ed96",
@@ -1139,7 +893,6 @@
   "description": "",
   "date": "2026-12-28",
   "heure_debut": "20:30",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -1162,7 +915,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-grand-cri-d-amour",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:45"
  },
  {
   "id": "antichambre-af44b8",
@@ -1170,7 +924,6 @@
   "description": "",
   "date": "2026-12-29",
   "heure_debut": "14:30",
-  "heure_fin": "15:20",
   "type": "theater",
   "categories": [
    "culture"
@@ -1181,6 +934,16 @@
   "lieu_nom": "Les Célestins - Théâtre de Lyon",
   "adresse": "Place des Célestins, 69002 Lyon",
   "zone": "2e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/antichambre",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/antichambre",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "15:20",
   "seances": [
    {
     "date": "2026-12-29",
@@ -1196,15 +959,6 @@
     "date": "2026-12-31",
     "heure_debut": "14:30",
     "heure_fin": "15:20"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/antichambre",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/antichambre",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -1308,7 +1062,6 @@
   "description": "",
   "date": "2026-12-29",
   "heure_debut": "20:30",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -1323,6 +1076,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:45",
   "seances": [
    {
     "date": "2026-12-29",
@@ -1409,15 +1172,6 @@
     "heure_debut": "18:00",
     "heure_fin": "19:15"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -1430,7 +1184,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -1762,7 +1516,7 @@
    "culture",
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -1826,7 +1580,6 @@
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "18:00",
-  "heure_fin": "19:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -1841,6 +1594,16 @@
    "lat": 45.766733,
    "lng": 4.826666
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jeremie-reners",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jeremie-reners",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "19:15",
   "seances": [
    {
     "date": "2026-12-31",
@@ -1856,15 +1619,6 @@
     "date": "2026-12-31",
     "heure_debut": "22:00",
     "heure_fin": "23:15"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jeremie-reners",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jeremie-reners",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -1889,6 +1643,15 @@
    "lat": 45.752057,
    "lng": 4.827035
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cabaret-du-nouvel-an-les-boudoirs",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cabaret-du-nouvel-an-les-boudoirs",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2026-12-31",
@@ -1898,15 +1661,6 @@
     "date": "2026-12-31",
     "heure_debut": "21:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cabaret-du-nouvel-an-les-boudoirs",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cabaret-du-nouvel-an-les-boudoirs",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -1915,7 +1669,6 @@
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "19:00",
-  "heure_fin": "01:00",
   "type": "soiree_theme",
   "categories": [
    "soiree",
@@ -1939,7 +1692,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/nouvel-an-2027-a-la-baguette-magique",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "01:00"
  },
  {
   "id": "putain-de-reveillon-0a3a9e",
@@ -1947,7 +1701,6 @@
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "19:00",
-  "heure_fin": "20:15",
   "type": "soiree_theme",
   "categories": [
    "soiree",
@@ -1971,7 +1724,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/putain-de-reveillon",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:15"
  },
  {
   "id": "reveillon-flamenco-13d02c",
@@ -1979,7 +1733,6 @@
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "19:00",
-  "heure_fin": "20:30",
   "type": "soiree_theme",
   "categories": [
    "soiree",
@@ -1988,6 +1741,16 @@
   "lieu_id": "",
   "adresse": "1 place Antonin Jutard, 69003 Lyon",
   "zone": "3e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reveillon-flamenco",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reveillon-flamenco",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "20:30",
   "seances": [
    {
     "date": "2026-12-31",
@@ -1999,15 +1762,6 @@
     "heure_debut": "21:30",
     "heure_fin": "23:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reveillon-flamenco",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reveillon-flamenco",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -2016,7 +1770,6 @@
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "19:00",
-  "heure_fin": "20:00",
   "type": "soiree_theme",
   "categories": [
    "soiree",
@@ -2028,6 +1781,16 @@
   "lieu_nom": "Le Sacré Cœur des Pentes",
   "adresse": "22 rue Pouteau, 69001 Lyon",
   "zone": "1er",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/reveillon-special-flamenco-au-sacre-coeur-des-pentes",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/reveillon-special-flamenco-au-sacre-coeur-des-pentes",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "20:00",
   "seances": [
    {
     "date": "2026-12-31",
@@ -2043,15 +1806,6 @@
     "date": "2026-12-31",
     "heure_debut": "21:00",
     "heure_fin": "22:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/reveillon-special-flamenco-au-sacre-coeur-des-pentes",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/reveillon-special-flamenco-au-sacre-coeur-des-pentes",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -2090,7 +1844,6 @@
   "description": "",
   "date": "2026-12-31",
   "heure_debut": "20:00",
-  "heure_fin": "21:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -2109,7 +1862,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-grand-soir-de-l-annee",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:15"
  },
  {
   "id": "reveillon-de-la-saint-sylvestre-au-hot-club-328654",
@@ -2143,6 +1897,35 @@
   ]
  },
  {
+  "id": "the-before-dinner-session-d9e1ce",
+  "titre": "THE BEFORE DINNER SESSION",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "20:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-the-before-dinner-session/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/20h30-the-before-dinner-session/"
+   }
+  ],
+  "heure_fin": "22:00"
+ },
+ {
   "id": "23-59-nye-12h-marathon-w-ueberrest-kichta-rekkt-ccb78b",
   "titre": "23:59 – NYE – 12H MARATHON w/ UEBERREST, KICHTA, REKKT & MORE",
   "description": "",
@@ -2153,10 +1936,14 @@
   "categories": [
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/2359-nye-12h-marathon-w-ueberrest-kichta-rekkt-more/",
   "liens": [
@@ -2457,7 +2244,6 @@
   "description": "",
   "date": "2027-01-01",
   "heure_debut": "12:00",
-  "heure_fin": "14:00",
   "type": "soiree_theme",
   "categories": [
    "soiree"
@@ -2480,7 +2266,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/fetes/que-faire-pour-le-reveillon-du-31-decembre-a-lyon/brunch-du-jour-de-l-an-au-chalet-du-parc",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "14:00"
  },
  {
   "id": "karim-addadi-8eaf9b",
@@ -2546,7 +2333,6 @@
   "description": "",
   "date": "2027-01-02",
   "heure_debut": "20:45",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -2569,7 +2355,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bluebell-cabaret",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:45"
  },
  {
   "id": "club-mezigue-b2b-binary-digit-1ab63c",
@@ -2577,7 +2364,6 @@
   "description": "",
   "date": "2027-01-02",
   "heure_debut": "23:00",
-  "heure_fin": "05:00",
   "type": "dj_set",
   "categories": [
    "soiree"
@@ -2600,7 +2386,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/fetes/club-mezigue-b2b-binary-digit",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "05:00"
  },
  {
   "id": "this-is-rave-escur-mauve-more-2b5da5",
@@ -3634,7 +3421,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -3666,7 +3453,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -4509,7 +4296,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Arrêts de bibliobus",
   "adresse": "Villeurbanne, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -4659,7 +4446,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -4764,7 +4551,6 @@
   "description": "",
   "date": "2027-01-06",
   "heure_debut": "11:00",
-  "heure_fin": "11:40",
   "type": "concert",
   "categories": [
    "famille",
@@ -4780,6 +4566,16 @@
    "lat": 45.761148,
    "lng": 4.852866
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/la-petite-taupe",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/la-petite-taupe",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:40",
   "seances": [
    {
     "date": "2027-01-06",
@@ -4800,15 +4596,6 @@
     "date": "2027-01-08",
     "heure_debut": "17:30",
     "heure_fin": "18:10"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/la-petite-taupe",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/la-petite-taupe",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -4858,6 +4645,15 @@
    "lat": 45.735117,
    "lng": 4.87205
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-autres-anton-lachky",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-autres-anton-lachky",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-01-06",
@@ -4866,15 +4662,6 @@
    {
     "date": "2027-01-09",
     "heure_debut": "15:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-autres-anton-lachky",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-autres-anton-lachky",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -5047,7 +4834,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "node-2465120104",
   "lieu_nom": "Toï Toï Le Zinc",
   "adresse": "17-19 rue Marcel Dutartre, 69100, Villeurbanne",
   "zone": "villeurbanne",
@@ -5079,7 +4866,6 @@
   "description": "",
   "date": "2027-01-06",
   "heure_debut": "20:30",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -5094,6 +4880,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/agents-doubles",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/agents-doubles",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:45",
   "seances": [
    {
     "date": "2027-01-06",
@@ -5109,15 +4905,6 @@
     "date": "2027-01-09",
     "heure_debut": "20:45",
     "heure_fin": "22:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/agents-doubles",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/agents-doubles",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -5154,7 +4941,6 @@
   "description": "",
   "date": "2027-01-06",
   "heure_debut": "21:00",
-  "heure_fin": "22:20",
   "type": "theater",
   "categories": [
    "culture"
@@ -5169,6 +4955,16 @@
    "lat": 45.762476,
    "lng": 4.836709
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/c-etait-quand-la-derniere-fois",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/c-etait-quand-la-derniere-fois",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:20",
   "seances": [
    {
     "date": "2027-01-06",
@@ -5209,15 +5005,6 @@
     "date": "2027-01-30",
     "heure_debut": "21:00",
     "heure_fin": "22:20"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/c-etait-quand-la-derniere-fois",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/c-etait-quand-la-derniere-fois",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -6036,6 +5823,15 @@
    "lat": 45.766707,
    "lng": 4.833619
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/nocturne-le-bal-du-musee",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/nocturne-le-bal-du-musee",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-01-08",
@@ -6048,15 +5844,6 @@
    {
     "date": "2027-01-08",
     "heure_debut": "20:45"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/nocturne-le-bal-du-musee",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/nocturne-le-bal-du-musee",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -6095,7 +5882,6 @@
   "description": "",
   "date": "2027-01-08",
   "heure_debut": "20:30",
-  "heure_fin": "23:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -6118,7 +5904,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/benoit-doremus",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "23:00"
  },
  {
   "id": "cedric-perrot-vibe-session-538e9f",
@@ -6401,7 +6188,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -6501,7 +6288,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -6601,7 +6388,7 @@
    "concert",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -6656,7 +6443,7 @@
    "famille",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -6688,7 +6475,6 @@
   "description": "",
   "date": "2027-01-09",
   "heure_debut": "10:30",
-  "heure_fin": "11:10",
   "type": "theater",
   "categories": [
    "famille",
@@ -6704,6 +6490,16 @@
    "lat": 45.77104,
    "lng": 4.811761
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-aventures-de-monsieur-do-et-petit-re2",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-aventures-de-monsieur-do-et-petit-re2",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:10",
   "seances": [
    {
     "date": "2027-01-09",
@@ -6725,15 +6521,6 @@
     "heure_debut": "10:30",
     "heure_fin": "11:10"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-aventures-de-monsieur-do-et-petit-re2",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-aventures-de-monsieur-do-et-petit-re2",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -6742,7 +6529,6 @@
   "description": "",
   "date": "2027-01-09",
   "heure_debut": "10:30",
-  "heure_fin": "11:05",
   "type": "theater",
   "categories": [
    "famille",
@@ -6758,6 +6544,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/o-bout-du-bec",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/o-bout-du-bec",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:05",
   "seances": [
    {
     "date": "2027-01-09",
@@ -6789,15 +6585,6 @@
     "heure_debut": "10:30",
     "heure_fin": "11:05"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/o-bout-du-bec",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/o-bout-du-bec",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -6811,7 +6598,7 @@
    "concert",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -6930,7 +6717,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -7046,7 +6833,6 @@
   "description": "",
   "date": "2027-01-09",
   "heure_debut": "18:00",
-  "heure_fin": "20:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -7069,7 +6855,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/concert-ravel-tchaikovski",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:00"
  },
  {
   "id": "octet-f00b8f",
@@ -7077,7 +6864,6 @@
   "description": "",
   "date": "2027-01-09",
   "heure_debut": "19:00",
-  "heure_fin": "20:40",
   "type": "theater",
   "categories": [
    "culture"
@@ -7096,7 +6882,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/octet",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:40"
  },
  {
   "id": "harry-potter-et-le-prince-de-sang-mele-en-cine-c-8ac970",
@@ -7170,7 +6957,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -7453,7 +7240,6 @@
   "description": "",
   "date": "2027-01-10",
   "heure_debut": "10:45",
-  "heure_fin": "12:30",
   "type": "cultural",
   "categories": [
    "culture"
@@ -7476,7 +7262,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/cine/avant-premiere-les-profs-3",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "12:30"
  },
  {
   "id": "daniil-trifonov-7d209e",
@@ -7484,7 +7271,6 @@
   "description": "",
   "date": "2027-01-10",
   "heure_debut": "16:00",
-  "heure_fin": "17:50",
   "type": "concert",
   "categories": [
    "concert"
@@ -7507,7 +7293,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/daniil-trifonov",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "17:50"
  },
  {
   "id": "metropolis-cine-concert-d099c5",
@@ -7521,7 +7308,7 @@
    "concert",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -7578,10 +7365,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/12833-2/",
   "liens": [
@@ -7686,7 +7477,7 @@
   "heure_debut": "10:00",
   "type": "autre",
   "categories": [],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -7748,7 +7539,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -7846,7 +7637,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -7910,7 +7701,6 @@
   "description": "",
   "date": "2027-01-12",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -7921,6 +7711,16 @@
   "lieu_nom": "Théâtre de la Croix-Rousse",
   "adresse": "Place Joannès Ambre, 69004 Lyon",
   "zone": "4e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/romeo-et-juliette-guillaume-severac-schmitz",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/romeo-et-juliette-guillaume-severac-schmitz",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:00",
   "seances": [
    {
     "date": "2027-01-12",
@@ -7952,15 +7752,6 @@
     "heure_debut": "19:00",
     "heure_fin": "21:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/romeo-et-juliette-guillaume-severac-schmitz",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/romeo-et-juliette-guillaume-severac-schmitz",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -7969,7 +7760,6 @@
   "description": "",
   "date": "2027-01-12",
   "heure_debut": "20:00",
-  "heure_fin": "21:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -7988,7 +7778,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/schubert-tchaikovski",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:00"
  },
  {
   "id": "rencontre-litteraire-avec-florian-forestier-2b6ed5",
@@ -8107,7 +7898,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -8177,7 +7968,6 @@
   "description": "",
   "date": "2027-01-13",
   "heure_debut": "20:00",
-  "heure_fin": "21:30",
   "type": "concert",
   "categories": [
    "concert"
@@ -8200,7 +7990,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/pierre-hantai-jour-scarlatti",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:30"
  },
  {
   "id": "cin-sciences-3-4-hors-les-murs-c9dd01",
@@ -8216,7 +8007,7 @@
   "prix_entree": "5 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "way-82119005",
   "lieu_nom": "Cinéma Le Zola",
   "adresse": "117 Cours Emile Zola 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -8239,7 +8030,6 @@
   "description": "",
   "date": "2027-01-13",
   "heure_debut": "20:30",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -8254,6 +8044,16 @@
    "lat": 45.766733,
    "lng": 4.826666
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cecile-marx-dans-iconique",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cecile-marx-dans-iconique",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:45",
   "seances": [
    {
     "date": "2027-01-13",
@@ -8274,15 +8074,6 @@
     "date": "2027-01-16",
     "heure_debut": "21:15",
     "heure_fin": "22:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cecile-marx-dans-iconique",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cecile-marx-dans-iconique",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -8504,7 +8295,7 @@
    "famille",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -8613,7 +8404,7 @@
    "concert",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -8687,7 +8478,7 @@
   "heure_debut": "18:00",
   "type": "autre",
   "categories": [],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -8720,7 +8511,7 @@
    "tech",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -8836,7 +8627,6 @@
   "description": "",
   "date": "2027-01-14",
   "heure_debut": "19:00",
-  "heure_fin": "20:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -8847,6 +8637,16 @@
   "lieu_nom": "Théâtre de la Renaissance",
   "adresse": "7 rue Orsel, 69600 Oullins-Pierre-Bénite",
   "zone": "metropole",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bloom-again-yuval-pick-cie-lignes-sauvages",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bloom-again-yuval-pick-cie-lignes-sauvages",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "20:00",
   "seances": [
    {
     "date": "2027-01-14",
@@ -8857,15 +8657,6 @@
     "date": "2027-01-15",
     "heure_debut": "20:00",
     "heure_fin": "21:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bloom-again-yuval-pick-cie-lignes-sauvages",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bloom-again-yuval-pick-cie-lignes-sauvages",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -9051,7 +8842,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -9237,7 +9028,6 @@
   "description": "",
   "date": "2027-01-14",
   "heure_debut": "20:00",
-  "heure_fin": "23:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -9260,7 +9050,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-chevaliers-du-fiel",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "23:45"
  },
  {
   "id": "spectacle-zone-d-attente-de-macha-makeieff-au-tn-71647c",
@@ -9274,7 +9065,7 @@
   ],
   "prix_entree": "7 à 30 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "way-160044158",
   "lieu_nom": "Théâtre National Populaire",
   "adresse": "8 place Lazare Goujon 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -9379,7 +9170,6 @@
   "description": "",
   "date": "2027-01-14",
   "heure_debut": "20:00",
-  "heure_fin": "21:30",
   "type": "theater",
   "categories": [
    "culture"
@@ -9390,6 +9180,16 @@
   "lieu_nom": "Théâtre National Populaire (TNP)",
   "adresse": "8 place Lazare-Goujon, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/zone-d-attente",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/zone-d-attente",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:30",
   "seances": [
    {
     "date": "2027-01-14",
@@ -9465,15 +9265,6 @@
     "date": "2027-01-30",
     "heure_debut": "18:30",
     "heure_fin": "20:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/zone-d-attente",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/zone-d-attente",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -9574,7 +9365,6 @@
   "description": "",
   "date": "2027-01-14",
   "heure_debut": "21:00",
-  "heure_fin": "22:20",
   "type": "theater",
   "categories": [
    "culture"
@@ -9589,6 +9379,16 @@
    "lat": 45.762476,
    "lng": 4.836709
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jovany-le-dernier-saltimbanque",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jovany-le-dernier-saltimbanque",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:20",
   "seances": [
    {
     "date": "2027-01-14",
@@ -9599,15 +9399,6 @@
     "date": "2027-03-11",
     "heure_debut": "21:00",
     "heure_fin": "22:20"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jovany-le-dernier-saltimbanque",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/jovany-le-dernier-saltimbanque",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -9689,7 +9480,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -9840,6 +9631,15 @@
    "lat": 45.7853,
    "lng": 4.854545
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/dragon-en-cine-concert",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/dragon-en-cine-concert",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-01-15",
@@ -9848,15 +9648,6 @@
    {
     "date": "2027-01-16",
     "heure_debut": "20:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/dragon-en-cine-concert",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/dragon-en-cine-concert",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -9988,7 +9779,7 @@
   ],
   "prix_entree": "5 à 15 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "node-2465120104",
   "lieu_nom": "Toï Toï Le Zinc",
   "adresse": "17-19 rue Marcel Dutartre, 69100, Villeurbanne",
   "zone": "villeurbanne",
@@ -10020,7 +9811,6 @@
   "description": "",
   "date": "2027-01-15",
   "heure_debut": "20:30",
-  "heure_fin": "22:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -10035,6 +9825,16 @@
    "lat": 45.77104,
    "lng": 4.811761
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/car-de-quoi-vit-l-humain",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/car-de-quoi-vit-l-humain",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:15",
   "seances": [
    {
     "date": "2027-01-15",
@@ -10051,15 +9851,6 @@
     "heure_debut": "20:30",
     "heure_fin": "22:15"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/car-de-quoi-vit-l-humain",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/car-de-quoi-vit-l-humain",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -10068,7 +9859,6 @@
   "description": "",
   "date": "2027-01-15",
   "heure_debut": "21:00",
-  "heure_fin": "22:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -10091,7 +9881,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/leandre-privilegie",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "encore-davyboi-paralich-zadix-more-a4504f",
@@ -10251,7 +10042,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -10296,7 +10087,7 @@
    "famille",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -10344,7 +10135,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -10380,7 +10171,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Laboratoire Ouvert Villeurbannais",
   "adresse": "21, place des Maisons Neuves, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -10416,7 +10207,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -10474,7 +10265,6 @@
   "description": "",
   "date": "2027-01-16",
   "heure_debut": "15:00",
-  "heure_fin": "16:00",
   "type": "scientific",
   "categories": [
    "culture"
@@ -10497,7 +10287,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/conferences-et-debats/les-aretes-de-poisson-de-la-decouverte-aux-dernieres-hypotheses",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "16:00"
  },
  {
   "id": "rizefire-club-ad1531",
@@ -10507,7 +10298,7 @@
   "heure_debut": "15:00",
   "type": "autre",
   "categories": [],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -10555,10 +10346,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/comeback-kid-haywire-whispers-speedway/",
   "liens": [
@@ -10602,7 +10397,6 @@
   "description": "",
   "date": "2027-01-16",
   "heure_debut": "19:00",
-  "heure_fin": "20:30",
   "type": "scientific",
   "categories": [
    "culture"
@@ -10625,7 +10419,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/conferences-et-debats/parcours-cycle-de-rencontres-nicolas-pagnol",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:30"
  },
  {
   "id": "muse-6a2ee2",
@@ -10643,6 +10438,15 @@
   "lieu_nom": "LDLC Arena",
   "adresse": "5 Avenue Simone Veil, 69150 Décines-Charpieu",
   "zone": "metropole",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/muse",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/muse",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-01-16",
@@ -10651,15 +10455,6 @@
    {
     "date": "2027-01-17",
     "heure_debut": "19:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/muse",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/muse",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -10725,7 +10520,6 @@
   "description": "",
   "date": "2027-01-16",
   "heure_debut": "20:30",
-  "heure_fin": "22:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -10748,7 +10542,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/olivier-de-benoist",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "this-is-rave-eder-krn-more-fef593",
@@ -10956,7 +10751,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -10984,7 +10779,6 @@
   "description": "",
   "date": "2027-01-18",
   "heure_debut": "20:00",
-  "heure_fin": "21:30",
   "type": "concert",
   "categories": [
    "concert"
@@ -11007,7 +10801,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/chilly-gonzales-la-rumeur",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:30"
  },
  {
   "id": "festival-du-film-court-francophone-un-poing-c-es-a26496",
@@ -11110,7 +10905,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -11209,7 +11004,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -11274,7 +11069,6 @@
   "description": "",
   "date": "2027-01-19",
   "heure_debut": "20:00",
-  "heure_fin": "21:30",
   "type": "theater",
   "categories": [
    "culture"
@@ -11297,7 +11091,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/clement-viktorovitch",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:30"
  },
  {
   "id": "amour-gloire-et-ciment-31bdea",
@@ -11392,7 +11187,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -11450,7 +11245,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -11483,7 +11278,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -11598,10 +11393,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/orden-ogan/",
   "liens": [
@@ -11700,7 +11499,6 @@
   "description": "",
   "date": "2027-01-20",
   "heure_debut": "20:00",
-  "heure_fin": "22:10",
   "type": "theater",
   "categories": [
    "culture"
@@ -11711,6 +11509,16 @@
   "lieu_nom": "Théâtre de la Croix-Rousse",
   "adresse": "Place Joannès Ambre, 69004 Lyon",
   "zone": "4e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/affaires-familiales-emilie-rousset",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/affaires-familiales-emilie-rousset",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:10",
   "seances": [
    {
     "date": "2027-01-20",
@@ -11732,15 +11540,6 @@
     "heure_debut": "19:00",
     "heure_fin": "21:10"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/affaires-familiales-emilie-rousset",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/affaires-familiales-emilie-rousset",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -11759,6 +11558,15 @@
   "lieu_nom": "LDLC Arena",
   "adresse": "5 Avenue Simone Veil, 69150 Décines-Charpieu",
   "zone": "metropole",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cirque-du-soleil-ovo",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cirque-du-soleil-ovo",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-01-20",
@@ -11780,15 +11588,6 @@
     "date": "2027-01-24",
     "heure_debut": "20:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cirque-du-soleil-ovo",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/cirque-du-soleil-ovo",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -11797,7 +11596,6 @@
   "description": "",
   "date": "2027-01-20",
   "heure_debut": "20:30",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -11812,6 +11610,16 @@
    "lat": 45.766733,
    "lng": 4.826666
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/arthur-gomez-dans-please-stand-up",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/arthur-gomez-dans-please-stand-up",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:45",
   "seances": [
    {
     "date": "2027-01-20",
@@ -11832,15 +11640,6 @@
     "date": "2027-01-23",
     "heure_debut": "21:15",
     "heure_fin": "22:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/arthur-gomez-dans-please-stand-up",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/arthur-gomez-dans-please-stand-up",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -12047,13 +11846,12 @@
   "description": "",
   "date": "2027-01-21",
   "heure_debut": "09:45",
-  "type": "erasmus",
+  "type": "cultural",
   "categories": [
    "famille",
-   "langues",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -12233,7 +12031,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -12313,7 +12111,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -12400,7 +12198,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -12457,7 +12255,6 @@
   "description": "",
   "date": "2027-01-21",
   "heure_debut": "19:30",
-  "heure_fin": "20:30",
   "type": "theater",
   "categories": [
    "culture"
@@ -12468,6 +12265,16 @@
   "lieu_nom": "Théâtre National Populaire (TNP)",
   "adresse": "8 place Lazare-Goujon, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/mobile-homes",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/mobile-homes",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "20:30",
   "seances": [
    {
     "date": "2027-01-21",
@@ -12514,15 +12321,6 @@
     "heure_debut": "17:00",
     "heure_fin": "18:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/mobile-homes",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/mobile-homes",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -12537,7 +12335,7 @@
   ],
   "prix_entree": "6 à 12 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI116592",
   "lieu_nom": "Théâtre National Populaire (TNP) - Petit théâtre",
   "adresse": "162 rue Louis Becker, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -12607,7 +12405,6 @@
   "description": "",
   "date": "2027-01-21",
   "heure_debut": "20:00",
-  "heure_fin": "21:40",
   "type": "concert",
   "categories": [
    "concert"
@@ -12622,6 +12419,16 @@
    "lat": 45.761148,
    "lng": 4.852866
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/wagner-saint-saens",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/wagner-saint-saens",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:40",
   "seances": [
    {
     "date": "2027-01-21",
@@ -12632,15 +12439,6 @@
     "date": "2027-01-23",
     "heure_debut": "18:00",
     "heure_fin": "19:40"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/wagner-saint-saens",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/wagner-saint-saens",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -12657,7 +12455,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -12692,7 +12490,6 @@
   "description": "",
   "date": "2027-01-21",
   "heure_debut": "20:30",
-  "heure_fin": "23:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -12715,7 +12512,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reno-bistan-et-helene-piris",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "23:00"
  },
  {
   "id": "accueil-et-apero-a-lyon-rando-s-rhone-alpes-369733",
@@ -12768,7 +12566,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -12852,10 +12650,14 @@
    "concert",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/vulves-assassines-poesie-zero-citron-sucre/",
   "liens": [
@@ -12871,7 +12673,6 @@
   "description": "",
   "date": "2027-01-22",
   "heure_debut": "20:00",
-  "heure_fin": "21:50",
   "type": "concert",
   "categories": [
    "concert"
@@ -12894,7 +12695,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/lucas-debargue",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:50"
  },
  {
   "id": "de-michel-berger-a-france-gall-tribute-de-michel-24631f",
@@ -12962,7 +12764,6 @@
   "description": "",
   "date": "2027-01-22",
   "heure_debut": "21:00",
-  "heure_fin": "22:10",
   "type": "theater",
   "categories": [
    "culture"
@@ -12977,6 +12778,16 @@
    "lat": 45.762476,
    "lng": 4.836709
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/a-l-ombre-des-choses",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/a-l-ombre-des-choses",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:10",
   "seances": [
    {
     "date": "2027-01-22",
@@ -12987,15 +12798,6 @@
     "date": "2027-01-23",
     "heure_debut": "21:00",
     "heure_fin": "22:10"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/a-l-ombre-des-choses",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/a-l-ombre-des-choses",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -13066,7 +12868,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13098,7 +12900,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13130,7 +12932,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13163,7 +12965,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13195,7 +12997,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13228,7 +13030,7 @@
    "concert",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13265,7 +13067,7 @@
    "culture",
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13297,7 +13099,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13329,7 +13131,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13362,7 +13164,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13390,7 +13192,6 @@
   "description": "",
   "date": "2027-01-23",
   "heure_debut": "17:00",
-  "heure_fin": "18:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -13405,6 +13206,16 @@
    "lat": 45.770597,
    "lng": 4.824798
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/adopte-une-vieille.com",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/adopte-une-vieille.com",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "18:15",
   "seances": [
    {
     "date": "2027-01-23",
@@ -13415,15 +13226,6 @@
     "date": "2027-02-13",
     "heure_debut": "15:00",
     "heure_fin": "16:15"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/adopte-une-vieille.com",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/adopte-une-vieille.com",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -13437,7 +13239,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13469,7 +13271,6 @@
   "description": "",
   "date": "2027-01-23",
   "heure_debut": "17:30",
-  "heure_fin": "19:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -13480,6 +13281,16 @@
   "lieu_nom": "Bourse du Travail",
   "adresse": "Place Guichard Salle Albert Thomas, 69003 Lyon",
   "zone": "3e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/legendes-du-ballet",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/legendes-du-ballet",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "19:15",
   "seances": [
    {
     "date": "2027-01-23",
@@ -13491,15 +13302,6 @@
     "heure_debut": "20:45",
     "heure_fin": "22:30"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/legendes-du-ballet",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/legendes-du-ballet",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -13508,7 +13310,6 @@
   "description": "",
   "date": "2027-01-23",
   "heure_debut": "18:00",
-  "heure_fin": "19:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -13519,6 +13320,16 @@
   "lieu_nom": "Salle Molière",
   "adresse": "18 quai de Bondy, 69005 Lyon",
   "zone": "5e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/autour-de-edvard-grieg",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/autour-de-edvard-grieg",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "19:00",
   "seances": [
    {
     "date": "2027-01-23",
@@ -13529,15 +13340,6 @@
     "date": "2027-01-24",
     "heure_debut": "11:00",
     "heure_fin": "12:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/autour-de-edvard-grieg",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/autour-de-edvard-grieg",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -13552,7 +13354,7 @@
    "concert",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13580,7 +13382,6 @@
   "description": "",
   "date": "2027-01-23",
   "heure_debut": "19:00",
-  "heure_fin": "20:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -13603,7 +13404,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/super-connasse-je-suis-une-connasse-et-j-assume",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:15"
  },
  {
   "id": "matous-zukal-recital-de-piano-41fd13",
@@ -13611,7 +13413,6 @@
   "description": "",
   "date": "2027-01-23",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -13630,7 +13431,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/matous-zukal-recital-de-piano",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "ldlc-asvel-strasbourg-betclic-elite-30e6a8",
@@ -13638,7 +13440,6 @@
   "description": "",
   "date": "2027-01-23",
   "heure_debut": "20:30",
-  "heure_fin": "22:30",
   "type": "sport",
   "categories": [
    "sport"
@@ -13654,7 +13455,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:30"
  },
  {
   "id": "matilda-un-film-de-danny-devito-1996-nuits-de-la-1ccd3e",
@@ -13666,7 +13468,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -13700,7 +13502,7 @@
   ],
   "prix_entree": "7 à 13 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "node-2465120104",
   "lieu_nom": "Toï Toï Le Zinc",
   "adresse": "17-19 rue Marcel Dutartre, 69100, Villeurbanne",
   "zone": "villeurbanne",
@@ -13732,7 +13534,6 @@
   "description": "",
   "date": "2027-01-23",
   "heure_debut": "21:00",
-  "heure_fin": "22:20",
   "type": "theater",
   "categories": [
    "culture"
@@ -13755,7 +13556,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/on-est-tous-le-con-d-un-autre-enfin-y-en-a-qui-ont-de-l-avance",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "22:20"
  },
  {
   "id": "disco-rai-fe52ba",
@@ -13768,10 +13570,14 @@
   "categories": [
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/night-club-disco-rai/",
   "liens": [
@@ -13904,7 +13710,6 @@
   "description": "",
   "date": "2027-01-24",
   "heure_debut": "16:00",
-  "heure_fin": "17:45",
   "type": "concert",
   "categories": [
    "concert"
@@ -13915,6 +13720,16 @@
   "lieu_nom": "Opéra de Lyon",
   "adresse": "Place de la Comédie, 69001 Lyon",
   "zone": "1er",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/peer-gynt",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/peer-gynt",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "17:45",
   "seances": [
    {
     "date": "2027-01-24",
@@ -13950,15 +13765,6 @@
     "date": "2027-02-03",
     "heure_debut": "19:00",
     "heure_fin": "20:45"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/peer-gynt",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/peer-gynt",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -14139,7 +13945,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -14231,7 +14037,6 @@
   "description": "",
   "date": "2027-01-26",
   "heure_debut": "20:00",
-  "heure_fin": "21:30",
   "type": "concert",
   "categories": [
    "concert"
@@ -14254,7 +14059,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/heaven",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:30"
  },
  {
   "id": "hummel-martinu-f29986",
@@ -14262,7 +14068,6 @@
   "description": "",
   "date": "2027-01-26",
   "heure_debut": "20:00",
-  "heure_fin": "21:10",
   "type": "concert",
   "categories": [
    "concert"
@@ -14281,7 +14086,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/hummel-martinu",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:10"
  },
  {
   "id": "orchestre-symphonique-de-l-enm-c7b090",
@@ -14331,7 +14137,6 @@
   "description": "",
   "date": "2027-01-26",
   "heure_debut": "20:30",
-  "heure_fin": "22:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -14354,7 +14159,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/metamorphose",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "bunker-07a618",
@@ -14461,7 +14267,6 @@
   "description": "",
   "date": "2027-01-27",
   "heure_debut": "19:00",
-  "heure_fin": "20:30",
   "type": "cultural",
   "categories": [
    "culture",
@@ -14477,6 +14282,16 @@
    "lat": 45.765725,
    "lng": 4.828583
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-plus-belles-musiques-des-films-de-miyazaki",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-plus-belles-musiques-des-films-de-miyazaki",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "20:30",
   "seances": [
    {
     "date": "2027-01-27",
@@ -14487,15 +14302,6 @@
     "date": "2027-03-26",
     "heure_debut": "19:00",
     "heure_fin": "20:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-plus-belles-musiques-des-films-de-miyazaki",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-plus-belles-musiques-des-films-de-miyazaki",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -14573,7 +14379,6 @@
   "description": "",
   "date": "2027-01-27",
   "heure_debut": "20:00",
-  "heure_fin": "21:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -14584,6 +14389,16 @@
   "lieu_nom": "Théâtre de la Croix-Rousse",
   "adresse": "Place Joannès Ambre, 69004 Lyon",
   "zone": "4e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/camille-boitel-seve-bernard",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/camille-boitel-seve-bernard",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:15",
   "seances": [
    {
     "date": "2027-01-27",
@@ -14604,15 +14419,6 @@
     "date": "2027-01-30",
     "heure_debut": "19:00",
     "heure_fin": "20:15"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/camille-boitel-seve-bernard",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/camille-boitel-seve-bernard",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -14797,7 +14603,7 @@
    "concert",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -14863,7 +14669,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -14919,7 +14725,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -15156,7 +14962,6 @@
   "description": "",
   "date": "2027-01-29",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -15172,7 +14977,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "suk-schubert-658077",
@@ -15180,7 +14986,6 @@
   "description": "",
   "date": "2027-01-29",
   "heure_debut": "20:00",
-  "heure_fin": "21:30",
   "type": "concert",
   "categories": [
    "concert"
@@ -15203,7 +15008,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/suk-schubert",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:30"
  },
  {
   "id": "verino-rodeo-0af261",
@@ -15241,7 +15047,6 @@
   "description": "",
   "date": "2027-01-29",
   "heure_debut": "20:30",
-  "heure_fin": "23:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -15256,6 +15061,16 @@
    "lat": 45.76972,
    "lng": 4.836697
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/eteins-la-lumiere",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/eteins-la-lumiere",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "23:00",
   "seances": [
    {
     "date": "2027-01-29",
@@ -15266,15 +15081,6 @@
     "date": "2027-01-30",
     "heure_debut": "20:30",
     "heure_fin": "23:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/eteins-la-lumiere",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/eteins-la-lumiere",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -15294,6 +15100,15 @@
   "lieu_nom": "LDLC Arena",
   "adresse": "5 Avenue Simone Veil, 69150 Décines-Charpieu",
   "zone": "metropole",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-cadre-noir",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-cadre-noir",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-01-29",
@@ -15306,15 +15121,6 @@
    {
     "date": "2027-01-31",
     "heure_debut": "15:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-cadre-noir",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-cadre-noir",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -15329,10 +15135,14 @@
   "categories": [
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/night-club-encore-santos-blnk-kickheart/",
   "liens": [
@@ -15484,7 +15294,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -15520,7 +15330,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -15552,7 +15362,6 @@
   "description": "",
   "date": "2027-01-30",
   "heure_debut": "11:00",
-  "heure_fin": "11:40",
   "type": "theater",
   "categories": [
    "culture"
@@ -15567,6 +15376,16 @@
    "lat": 45.776939,
    "lng": 4.803341
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-chat-sur-la-photo",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-chat-sur-la-photo",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:40",
   "seances": [
    {
     "date": "2027-01-30",
@@ -15588,15 +15407,6 @@
     "heure_debut": "12:00",
     "heure_fin": "12:40"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-chat-sur-la-photo",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-chat-sur-la-photo",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -15605,7 +15415,6 @@
   "description": "",
   "date": "2027-01-30",
   "heure_debut": "16:00",
-  "heure_fin": "16:45",
   "type": "theater",
   "categories": [
    "famille",
@@ -15629,7 +15438,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-faiseur-de-bulles",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "16:45"
  },
  {
   "id": "les-quatre-saisons-un-ballet-sur-la-musique-d-an-cc5f96",
@@ -15652,6 +15462,15 @@
    "lat": 45.7853,
    "lng": 4.854545
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-quatre-saisons-un-ballet-sur-la-musique-d-antonio-vivaldi",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-quatre-saisons-un-ballet-sur-la-musique-d-antonio-vivaldi",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-01-30",
@@ -15660,15 +15479,6 @@
    {
     "date": "2027-01-31",
     "heure_debut": "16:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-quatre-saisons-un-ballet-sur-la-musique-d-antonio-vivaldi",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-quatre-saisons-un-ballet-sur-la-musique-d-antonio-vivaldi",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -15683,10 +15493,14 @@
   "categories": [
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/10-ans-physical-tool/",
   "liens": [
@@ -15702,7 +15516,6 @@
   "description": "",
   "date": "2027-01-30",
   "heure_debut": "18:00",
-  "heure_fin": "19:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -15725,7 +15538,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/l-enfer-c-est-belle-mere",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "19:15"
  },
  {
   "id": "synchronicite-mentalisme-670caf",
@@ -15733,7 +15547,6 @@
   "description": "",
   "date": "2027-01-30",
   "heure_debut": "20:00",
-  "heure_fin": "21:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -15756,7 +15569,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/synchronicite-mentalisme",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:15"
  },
  {
   "id": "nogender-oversize-10-years-outside-binary-d55cd2",
@@ -15919,10 +15733,14 @@
   "heure_fin": "18:00",
   "type": "autre",
   "categories": [],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/vinyl-pop-market-9/",
   "liens": [
@@ -15971,7 +15789,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16003,7 +15821,6 @@
   "description": "",
   "date": "2027-02-01",
   "heure_debut": "20:00",
-  "heure_fin": "21:50",
   "type": "concert",
   "categories": [
    "concert"
@@ -16026,7 +15843,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/melodie-michel-alexandra-bidi",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:50"
  },
  {
   "id": "rheve-festival-des-metiers-23c068",
@@ -16063,7 +15881,7 @@
   "heure_debut": "10:00",
   "type": "autre",
   "categories": [],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16127,7 +15945,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16155,7 +15973,6 @@
   "description": "",
   "date": "2027-02-02",
   "heure_debut": "19:00",
-  "heure_fin": "20:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -16174,7 +15991,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-soeur-de-jesus-christ-theatre-de-poche",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:15"
  },
  {
   "id": "l-affaire-buckingham-89280b",
@@ -16189,7 +16007,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16284,7 +16102,6 @@
   "description": "",
   "date": "2027-02-02",
   "heure_debut": "19:30",
-  "heure_fin": "22:10",
   "type": "theater",
   "categories": [
    "culture"
@@ -16295,6 +16112,16 @@
   "lieu_nom": "Les Célestins - Théâtre de Lyon",
   "adresse": "Place des Célestins, 69002 Lyon",
   "zone": "2e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/hautes-perchees",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/hautes-perchees",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:10",
   "seances": [
    {
     "date": "2027-02-02",
@@ -16320,15 +16147,6 @@
     "date": "2027-02-06",
     "heure_debut": "19:00",
     "heure_fin": "21:40"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/hautes-perchees",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/hautes-perchees",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -16427,7 +16245,6 @@
   "description": "",
   "date": "2027-02-02",
   "heure_debut": "20:00",
-  "heure_fin": "21:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -16446,7 +16263,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/reicha-janacek",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:00"
  },
  {
   "id": "so-british-d9e4ab",
@@ -16572,7 +16390,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16600,7 +16418,6 @@
   "description": "",
   "date": "2027-02-03",
   "heure_debut": "10:30",
-  "heure_fin": "11:00",
   "type": "theater",
   "categories": [
    "famille",
@@ -16616,6 +16433,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petit-poet",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petit-poet",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:00",
   "seances": [
    {
     "date": "2027-02-03",
@@ -16626,15 +16453,6 @@
     "date": "2027-02-10",
     "heure_debut": "10:30",
     "heure_fin": "11:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petit-poet",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/petit-poet",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -16648,7 +16466,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16692,7 +16510,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16720,7 +16538,6 @@
   "description": "",
   "date": "2027-02-03",
   "heure_debut": "14:30",
-  "heure_fin": "15:30",
   "type": "theater",
   "categories": [
    "culture"
@@ -16735,6 +16552,16 @@
    "lat": 45.77104,
    "lng": 4.811761
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-magouilles-de-pick-pock",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-magouilles-de-pick-pock",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "15:30",
   "seances": [
    {
     "date": "2027-02-03",
@@ -16906,15 +16733,6 @@
     "heure_debut": "16:30",
     "heure_fin": "17:30"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-magouilles-de-pick-pock",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/les-magouilles-de-pick-pock",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -16927,7 +16745,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -16969,6 +16787,15 @@
    "lat": 45.730185,
    "lng": 4.867959
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/l-ombre-des-choses",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/l-ombre-des-choses",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-02-03",
@@ -16985,15 +16812,6 @@
    {
     "date": "2027-02-06",
     "heure_debut": "17:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/l-ombre-des-choses",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/l-ombre-des-choses",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -17036,7 +16854,6 @@
   "description": "",
   "date": "2027-02-03",
   "heure_debut": "15:00",
-  "heure_fin": "15:45",
   "type": "theater",
   "categories": [
    "famille",
@@ -17060,7 +16877,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/mon-pote",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "15:45"
  },
  {
   "id": "projection-debat-en-bonne-compagnie-2ca4f7",
@@ -17106,7 +16924,7 @@
   "prix_entree": "5 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -17138,7 +16956,6 @@
   "description": "",
   "date": "2027-02-03",
   "heure_debut": "19:30",
-  "heure_fin": "21:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -17149,6 +16966,16 @@
   "lieu_nom": "Les Célestins - Théâtre de Lyon",
   "adresse": "Place des Célestins, 69002 Lyon",
   "zone": "2e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/oratorio-nomade",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/oratorio-nomade",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:00",
   "seances": [
    {
     "date": "2027-02-03",
@@ -17195,15 +17022,6 @@
     "heure_debut": "18:30",
     "heure_fin": "20:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/oratorio-nomade",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/oratorio-nomade",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -17222,6 +17040,15 @@
   "lieu_nom": "LDLC Arena",
   "adresse": "5 Avenue Simone Veil, 69150 Décines-Charpieu",
   "zone": "metropole",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/ninho",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/ninho",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-02-03",
@@ -17230,15 +17057,6 @@
    {
     "date": "2027-02-04",
     "heure_debut": "20:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/ninho",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/ninho",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -17368,7 +17186,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -17400,7 +17218,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -17428,7 +17246,6 @@
   "description": "",
   "date": "2027-02-04",
   "heure_debut": "18:30",
-  "heure_fin": "20:00",
   "type": "scientific",
   "categories": [
    "culture"
@@ -17451,7 +17268,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/conferences-et-debats/1945-sorties-de-guerre",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:00"
  },
  {
   "id": "silences-heritages-et-transmissions-de-mere-en-f-45ba0e",
@@ -17463,7 +17281,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -17491,7 +17309,6 @@
   "description": "",
   "date": "2027-02-04",
   "heure_debut": "19:00",
-  "heure_fin": "20:20",
   "type": "concert",
   "categories": [
    "concert"
@@ -17510,7 +17327,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/anw-be-yonbolo-eve-risser-nainy-diabate",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:20"
  },
  {
   "id": "jeudi-du-graphisme-eed61f",
@@ -17557,7 +17375,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -17599,6 +17417,15 @@
   "lieu_nom": "Pôle Culturel L'Aqueduc",
   "adresse": "1 Chemin de la Liasse, 69570 Dardilly",
   "zone": "metropole",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/festivals/festival-des-nuits-givrees",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/festivals/festival-des-nuits-givrees",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-02-04",
@@ -17612,15 +17439,6 @@
     "date": "2027-02-06",
     "heure_debut": "20:30"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/festivals/festival-des-nuits-givrees",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/festivals/festival-des-nuits-givrees",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -17629,7 +17447,6 @@
   "description": "",
   "date": "2027-02-04",
   "heure_debut": "21:00",
-  "heure_fin": "22:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -17644,6 +17461,16 @@
    "lat": 45.762476,
    "lng": 4.836709
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/redouanne-harjane-je-me-souviens-du-futur",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/redouanne-harjane-je-me-souviens-du-futur",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:15",
   "seances": [
    {
     "date": "2027-02-04",
@@ -17659,15 +17486,6 @@
     "date": "2027-02-06",
     "heure_debut": "21:00",
     "heure_fin": "22:15"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/redouanne-harjane-je-me-souviens-du-futur",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/redouanne-harjane-je-me-souviens-du-futur",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -17799,7 +17617,6 @@
   "description": "",
   "date": "2027-02-05",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -17815,7 +17632,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "melody-gardot-1f826b",
@@ -17877,7 +17695,7 @@
   ],
   "prix_entree": "7 à 30 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "way-160044158",
   "lieu_nom": "Théâtre National Populaire",
   "adresse": "8 place Lazare Goujon 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -17957,7 +17775,6 @@
   "description": "",
   "date": "2027-02-05",
   "heure_debut": "20:30",
-  "heure_fin": "23:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -17980,7 +17797,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/alexis-hk",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "23:00"
  },
  {
   "id": "this-is-rave-y2k-edition-dj-salle-defaite-bst-mo-319a22",
@@ -18024,7 +17842,7 @@
    "tech",
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -18052,12 +17870,12 @@
   "description": "",
   "date": "2027-02-06",
   "heure_debut": "10:30",
-  "type": "erasmus",
+  "type": "cultural",
   "categories": [
-   "langues",
-   "famille"
+   "famille",
+   "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -18089,7 +17907,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -18117,12 +17935,12 @@
   "description": "",
   "date": "2027-02-06",
   "heure_debut": "11:15",
-  "type": "erasmus",
+  "type": "cultural",
   "categories": [
-   "langues",
-   "famille"
+   "famille",
+   "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -18150,7 +17968,6 @@
   "description": "",
   "date": "2027-02-06",
   "heure_debut": "15:00",
-  "heure_fin": "16:45",
   "type": "concert",
   "categories": [
    "concert"
@@ -18173,7 +17990,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/aldebert",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "16:45"
  },
  {
   "id": "photographie-ta-bib-entre-deux-chapitres-4b1069",
@@ -18214,7 +18032,6 @@
   "description": "",
   "date": "2027-02-06",
   "heure_debut": "17:00",
-  "heure_fin": "18:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -18229,6 +18046,16 @@
    "lat": 45.770597,
    "lng": 4.824798
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/faut-pas-pousser-papy-et-mamy-dans-les-orties",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/faut-pas-pousser-papy-et-mamy-dans-les-orties",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "18:15",
   "seances": [
    {
     "date": "2027-02-06",
@@ -18240,15 +18067,6 @@
     "heure_debut": "17:00",
     "heure_fin": "18:15"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/faut-pas-pousser-papy-et-mamy-dans-les-orties",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/faut-pas-pousser-papy-et-mamy-dans-les-orties",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -18257,7 +18075,6 @@
   "description": "",
   "date": "2027-02-06",
   "heure_debut": "19:00",
-  "heure_fin": "20:15",
   "type": "theater",
   "categories": [
    "culture"
@@ -18280,7 +18097,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/2-h-de-bonheur-pour-30-ans-d-emmerdes",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:15"
  },
  {
   "id": "hard-boat-pres-bkjn-100-uptempo-edition-d49ff9",
@@ -18318,10 +18136,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/ouaga-sur-rhone-alif-naaba-jahkasa/",
   "liens": [
@@ -18341,7 +18163,7 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -18383,6 +18205,15 @@
    "lat": 45.7853,
    "lng": 4.854545
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-musiques-de-john-williams-et-hans-zimmer-concert-symphonique",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-musiques-de-john-williams-et-hans-zimmer-concert-symphonique",
+    "lu_le": "2026-12-24"
+   }
+  ],
   "seances": [
    {
     "date": "2027-02-06",
@@ -18391,15 +18222,6 @@
    {
     "date": "2027-02-07",
     "heure_debut": "15:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-musiques-de-john-williams-et-hans-zimmer-concert-symphonique",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-musiques-de-john-williams-et-hans-zimmer-concert-symphonique",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -18520,7 +18342,6 @@
   "description": "",
   "date": "2027-02-07",
   "heure_debut": "16:00",
-  "heure_fin": "17:45",
   "type": "concert",
   "categories": [
    "concert"
@@ -18539,7 +18360,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/eric-lu",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "17:45"
  },
  {
   "id": "square-enix-4b5d82",
@@ -18547,7 +18369,6 @@
   "description": "",
   "date": "2027-02-07",
   "heure_debut": "18:00",
-  "heure_fin": "21:30",
   "type": "concert",
   "categories": [
    "concert"
@@ -18570,7 +18391,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/square-enix",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:30"
  },
  {
   "id": "ldlc-asvel-chalon-sur-saone-betclic-elite-1443eb",
@@ -18578,7 +18400,6 @@
   "description": "",
   "date": "2027-02-07",
   "heure_debut": "19:00",
-  "heure_fin": "21:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -18594,7 +18415,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "21:00"
  },
  {
   "id": "whitechapel-sylosis-200-stab-wounds-tribal-gaze-ffdfba",
@@ -18606,10 +18428,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/whitechapel-sylosis-200-stab-wounds-tribal-gaze/",
   "liens": [
@@ -18770,7 +18596,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -18802,7 +18628,6 @@
   "description": "",
   "date": "2027-02-09",
   "heure_debut": "19:30",
-  "heure_fin": "22:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -18817,6 +18642,16 @@
    "lat": 45.767944,
    "lng": 4.817952
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/histoire-s-decoloniales-portraits-croises-betty-tchomanga",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/histoire-s-decoloniales-portraits-croises-betty-tchomanga",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "22:00",
   "seances": [
    {
     "date": "2027-02-09",
@@ -18832,15 +18667,6 @@
     "date": "2027-02-11",
     "heure_debut": "19:30",
     "heure_fin": "22:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/histoire-s-decoloniales-portraits-croises-betty-tchomanga",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/histoire-s-decoloniales-portraits-croises-betty-tchomanga",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -18904,7 +18730,6 @@
   "description": "",
   "date": "2027-02-09",
   "heure_debut": "20:00",
-  "heure_fin": "21:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -18923,7 +18748,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/berg-webern",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "21:00"
  },
  {
   "id": "spectacle-le-poids-des-choses-8b6c33",
@@ -18963,7 +18789,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -18995,7 +18821,6 @@
   "description": "",
   "date": "2027-02-10",
   "heure_debut": "15:00",
-  "heure_fin": "16:10",
   "type": "concert",
   "categories": [
    "concert",
@@ -19011,6 +18836,16 @@
    "lat": 45.776939,
    "lng": 4.803341
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bazar-circus-concert-dessine",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bazar-circus-concert-dessine",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "16:10",
   "seances": [
    {
     "date": "2027-02-10",
@@ -19027,15 +18862,6 @@
     "heure_debut": "19:00",
     "heure_fin": "20:10"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bazar-circus-concert-dessine",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bazar-circus-concert-dessine",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -19049,7 +18875,7 @@
    "concert",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19077,7 +18903,6 @@
   "description": "",
   "date": "2027-02-10",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -19093,7 +18918,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "ldlc-asvel-effes-istanbul-fa02bf",
@@ -19123,7 +18949,6 @@
   "description": "",
   "date": "2027-02-10",
   "heure_debut": "20:00",
-  "heure_fin": "23:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -19142,7 +18967,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/les-louanges",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "23:00"
  },
  {
   "id": "mozart-chostakovitch-ad7931",
@@ -19198,7 +19024,6 @@
   "description": "",
   "date": "2027-02-10",
   "heure_debut": "20:00",
-  "heure_fin": "22:30",
   "type": "theater",
   "categories": [
    "culture"
@@ -19221,7 +19046,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/nawell-madani",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "22:30"
  },
  {
   "id": "robin-des-bois-la-vraie-veridique-histoire-103062",
@@ -19229,7 +19055,6 @@
   "description": "",
   "date": "2027-02-10",
   "heure_debut": "20:30",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -19244,6 +19069,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/robin-des-bois-la-vraie-veridique-histoire",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/robin-des-bois-la-vraie-veridique-histoire",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:45",
   "seances": [
    {
     "date": "2027-02-10",
@@ -19290,15 +19125,6 @@
     "heure_debut": "20:45",
     "heure_fin": "22:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/robin-des-bois-la-vraie-veridique-histoire",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/robin-des-bois-la-vraie-veridique-histoire",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -19307,7 +19133,6 @@
   "description": "",
   "date": "2027-02-10",
   "heure_debut": "20:30",
-  "heure_fin": "21:45",
   "type": "theater",
   "categories": [
    "culture"
@@ -19322,6 +19147,16 @@
    "lat": 45.766733,
    "lng": 4.826666
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/stephanie-machart",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/stephanie-machart",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:45",
   "seances": [
    {
     "date": "2027-02-10",
@@ -19342,15 +19177,6 @@
     "date": "2027-02-13",
     "heure_debut": "21:15",
     "heure_fin": "22:30"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/stephanie-machart",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/stephanie-machart",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -19485,7 +19311,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraPCU842671",
   "lieu_nom": "Hôtel de Ville de Villeurbanne",
   "adresse": "Place du docteur Lazare Goujon, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19545,7 +19371,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19577,7 +19403,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19612,7 +19438,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19649,7 +19475,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19773,7 +19599,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19805,7 +19631,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -19837,10 +19663,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/the-rasmus/",
   "liens": [
@@ -19856,7 +19686,6 @@
   "description": "",
   "date": "2027-02-12",
   "heure_debut": "20:00",
-  "heure_fin": "21:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -19867,6 +19696,16 @@
   "lieu_nom": "Eglise Saint Bonaventure",
   "adresse": "place des Cordeliers CURE : 26 rue de la République, 69002 Lyon",
   "zone": "2e",
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/chaeur-a-cappella",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/chaeur-a-cappella",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:00",
   "seances": [
    {
     "date": "2027-02-12",
@@ -19877,15 +19716,6 @@
     "date": "2027-02-13",
     "heure_debut": "20:00",
     "heure_fin": "21:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/chaeur-a-cappella",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/chaeur-a-cappella",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -19951,7 +19781,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -20012,7 +19842,6 @@
   "description": "",
   "date": "2027-02-13",
   "heure_debut": "10:30",
-  "heure_fin": "11:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -20027,6 +19856,16 @@
    "lat": 45.77104,
    "lng": 4.811761
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/baby-cirk-clown-musical",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/baby-cirk-clown-musical",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:00",
   "seances": [
    {
     "date": "2027-02-13",
@@ -20073,15 +19912,6 @@
     "heure_debut": "11:00",
     "heure_fin": "11:30"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/baby-cirk-clown-musical",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/baby-cirk-clown-musical",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -20095,7 +19925,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -20129,7 +19959,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -20152,7 +19982,6 @@
   "description": "",
   "date": "2027-02-13",
   "heure_debut": "10:30",
-  "heure_fin": "11:30",
   "type": "concert",
   "categories": [
    "concert",
@@ -20176,7 +20005,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/mon-premier-opera",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "11:30"
  },
  {
   "id": "broderie-gravee-9d213b",
@@ -20188,7 +20018,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -20220,7 +20050,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -20248,7 +20078,6 @@
   "description": "",
   "date": "2027-02-13",
   "heure_debut": "17:00",
-  "heure_fin": "18:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -20267,7 +20096,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-bataille-des-rats-et-des-grenouilles",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "18:00"
  },
  {
   "id": "mars-et-venus-tempete-au-sein-du-couple-b2abdb",
@@ -20275,7 +20105,6 @@
   "description": "",
   "date": "2027-02-13",
   "heure_debut": "19:00",
-  "heure_fin": "20:20",
   "type": "theater",
   "categories": [
    "culture"
@@ -20298,7 +20127,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/mars-et-venus-tempete-au-sein-du-couple",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:20"
  },
  {
   "id": "ldlc-asvel-boulazac-betclic-elite-56db46",
@@ -20306,7 +20136,6 @@
   "description": "",
   "date": "2027-02-13",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -20322,7 +20151,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "luc-langevin-l-illusionniste-046bed",
@@ -20386,7 +20216,6 @@
   "description": "",
   "date": "2027-02-13",
   "heure_debut": "21:00",
-  "heure_fin": "22:20",
   "type": "theater",
   "categories": [
    "culture"
@@ -20409,7 +20238,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/une-voix-six-cordes-de-claude-a-nougaro",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "22:20"
  },
  {
   "id": "sauce-piquante-x-la-rayonne-97d35a",
@@ -20422,10 +20252,14 @@
   "categories": [
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/sauce-piquante-x-la-rayonne/",
   "liens": [
@@ -20584,7 +20418,6 @@
   "description": "",
   "date": "2027-02-15",
   "heure_debut": "10:30",
-  "heure_fin": "11:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -20599,6 +20432,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bateau-sous-l-eau",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bateau-sous-l-eau",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:00",
   "seances": [
    {
     "date": "2027-02-15",
@@ -20630,15 +20473,6 @@
     "heure_debut": "10:30",
     "heure_fin": "11:00"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bateau-sous-l-eau",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/bateau-sous-l-eau",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -20647,7 +20481,6 @@
   "description": "",
   "date": "2027-02-15",
   "heure_debut": "14:30",
-  "heure_fin": "15:30",
   "type": "cultural",
   "categories": [
    "culture"
@@ -20662,6 +20495,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/quel-cinema",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/quel-cinema",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "15:30",
   "seances": [
    {
     "date": "2027-02-15",
@@ -20693,15 +20536,6 @@
     "heure_debut": "14:30",
     "heure_fin": "15:30"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/quel-cinema",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/quel-cinema",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -20710,7 +20544,6 @@
   "description": "",
   "date": "2027-02-15",
   "heure_debut": "15:00",
-  "heure_fin": "15:55",
   "type": "theater",
   "categories": [
    "famille",
@@ -20726,6 +20559,16 @@
    "lat": 45.762476,
    "lng": 4.836709
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-petit-prince2",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-petit-prince2",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "15:55",
   "seances": [
    {
     "date": "2027-02-15",
@@ -20787,15 +20630,6 @@
     "heure_debut": "15:00",
     "heure_fin": "15:55"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-petit-prince2",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-petit-prince2",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -20812,7 +20646,7 @@
   ],
   "prix_entree": "20 à 105 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -20962,7 +20796,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -20995,7 +20829,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21095,7 +20929,7 @@
   "categories": [],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21131,10 +20965,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/sleeping-with-sirens/",
   "liens": [
@@ -21203,7 +21041,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21243,7 +21081,6 @@
   "description": "",
   "date": "2027-02-19",
   "heure_debut": "18:00",
-  "heure_fin": "21:30",
   "type": "cultural",
   "categories": [
    "culture"
@@ -21258,6 +21095,16 @@
    "lat": 45.729885,
    "lng": 4.825012
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/holiday-on-ice-cinema-of-dreams",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/holiday-on-ice-cinema-of-dreams",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "21:30",
   "seances": [
    {
     "date": "2027-02-19",
@@ -21284,15 +21131,6 @@
     "heure_debut": "15:00",
     "heure_fin": "16:30"
    }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/holiday-on-ice-cinema-of-dreams",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/holiday-on-ice-cinema-of-dreams",
-    "lu_le": "2026-12-24"
-   }
   ]
  },
  {
@@ -21301,7 +21139,6 @@
   "description": "",
   "date": "2027-02-19",
   "heure_debut": "19:00",
-  "heure_fin": "20:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -21324,7 +21161,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/concert-decouverte-4",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "20:00"
  },
  {
   "id": "nouveau-spectacle-de-la-compagnie-waninga-8d3b02",
@@ -21336,7 +21174,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21369,10 +21207,14 @@
   "categories": [
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/night-club-2359-boery-doruksen-kalace-kitts/",
   "liens": [
@@ -21423,7 +21265,7 @@
   ],
   "prix_entree": "20 à 110 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21472,7 +21314,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21504,7 +21346,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21541,7 +21383,7 @@
    "concert",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -21573,7 +21415,6 @@
   "description": "",
   "date": "2027-02-20",
   "heure_debut": "16:00",
-  "heure_fin": "17:00",
   "type": "concert",
   "categories": [
    "concert"
@@ -21596,7 +21437,8 @@
     "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/petit-concert-d-orgue-2",
     "lu_le": "2026-12-24"
    }
-  ]
+  ],
+  "heure_fin": "17:00"
  },
  {
   "id": "andre-rieu-ebc5bb",
@@ -21656,7 +21498,6 @@
   "description": "",
   "date": "2027-02-22",
   "heure_debut": "10:30",
-  "heure_fin": "11:00",
   "type": "theater",
   "categories": [
    "culture"
@@ -21671,6 +21512,16 @@
    "lat": 45.769763,
    "lng": 4.828395
   },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/elmout-le-voyage-des-couleurs",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/elmout-le-voyage-des-couleurs",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "11:00",
   "seances": [
    {
     "date": "2027-02-22",
@@ -21701,15 +21552,6 @@
     "date": "2027-02-27",
     "heure_debut": "10:30",
     "heure_fin": "11:00"
-   }
-  ],
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/elmout-le-voyage-des-couleurs",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/elmout-le-voyage-des-couleurs",
-    "lu_le": "2026-12-24"
    }
   ]
  },
@@ -21822,10 +21664,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/tribute-to-naaman/",
   "liens": [
@@ -21912,7 +21758,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-1472005734",
   "lieu_nom": "Médiathèque du Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -22357,10 +22203,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/cult-of-luna_la-rayonne_metal/",
   "liens": [
@@ -22382,7 +22232,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -22624,7 +22474,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -22656,7 +22506,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-160044158",
   "adresse": "8 place Lazare Goujon 69100 Villeurbanne",
   "zone": "villeurbanne",
   "source": "villeurbanne",
@@ -22951,7 +22801,7 @@
    "culture",
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI116592",
   "adresse": "162 rue Louis Becker, 69100 Villeurbanne",
   "zone": "villeurbanne",
   "source": "villeurbanne",
@@ -23153,10 +23003,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/flora-fishbach/",
   "liens": [
@@ -23176,7 +23030,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -23657,10 +23511,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/kmaro/",
   "liens": [
@@ -23683,7 +23541,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -23832,7 +23690,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI116592",
   "adresse": "162 rue Louis Becker, 69100 Villeurbanne",
   "zone": "villeurbanne",
   "source": "villeurbanne",
@@ -23996,7 +23854,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -24102,7 +23960,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -24160,7 +24018,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -24192,10 +24050,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/kalash-criminel/",
   "liens": [
@@ -24325,7 +24187,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -24358,7 +24220,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -24381,7 +24243,6 @@
   "description": "",
   "date": "2027-03-13",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -24397,7 +24258,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "nicolas-canteloup-e5e50a",
@@ -24586,10 +24448,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/michael-schenker/",
   "liens": [
@@ -24639,7 +24505,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -24745,7 +24611,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -25063,10 +24929,14 @@
    "concert",
    "soiree"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/nuit-incolore-2/",
   "liens": [
@@ -25089,7 +24959,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -25290,10 +25160,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/the-pineapple-thief-2/",
   "liens": [
@@ -25309,7 +25183,6 @@
   "description": "",
   "date": "2027-03-19",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -25325,7 +25198,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "abba-gold-the-concert-show-d2f672",
@@ -25572,7 +25446,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -25604,7 +25478,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -25700,10 +25574,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/pat-kalla-le-super-mojo/",
   "liens": [
@@ -26036,7 +25914,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -26101,7 +25979,7 @@
    "concert",
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-160044158",
   "adresse": "8 place Lazare Goujon 69100 Villeurbanne",
   "zone": "villeurbanne",
   "source": "villeurbanne",
@@ -26547,7 +26425,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -26579,10 +26457,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/kalandra/",
   "liens": [
@@ -26705,7 +26587,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -26772,7 +26654,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -26804,10 +26686,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/feldup-2/",
   "liens": [
@@ -26827,7 +26713,7 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -26855,7 +26741,6 @@
   "description": "",
   "date": "2027-03-27",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -26871,7 +26756,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "chassez-le-naturiste-il-revient-au-bungalow-ebdcb2",
@@ -26982,7 +26868,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -27132,7 +27018,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -27196,10 +27082,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/h-jeunecrack-2/",
   "liens": [
@@ -27222,7 +27112,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -27391,10 +27281,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/chapelier-fou/",
   "liens": [
@@ -27563,10 +27457,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/les-garcons-bouchers-tchao-francois/",
   "liens": [
@@ -27588,7 +27486,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -27715,7 +27613,7 @@
   ],
   "prix_entree": "20 à 110 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "node-6893578236",
   "lieu_nom": "Théâtre de l'Iris",
   "adresse": "331 rue Francis de Pressensé, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -27799,7 +27697,7 @@
   ],
   "prix_entree": "6 à 12 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI116592",
   "lieu_nom": "Théâtre National Populaire (TNP) - Petit théâtre",
   "adresse": "162 rue Louis Becker, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -27960,10 +27858,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/me-gustas-tu-tribute-to-manu-chao/",
   "liens": [
@@ -28079,7 +27981,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -28298,7 +28200,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -28386,7 +28288,7 @@
   "prix_entree": "6 à 12 €",
   "gratuit": false,
   "gratuit_etudiants": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -28560,10 +28462,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/jordan-rakei/",
   "liens": [
@@ -28782,7 +28688,6 @@
   "description": "",
   "date": "2027-04-10",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -28798,7 +28703,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "christophe-aleveque-revue-de-presse-speciale-pre-3925e1",
@@ -28876,7 +28782,7 @@
   "categories": [
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -28938,10 +28844,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/timar/",
   "liens": [
@@ -28961,10 +28871,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/p-l-l/",
   "liens": [
@@ -28986,7 +28900,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29013,10 +28927,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/patrice/",
   "liens": [
@@ -29036,10 +28954,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/carbonne-2/",
   "liens": [
@@ -29092,10 +29014,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/assasin/",
   "liens": [
@@ -29115,10 +29041,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/revocation-defeated-sanity-gorod-carnosus/",
   "liens": [
@@ -29138,7 +29068,7 @@
   "categories": [],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29191,7 +29121,6 @@
   "description": "",
   "date": "2027-05-01",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -29207,7 +29136,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "12h12-reussir-ensemble-quel-accompagnement-pour-1f926a",
@@ -29219,7 +29149,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29275,7 +29205,6 @@
   "description": "",
   "date": "2027-05-15",
   "heure_debut": "20:00",
-  "heure_fin": "22:00",
   "type": "sport",
   "categories": [
    "sport"
@@ -29291,7 +29220,8 @@
     "source": "ldlc_asvel",
     "url": "https://ldlcasvel.com/calendrier/"
    }
-  ]
+  ],
+  "heure_fin": "22:00"
  },
  {
   "id": "spectacle-deux-cavaliers-de-l-orage-au-tnp-071c65",
@@ -29305,7 +29235,7 @@
   ],
   "prix_entree": "7 à 30 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI116592",
   "lieu_nom": "Théâtre National Populaire (TNP) - Petit théâtre",
   "adresse": "162 rue Louis Becker, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29389,7 +29319,7 @@
   "categories": [
    "tech"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84952449",
   "lieu_nom": "Maison du livre, de l'image et du son",
   "adresse": "247 cours émile Zola, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29423,7 +29353,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29450,10 +29380,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/clinton-fearon/",
   "liens": [
@@ -29475,7 +29409,7 @@
   ],
   "prix_entree": "7 à 30 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "way-160044158",
   "lieu_nom": "Théâtre National Populaire",
   "adresse": "8 place Lazare Goujon 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29602,7 +29536,7 @@
    "culture",
    "famille"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29629,7 +29563,7 @@
   "categories": [
    "culture"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29710,10 +29644,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/anouck/",
   "liens": [
@@ -29796,7 +29734,7 @@
   "heure_fin": "16:00",
   "type": "autre",
   "categories": [],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -29980,7 +29918,7 @@
   ],
   "prix_entree": "7 à 30 €",
   "gratuit": false,
-  "lieu_id": "",
+  "lieu_id": "way-160044158",
   "lieu_nom": "Théâtre National Populaire",
   "adresse": "8 place Lazare Goujon 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -30049,7 +29987,7 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "way-84810926",
   "lieu_nom": "Le Rize",
   "adresse": "23 Rue Valentin Hauy, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -30141,7 +30079,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "apidae-sitraLOI132408",
   "lieu_nom": "Théâtre Astrée - Université Lyon 1",
   "adresse": "6 avenue Gaston Berger, 69100 Villeurbanne",
   "zone": "villeurbanne",
@@ -30290,10 +30228,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/beartooth/",
   "liens": [
@@ -30335,10 +30277,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/eisbrecher/",
   "liens": [
@@ -30358,10 +30304,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/skald/",
   "liens": [
@@ -30381,10 +30331,14 @@
   "categories": [
    "concert"
   ],
-  "lieu_id": "",
+  "lieu_id": "node-11268760933",
   "lieu_nom": "La Rayonne",
   "adresse": "7 rue Henri Legay, 69100 Villeurbanne",
   "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.756725,
+   "lng": 4.91688
+  },
   "source": "la_rayonne",
   "url": "https://larayonne.org/evenement/septicflesh-old-mans-child-hellripper/",
   "liens": [
@@ -30406,7 +30360,7 @@
   ],
   "prix_entree": "Gratuit",
   "gratuit": true,
-  "lieu_id": "",
+  "lieu_id": "node-1506317476",
   "lieu_nom": "La Rotonde de l'INSA - Campus de la Doua",
   "adresse": "14 avenue des arts, 69100, Villeurbanne",
   "zone": "villeurbanne",
