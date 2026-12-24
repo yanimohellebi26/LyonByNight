@@ -1,6 +1,15 @@
 import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { QUARTIERS } from "@/lib/quartiers";
+import { ThemeToggle } from "./ThemeToggle";
+
+/** What the five pages of the navigation leave out. */
+const LINKS = [
+  ["/comparer", "compare"],
+  ["/soiree", "evening"],
+  ["/groupes", "groups"],
+  ["/mentions-legales", "legal"],
+] as const;
 
 export function Footer() {
   const t = useTranslations("footer");
@@ -9,12 +18,20 @@ export function Footer() {
   return (
     <footer className="border-t-2 border-primary">
       <div className="mx-auto max-w-[84rem] space-y-3 px-4 py-8 pb-28 text-sm leading-relaxed text-muted-foreground md:px-8 md:pb-10">
-        <p>
-          {t("disclaimer")}{" "}
-          <Link href="/mentions-legales" className="underline underline-offset-2 hover:text-foreground">
-            {t("legal")}
-          </Link>
-        </p>
+        <div className="flex items-start justify-between gap-x-6">
+          <ul className="flex flex-wrap gap-x-6 text-base text-foreground">
+            {LINKS.map(([href, key]) => (
+              <li key={href}>
+                <Link href={href} className="flex min-h-11 items-center underline-offset-4 hover:underline">
+                  {t(key)}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ThemeToggle className="text-foreground sm:hidden" />
+        </div>
+        <p>{t("disclaimer")}</p>
+        <p data-testid="data-credits">{t("data_credits")}</p>
         <p data-testid="photo-credits">
           {t("photo_credits")}{" "}
           {QUARTIERS.map((q, i) => (

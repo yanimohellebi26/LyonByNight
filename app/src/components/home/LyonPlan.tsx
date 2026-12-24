@@ -1,26 +1,46 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
-import { DISTRICTS, LABEL_SHIFT, PLAN_HEIGHT, PLAN_WIDTH, RIVERS, isOnPlan, project } from "@/lib/geo/lyon-plan";
-import type { Lieu } from "@/types";
+import { NeighbourName } from "@/components/plan/CityPlan";
+import { getGuide } from "@/lib/data/guide";
+import {
+  DISTRICTS,
+  LABEL_SHIFT,
+  NEIGHBOUR,
+  PLAN_HEIGHT,
+  PLAN_WIDTH,
+  RIVERS,
+  isOnPlan,
+  project,
+} from "@/lib/geo/lyon-plan";
+import { zoneName, zoneOf } from "@/lib/guide/line";
+import type { Lieu } from "@/types/guide";
 
-/**
- * The city as navigation: each district opens its list. Rivers are flat ink,
- * every located venue is one red dot.
- */
-export async function LyonPlan({ lieux }: { readonly lieux: readonly Lieu[] }) {
-  const t = await getTranslations("home");
-  const counts = new Map<string, number>();
-  for (const { arrondissement } of lieux) {
-    if (arrondissement) counts.set(arrondissement, (counts.get(arrondissement) ?? 0) + 1);
-  }
-  // One path for all the dots: zero-length strokes with round caps.
-  const dots = lieux
+/** One path for all the dots: zero-length strokes with round caps. */
+const dots = (lieux: readonly Lieu[]) =>
+  lieux
     .filter((l) => isOnPlan(l.coordonnees))
     .map((l) => {
-      const { x, y } = project(l.coordonnees!);
+      const { x, y } = project(l.coordonnees);
       return `M${Math.round(x)} ${Math.round(y)}h0`;
     })
     .join("");
+
+/**
+ * The city as navigation: each district opens its list. Rivers are flat ink;
+ * every place is a dot, red for the evening and blue for the day.
+ */
+export async function LyonPlan() {
+  const t = await getTranslations("home");
+  const guide = getGuide();
+  const counts = new Map<string, number>();
+  for (const lieu of guide) {
+    const zone = zoneOf(lieu);
+    if (zone) counts.set(zone, (counts.get(zone) ?? 0) + 1);
+  }
+  const target = (id: string) => ({
+    href: `/explorer?arrondissement=${id}`,
+    "aria-label": t("plan_district", { district: zoneName(id), count: counts.get(id) ?? 0 }),
+  });
 
   return (
     <nav aria-label={t("plan_label")} data-testid="lyon-plan">
@@ -31,17 +51,19 @@ export async function LyonPlan({ lieux }: { readonly lieux: readonly Lieu[] }) {
           ))}
         </g>
         <path d={RIVERS} className="pointer-events-none fill-plan-water" />
-        <path d={dots} className="pointer-events-none fill-none stroke-signal" strokeWidth={6.5} strokeLinecap="round" />
+        <g className="pointer-events-none fill-none" strokeLinecap="round">
+          <path
+            d={dots(guide.filter((l) => l.univers !== "sortir"))}
+            className="stroke-primary"
+            strokeWidth={4.5}
+            opacity={0.55}
+          />
+          <path d={dots(guide.filter((l) => l.univers === "sortir"))} className="stroke-signal" strokeWidth={6.5} />
+        </g>
         {DISTRICTS.map((d) => {
           const [dx, dy] = LABEL_SHIFT[d.id] ?? [0, 0];
-          const count = counts.get(d.id) ?? 0;
           return (
-            <Link
-              key={d.id}
-              href={`/explorer?arrondissement=${d.id}`}
-              aria-label={t("plan_district", { district: d.id, count })}
-              className="group outline-none"
-            >
+            <Link key={d.id} {...target(d.id)} className="group outline-none">
               <path
                 d={d.d}
                 className="fill-transparent stroke-transparent transition-colors group-hover:fill-signal/20 group-hover:stroke-primary group-focus-visible:fill-signal/20 group-focus-visible:stroke-primary"
@@ -59,12 +81,15 @@ export async function LyonPlan({ lieux }: { readonly lieux: readonly Lieu[] }) {
               >
                 {d.id}
                 <tspan x={d.cx + dx} dy={30} fontSize={30} className="font-sans font-semibold">
-                  {count}
+                  {counts.get(d.id) ?? 0}
                 </tspan>
               </text>
             </Link>
           );
         })}
+        <Link {...target(NEIGHBOUR.id)} className="group outline-none">
+          <NeighbourName count={counts.get(NEIGHBOUR.id)} />
+        </Link>
       </svg>
     </nav>
   );

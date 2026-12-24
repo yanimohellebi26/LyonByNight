@@ -8,6 +8,7 @@ import { useAssistant } from "@/components/chat/ChatProvider";
 import { SearchOverlay } from "@/components/shared/SearchOverlay";
 import { Link, usePathname } from "@/i18n/navigation";
 import { HeaderButton } from "./HeaderButton";
+import { NAV } from "./nav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
 import { ThemeToggle } from "./ThemeToggle";
 
@@ -49,14 +50,6 @@ export function Header() {
   const closeSearch = useCallback(() => setSearchOpen(false), []);
   const closeMenu = () => setMenuOpen(false);
 
-  const links = [
-    ["/explorer", t("explore")],
-    ["/carte", t("map")],
-    ["/evenements", t("agenda")],
-    ["/comparer", t("compare")],
-    ["/soiree", t("plan_evening")],
-  ] as const;
-
   const displayName: string = user?.user_metadata?.display_name || user?.email?.split("@")[0] || "";
 
   return (
@@ -67,16 +60,16 @@ export function Header() {
         </Link>
 
         <nav className="hidden h-full md:flex">
-          {links.map(([href, label]) => (
+          {NAV.map(({ href, key }) => (
             <Link
               key={href}
               href={href}
               aria-current={pathname === href ? "page" : undefined}
               className={`flex items-center whitespace-nowrap border-b-4 px-1.5 pt-1 font-semibold lg:px-3.5 ${
                 pathname === href ? "border-signal" : "border-transparent hover:border-border"
-              } ${href === "/soiree" ? "hidden lg:flex" : ""}`}
+              }`}
             >
-              {label}
+              {t(key)}
             </Link>
           ))}
         </nav>
@@ -90,16 +83,24 @@ export function Header() {
             <MessageCircleQuestion className="hidden size-[1.1rem] lg:block" aria-hidden="true" />
             {t("chat")}
           </button>
+          <HeaderButton onClick={openAssistant} aria-label={t("chat")} className="md:hidden">
+            <MessageCircleQuestion className="size-5" />
+          </HeaderButton>
           <HeaderButton onClick={() => setSearchOpen(true)} aria-label={tCommon("search_placeholder")}>
             <Search className="size-5" />
           </HeaderButton>
-          <ThemeToggle />
+          {/* On a phone it is at the foot of the page. */}
+          <ThemeToggle className="hidden sm:grid" />
           <LanguageSwitcher />
 
           {!loading &&
             (user ? (
               <div className="relative" ref={menuRef}>
-                <HeaderButton onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={tAuth("account_menu")}>
+                <HeaderButton
+                  onClick={() => setMenuOpen(!menuOpen)}
+                  aria-expanded={menuOpen}
+                  aria-label={tAuth("account_menu")}
+                >
                   <span className="grid size-7 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">
                     {displayName.charAt(0).toUpperCase()}
                   </span>

@@ -8,23 +8,34 @@
     "map": "Map",
     "compare": "Compare",
     "chat": "Assistant",
-    "favorites": "Favorites",
     "agenda": "Agenda",
-    "plan_evening": "Plan an evening"
+    "visit": "Visit",
+    "outing": "Organise"
   },
   "home": {
-    "hero_title": "Where to go out in Lyon tonight",
-    "hero_subtitle": "{bars} bars and {clubs} clubs, with their prices, music and address. Ask a question or pick a district on the map.",
-    "tonight": "Tonight",
-    "see_all": "See all {count} venues",
+    "hero_title": "What to do in Lyon",
+    "hero_subtitle": "{count} places for day and night, and what's on this week.",
+    "see_all": "{count, plural, one {See the place} other {See all # places}}",
     "neighborhoods": "By neighborhood",
     "plan_label": "Map of Lyon by district",
     "plan_district": "{district}, {count, plural, one {# place} other {# places}}",
     "today": "Today in Lyon",
     "no_event_today": "No known event today.",
     "see_agenda": "See this week's agenda",
-    "programme": "Ten well-rated venues",
-    "meta": "Where to go out, eat, see and do things in Lyon: places, opening hours and events."
+    "meta": "Where to go out, eat, see art and move in Lyon: places, hours and what's on.",
+    "entries": "Where to start",
+    "entry_tonight": "Going out tonight",
+    "entry_tonight_text": "{count} bars, pubs and clubs, and which are open now",
+    "entry_week": "This week",
+    "entry_week_text": "Concerts, theatre, exhibitions and student nights",
+    "entry_visit": "First visit",
+    "entry_visit_text": "What to see, how long it takes and student prices",
+    "entry_outing": "Going out as a group",
+    "entry_outing_text": "Suggest places to your friends, no account needed",
+    "entry_explore": "Exploring the city",
+    "entry_explore_text": "Restaurants, museums, sport, parks, places to study",
+    "to_see": "What to see first",
+    "cited": "For the evening, says the press"
   },
   "filters": {
     "title": "Filters",
@@ -157,7 +168,7 @@
     "title": "Compare venues",
     "empty": "Choose two to four venues.",
     "add": "Add a venue",
-    "search": "Name of the bar or club",
+    "search": "Name of the place",
     "unknown": "not known",
     "best": "best of the selection",
     "pint": "Pint",
@@ -165,19 +176,20 @@
     "second": "And against {name}?",
     "apart": "{distance} apart in a straight line",
     "plan": "Map of Lyon with {names}",
-    "plan_pick": "Map of Lyon with the suggested venues"
+    "plan_pick": "Map of Lyon with the suggested venues",
+    "guides": "{count, plural, one {# guide} other {# guides}}"
   },
   "chat": {
     "title": "Assistant",
-    "placeholder": "A jazz bar in the 1st?",
+    "placeholder": "A café to study near Guillotière?",
     "suggestions": [
       "A cocktail bar in Vieux Lyon",
-      "Where can I get a cheap pint in Guillotière?",
-      "A techno club for this weekend"
+      "Which museums are free?",
+      "A vegetarian restaurant in the 7th"
     ],
-    "thinking": "Searching Lyon's venues…",
+    "thinking": "Looking through the places of Lyon…",
     "close": "Close",
-    "welcome": "Ask about Lyon's bars and clubs: a neighborhood, a music style, a budget.",
+    "welcome": "Ask about Lyon: where to go out, eat, visit, play sport or work.",
     "error_rate": "Too many questions in a row. Try again in a few minutes.",
     "error_too_long": "This conversation is too long. Reload the page to start another one.",
     "error_generic": "The assistant could not answer. Try again in a moment.",
@@ -248,7 +260,7 @@
     "search_placeholder": "Search for a venue or an event",
     "search_recent": "Recent searches",
     "search_suggestions": "Examples",
-    "search_venues": "Venues",
+    "search_venues": "Places",
     "search_events": "Events",
     "rating": "Rating",
     "pint": "Pint",
@@ -257,7 +269,7 @@
     "close": "Close",
     "previous": "Previous",
     "next": "Next",
-    "search_examples": "jazz|techno|rooftop|Bellecour"
+    "search_examples": "museum|jazz|swimming pool|bouchon"
   },
   "map": {
     "my_location": "My location",
@@ -280,10 +292,14 @@
     "see": "{count, plural, =0 {No place} one {See the place} other {See the # places}}"
   },
   "footer": {
-    "disclaimer": "Hours and prices are indicative: check with the venue before you go.",
+    "disclaimer": "Hours and prices are indicative: check with the place before you go.",
     "legal": "Legal notice",
     "photo_credits": "District photos, cropped and halftoned, from Wikimedia Commons:",
-    "plan_credits": "Plan of Lyon: IGN Admin Express, © OpenStreetMap contributors."
+    "plan_credits": "Plan of Lyon: IGN Admin Express, © OpenStreetMap contributors.",
+    "compare": "Compare places",
+    "evening": "Plan an evening",
+    "groups": "My groups",
+    "data_credits": "Data: © OpenStreetMap contributors (ODbL); ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0; Insee, SIRENE register, Licence Ouverte 2.0."
   },
   "error_page": {
     "title": "An error occurred",

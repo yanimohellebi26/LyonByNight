@@ -1,16 +1,5 @@
 import { getTranslations } from "next-intl/server";
 import { LyonPlan } from "@/components/home/LyonPlan";
-import { getAllLieux } from "@/lib/data/lieux";
-import type { Lieu } from "@/types";
-
-async function venues(): Promise<Lieu[]> {
-  try {
-    return await getAllLieux();
-  } catch (err) {
-    console.error("[auth] venues failed:", err);
-    return [];
-  }
-}
 
 /** Sign-in pages: the form, beside the city it opens. */
 export async function AuthFrame({ children }: { readonly children: React.ReactNode }) {
@@ -23,7 +12,7 @@ export async function AuthFrame({ children }: { readonly children: React.ReactNo
       </div>
       <aside className="night flex flex-col justify-center gap-4 px-6 py-10">
         <div className="mx-auto w-full max-w-[38rem]">
-          <LyonPlan lieux={await venues()} />
+          <LyonPlan />
         </div>
         <p className="mx-auto max-w-[38rem]">{t("plan_note")}</p>
       </aside>

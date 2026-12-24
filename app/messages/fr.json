@@ -8,23 +8,34 @@
     "map": "Carte",
     "compare": "Comparer",
     "chat": "Assistant",
-    "favorites": "Favoris",
     "agenda": "Agenda",
-    "plan_evening": "Préparer une soirée"
+    "visit": "Visiter",
+    "outing": "Organiser"
   },
   "home": {
-    "hero_title": "Où sortir ce soir à Lyon",
-    "hero_subtitle": "{bars} bars et {clubs} clubs, avec leurs prix, leur musique et leur adresse. Posez une question ou choisissez un arrondissement sur le plan.",
-    "tonight": "Ce soir",
-    "see_all": "Voir les {count} lieux",
+    "hero_title": "Que faire à Lyon",
+    "hero_subtitle": "{count} adresses de jour comme de nuit, et l'agenda de la semaine.",
+    "see_all": "{count, plural, one {Voir l'adresse} other {Voir les # adresses}}",
     "neighborhoods": "Par quartier",
     "plan_label": "Plan de Lyon par arrondissement",
     "plan_district": "{district}, {count, plural, one {# adresse} other {# adresses}}",
     "today": "Aujourd'hui à Lyon",
     "no_event_today": "Aucun événement connu pour aujourd'hui.",
     "see_agenda": "Voir l'agenda de la semaine",
-    "programme": "Dix adresses bien notées",
-    "meta": "Où sortir, manger, se cultiver et bouger à Lyon : adresses, horaires et agenda."
+    "meta": "Où sortir, manger, se cultiver et bouger à Lyon : adresses, horaires et agenda.",
+    "entries": "Par où commencer",
+    "entry_tonight": "Sortir ce soir",
+    "entry_tonight_text": "{count} bars, pubs et clubs, dont ceux ouverts en ce moment",
+    "entry_week": "Cette semaine",
+    "entry_week_text": "Concerts, théâtre, expos et soirées étudiantes",
+    "entry_visit": "Première visite",
+    "entry_visit_text": "Les lieux à voir, leur durée et les tarifs étudiants",
+    "entry_outing": "Sortir à plusieurs",
+    "entry_outing_text": "Proposez des adresses à vos amis, sans compte à créer",
+    "entry_explore": "Explorer la ville",
+    "entry_explore_text": "Restaurants, musées, sport, parcs, lieux pour étudier",
+    "to_see": "À voir en premier",
+    "cited": "Le soir, d'après les guides"
   },
   "filters": {
     "title": "Filtres",
@@ -157,7 +168,7 @@
     "title": "Comparer des lieux",
     "empty": "Choisissez deux à quatre lieux.",
     "add": "Ajouter un lieu",
-    "search": "Nom du bar ou du club",
+    "search": "Nom de l'adresse",
     "unknown": "non connu",
     "best": "le mieux placé",
     "pint": "Pinte",
@@ -165,19 +176,20 @@
     "second": "Et face à {name} ?",
     "apart": "{distance} à vol d'oiseau entre les deux",
     "plan": "Plan de Lyon avec {names}",
-    "plan_pick": "Plan de Lyon avec les lieux proposés"
+    "plan_pick": "Plan de Lyon avec les lieux proposés",
+    "guides": "{count, plural, one {# guide} other {# guides}}"
   },
   "chat": {
     "title": "Assistant",
-    "placeholder": "Un bar jazz dans le 1er ?",
+    "placeholder": "Un café pour réviser à la Guillotière ?",
     "suggestions": [
       "Un bar à cocktails dans le Vieux Lyon",
-      "Où boire une pinte pas chère à la Guillotière ?",
-      "Un club techno pour ce week-end"
+      "Quels musées sont gratuits ?",
+      "Un restaurant végétarien dans le 7e"
     ],
-    "thinking": "Je cherche dans les lieux de Lyon…",
+    "thinking": "Je cherche dans les adresses de Lyon…",
     "close": "Fermer",
-    "welcome": "Posez une question sur les bars et clubs de Lyon : un quartier, une musique, un budget.",
+    "welcome": "Posez une question sur Lyon : où sortir, manger, visiter, faire du sport ou travailler.",
     "error_rate": "Trop de questions d'affilée. Réessayez dans quelques minutes.",
     "error_too_long": "Cette conversation est trop longue. Rechargez la page pour en commencer une autre.",
     "error_generic": "L'assistant n'a pas pu répondre. Réessayez dans un instant.",
@@ -248,7 +260,7 @@
     "search_placeholder": "Chercher un lieu ou un événement",
     "search_recent": "Recherches récentes",
     "search_suggestions": "Exemples",
-    "search_venues": "Lieux",
+    "search_venues": "Adresses",
     "search_events": "Événements",
     "rating": "Note",
     "pint": "Pinte",
@@ -257,7 +269,7 @@
     "close": "Fermer",
     "previous": "Précédent",
     "next": "Suivant",
-    "search_examples": "jazz|techno|rooftop|Bellecour"
+    "search_examples": "musée|jazz|piscine|bouchon"
   },
   "map": {
     "my_location": "Ma position",
@@ -283,7 +295,11 @@
     "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",
     "legal": "Mentions légales",
     "photo_credits": "Photos de quartiers recadrées et tramées, Wikimedia Commons :",
-    "plan_credits": "Plan de Lyon : IGN Admin Express, © contributeurs OpenStreetMap."
+    "plan_credits": "Plan de Lyon : IGN Admin Express, © contributeurs OpenStreetMap.",
+    "compare": "Comparer des adresses",
+    "evening": "Préparer une soirée",
+    "groups": "Mes groupes",
+    "data_credits": "Données : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0."
   },
   "error_page": {
     "title": "Une erreur est survenue",

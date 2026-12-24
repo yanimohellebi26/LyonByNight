@@ -5,8 +5,10 @@ import { useLocale, useTranslations } from "next-intl";
 import { Search, X } from "lucide-react";
 import { useDebounce } from "@/hooks/useDebounce";
 import { Link } from "@/i18n/navigation";
-import { cityOf, streetOf } from "@/lib/utils/lieu-line";
-import type { Evenement, Lieu } from "@/types";
+import { useLabels } from "@/components/guide/useLabels";
+import { placeLine } from "@/lib/guide/line";
+import type { Evenement } from "@/types";
+import type { LieuListe } from "@/types/guide";
 
 const STORAGE_KEY = "lyon-night-recent-searches";
 const MAX_RECENT = 5;
@@ -25,7 +27,10 @@ function saveRecent(query: string) {
   const term = query.trim();
   if (!term) return;
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([term, ...loadRecent().filter((s) => s !== term)].slice(0, MAX_RECENT)));
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([term, ...loadRecent().filter((s) => s !== term)].slice(0, MAX_RECENT))
+    );
   } catch {
     // localStorage might be full or unavailable
   }
@@ -50,7 +55,7 @@ export function SearchOverlay({ open, onClose }: SearchOverlayProps) {
 
 function SearchDialog({ onClose }: { readonly onClose: () => void }) {
   const t = useTranslations("common");
-  const tLieu = useTranslations("lieu");
+  const labels = useLabels();
   const locale = useLocale();
   const [query, setQuery] = useState("");
   const [found, setFound] = useState<{ query: string; venues: Result[]; events: Result[] } | null>(null);
@@ -67,15 +72,17 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
     };
   }, []);
 
+  const kindRef = useRef(labels.kind);
   useEffect(() => {
     if (debounced.length < 2) return;
+    const kind = kindRef.current;
     const controller = new AbortController();
     const get = (path: string) =>
-      fetch(`${path}?q=${encodeURIComponent(debounced)}`, { signal: controller.signal })
+      fetch(`${path}?limit=${MAX_RESULTS}&q=${encodeURIComponent(debounced)}`, { signal: controller.signal })
         .then((r) => r.json())
         .then((json) => (json.success ? json.data.slice(0, MAX_RESULTS) : []));
 
-    Promise.all([get("/api/search") as Promise<Lieu[]>, get("/api/events") as Promise<Evenement[]>])
+    Promise.all([get("/api/guide") as Promise<LieuListe[]>, get("/api/events") as Promise<Evenement[]>])
       .then(([venues, events]) => {
         setActive(-1);
         setFound({
@@ -84,9 +91,7 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
             id: v.id,
             href: `/lieu/${v.slug}`,
             title: v.nom,
-            detail: [v.type === "club" ? tLieu("type_club") : tLieu("type_bar"), streetOf(v.adresse), cityOf(v.arrondissement)]
-              .filter(Boolean)
-              .join(", "),
+            detail: [kind(v), placeLine(v)].filter(Boolean).join(", "),
           })),
           events: events.map((e) => ({
             id: e.id,
@@ -110,7 +115,7 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
         if (!controller.signal.aborted) setFound({ query: debounced, venues: [], events: [] });
       });
     return () => controller.abort();
-  }, [debounced, locale, tLieu]);
+  }, [debounced, locale]);
 
   const current = searching && found?.query === debounced ? found : null;
   const all = current ? [...current.venues, ...current.events] : [];
@@ -197,7 +202,12 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
             spellCheck={false}
             className="h-14 min-w-0 flex-1 bg-transparent px-3 text-lg outline-none placeholder:text-muted-foreground"
           />
-          <button type="button" onClick={onClose} aria-label={t("close")} className="grid size-14 place-items-center hover:bg-secondary">
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label={t("close")}
+            className="grid size-14 place-items-center hover:bg-secondary"
+          >
             <X className="size-5" />
           </button>
         </div>
