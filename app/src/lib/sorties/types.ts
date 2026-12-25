@@ -18,7 +18,8 @@ export const LIMITS = {
   apports: 60,
   article: 60,
   depenses: 30,
-  articles: 60,
+  /** One less than the database allows: the last entry says who shares (depense-json.ts) */
+  articles: 59,
   /** 5,000 euros */
   centimes: 500_000,
   /** How far ahead a date can be, in days */
@@ -53,6 +54,8 @@ export interface ParticipantPublic {
   readonly prenom: string;
   readonly reponse: Reponse;
   readonly votes: Votes;
+  /** Said yes, but had not picked the day since settled: neither counted nor asked to pay */
+  readonly aReconfirmer: boolean;
 }
 
 /** Outings where people bring things and share the cost. */
@@ -80,6 +83,12 @@ export interface DepensePublique {
   readonly centimes: number;
   /** The lines of the receipt, when it was scanned */
   readonly articles: readonly Article[];
+  /** Who shares it, by id; null for an expense saved before the names were kept */
+  readonly pour: readonly string[] | null;
+  /** Those who were coming and were left out on purpose */
+  readonly hors: readonly string[];
+  /** Money given back by `payeurId` to the only person of `pour`, not a purchase */
+  readonly remboursement: boolean;
 }
 
 export interface MessagePublic {
@@ -106,6 +115,8 @@ export interface SortiePublique {
   readonly dateRetenue: string | null;
   readonly lieuRetenu: string | null;
   readonly close: boolean;
+  /** The day has passed: answers no longer change, the accounts still do */
+  readonly passee: boolean;
   readonly revision: number;
   readonly expireLe: string;
   readonly modifieLe: string;

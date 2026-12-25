@@ -90,6 +90,7 @@ export const apportSchema = z.strictObject({
 });
 export const priseSchema = z.strictObject({ auteur: z.uuid(), jApporte: z.boolean() });
 
+const people = z.array(z.uuid()).max(LIMITS.participants);
 const centimes = z.int().min(1).max(LIMITS.centimes);
 export const depenseSchema = z.strictObject({
   auteur: z.uuid(),
@@ -100,5 +101,9 @@ export const depenseSchema = z.strictObject({
     .array(z.strictObject({ nom: line(LIMITS.article), centimes: z.int().min(-LIMITS.centimes).max(LIMITS.centimes) }))
     .max(LIMITS.articles)
     .default([]),
+  /** Those who share it; without it, everyone who is coming */
+  pour: people.min(1).optional(),
 });
+export const partSchema = z.strictObject({ pour: people.min(1) });
+export const remboursementSchema = z.strictObject({ de: z.uuid(), a: z.uuid(), centimes });
 export type DepenseInput = Omit<z.input<typeof depenseSchema>, "auteur">;

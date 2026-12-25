@@ -79,6 +79,10 @@ export function createMemoryStore(): SortieStore {
       if (depenses.length >= LIMITS.depenses) throw new SortieError("liste_pleine");
       depenses.push(depense);
     },
+    async updateDepense(code, depense) {
+      const row = find(code);
+      row.depenses = row.depenses.map((d) => (d.id === depense.id ? depense : d));
+    },
     async removeDepense(code, id) {
       const row = find(code);
       row.depenses = row.depenses.filter((d) => d.id !== id);

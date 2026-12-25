@@ -41,7 +41,7 @@ export interface SortieLue {
 }
 
 export type SortiePatch = Partial<Omit<SortieRow, "code" | "cleHash" | "organisateur" | "organisateurId" | "evenement" | "formule">>;
-export type ParticipantPatch = Partial<Omit<ParticipantRow, "id" | "cleHash">>;
+export type ParticipantPatch = Partial<Omit<ParticipantRow, "id">>;
 
 /**
  * Where outings are kept. It stores and nothing else: who may do what is
@@ -66,6 +66,8 @@ export interface SortieStore {
   setApport(code: string, id: string, parId: string | null): Promise<void>;
   removeApport(code: string, id: string): Promise<void>;
   addDepense(code: string, depense: DepensePublique): Promise<void>;
+  /** Changes who shares it. */
+  updateDepense(code: string, depense: DepensePublique): Promise<void>;
   removeDepense(code: string, id: string): Promise<void>;
   /** Deletes the outings whose last day is before `today`; returns how many. */
   purge(today: string): Promise<number>;

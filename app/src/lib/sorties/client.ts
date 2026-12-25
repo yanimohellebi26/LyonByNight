@@ -1,6 +1,6 @@
 import { ERREURS, type Erreur } from "./erreurs";
 import type { Creation, Gestion, Modification, ReponseInput, DepenseInput } from "./schema";
-import type { Ticket } from "./partage";
+import type { Remboursement, Ticket } from "./partage";
 import type { SortiePublique } from "./types";
 
 export type Result<T> = { readonly ok: true; readonly data: T } | { readonly ok: false; readonly error: Erreur | "reseau" };
@@ -35,8 +35,9 @@ export const sortiesApi = {
   read: (code: string, key?: string) => call<SortiePublique>("GET", `/${code}`, { key }),
   manage: (code: string, key: string, body: Gestion) => call<SortiePublique>("PATCH", `/${code}`, { body, key }),
   remove: (code: string, key: string) => call<null>("DELETE", `/${code}`, { key }),
-  answer: (code: string, body: ReponseInput) =>
-    call<{ participant: Keys; sortie: SortiePublique }>("POST", `/${code}/reponses`, { body }),
+  /** With the organiser's key: for someone who cannot answer themselves */
+  answer: (code: string, body: ReponseInput, key?: string) =>
+    call<{ participant: Keys; sortie: SortiePublique }>("POST", `/${code}/reponses`, { body, key }),
   change: (code: string, { id, cle }: Keys, body: Modification) =>
     call<SortiePublique>("PATCH", `/${code}/reponses/${id}`, { body, key: cle }),
   write: (code: string, { id, cle }: Keys, texte: string) =>
@@ -53,6 +54,11 @@ export const sortiesApi = {
     call<Ticket>("POST", `/${code}/ticket?auteur=${id}`, { photo, key: cle }),
   spend: (code: string, { id, cle }: Keys, depense: DepenseInput) =>
     call<SortiePublique>("POST", `/${code}/depenses`, { body: { auteur: id, ...depense }, key: cle }),
+  /** Who shares an expense already written */
+  shareSpend: (code: string, depense: string, key: string, pour: string[]) =>
+    call<SortiePublique>("PATCH", `/${code}/depenses/${depense}`, { body: { pour }, key }),
+  payBack: (code: string, key: string, refund: Remboursement) =>
+    call<SortiePublique>("POST", `/${code}/remboursements`, { body: refund, key }),
   unspend: (code: string, depense: string, key: string) =>
     call<SortiePublique>("DELETE", `/${code}/depenses/${depense}`, { key }),
   withdraw: (code: string, id: string, key: string) => call<SortiePublique>("DELETE", `/${code}/reponses/${id}`, { key }),

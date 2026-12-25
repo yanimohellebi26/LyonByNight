@@ -5,6 +5,7 @@ import { sortieEntries } from "./calendrier";
 import { CODE_PATTERN, hashKey, keyMatches, newCode, newKey } from "./cles";
 import type { Erreur } from "./erreurs";
 import {
+  addDepense,
   answer,
   changeAnswer,
   checkOrganiser,
@@ -189,10 +190,13 @@ describe("managing", () => {
 
   it("forgets the choice and the votes of an option taken away", async () => {
     const { code, cle } = await create();
+    await answer(store, code, { prenom: "Tom", reponse: "oui", dates: [d1, d2] });
     await manageSortie(store, code, cle, { dateRetenue: d1 });
     const sortie = await manageSortie(store, code, cle, { dates: [d2, d3] });
     expect(sortie.dateRetenue).toBeNull();
-    expect(sortie.participants[0].votes.dates).toEqual([d2]);
+    expect(sortie.participants[1].votes.dates).toEqual([d2]);
+    // The organiser's own: what they propose suits them.
+    expect(sortie.participants[0].votes.dates).toEqual([d2, d3]);
   });
 
   it("keeps a place typed by hand, with its votes, through a change", async () => {
@@ -218,6 +222,31 @@ describe("managing", () => {
     const { code, cle } = await create();
     await deleteSortie(store, code, cle);
     await refused(readSortie(store, code), "introuvable");
+  });
+});
+
+describe("once the day has passed", () => {
+  it("answers stop at six the next morning, except those the organiser adds; the accounts stay open", async () => {
+    const { code, cle } = await create({ dates: [d1, d2] });
+    const tom = (await answer(store, code, { prenom: "Tom", reponse: "oui", dates: [d1] })).participant;
+    await manageSortie(store, code, cle, { dateRetenue: d1 });
+    vi.useFakeTimers({ now: new Date(`${addDays(d1, 1)}T02:00:00+01:00`) });
+    try {
+      expect((await answer(store, code, { prenom: "Tard", reponse: "oui" })).sortie.passee).toBe(false);
+      vi.setSystemTime(new Date(`${addDays(d1, 1)}T07:30:00+01:00`));
+      expect((await readSortie(store, code)).passee).toBe(true);
+      await refused(answer(store, code, { prenom: "Léa", reponse: "oui" }), "passee");
+      await refused(changeAnswer(store, code, tom.id, tom.cle, { reponse: "non" }), "passee");
+      await refused(answer(store, code, { prenom: "Léa", reponse: "oui" }, tom.cle), "cle");
+      const { sortie } = await answer(store, code, { prenom: "Léa", reponse: "oui" }, cle);
+      expect(sortie.participants.at(-1)).toMatchObject({ prenom: "Léa", aReconfirmer: false });
+      await addDepense(store, code, tom.cle, { auteur: tom.id, libelle: "Taxi", centimes: 1200 });
+      await writeMessage(store, code, tom.cle, { auteur: tom.id, texte: "Merci !" });
+      // Put off to another day, it opens again.
+      expect((await manageSortie(store, code, cle, { dateRetenue: d2 })).passee).toBe(false);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });
 

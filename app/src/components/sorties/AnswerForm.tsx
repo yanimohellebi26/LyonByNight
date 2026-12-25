@@ -4,11 +4,11 @@ import { useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Check } from "lucide-react";
 import { forgetSortie, lastName, rememberName, rememberSortie, useInBrowser } from "@/hooks/useMesSorties";
-import { formatDay } from "@/lib/calendar/paris";
+import { formatDay, longDay } from "@/lib/calendar/paris";
 import { sortiesApi, type Keys } from "@/lib/sorties/client";
 import type { Erreur } from "@/lib/sorties/erreurs";
 import { hasContact, hasLink } from "@/lib/sorties/texte";
-import { LIMITS, REPONSES, type Reponse, type SortiePublique } from "@/lib/sorties/types";
+import { decided, LIMITS, REPONSES, type Reponse, type SortiePublique } from "@/lib/sorties/types";
 import { CHOSEN, FIELD, LABEL, UNCHOSEN } from "./styles";
 
 interface AnswerFormProps {
@@ -44,7 +44,9 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
   const pending = useRef(0);
 
   const name = typedName ?? saved?.prenom ?? (inBrowser ? lastName() : "");
-  const reponse = draft.reponse ?? saved?.reponse ?? null;
+  /* A yes for another day than the one settled: the question is asked again. */
+  const again = saved?.aReconfirmer && !draft.reponse ? decided(sortie).date : null;
+  const reponse = draft.reponse ?? (again ? null : (saved?.reponse ?? null));
   const dates = draft.dates ?? saved?.votes.dates ?? [];
   const lieux = draft.lieux ?? saved?.votes.lieux ?? [];
   const openDays = sortie.dates.length > 1 && !sortie.dateRetenue;
@@ -133,7 +135,7 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
       (p) => p.reponse !== "non" && p.id !== mine?.id && p.votes[kind].includes(item)
     ).length + (saved && reponse !== "non" && (kind === "dates" ? dates : lieux).includes(item) ? 1 : 0);
 
-  const status = error
+  const status = error || again
     ? null
     : state === "saving"
       ? t("saving")
@@ -149,7 +151,7 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
     return (
       <div>
         <h2 className="text-3xl md:text-4xl">{t("closed_title")}</h2>
-        <p className="mt-2 text-lg">{saved ? t(`closed_${LABELS[saved.reponse]}`) : t("closed_text")}</p>
+        <p className="mt-2 text-lg">{saved ? t(saved.aReconfirmer ? "closed_other_day" : `closed_${LABELS[saved.reponse]}`) : t("closed_text")}</p>
       </div>
     );
   }
@@ -166,6 +168,11 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
       className="space-y-6"
       data-testid="answer-form"
     >
+      {again && (
+        <p role="status" className="border-l-4 border-signal pl-4 text-lg" data-testid="reconfirm">
+          {t("confirm_day", { date: longDay(again, locale) })}
+        </p>
+      )}
       <div>
         <label htmlFor={`${id}-name`} className={LABEL}>
           {t("your_name")}
@@ -199,7 +206,7 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
               }`}
             >
               {saved && reponse === choice && <Check className="size-5 shrink-0" strokeWidth={3} aria-hidden="true" />}
-              {t(LABELS[choice])}
+              {again && choice === "oui" ? t("yes_anyway") : t(LABELS[choice])}
             </button>
           ))}
         </div>

@@ -4,6 +4,8 @@ import { addDays, parisToday } from "@/lib/calendar/paris";
 import { CODE_PATTERN, hashKey, keyMatches, newCode, newKey } from "./cles";
 import { SortieError } from "./erreurs";
 import { resolveLieu, withHours } from "./lieux";
+import { partager } from "./partage";
+import { isOver, mustReconfirm, presents } from "./presence";
 import {
   apportSchema,
   creationSchema,
@@ -11,12 +13,14 @@ import {
   gestionSchema,
   messageSchema,
   modificationSchema,
+  partSchema,
   priseSchema,
+  remboursementSchema,
   reponseSchema,
   type LieuInput,
 } from "./schema";
 import type { ParticipantRow, SortieLue, SortieRow, SortieStore } from "./store";
-import { expiryOf, LIMITS, type SortieLieu, type SortiePublique, type Votes } from "./types";
+import { decided, expiryOf, LIMITS, type SortieLieu, type SortiePublique, type Votes } from "./types";
 import type { z } from "zod";
 
 /** The rules of an outing: who may read, answer, change. Every route goes through here. */
@@ -57,6 +61,7 @@ function toPublic({ sortie, participants, messages, apports, depenses }: SortieL
     dateRetenue: sortie.dateRetenue,
     lieuRetenu: sortie.lieuRetenu,
     close: sortie.close,
+    passee: isOver(sortie),
     revision: sortie.revision,
     expireLe: sortie.expireLe,
     modifieLe: sortie.modifieLe,
@@ -65,6 +70,7 @@ function toPublic({ sortie, participants, messages, apports, depenses }: SortieL
       prenom: p.prenom,
       reponse: p.reponse,
       votes: validVotes(p.votes, sortie),
+      aReconfirmer: mustReconfirm(p, sortie),
     })),
     formule: sortie.formule,
     messages,
@@ -148,7 +154,8 @@ export async function checkOrganiser(store: SortieStore, code: string, key: stri
 }
 
 export async function manageSortie(store: SortieStore, code: string, key: string | null, input: unknown) {
-  const { sortie } = await load(store, code);
+  const lue = await load(store, code);
+  const { sortie } = lue;
   requireOrganiser(sortie, key);
   const { lieux: lieuInputs, ...changes } = parse(gestionSchema, input);
 
@@ -175,7 +182,32 @@ export async function manageSortie(store: SortieStore, code: string, key: string
     revision: sortie.revision + 1,
     modifieLe: new Date().toISOString(),
   });
-  return readSortie(store, code);
+
+  // A day the organiser adds or settles suits them, as those they proposed at first.
+  const host = lue.participants.find((p) => p.id === sortie.organisateurId);
+  const added = [...dates.filter((d) => !sortie.dates.includes(d)), ...(newDate ? [newDate] : [])];
+  if (host && added.some((d) => !host.votes.dates.includes(d))) {
+    const suits = new Set([...host.votes.dates, ...added]);
+    await store.updateParticipant(code, host.id, { votes: { ...host.votes, dates: dates.filter((d) => suits.has(d)) } });
+  }
+  const next = await readSortie(store, code);
+  return (await followDay(store, toPublic(lue), next)) ? readSortie(store, code) : next;
+}
+
+/** Another day is another group: the expenses already written follow it. True when one changed. */
+async function followDay(store: SortieStore, before: SortiePublique, after: SortiePublique): Promise<boolean> {
+  const came = presents(before.participants).map((p) => p.id);
+  const come = presents(after.participants).map((p) => p.id);
+  const gone = came.filter((id) => !come.includes(id));
+  const back = come.filter((id) => !came.includes(id));
+  if (gone.length + back.length === 0) return false;
+  const kept = after.depenses.filter((d) => d.pour && !d.remboursement);
+  for (const depense of kept) {
+    const { pour, hors } = depense;
+    const names = [...pour!.filter((id) => !gone.includes(id)), ...back.filter((id) => !hors.includes(id) && !pour!.includes(id))];
+    await store.updateDepense(after.code, { ...depense, pour: names });
+  }
+  return kept.length > 0;
 }
 
 export async function deleteSortie(store: SortieStore, code: string, key: string | null): Promise<void> {
@@ -183,9 +215,23 @@ export async function deleteSortie(store: SortieStore, code: string, key: string
   await store.remove(code);
 }
 
-export async function answer(store: SortieStore, code: string, input: unknown) {
-  const { sortie, participants } = await load(store, code);
+/** The day a "yes" is for, once there is only one: whoever answers after the choice has seen it. */
+const withDay = (dates: readonly string[], sortie: SortieRow): readonly string[] => {
+  const { date } = decided(sortie);
+  const known = dates.filter((d) => sortie.dates.includes(d));
+  return date && !known.includes(date) ? [...known, date] : known;
+};
+
+function requireOpen(sortie: SortieRow) {
+  if (isOver(sortie)) throw new SortieError("passee");
   if (sortie.close) throw new SortieError("close");
+}
+
+/** With the organiser's key, adds someone who has no phone at hand, even once the answers are closed. */
+export async function answer(store: SortieStore, code: string, input: unknown, key: string | null = null) {
+  const { sortie, participants } = await load(store, code);
+  if (key) requireOrganiser(sortie, key);
+  else requireOpen(sortie);
   const { prenom, reponse, dates, lieux } = parse(reponseSchema, input);
   if (participants.length >= LIMITS.participants) throw new SortieError("complet");
 
@@ -195,7 +241,7 @@ export async function answer(store: SortieStore, code: string, input: unknown) {
     cleHash: hashKey(participant.cle),
     prenom,
     reponse,
-    votes: validVotes({ dates, lieux }, sortie),
+    votes: validVotes({ dates: reponse === "oui" ? withDay(dates, sortie) : dates, lieux }, sortie),
   });
   return { participant, sortie: await readSortie(store, code) };
 }
@@ -211,13 +257,18 @@ export async function changeAnswer(store: SortieStore, code: string, id: string,
   const { sortie, participants } = await load(store, code);
   const participant = findParticipant(participants, id);
   if (!keyMatches(key, participant.cleHash)) throw new SortieError("cle");
-  if (sortie.close) throw new SortieError("close");
+  requireOpen(sortie);
   const { prenom, reponse, dates, lieux } = parse(modificationSchema, input);
+  // Votes for a day since taken away stay as they are: they show that this "yes" was for another day.
+  const days = dates ? dates.filter((d) => sortie.dates.includes(d)) : participant.votes.dates;
   await store.updateParticipant(code, id, {
     ...(prenom !== undefined && { prenom }),
     ...(reponse !== undefined && { reponse }),
-    ...((dates || lieux) && {
-      votes: validVotes({ dates: dates ?? participant.votes.dates, lieux: lieux ?? participant.votes.lieux }, sortie),
+    ...((dates || lieux || reponse === "oui") && {
+      votes: {
+        dates: reponse === "oui" ? withDay(days, sortie) : days,
+        lieux: validVotes({ dates: [], lieux: lieux ?? participant.votes.lieux }, sortie).lieux,
+      },
     }),
   });
   return readSortie(store, code);
@@ -227,10 +278,13 @@ export async function changeAnswer(store: SortieStore, code: string, id: string,
 export async function removeAnswer(store: SortieStore, code: string, id: string, key: string | null) {
   const { sortie, participants, depenses } = await load(store, code);
   const participant = findParticipant(participants, id);
-  if (!keyMatches(key, participant.cleHash) && !keyMatches(key, sortie.cleHash)) throw new SortieError("cle");
+  const host = keyMatches(key, sortie.cleHash);
+  if (!host && !keyMatches(key, participant.cleHash)) throw new SortieError("cle");
   if (id === sortie.organisateurId) throw new SortieError("invalide");
   // The others would no longer know whom to pay back.
-  if (depenses.some((d) => d.payeurId === id)) throw new SortieError("a_paye");
+  if (depenses.some((d) => d.payeurId === id || (d.remboursement && d.pour?.includes(id)))) throw new SortieError("a_paye");
+  // Leaving would make the others pay more: that is for the organiser to decide.
+  if (!host && depenses.some((d) => d.pour?.includes(id))) throw new SortieError("partage_depense");
   await store.removeParticipant(code, id);
   return readSortie(store, code);
 }
@@ -301,22 +355,78 @@ export async function removeApport(store: SortieStore, code: string, id: string,
 
 /** Before a receipt is sent to the model: only someone on the page of such an outing may ask. */
 export async function checkBuyer(store: SortieStore, code: string, id: string, key: string | null): Promise<void> {
-  requireAuthor(await loadShared(store, code), id, key);
+  requireAuthor(await load(store, code), id, key);
+}
+
+/** Those meant by an expense, all on the page; whoever said no is not asked to pay unless they already did. */
+function checkSharers({ participants }: SortieLue, pour: readonly string[], known: readonly string[] = []) {
+  const allowed = participants.filter((p) => p.reponse !== "non" || known.includes(p.id)).map((p) => p.id);
+  if (pour.some((id) => !allowed.includes(id))) throw new SortieError("comptes_changes");
+}
+
+/** The names are written down: `hors` holds those who were coming and are left out. */
+function split(lue: SortieLue, chosen?: readonly string[]) {
+  const come = presents(toPublic(lue).participants).map((p) => p.id);
+  const pour = [...new Set(chosen ?? come)];
+  return { pour, hors: come.filter((id) => !pour.includes(id)) };
 }
 
 /** One says what one paid oneself, never what someone else did. */
 export async function addDepense(store: SortieStore, code: string, key: string | null, input: unknown) {
-  const { auteur, libelle, centimes, articles } = parse(depenseSchema, input);
-  requireAuthor(await loadShared(store, code), auteur, key);
-  await store.addDepense(code, { id: randomUUID(), payeurId: auteur, libelle, centimes, articles });
+  const { auteur, libelle, centimes, articles, pour } = parse(depenseSchema, input);
+  const lue = await load(store, code);
+  requireAuthor(lue, auteur, key);
+  if (pour) checkSharers(lue, pour);
+  await store.addDepense(code, {
+    id: randomUUID(),
+    payeurId: auteur,
+    libelle,
+    centimes,
+    articles,
+    ...split(lue, pour),
+    remboursement: false,
+  });
+  return readSortie(store, code);
+}
+
+/** Who shares an expense: changed by its buyer or by the organiser, never by an answer. */
+export async function shareDepense(store: SortieStore, code: string, id: string, key: string | null, input: unknown) {
+  const { pour } = parse(partSchema, input);
+  const lue = await load(store, code);
+  const depense = lue.depenses.find((d) => d.id === id && !d.remboursement);
+  if (!depense) throw new SortieError("introuvable");
+  requireOneOf(lue, [depense.payeurId], key);
+  checkSharers(lue, pour, depense.pour ?? []);
+  await store.updateDepense(code, { ...depense, ...split(lue, pour) });
+  return readSortie(store, code);
+}
+
+/** "Paid back", said by either of the two or by the organiser, for an amount the accounts ask for. */
+export async function payBack(store: SortieStore, code: string, key: string | null, input: unknown) {
+  const { de, a, centimes } = parse(remboursementSchema, input);
+  const lue = await load(store, code);
+  requireOneOf(lue, [de, a], key);
+  // Already noted from another phone, or an expense has just been added.
+  const due = partager(toPublic(lue)).remboursements.some((r) => r.de === de && r.a === a && r.centimes === centimes);
+  if (!due) throw new SortieError("comptes_changes");
+  await store.addDepense(code, {
+    id: randomUUID(),
+    payeurId: de,
+    libelle: "↩",
+    centimes,
+    articles: [],
+    pour: [a],
+    hors: [],
+    remboursement: true,
+  });
   return readSortie(store, code);
 }
 
 export async function removeDepense(store: SortieStore, code: string, id: string, key: string | null) {
-  const lue = await loadShared(store, code);
+  const lue = await load(store, code);
   const depense = lue.depenses.find((d) => d.id === id);
   if (!depense) throw new SortieError("introuvable");
-  requireOneOf(lue, [depense.payeurId], key);
+  requireOneOf(lue, [depense.payeurId, ...(depense.remboursement ? (depense.pour ?? []) : [])], key);
   await store.removeDepense(code, id);
   return readSortie(store, code);
 }

@@ -4,13 +4,14 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { X } from "lucide-react";
 import { formatDay } from "@/lib/calendar/paris";
-import type { ParticipantPublic, Reponse, SortiePublique } from "@/lib/sorties/types";
+import type { ParticipantPublic, SortiePublique } from "@/lib/sorties/types";
 
 const GROUPS = [
-  ["oui", "coming"],
-  ["peut-etre", "maybe_coming"],
-  ["non", "not_coming"],
-] as const satisfies readonly (readonly [Reponse, string])[];
+  ["coming", (p) => p.reponse === "oui" && !p.aReconfirmer],
+  ["to_confirm", (p) => p.aReconfirmer],
+  ["maybe_coming", (p) => p.reponse === "peut-etre"],
+  ["not_coming", (p) => p.reponse === "non"],
+] as const satisfies readonly (readonly [string, (p: ParticipantPublic) => boolean])[];
 
 interface WhoComesProps {
   readonly sortie: SortiePublique;
@@ -41,15 +42,16 @@ export function WhoComes({ sortie, meId, onRemove }: WhoComesProps) {
         {t("who")}
       </h2>
       <div className="space-y-6">
-        {GROUPS.map(([reponse, key]) => {
-          const people = sortie.participants.filter((p) => p.reponse === reponse);
+        {GROUPS.map(([key, belongs]) => {
+          const people = sortie.participants.filter(belongs);
           if (people.length === 0) return null;
           return (
-            <div key={reponse}>
+            <div key={key} data-testid={key}>
               <h3 className="flex items-baseline gap-2 border-b border-border pb-1 text-lg font-semibold">
                 <span className="font-display text-3xl font-extrabold leading-none">{people.length}</span>
                 {t(key, { count: people.length })}
               </h3>
+              {key === "to_confirm" && <p className="mt-1 text-muted-foreground">{t("to_confirm_text")}</p>}
               <ul>
                 {people.map((p) => (
                   <li key={p.id} className="flex min-h-11 items-center justify-between gap-3 border-b">

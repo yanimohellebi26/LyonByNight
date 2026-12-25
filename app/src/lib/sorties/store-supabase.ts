@@ -1,7 +1,7 @@
 import { createClient, type PostgrestError } from "@supabase/supabase-js";
+import { packExpense, unpackExpense } from "./depense-json";
 import { SortieError } from "./erreurs";
 import type { ParticipantPatch, ParticipantRow, SortiePatch, SortieRow, SortieStore } from "./store";
-import type { DepensePublique } from "./types";
 
 /** Tables of supabase/migrations/010_sorties.sql and 012, closed to every key but the service one. */
 const SORTIES = "sorties";
@@ -51,7 +51,8 @@ const toParticipant = (row: Record<string, unknown>): ParticipantRow => ({
   votes: { dates: row.vote_dates as string[], lieux: row.vote_lieux as string[] },
 });
 
-const participantColumns = ({ prenom, reponse, votes }: ParticipantPatch) => ({
+const participantColumns = ({ cleHash, prenom, reponse, votes }: ParticipantPatch) => ({
+  ...(cleHash !== undefined && { cle_hash: cleHash }),
   ...(prenom !== undefined && { prenom }),
   ...(reponse !== undefined && { reponse }),
   ...(votes && { vote_dates: votes.dates, vote_lieux: votes.lieux }),
@@ -74,7 +75,7 @@ export function createSupabaseStore(url: string, serviceKey: string): SortieStor
   const db = createClient(url, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
 
   const insertParticipant = async (code: string, p: ParticipantRow) =>
-    check((await db.from(PARTICIPANTS).insert({ id: p.id, sortie: code, cle_hash: p.cleHash, ...participantColumns(p) })).error);
+    check((await db.from(PARTICIPANTS).insert({ id: p.id, sortie: code, ...participantColumns(p) })).error);
 
   return {
     async create(sortie, organisateur) {
@@ -94,6 +95,7 @@ export function createSupabaseStore(url: string, serviceKey: string): SortieStor
       if (!data) return null;
       const row = data as unknown as Record<string, unknown>;
       const rows = (list: string) => row[list] as Record<string, unknown>[];
+      const people = rows(PARTICIPANTS).map((p) => p.id as string);
       return {
         sortie: toSortie(row),
         participants: rows(PARTICIPANTS).map(toParticipant),
@@ -114,7 +116,7 @@ export function createSupabaseStore(url: string, serviceKey: string): SortieStor
           payeurId: d.payeur as string,
           libelle: d.libelle as string,
           centimes: d.centimes as number,
-          articles: d.articles as DepensePublique["articles"],
+          ...unpackExpense(d.articles as Parameters<typeof unpackExpense>[0], people),
         })),
       };
     },
@@ -151,8 +153,14 @@ export function createSupabaseStore(url: string, serviceKey: string): SortieStor
     async removeApport(code, id) {
       check((await db.from(APPORTS).delete().eq("sortie", code).eq("id", id)).error);
     },
-    async addDepense(code, { id, payeurId, libelle, centimes, articles }) {
-      check((await db.from(DEPENSES).insert({ id, sortie: code, payeur: payeurId, libelle, centimes, articles })).error);
+    async addDepense(code, depense) {
+      const { id, payeurId, libelle, centimes } = depense;
+      const row = { id, sortie: code, payeur: payeurId, libelle, centimes, articles: packExpense(depense) };
+      check((await db.from(DEPENSES).insert(row)).error);
+    },
+    async updateDepense(code, depense) {
+      const change = { articles: packExpense(depense) };
+      check((await db.from(DEPENSES).update(change).eq("sortie", code).eq("id", depense.id)).error);
     },
     async removeDepense(code, id) {
       check((await db.from(DEPENSES).delete().eq("sortie", code).eq("id", id)).error);
