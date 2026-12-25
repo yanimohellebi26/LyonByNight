@@ -151,6 +151,10 @@ export function MentionsFr() {
               navigateur jusqu&apos;à ce que vous les effaciez.
             </li>
             <li>
+              <strong>lyon-night-hors-ligne</strong> : l&apos;adresse, les horaires et le téléphone de vos favoris, pour
+              les lire sans réseau. Cette copie disparaît quand vous retirez vos favoris.
+            </li>
+            <li>
               <strong>lyon-night-sorties</strong> et <strong>lyon-night-prenom</strong> : les sorties que vous avez
               créées ou rejointes, avec les clés qui permettent de les modifier, et le dernier prénom saisi. Ils restent
               dans votre navigateur jusqu&apos;à ce que vous les effaciez.

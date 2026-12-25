@@ -10,6 +10,7 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { ChatPanel } from "@/components/chat/ChatPanel";
 import { ChatProvider } from "@/components/chat/ChatProvider";
 import { ThemeSync } from "@/components/layout/ThemeSync";
+import { KeepFavorites } from "@/components/pwa/KeepFavorites";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
 import { FONTS } from "../fonts";
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
             <BottomNav />
             <ChatPanel />
             <ServiceWorkerRegister />
+            <KeepFavorites />
             <InstallPrompt />
           </ChatProvider>
           </NuqsAdapter>

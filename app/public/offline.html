@@ -3,43 +3,107 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
   <title>Hors ligne, Lyon Night Guide</title>
   <style>
-    body {
-      margin: 0;
-      padding: 2rem 1.25rem;
-      background: #EDEFEE;
-      color: #23309E;
-      font: 1.1rem/1.5 "Sofia Sans", system-ui, sans-serif;
-    }
-    main { max-width: 34rem; margin: 12vh auto 0; border-top: 2px solid; }
-    h1 { margin: 1rem 0 .5rem; font-size: 2.5rem; line-height: 1; }
-    button {
-      min-height: 44px;
-      padding: 0 1.25rem;
-      border: 0;
-      border-radius: 3px;
-      background: #23309E;
-      color: #EDEFEE;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
+    :root { --fond: #FFFFFF; --texte: #24121F; --discret: #695562; --trait: #E6D9E0; --bouton: #C4124A; --sur-bouton: #FFFFFF; }
+    .nuit { --fond: #170D15; --texte: #F6EAF0; --discret: #BDA5B2; --trait: #432F3C; --bouton: #FF7FA3; --sur-bouton: #2A0514; }
+    body { margin: 0; padding: 1.25rem 1.25rem 4rem; background: var(--fond); color: var(--texte); font: 1.05rem/1.5 "Sofia Sans", system-ui, sans-serif; }
+    main { max-width: 40rem; margin: 0 auto; }
+    .site { margin: 0 0 3rem; color: var(--bouton); font-size: 1.25rem; font-weight: 800; }
+    h1 { margin: 0 0 .5rem; font-size: 2.5rem; line-height: 1; }
+    h2 { margin: 3rem 0 .75rem; font-size: 1.75rem; line-height: 1.1; }
+    h3 { margin: 0; font-size: 1.2rem; line-height: 1.25; }
+    ul { margin: 0; padding: 0; list-style: none; }
+    li { padding: .9rem 0; border-top: 1px solid var(--trait); }
+    li p, dl { margin: .15rem 0 0; }
+    dl { display: grid; grid-template-columns: auto 1fr; gap: 0 1rem; color: var(--discret); }
+    dd { margin: 0; }
+    .discret { color: var(--discret); }
+    a { display: inline-flex; min-height: 44px; align-items: center; color: inherit; text-underline-offset: 4px; }
+    button { min-height: 44px; padding: 0 1.25rem; border: 0; border-radius: 999px; background: var(--bouton); color: var(--sur-bouton); font: inherit; font-weight: 600; cursor: pointer; }
+    :focus-visible { outline: 3px solid var(--bouton); outline-offset: 2px; }
   </style>
 </head>
 <body>
   <main>
+    <p class="site">Lyon Night Guide</p>
     <h1 id="title">Vous êtes hors ligne</h1>
     <p id="message">La page n'a pas pu être chargée. Vérifiez votre connexion, puis réessayez.</p>
     <button onclick="window.location.reload()" id="retry">Réessayer</button>
+    <div id="kept"></div>
   </main>
   <script>
-    if (navigator.language && !navigator.language.startsWith('fr')) {
-      document.getElementById('title').textContent = 'You are offline';
-      document.getElementById('message').textContent = 'The page could not be loaded. Check your connection, then try again.';
-      document.getElementById('retry').textContent = 'Try again';
-      document.documentElement.lang = 'en';
-    }
+    (function () {
+      var path = location.pathname.split('/')[1];
+      var cookie = (document.cookie.match(/(?:^|; )NEXT_LOCALE=(fr|en)/) || [])[1];
+      var lang = path === 'fr' || path === 'en' ? path : cookie || (/^fr/.test(navigator.language || 'fr') ? 'fr' : 'en');
+      var T = {
+        fr: { outings: 'Vos sorties', places: 'Vos favoris', open: 'date à choisir', by: 'organisée par ', none: 'horaires non connus', copy: 'Copie du ', check: '. Horaires d\'une semaine ordinaire, à vérifier un jour férié.' },
+        en: { outings: 'Your outings', places: 'Your favourites', open: 'date to be chosen', by: 'organised by ', none: 'hours not known', copy: 'Copied on ', check: '. Hours of an ordinary week: check on a public holiday.' }
+      }[lang];
+      if (lang === 'en') {
+        document.documentElement.lang = 'en';
+        document.title = 'Offline, Lyon Night Guide';
+        document.getElementById('title').textContent = 'You are offline';
+        document.getElementById('message').textContent = 'The page could not be loaded. Check your connection, then try again.';
+        document.getElementById('retry').textContent = 'Try again';
+      }
+
+      function read(key) {
+        try { return JSON.parse(localStorage.getItem(key) || 'null'); } catch (e) { return null; }
+      }
+      function add(parent, tag, text, className) {
+        var el = document.createElement(tag);
+        if (text) el.textContent = text;
+        if (className) el.className = className;
+        parent.appendChild(el);
+        return el;
+      }
+      function day(iso) {
+        return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : 'fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' }).format(new Date(iso + 'T12:00:00Z'));
+      }
+
+      try {
+        if (localStorage.getItem('lng-theme') === 'dark') document.documentElement.className = 'nuit';
+        var kept = document.getElementById('kept');
+        var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
+
+        var outings = read('lyon-night-sorties');
+        outings = (Array.isArray(outings) ? outings : [])
+          .filter(function (s) { return s && s.titre && (s.date ? s.date >= today : s.expireLe >= today); })
+          .sort(function (a, b) { return String(a.date || a.premiere) < String(b.date || b.premiere) ? -1 : 1; });
+        if (outings.length) {
+          add(kept, 'h2', T.outings);
+          var list = add(kept, 'ul');
+          outings.forEach(function (s) {
+            var li = add(list, 'li');
+            add(li, 'h3', s.titre);
+            add(li, 'p', (s.date ? day(s.date) : T.open) + (s.heure ? ', ' + s.heure : ''));
+            if (s.organisateur) add(li, 'p', T.by + s.organisateur, 'discret');
+          });
+        }
+
+        var copy = read('lyon-night-hors-ligne');
+        if (copy && Array.isArray(copy.lieux) && copy.lieux.length) {
+          add(kept, 'h2', T.places);
+          var places = add(kept, 'ul');
+          copy.lieux.forEach(function (l) {
+            var li = add(places, 'li');
+            add(li, 'h3', l.nom);
+            if (l.adresse) add(li, 'p', l.adresse);
+            if (l.telephone) add(li, 'a', l.telephone).href = 'tel:' + String(l.telephone).replace(/[^+\d]/g, '');
+            if (l.horaires) {
+              var dl = add(li, 'dl');
+              l.horaires.forEach(function (h) { add(dl, 'dt', h.jours); add(dl, 'dd', h.heures); });
+            } else add(li, 'p', T.none, 'discret');
+          });
+          add(kept, 'p', T.copy + day(copy.le) + T.check, 'discret');
+        }
+      } catch (e) {
+        // Storage refused: the message above is enough.
+      }
+    })();
   </script>
 </body>
 </html>

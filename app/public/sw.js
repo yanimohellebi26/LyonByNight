@@ -1,4 +1,4 @@
-const CACHE_VERSION = "lyon-night-v5";
+const CACHE_VERSION = "lyon-night-v6";
 const PRECACHE_URLS = [
   "/offline.html",
   "/manifest.json",
