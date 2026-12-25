@@ -60,7 +60,8 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
   const [address, setAddress] = useState("");
   const [title, setTitle] = useState("");
   const [days, setDays] = useState<string[]>(from.event && from.event.date >= today ? [from.event.date] : []);
-  const [hour, setHour] = useState<string | null>(from.event ? from.event.heure_debut || null : "20:00");
+  /* Undefined until chosen: evenings start at eight, a picnic has no usual hour */
+  const [typedHour, setHour] = useState<string | null | undefined>(from.event ? from.event.heure_debut || null : undefined);
   const [places, setPlaces] = useState<SortieLieu[]>(from.place ? [from.place] : []);
   const [note, setNote] = useState("");
   const [typedName, setTypedName] = useState<string | null>(null);
@@ -85,10 +86,13 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
           : "";
   const finalTitle = (title.trim() || auto).slice(0, LIMITS.titre).trim();
 
-  /* Someone's home or a spot in a park: typed, never searched in the guide. */
+  const picnic = start === "together" && formule === "pique-nique";
+  const hour = typedHour === undefined ? (picnic ? null : "20:00") : typedHour;
+  /* Someone's home is typed, never searched in the guide; a picnic is in a park, which the guide knows. */
+  const atHome = start === "together" && !picnic;
   const where = address.trim();
   const home: SortieLieu[] = where ? [{ id: "home", nom: where, adresse: null, coordonnees: null, slug: null }] : [];
-  const shownPlaces = start === "together" ? home : places;
+  const shownPlaces = atHome ? home : places;
 
   async function pickEvent(picked: Evenement) {
     lastPick.current = picked.id;
@@ -120,7 +124,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
     if (days.length === 0) found.days = t("missing_day");
     if (!name.trim()) found.name = t("missing_name");
     else if (hasContact(name) || hasLink(name)) found.name = t("erreurs.contact");
-    if ([title, note, start === "together" ? address : ""].some(hasLink)) found.form = t("erreurs.lien");
+    if ([title, note, atHome ? address : ""].some(hasLink)) found.form = t("erreurs.lien");
     return found;
   }
 
@@ -144,7 +148,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
       prenom: name.trim(),
       heure: hour,
       dates: days,
-      lieux: start === "together" ? home.map(({ nom }) => ({ nom })) : places.map(toInput),
+      lieux: atHome ? home.map(({ nom }) => ({ nom })) : places.map(toInput),
       evenement: event?.id ?? null,
       formule: start === "together" ? formule : null,
     });
@@ -162,8 +166,8 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
   }
 
   const located = useMemo(
-    () => (start === "together" ? [] : places.filter((p) => isOnPlan(p.coordonnees))),
-    [places, start],
+    () => (atHome ? [] : places.filter((p) => isOnPlan(p.coordonnees))),
+    [places, atHome],
   );
   const box = useMemo(
     () => (located.length > 0 ? boxOfVenues(located, { margin: 90, min: 300 }) : CITY_BOX),
@@ -279,7 +283,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
               )}
             </fieldset>
 
-            {start === "together" && (
+            {atHome && (
               <div>
                 <label htmlFor={`${id}-address`} className={LABEL}>
                   {t("where")} <span className="font-normal text-muted-foreground">{t("optional")}</span>
@@ -300,7 +304,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
               </div>
             )}
 
-            {(start === "idea" || (start === "event" && event)) && (
+            {(start === "idea" || picnic || (start === "event" && event)) && (
               <fieldset className="min-w-0">
                 <legend className={LABEL}>
                   {t("where")} <span className="font-normal text-muted-foreground">{t("optional")}</span>
@@ -310,7 +314,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
             )}
 
             {/* The hours of a theatre are those of its desk: an event sets its own. */}
-            {!event && start !== "together" && <ClosedNote lieux={places} dates={days} heure={hour} />}
+            {!event && !atHome && <ClosedNote lieux={places} dates={days} heure={hour} />}
 
             <div className="grid gap-x-6 gap-y-8 sm:grid-cols-2">
               <div data-field="name">

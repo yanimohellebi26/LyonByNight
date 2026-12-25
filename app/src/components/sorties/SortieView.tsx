@@ -10,7 +10,8 @@ import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { sortiesApi } from "@/lib/sorties/client";
 import { isSettled, messageOf, publicTitle } from "@/lib/sorties/apercu";
-import { decided, type SortiePublique } from "@/lib/sorties/types";
+import { destination, directionsUrl } from "@/lib/sorties/itineraire";
+import { decided, type SortieLieu, type SortiePublique } from "@/lib/sorties/types";
 import { formatHour } from "@/lib/utils/event-time";
 import { AnswerForm } from "./AnswerForm";
 import { BringList } from "./BringList";
@@ -99,10 +100,11 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
   }, [initial.code, myId, router]);
 
   const { date, lieu } = decided(sortie);
-  const located = useMemo(() => {
+  const places = useMemo(() => {
     const settled = decided(sortie).lieu;
-    return (settled ? [settled] : sortie.lieux).filter((l) => isOnPlan(l.coordonnees));
+    return settled ? [settled] : sortie.lieux;
   }, [sortie]);
+  const located = useMemo(() => places.filter((l) => isOnPlan(l.coordonnees)), [places]);
   const box = useMemo(() => boxOfVenues(located, { margin: 90, min: 300 }), [located]);
   const url = `${origin}/sortie/${sortie.code}`;
   const when = date
@@ -152,6 +154,16 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
     <div className={`flex flex-col ${located.length > 0 ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]" : ""}`}>
       <header className={`night pb-8 pt-7 md:pb-12 md:pt-10 lg:flex lg:min-h-[25rem] lg:flex-col lg:justify-center ${LEFT_EDGE}`}>
         <Invitation {...sortie} date={date} lieu={lieu} />
+        {/* Without a place on the plan there is no list below: the way there is given here. */}
+        {located.length === 0 && (
+          <ul>
+            {places.map((l) => (
+              <li key={l.id} className="empty:hidden">
+                <Directions lieu={l} formule={sortie.formule} named={places.length > 1} />
+              </li>
+            ))}
+          </ul>
+        )}
         {!sortie.evenement && (
           <ClosedNote
             lieux={lieu ? [lieu] : sortie.lieux}
@@ -183,11 +195,11 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
             />
           </div>
           <ul className="border-t">
-            {located.map((l, i) => (
+            {places.map((l) => (
               <li key={l.id} className="flex flex-wrap items-center gap-x-4 px-4 py-1 md:px-8">
-                {located.length > 1 && (
+                {located.length > 1 && located.includes(l) && (
                   <span aria-hidden="true" className="grid size-7 place-items-center rounded-full bg-signal font-bold text-signal-foreground">
-                    {i + 1}
+                    {located.indexOf(l) + 1}
                   </span>
                 )}
                 {l.slug ? (
@@ -197,17 +209,7 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
                 ) : (
                   <span>{l.nom}</span>
                 )}
-                <a
-                  href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
-                    [l.nom, l.adresse ?? "Lyon"].join(", ")
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="ml-auto inline-flex min-h-11 items-center underline underline-offset-4"
-                  aria-label={t("directions_to", { name: l.nom })}
-                >
-                  {t("directions")}
-                </a>
+                <Directions lieu={l} formule={sortie.formule} className="ml-auto" />
               </li>
             ))}
           </ul>
@@ -281,5 +283,31 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
         </div>
       </div>
     </div>
+  );
+}
+
+interface DirectionsProps {
+  readonly lieu: SortieLieu;
+  readonly formule: SortiePublique["formule"];
+  /** Says which place, when several are still proposed */
+  readonly named?: boolean;
+  readonly className?: string;
+}
+
+function Directions({ lieu, formule, named = false, className = "" }: DirectionsProps) {
+  const t = useTranslations("sortie");
+  const where = destination(lieu, formule);
+  if (!where) return null;
+  const label = t("directions_to", { name: lieu.nom });
+  return (
+    <a
+      href={directionsUrl(where)}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`inline-flex min-h-11 items-center underline underline-offset-4 ${className}`}
+      aria-label={label}
+    >
+      {named ? label : t("directions")}
+    </a>
   );
 }
