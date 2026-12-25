@@ -10,6 +10,7 @@ import { filtrerGroupes, lireFiltresGroupes, prochains } from "@/lib/agenda/rend
 import { getAssociations } from "@/lib/data/agenda";
 import { ambiance } from "@/lib/data/photos";
 import { REPO } from "@/lib/guide/links";
+import { canonical } from "@/lib/seo";
 import { THEMES } from "@/types/associations";
 
 /** Associations listed at once per theme; choosing a theme lists them all. */
@@ -18,7 +19,7 @@ const LIEN = "font-semibold underline underline-offset-4 hover:no-underline";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("student_life");
-  return { title: t("meta_title"), description: t("meta_description") };
+  return { title: t("meta_title"), description: t("meta_description"), ...canonical(await getLocale(), "/vie-etudiante") };
 }
 
 interface PageProps {

@@ -17,6 +17,7 @@ import { evenementsDuSoir } from "@/lib/soir/evenements";
 import { estBar, estRestaurant, estSortie, interet } from "@/lib/soir/lieux";
 import { choisir, classer, soireeDe, soireeDouteuse, type Soiree } from "@/lib/soir/soiree";
 import { retour } from "@/lib/soir/transport";
+import { canonical } from "@/lib/seo";
 import type { Evenement } from "@/types";
 import type { Lieu } from "@/types/guide";
 
@@ -30,7 +31,7 @@ const LINK =
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("tonight");
-  return { title: t("meta_title"), description: t("meta_description") };
+  return { title: t("meta_title"), description: t("meta_description"), ...canonical(await getLocale(), "/ce-soir") };
 }
 
 async function eventsOf(soiree: Soiree): Promise<readonly Evenement[] | null> {

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Agenda } from "@/components/events/Agenda";
@@ -15,6 +16,7 @@ import { getEvents } from "@/lib/data/events";
 import { getGuide } from "@/lib/data/guide";
 import { ambiance } from "@/lib/data/photos";
 import { filterGuide, parseFilters, toListe } from "@/lib/guide/filters";
+import { canonical } from "@/lib/seo";
 import type { Evenement } from "@/types";
 import type { LieuListe } from "@/types/guide";
 
@@ -80,6 +82,8 @@ function PlaceStrip({ title, more, query, places }: PlaceStripProps) {
     </section>
   );
 }
+
+export const generateMetadata = async (): Promise<Metadata> => canonical(await getLocale(), "");
 
 export default async function HomePage() {
   const t = await getTranslations("home");

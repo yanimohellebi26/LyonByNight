@@ -9,6 +9,7 @@ import { PRESETS } from "@/lib/visite/presets";
 import { readSelection, tripOf } from "@/lib/visite/selection";
 import { getLieu } from "@/lib/data/guide";
 import { ambiance } from "@/lib/data/photos";
+import { canonical } from "@/lib/seo";
 import type { PresetTrip } from "@/components/visite/PresetList";
 import "./visiter.css";
 
@@ -18,7 +19,11 @@ interface VisitPageProps {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("visiter");
-  return { title: `${t("title")} | Lyon Night Guide`, description: t("meta_description") };
+  return {
+    title: `${t("title")} | Lyon Night Guide`,
+    description: t("meta_description"),
+    ...canonical(await getLocale(), "/visiter"),
+  };
 }
 
 /** The presets only change with the guide's data. */

@@ -14,6 +14,7 @@ import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { placeOfEvent } from "@/lib/sorties/lieux";
 import { eventJsonLd } from "@/lib/guide/json-ld";
+import { canonical } from "@/lib/seo";
 import { eventPrice, formatHour, sentences } from "@/lib/utils/event-time";
 import { EVENT_TYPE_LABELS } from "@/lib/utils/event-types";
 
@@ -38,6 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description,
     openGraph: { title: event.titre, description, type: "website", siteName: "Lyon Night Guide" },
     twitter: { card: "summary_large_image" },
+    ...canonical(locale, `/evenement/${encodeURIComponent(event.id)}`),
   };
 }
 

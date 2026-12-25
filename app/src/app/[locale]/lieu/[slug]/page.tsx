@@ -20,8 +20,11 @@ import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
+import { isBare } from "@/lib/guide/kinds";
 import { duration, euros, latestSource, placeLine, zoneOf } from "@/lib/guide/line";
 import { directionsTo, reportUrl } from "@/lib/guide/links";
+import { placeTitle } from "@/lib/guide/title";
+import { canonical } from "@/lib/seo";
 import type { Lieu, Source } from "@/types/guide";
 
 interface LieuPageProps {
@@ -55,8 +58,11 @@ export async function generateMetadata({ params }: LieuPageProps): Promise<Metad
   if (!lieu) return { title: (await getTranslations("lieu"))("not_found") };
   const description = [await kindOf(lieu), placeLine(lieu), lieu.description].filter(Boolean).join(". ").slice(0, 160);
   return {
-    title: `${lieu.nom}, Lyon Night Guide`,
+    title: `${placeTitle(lieu, (await getTranslations("genres"))(lieu.genres[0] as "bar"))} | Lyon Night Guide`,
     description,
+    ...canonical(await getLocale(), `/lieu/${lieu.slug}`),
+    // Nothing to read there but a name and a position: open to visitors, not offered to search engines.
+    ...(isBare(lieu) && { robots: { index: false, follow: true } }),
     openGraph: {
       title: lieu.nom,
       description,
