@@ -10,10 +10,10 @@ export default defineConfig({
   },
   resolve: {
     alias: {
-      "@": resolve(__dirname, "./src"),
+      "@": resolve(import.meta.dirname, "./src"),
       // The scraper sits outside app/ and has its own install; its tests use this one.
-      cheerio: resolve(__dirname, "node_modules/cheerio"),
-      "ical.js": resolve(__dirname, "node_modules/ical.js"),
+      cheerio: resolve(import.meta.dirname, "node_modules/cheerio"),
+      "ical.js": resolve(import.meta.dirname, "node_modules/ical.js"),
     },
   },
 });
