@@ -486,6 +486,24 @@ describe("sites officiels", () => {
   });
 });
 
+it("what a person put right in the guide stays when the sources repeat their mistake", () => {
+  const lire = <T>(nom: string) => JSON.parse(readFileSync(new URL(`../../data/${nom}.json`, import.meta.url), "utf-8")) as T;
+  const slugs = ["le-croiseur", "aperousse", "le-selcius", "fiston", "la-pure", "pathe-bellecour", "chez-carlo-gerland", "octopus", "ugc-part-dieu"];
+  const jour = lire<Fiche[]>("adresses").filter((f) => slugs.includes(f.slug));
+  const soir = lire<Fiche[]>("lieux").filter((f) => slugs.includes(f.slug));
+  const suivi = lire<Guide["suivi"]>("suivi/lieux");
+  const fiches = Object.fromEntries([...soir, ...jour].map((f) => [f.id, suivi.fiches[f.id]]));
+  expect(Object.keys(fiches)).toHaveLength(slugs.length);
+
+  const memes = [...soir, ...jour].map((f) => ({ ...fiches[f.id].osm!, nom: f.nom, position: f.coordonnees }));
+  const apres = mettreAJour({ soir, jour, redirections: {}, fermes: [], aRelire: [], suivi: { vus: suivi.vus, fiches } }, lectures(memes), JOUR);
+  const corriges = (l: Fiche[]) => l.map((f) => [f.slug, f.nom, f.site_web, f.horaires_osm, f.adresse, f.coordonnees]);
+  expect(corriges([...apres.soir, ...apres.jour])).toEqual(corriges([...soir, ...jour]));
+  expect(apres.bilan.fermes).toEqual([]);
+  // Without the note of what was written, the mistake would come back.
+  expect(memes.find((e) => e.nom === "Le Croiseur")!.t.website).not.toBe(jour.find((f) => f.slug === "le-croiseur")!.site_web);
+});
+
 it.skipIf(process.env.COLLECTE)("the guide holds one record for each place", () => {
   const lire = (nom: string) => JSON.parse(readFileSync(new URL(`../../data/${nom}.json`, import.meta.url), "utf-8")) as Fiche[];
   const fiches = [...lire("lieux"), ...lire("adresses")];
