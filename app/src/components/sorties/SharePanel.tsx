@@ -101,7 +101,7 @@ export function SharePanel({ url, message, title, announce = false }: SharePanel
           variant="outline"
           aria-expanded={qr}
           onClick={() => setQr(!qr)}
-          className={canShare ? "col-span-2" : "col-span-2 sm:col-auto"}
+          className={announce ? "" : canShare ? "col-span-2" : "col-span-2 sm:col-auto"}
         >
           <QrIcon aria-hidden="true" />
           {t("qr")}
