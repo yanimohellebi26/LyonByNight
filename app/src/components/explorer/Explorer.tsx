@@ -255,9 +255,9 @@ export function Explorer({ first, children }: ExplorerProps) {
                   ] as const
                 ).map(([key, target, disabled]) =>
                   disabled ? (
-                    <span key={key} aria-hidden="true" className={`${PAGE_LINK} opacity-40`}>
+                    <button key={key} type="button" disabled className={`${PAGE_LINK} opacity-40`}>
                       {t(key)}
-                    </span>
+                    </button>
                   ) : (
                     <Link
                       key={key}
