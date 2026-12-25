@@ -42,6 +42,8 @@ function stopOf(part: string, now: Now): Heard | null {
   if (heard.type || heard.genres || heard.univers || heard.cuisine) return heard;
   if (/\b(?:verres?|drinks?|cocktails?|bieres?|beers?)\b/.test(part)) return { ...heard, type: "bar" };
   if (heard.themes.includes("danse") || /\b(?:danser|dancing|dance)\b/.test(part)) return { ...heard, type: "club", themes: [] };
+  // "Un karaoké", "du jazz": somewhere to go out that has it.
+  if (heard.themes.length > 0 && !["terrasse", "étudiant"].includes(heard.themes[0])) return { ...heard, univers: ["sortir"] };
   return null;
 }
 

@@ -107,6 +107,7 @@ describe("an evening of several stops", () => {
   it.each([
     ["on est 5, bowling puis resto puis bar, tu nous fais un programme ?", ["loisirs", "manger", "sortir"]],
     ["un resto puis un bar puis un club samedi", ["manger", "sortir", "sortir"]],
+    ["resto italien et ensuite un karaoké samedi soir", ["manger", "sortir"]],
     ["plan my evening in Croix-Rousse", ["manger", "sortir"]],
   ])("%s", async (text, parts) => {
     const { evening, context } = await ask(friday, text);

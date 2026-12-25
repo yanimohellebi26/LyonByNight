@@ -352,7 +352,7 @@ export async function retrieveLieux(messages: readonly (string | Turn)[], { limi
   const beside = kind && named.length > 0 && CLOSE.test(heard.text) ? named : placesOf(read.around);
   const query: PlaceQuery =
     beside.length > 0
-      ? { ...read, words: [], near: { label: beside.map((l) => l.nom).join(", "), points: beside.map((l) => l.coordonnees), within: 700 } }
+      ? { ...read, words: [], near: { label: beside.map((l) => l.nom).join(" ou "), points: beside.map((l) => l.coordonnees), within: 700 } }
       : read;
   const meant = beside.length > 0 ? [] : named;
 

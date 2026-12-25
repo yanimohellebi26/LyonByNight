@@ -4,6 +4,8 @@ import { addDays } from "@/lib/calendar/paris";
 import { getEtatAgenda } from "@/lib/data/agenda";
 import { fenetre } from "@/lib/agenda/filtres";
 import { metersBetween } from "@/lib/visite/zones";
+import { prepare } from "@/lib/rag/assistant";
+import { isSure } from "@/lib/rag/retriever";
 import { clockOf, isOpenThen, isRelevant, venues, type Question } from "@/lib/rag/eval/evaluate";
 import type { Now } from "@/lib/rag/when";
 import type { Coordonnees, Evenement, Lieu } from "@/types";
@@ -87,6 +89,19 @@ export interface Reply {
 /** The assistant under test: every message with the ids of the answer given just before it. */
 export type Assistant = (turns: readonly { readonly text: string; readonly cited: readonly string[] }[], now: Now) => Promise<Reply>;
 
+/** The one of the site. A place is claimed when the model is told it meets everything, with no word left out. */
+export const siteAssistant: Assistant = async (turns, now) => {
+  const { places, events, assos, transport, evening, context, retrieval } = await prepare(turns, now);
+  return {
+    places: places.map((p) => ({ lieu: p.lieu, claimed: isSure(p) && retrieval.unread.length === 0 })),
+    events,
+    assos: assos.map((a) => a.asso),
+    transport,
+    steps: evening?.steps.map(({ found, at }) => ({ lieu: found.lieu, at, date: evening.date })) ?? [],
+    context,
+  };
+};
+
 export type Verdict = "juste" | "partiel" | "echec";
 
 const file = JSON.parse(readFileSync(join(process.cwd(), "src/lib/rag/eval/demandes.json"), "utf-8")) as {
@@ -94,6 +109,12 @@ const file = JSON.parse(readFileSync(join(process.cwd(), "src/lib/rag/eval/deman
   readonly questions: readonly Demand[];
 };
 export const demands = file.questions;
+
+/** The two sets of the README: the ones the search was tuned on, and the ones kept aside. */
+export const demandSets = {
+  "Mise au point": demands.filter((d) => d.split === "dev"),
+  "Gardées de côté": demands.filter((d) => d.split === "test"),
+} as const;
 
 /** The agenda only holds what is to come: its questions are asked the day after it was read. */
 const agendaDay = addDays(getEtatAgenda().genere_le.slice(0, 10), 1);

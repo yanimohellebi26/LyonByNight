@@ -40,6 +40,12 @@ jobs:
       - name: Unit tests (Vitest)
         run: npm test
 
+      # The tests hold the floors; this shows the figures on the page of the run.
+      - name: Scores of the assistant
+        run: |
+          set -o pipefail
+          { echo '```'; npm run -s eval:rag -- --all --detail; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Production build
         run: npm run build
 

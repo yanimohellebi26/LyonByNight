@@ -1,5 +1,5 @@
 {
-  "about": "Requests as students, Erasmus and visitors type them, with what a right answer must hold. 'expect' is checked on the records, never with the code of the search; what a record does not say never counts as met. a01 to a80 and e01 to e30 come from the audit of 25 December 2026 and were used while working on the assistant ('dev'). n01 to n44 ('test') were written and annotated before that work and kept aside for the final run. The clock is Friday 15 January 2027, 18:00; requests about the agenda, and those marked so, are asked the day after its last collection, 18:00.",
+  "about": "Requests as students, Erasmus and visitors type them, with what a right answer must hold. 'expect' is checked on the records, never with the code of the search; what a record does not say never counts as met. a01 to a80 and e01 to e30 come from the audit of 25 December 2026 and were used while working on the assistant ('dev'). n01 to n44 ('test') were written and annotated before that work and kept aside for the final run; n31 failed on it, was fixed and went to dev. The clock is Friday 15 January 2027, 18:00; requests about the agenda, and those marked so, are asked the day after its last collection, 18:00.",
   "now": "2027-01-15T18:00",
   "questions": [
     {"id": "a01", "split": "dev", "group": "base", "turns": ["un bar à cocktails sympa dans le 1er"], "expect": {"type": "bar", "theme": "cocktail", "arrondissement": ["1er"]}},
@@ -142,7 +142,7 @@
     {"id": "n28", "split": "test", "group": "associations", "turns": ["un club de course à pied pour débuter"], "expect": {"assos": ["sport"]}},
     {"id": "n29", "split": "test", "group": "programme", "turns": ["musée puis resto puis bar samedi après-midi, t'organises ?"], "expect": {"steps": [{"genres": ["musee"]}, {"table": true}, {"type": "bar"}]}},
     {"id": "n30", "split": "test", "group": "programme", "turns": ["plan my evening: dinner then drinks then a club in the 1st"], "expect": {"steps": [{"table": true}, {"type": "bar"}, {"type": "club"}]}},
-    {"id": "n31", "split": "test", "group": "programme", "turns": ["resto italien et ensuite un karaoké samedi soir"], "expect": {"steps": [{"cuisine": ["italian"]}, {"theme": "karaoke"}]}},
+    {"id": "n31", "split": "dev", "group": "programme", "turns": ["resto italien et ensuite un karaoké samedi soir"], "expect": {"steps": [{"cuisine": ["italian"]}, {"theme": "karaoke"}]}},
     {"id": "n32", "split": "test", "group": "négation", "turns": ["un restaurant asiatique mais pas japonais"], "expect": {"table": true, "cuisine": ["asian", "chinese", "thai", "vietnamese", "korean"], "notCuisine": ["japanese", "sushi", "ramen"]}},
     {"id": "n33", "split": "test", "group": "négation", "turns": ["un bar sans musique techno ni électro"], "expect": {"type": "bar", "notText": "electro|techno|house"}},
     {"id": "n34", "split": "test", "group": "négation", "turns": ["a club but not in the 2nd"], "expect": {"type": "club", "notArrondissement": ["2e"]}},

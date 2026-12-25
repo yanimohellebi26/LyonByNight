@@ -31,7 +31,7 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 | ⭐ Note Google en direct | Facultative (`GOOGLE_PLACES_API_KEY`) : demandée à l'ouverture d'une fiche, jamais enregistrée. Sans clé, rien ne s'affiche |
 | 🎉 Événements | Agenda par jour et par heure, filtres dans l'adresse, abonnement calendrier (`/api/events/agenda.ics`), collecté deux fois par semaine par une GitHub Action |
 | 🎓 Trouver son groupe | Associations, ESN, échanges de langues et clubs, avec leurs rendez-vous réguliers (`/vie-etudiante`) |
-| 🤖 Assistant IA | `/api/chat` : recherche dans tout le guide selon les critères de la conversation (type, secteur, cuisine, thème, jour et heure), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, 150 par jour pour tous les visiteurs d'une même instance du serveur, réponse plafonnée à 900 jetons |
+| 🤖 Assistant IA | `/api/chat` : recherche dans tout le guide selon les critères de la conversation (type, secteur, métro, cuisine, thème, budget, accès, jour et heure), dans l'agenda, les associations et les bus de nuit, soirée en plusieurs étapes, puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ce qui a été trouvé : une adresse inventée par le modèle est retirée avant l'affichage. 8 questions par minute et 60 par jour et par adresse IP, 150 par jour pour tous les visiteurs d'une même instance du serveur, réponse plafonnée à 900 jetons |
 | ⚖️ Comparateur | Jusqu'à 4 adresses face à face, avec le plan et la distance ; la sélection est dans l'adresse |
 | 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions ouvertes ce soir-là et proches les unes des autres, trajet numéroté avec les distances à vol d'oiseau, à partager |
 | 🔗 Sorties par lien | `/sortie` : un événement, un lieu ou une idée, un ou plusieurs jours, et un lien à envoyer (partage, WhatsApp, QR code). Les invités répondent et votent avec leur prénom, sans compte. La clé de gestion reste sur l'appareil ; tout s'efface 30 jours après la date |
@@ -52,7 +52,7 @@ Le site n'enregistre ni note ni fourchette de prix, et ne montre que des photos 
 
 ## 🎯 Recherche de l'assistant : évaluation
 
-Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, cuisine, arrondissement ou quartier, thème, jour et heure) et s'en sert comme filtres sur tout le guide, soir et journée. Un petit prix sert seulement à classer : trop peu de fiches donnent cette information pour écarter les autres. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
+Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, cuisine, arrondissement, quartier ou station de métro, thème, budget, gratuité, accès en fauteuil, abri de la pluie, jour et heure) et s'en sert comme filtres sur tout le guide, soir et journée. Quand une fiche ne dit rien d'un critère, le lieu passe après ceux qui conviennent et le modèle doit dire que ce point est à vérifier. Les mots que la recherche n'a pas utilisés lui sont signalés de la même façon. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
 
 La recherche est mesurée sur 65 questions annotées (`app/src/lib/rag/eval/questions.json`) : 34 ont servi à la mise au point, 31 ont été gardées de côté pour un passage final unique.
 
@@ -80,13 +80,34 @@ Les questions ont changé avec les données. Sur les 50 de la première version,
 
 Au premier passage sur les questions gardées de côté, aucun lieu fermé et un rappel de 94 % : l'une d'elles avait été mal lue. La recherche a été corrigée et cette question versée à la mise au point ; le chiffre actuel n'est donc plus celui d'un premier passage. La fermeture se juge sur les horaires du guide, les mêmes que lit la recherche : si une fiche a des horaires faux, la réponse le sera aussi.
 
+### Des demandes comme on les tape
+
+« Je m'ennuie », « resto halal dans le 7e », « le deuxième est ouvert ? », « bowling puis resto puis bar », « comment rentrer à 3 h » : 154 demandes d'étudiants et de visiteurs (`app/src/lib/rag/eval/demandes.json`), en français et en anglais, avec argot et fautes. Une demande est juste si les trois premières propositions remplissent toutes l'attente et si ce que le guide ignore est dit. Est donné à tort un lieu présenté comme convenant alors que sa fiche ne le montre pas.
+
+| Demandes | Nombre | Justes | En partie | Ratées | Lieux donnés à tort |
+|---|---|---|---|---|---|
+| Mise au point, avant | 110 | 31 | 35 | 44 | 131 |
+| **Mise au point, aujourd'hui** | 111 | 108 | 3 | 0 | 1 |
+| Gardées de côté, avant | 44 | 6 | 10 | 28 | 40 |
+| **Gardées de côté, premier passage** | 44 | 42 | 1 | 1 | 1 |
+| Gardées de côté, aujourd'hui | 43 | 42 | 1 | 0 | 1 |
+
+Les 44 demandes gardées de côté ont été écrites avant le travail sur la recherche. Leur total a été regardé une fois en cours de route, le détail seulement au premier passage. Celle qui a échoué (« resto italien et ensuite un karaoké ») a été corrigée et versée à la mise au point.
+
+### Le texte écrit par le modèle
+
+La recherche se vérifie à chaque envoi, sans clé. Le texte se vérifie sur des réponses enregistrées, sans second modèle pour juger : identifiant inventé, mauvaise langue, plus de trois adresses, étape oubliée, lieu fermé dit ouvert, critère inconnu passé sous silence, note donnée, allusion à la consigne (`app/src/lib/chat/eval/`).
+
+Sur les 9 réponses du site relevées le 25 décembre 2026, une contenait trois lieux inventés ; aucune n'en montre plus après le filtre. Deux parlaient de leur consigne, et l'une d'elles mélangeait les langues : la consigne a changé depuis, mais **aucune réponse n'a encore été enregistrée avec la nouvelle**. Le test correspondant est marqué comme sauté jusque-là.
+
 ```bash
 cd app
 npm run eval:rag              # questions de mise au point, sans clé d'API
 npm run eval:rag -- --all     # avec les questions de test
+npm run eval:redaction        # enregistre 15 réponses du modèle : appels payants, clé dans .env.local
 ```
 
-Limites : les questions ont été écrites par l'auteur de la recherche, pas par de vrais utilisateurs, et portent sur des critères présents dans les données ; un score proche de 100 % ne dit donc rien des demandes plus vagues (« un bar romantique »). La pertinence est déduite des champs des fiches, pas d'un avis humain sur chaque lieu. Le score de contraintes baisse aussi quand moins de 3 lieux existent, puisque la recherche complète la liste. Seule la recherche est évaluée, pas le texte rédigé par le modèle.
+Limites : les questions ont été écrites par l'auteur de la recherche ou pendant son audit, pas par de vrais utilisateurs ; un score proche de 100 % sur elles ne promet pas le même sur les leurs. La pertinence est déduite des champs des fiches, pas d'un avis humain sur chaque lieu. Le score de contraintes baisse aussi quand moins de 3 lieux existent, puisque la recherche complète la liste. Il n'y a pas de recherche vectorielle : 512 fiches sur 3 261 seulement ont une description à comparer.
 
 ---
 
@@ -222,6 +243,9 @@ Tests unitaires :
 | `app/src/lib/rag/when.test.ts` | Jour et heure d'une question, en français et en anglais ; ouvert, fermé ou inconnu à ce moment |
 | `app/src/app/api/chat/route.test.ts` | Route de l'assistant, avec un faux modèle : jour demandé, langue de la réponse, plafond du jour |
 | `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation, cohérence des questions annotées, chiffres de ce README |
+| `app/src/lib/rag/requests.test.ts`, `assistant.test.ts` | Lieux nommés ou déjà cités, budget, métro, refus ; agenda, associations, retour de nuit, soirée en étapes |
+| `app/src/lib/rag/eval/demandes.test.ts` | Planchers sur les 154 demandes, et chiffres du README comparés au code |
+| `app/src/lib/chat/guard.test.ts`, `eval/redaction.test.ts` | Adresses inventées retirées de la réponse ; contrôles sur les réponses enregistrées |
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
 | `app/src/lib/search/events.test.ts`, `app/src/lib/data/events.test.ts` | Agenda : événements à venir, source et date de chacun, rattachement à une adresse du guide |
 | `app/src/lib/search/keywords.test.ts` | Mots entiers, au singulier ou au pluriel, sans accents |
