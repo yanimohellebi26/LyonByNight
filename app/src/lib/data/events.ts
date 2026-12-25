@@ -156,5 +156,11 @@ export async function getEvents(filters: EventFilters = {}): Promise<Evenement[]
 
 /** One event, whatever its date; null once it has left the agenda. */
 export async function getEventById(id: string): Promise<Evenement | null> {
-  return (await getEvents()).find((e) => e.id === id) ?? null;
+  const events = await getEvents();
+  const event = events.find((e) => e.id === id);
+  if (event) return event;
+  // The end of an id changes when the source gives the place at last: an address already shared still leads to its event.
+  const words = (e: string) => e.replace(/-[0-9a-f]{6}$/, "");
+  const same = words(id) === id ? [] : events.filter((e) => words(e.id) === words(id));
+  return same.length === 1 ? same[0] : null;
 }
