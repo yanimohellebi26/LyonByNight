@@ -61,6 +61,7 @@ export default async function EvenementPage({ params }: PageProps) {
   const directions = directionsToEvent(event, place);
   const text = sentences(event.description);
   const size = event.titre.length;
+  const removed = event.url ? undefined : event.liens?.find((l) => l.disparu);
 
   return (
     <div className="pb-20">
@@ -160,6 +161,11 @@ export default async function EvenementPage({ params }: PageProps) {
                 {t("source")}
               </a>
               <span className="block text-muted-foreground">{t("source_note")}</span>
+            </p>
+          )}
+          {removed && (
+            <p className="mt-4 max-w-[62ch]" data-testid="page-removed">
+              {removed.lu_le ? t("removed", { date: formatDay(removed.lu_le, locale, { day: "numeric", month: "long" }) }) : t("removed_undated")}
             </p>
           )}
         </div>

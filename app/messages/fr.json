@@ -1294,6 +1294,8 @@
     "organise": "Y aller à plusieurs",
     "source": "Page de l'organisateur",
     "source_note": "Horaires, tarifs et réservations y font foi.",
+    "removed": "L'organisateur a retiré sa page depuis notre lecture du {date} : vérifiez auprès de lui que la date tient toujours.",
+    "removed_undated": "L'organisateur a retiré sa page : vérifiez auprès de lui que la date tient toujours.",
     "same_day": "Le même jour",
     "plan": "Plan de Lyon : {name}",
     "gone_title": "Événement introuvable",

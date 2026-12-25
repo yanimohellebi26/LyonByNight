@@ -1294,6 +1294,8 @@
     "organise": "Go with friends",
     "source": "Organiser's page",
     "source_note": "Times, prices and bookings there are the reference.",
+    "removed": "The organiser has taken the page down since we read it on {date}: check with them that the date still holds.",
+    "removed_undated": "The organiser has taken the page down: check with them that the date still holds.",
     "same_day": "The same day",
     "plan": "Map of Lyon: {name}",
     "gone_title": "Event not found",
