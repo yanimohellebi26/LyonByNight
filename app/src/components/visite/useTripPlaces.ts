@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Place } from "@/lib/visite/types";
 
-/** Once the page is quiet, so that a first change does not wait. */
-const QUIET = 2500;
+/** The first gesture on the page: the places are on their way before the finger is up. */
+const GESTURES = ["pointerdown", "keydown"] as const;
 
 /**
  * The places a trip can use. Those of the first trips come with the page; the others, a megabyte
- * of them, are asked for afterwards and only take part once the visitor changes something.
+ * of them, are only asked for when the visitor starts to change something.
  */
 export function useTripPlaces(given: readonly Place[], locale: string) {
   const [all, setAll] = useState<readonly Place[] | null>(null);
@@ -31,8 +31,11 @@ export function useTripPlaces(given: readonly Place[], locale: string) {
   }, [given, locale]);
 
   useEffect(() => {
-    const timer = setTimeout(() => void ask(), QUIET);
-    return () => clearTimeout(timer);
+    const start = () => void ask();
+    for (const gesture of GESTURES) document.addEventListener(gesture, start, { once: true });
+    return () => {
+      for (const gesture of GESTURES) document.removeEventListener(gesture, start);
+    };
   }, [ask]);
 
   /** Calls back with every place: at once when they are here, else as soon as they are. */

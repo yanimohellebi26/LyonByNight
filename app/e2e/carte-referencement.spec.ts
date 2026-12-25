@@ -81,15 +81,20 @@ test("comparing does not put the whole guide on the page", async ({ page }) => {
   expect(await page.locator("*").count()).toBeLessThan(1000);
 });
 
-test("the trip page asks for the other places only once it is drawn", async ({ page, request }) => {
+test("the trip page asks for the other places only when something changes", async ({ page, request }) => {
   expect((await (await request.get("/fr/visiter")).body()).length).toBeLessThan(600_000);
+  let asked = 0;
+  page.on("request", (r) => void (/\/api\/visite\?/.test(r.url()) && asked++));
   await page.goto("/fr/visiter");
+  await page.waitForLoadState("networkidle");
+  expect(asked).toBe(0);
   const before = await page.getByTestId("trip-step").evaluateAll((all) => all.map((x) => x.getAttribute("data-id")));
   await page.getByText("Culture", { exact: true }).click();
   await expect(page).toHaveURL(/e=culture/);
   await expect
     .poll(() => page.getByTestId("trip-step").evaluateAll((all) => all.map((x) => x.getAttribute("data-id"))))
     .not.toEqual(before);
+  expect(asked).toBe(1);
 });
 
 test("offline, the favourites and the outings of this device can still be read", async ({ page, context }) => {
