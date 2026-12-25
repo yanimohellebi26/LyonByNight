@@ -1,8 +1,8 @@
 # Lyon Night Guide
 
-> **In English.** A guide to Lyon by day and by night, in French and English: 3,269 places, a map, the week's events, and shared outings where friends vote on a date, split the shopping and settle the bill. The assistant answers only with places from the guide. On 31 held-out questions its search finds 94% of the expected places, against 16% for the site's search field. The questions were written by the author, so vaguer requests may do worse. [Open the guide](https://lyon-inky.vercel.app/en).
+> **In English.** A guide to Lyon by day and by night, in French and English: 3,261 places, a map, the week's events, and shared outings where friends vote on a date, split the shopping and settle the bill. The assistant answers only with places from the guide. On 31 held-out questions, 94% of the places returned by its search meet every criterion, against 16% for the site's search field. It also reads the day and the time: on 32 other questions, none of the places given as fitting was closed at that time according to the hours in the guide, and a place without hours is given as such. The questions were written by the author, so vaguer requests may do worse. [Open the guide](https://lyon-inky.vercel.app/en).
 
-Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, sport, parcs, lieux pour étudier, l'agenda de la semaine et un assistant qui répond aux questions. L'interface tient en deux couleurs : bleu pour lire, rouge pour « ici », « maintenant » et « choisi ».
+Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, sport, parcs, lieux pour étudier, l'agenda de la semaine et un assistant qui répond aux questions. L'interface part des photos, avec deux couleurs : framboise pour agir, jaune pour « ici », « maintenant » et « choisi ».
 
 **Démo en ligne : [lyon-inky.vercel.app](https://lyon-inky.vercel.app)** (aucune installation, aucun compte requis)
 
@@ -24,14 +24,14 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 
 | Fonctionnalité | Détail |
 |---------|--------|
-| 🧭 Accueil | Cinq entrées : sortir ce soir, cette semaine, première visite, sortir à plusieurs, explorer. À côté, le plan dessiné de Lyon : un point violet par adresse du soir, orange par adresse de jour ; chaque arrondissement ouvre sa liste |
+| 🧭 Accueil | Une recherche et six entrées : sortir ce soir, cette semaine, première visite, rencontrer du monde, sortir à plusieurs, explorer. Plus bas, le plan dessiné de Lyon : un point par adresse ; chaque arrondissement ouvre sa liste |
 | 🔍 Explorateur | Neuf rubriques, puis les types de lieux de la rubrique, puis des filtres : ouvert maintenant ou après minuit, première visite, terrasse, gratuit, Wi-Fi, accès fauteuil, cité par un guide, près de moi, arrondissement. Tout est dans l'adresse de la page. Une fiche qui ne donne pas l'information demandée n'est jamais écartée en silence : la page dit combien il y en a et propose de les afficher |
 | 📍 Fiche | Horaires de la semaine et état actuel, itinéraire, site, téléphone, médias qui citent le lieu, sources avec leur date, adresses à deux pas, lien vers les avis Google Maps, « signaler une erreur ». Ce qui n'a pas été vérifié est marqué « indicatif » |
 | 🗺️ Carte | Plan des rues (MapLibre et OpenFreeMap, sans clé), lignes de métro, quartiers nommés avec leur nombre d'adresses, une couleur par rubrique, regroupement (supercluster), mêmes filtres que l'explorateur, sélection à emporter vers un parcours (`/visiter?lieux=slug,slug`). Sans WebGL ou sans réseau, le plan dessiné prend le relais |
 | ⭐ Note Google en direct | Facultative (`GOOGLE_PLACES_API_KEY`) : demandée à l'ouverture d'une fiche, jamais enregistrée. Sans clé, rien ne s'affiche |
 | 🎉 Événements | Agenda par jour et par heure, filtres dans l'adresse, abonnement calendrier (`/api/events/agenda.ics`), collecté deux fois par semaine par une GitHub Action |
 | 🎓 Trouver son groupe | Associations, ESN, échanges de langues et clubs, avec leurs rendez-vous réguliers (`/vie-etudiante`) |
-| 🤖 Assistant IA | `/api/chat` : recherche dans tout le guide selon les critères de la conversation (type, secteur, cuisine, thème), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, réponse plafonnée à 900 jetons |
+| 🤖 Assistant IA | `/api/chat` : recherche dans tout le guide selon les critères de la conversation (type, secteur, cuisine, thème, jour et heure), puis réponse en streaming de Gemini 3.5 Flash (repli sur GPT-4o-mini) limitée à ces lieux. 8 questions par minute et 60 par jour et par adresse IP, 150 par jour pour tous les visiteurs d'une même instance du serveur, réponse plafonnée à 900 jetons |
 | ⚖️ Comparateur | Jusqu'à 4 adresses face à face, avec le plan et la distance ; la sélection est dans l'adresse |
 | 🥂 Préparer une soirée | Plan de soirée en trois étapes : date et ambiance, suggestions ouvertes ce soir-là et proches les unes des autres, trajet numéroté avec les distances à vol d'oiseau, à partager |
 | 🔗 Sorties par lien | `/sortie` : un événement, un lieu ou une idée, un ou plusieurs jours, et un lien à envoyer (partage, WhatsApp, QR code). Les invités répondent et votent avec leur prénom, sans compte. La clé de gestion reste sur l'appareil ; tout s'efface 30 jours après la date |
@@ -40,19 +40,19 @@ Que faire à Lyon, de jour comme de nuit : bars et clubs, restaurants, musées, 
 | 🌙 Thème | Jour (par défaut) et nuit, contrastes vérifiés par un test |
 | 📱 PWA | Manifeste, barre de navigation mobile, responsive |
 
-Le guide compte 624 adresses du soir (`data/lieux.json`, dont 173 citées par au moins un média) et 2645 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux sorties par lien. Les tables des anciens comptes et groupes (migrations 003 à 009) restent en base, sans page qui les utilise.
+Le guide compte 619 adresses du soir (`data/lieux.json`, dont 172 citées par au moins un média) et 2642 adresses de jour (`data/adresses.json`). Elles sont lues depuis ces fichiers : la démo et les tests tournent sans base de données. Supabase ne sert qu'aux sorties par lien. Les tables des anciens comptes et groupes (migrations 003 à 009) ne servent plus à aucune page ; la migration `013_fin_des_comptes.sql`, à lancer à la main, les supprime.
 
 ### D'où viennent les données
 
 Les adresses sont réunies par `scripts/guide/` à partir de trois bases publiques : © les contributeurs d'OpenStreetMap (ODbL) ; ONLYLYON Tourisme et Congrès, Licence Ouverte 2.0 ; Insee, base SIRENE, Licence Ouverte 2.0. Chaque fiche garde ses sources et leur date. Un même lieu décrit par deux sources ne donne qu'une fiche (`scripts/guide/doublons.mjs`) ; les anciennes adresses de page redirigent vers elle (`data/redirections.json`). Quand deux prix se contredisent et qu'aucune source datée ne tranche, le chiffre est retiré.
 
-Le site n'affiche ni note, ni fourchette de prix, ni photo d'établissement. Les premières versions en montraient, tirées en grande partie de l'API Yelp : ses conditions ne permettent pas de les conserver, et les notes avaient été recalculées. Ces fichiers et les scripts qui les produisaient ont été supprimés en décembre 2026. Il reste des trous : 1664 adresses sur 2892 ont des horaires exploitables, et peu donnent un prix.
+Le site n'enregistre ni note ni fourchette de prix, et ne montre que des photos sous licence libre, avec leur auteur (`data/photos.json`). Les premières versions en affichaient d'autres, tirées en grande partie de l'API Yelp : ses conditions ne permettent pas de les conserver, et les notes avaient été recalculées. Ces fichiers et les scripts qui les produisaient ont été supprimés en décembre 2026. Il reste des trous : 1871 adresses sur 3261 ont des horaires exploitables, et peu donnent un prix.
 
 ---
 
 ## 🎯 Recherche de l'assistant : évaluation
 
-Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, cuisine, arrondissement ou quartier, thème) et s'en sert comme filtres sur tout le guide, soir et journée. Un petit prix ou « ouvert maintenant » servent seulement à classer : trop peu de fiches donnent ces informations pour écarter les autres. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
+Avant de répondre, l'assistant lit les critères dans toute la conversation (type de lieu, cuisine, arrondissement ou quartier, thème, jour et heure) et s'en sert comme filtres sur tout le guide, soir et journée. Un petit prix sert seulement à classer : trop peu de fiches donnent cette information pour écarter les autres. Si moins de 3 lieux conviennent, il complète avec les plus proches, chacun étiqueté avec le critère qu'il ne respecte pas, et la consigne donnée au modèle est de le dire.
 
 La recherche est mesurée sur 65 questions annotées (`app/src/lib/rag/eval/questions.json`) : 34 ont servi à la mise au point, 31 ont été gardées de côté pour un passage final unique.
 
@@ -66,6 +66,19 @@ La recherche est mesurée sur 65 questions annotées (`app/src/lib/rag/eval/ques
 - *Rappel à 10* : lieux pertinents renvoyés, rapportés au nombre qu'il était possible de renvoyer.
 
 Les questions ont changé avec les données. Sur les 50 de la première version, 16 portaient sur une fourchette de prix (« bar pas cher ») : cette information n'existe plus, elles ont été retirées. 31 questions sur la culture, le sport, les restaurants, les lieux pour étudier, le patrimoine, la nature et les boutiques ont été ajoutées, écrites et annotées avant toute modification de la recherche. Les scores ne se comparent donc pas à ceux des versions précédentes.
+
+### Le jour et l'heure
+
+« Lundi midi », « ce soir », « tomorrow at 9 », « le 14 juillet » : l'assistant compare les horaires de chaque fiche au moment demandé. Un lieu fermé à ce moment-là n'est plus donné comme convenant, un lieu sans horaires est signalé comme tel, et un jour férié est à vérifier.
+
+32 autres questions le mesurent (`app/src/lib/rag/eval/horaires.json`), 18 en français et 14 en anglais, dont 16 gardées de côté.
+
+| Recherche, sur ces 32 questions | Lieux donnés comme convenant | Dont fermés au moment demandé | Dont sans horaires, sans le dire | Rappel à 10 |
+|---|---|---|---|---|
+| Avant la lecture du jour et de l'heure | 308 | 89 | 29 | 64 % |
+| **Assistant** | 296 | 0 | 0 | 100 % |
+
+Au premier passage sur les questions gardées de côté, aucun lieu fermé et un rappel de 94 % : l'une d'elles avait été mal lue. La recherche a été corrigée et cette question versée à la mise au point ; le chiffre actuel n'est donc plus celui d'un premier passage. La fermeture se juge sur les horaires du guide, les mêmes que lit la recherche : si une fiche a des horaires faux, la réponse le sera aussi.
 
 ```bash
 cd app
@@ -104,8 +117,12 @@ Copier `app/.env.example` vers `app/.env.local`. Sans aucune clé, le site se la
 | `DATA_SOURCE` | Agenda seulement : `json` (défaut, lit `data/events.json`) ou `supabase` (table `evenements`) |
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Sorties par lien ; requis si `DATA_SOURCE=supabase` |
 | `GOOGLE_PLACES_API_KEY` | Optionnel : note Google Maps en direct sur les fiches (« Places API (New) ») |
-| `SUPABASE_SERVICE_ROLE_KEY` | Côté serveur seulement : sorties par lien (`/sortie`, migration `010_sorties.sql`), script `run-migrations.ts` |
+| `SUPABASE_SERVICE_ROLE_KEY` | Côté serveur seulement : sorties par lien (`/sortie`, migration `010_sorties.sql`) |
 | `SORTIES_STOCKAGE` | Optionnel : `memoire` garde les sorties en mémoire (développement et tests) |
+| `CHAT_MAX_PAR_JOUR`, `TICKETS_MAX_PAR_JOUR` | Optionnel : questions à l'assistant (défaut 150) et tickets de caisse lus (défaut 40) par jour, tous visiteurs confondus, sur une instance du serveur |
+| `CRON_SECRET` | Optionnel : `/api/keepalive` ne répond alors qu'à la tâche planifiée de Vercel, qui envoie ce secret |
+
+Les migrations SQL de `supabase/migrations/` se lancent dans l'ordre, une à une, depuis l'éditeur SQL de Supabase (ou avec `supabase db push` sur un projet neuf). Lire l'en-tête de `013_fin_des_comptes.sql` avant de la lancer : elle supprime les comptes.
 
 ---
 
@@ -168,7 +185,7 @@ Toutes les commandes se lancent depuis `app/`, après `npm ci`. Aucune clé d'AP
 cd app
 npm ci
 
-# Tests unitaires (Vitest) : 34 fichiers, 444 tests
+# Tests unitaires (Vitest)
 npm test
 
 # Mode watch
@@ -193,15 +210,17 @@ Tests unitaires :
 | `app/src/lib/guide/genres.test.ts` | Chaque type de lieu des données a un nom en français et en anglais |
 | `app/src/lib/guide/line.test.ts`, `links.test.ts` | Adresse, prix et heures selon la langue ; itinéraire, Instagram, issue GitHub préremplie |
 | `app/src/lib/google/rating.test.ts` | Note Google en direct, avec des réponses simulées : champs demandés, lieu reconnu, rien sans clé, limite par IP |
-| `app/src/lib/map/clusters.test.ts`, `ink.test.ts` | Regroupement des points et couleurs du fond de carte |
+| `app/src/lib/map/clusters.test.ts`, `streets.test.ts`, `quarters.test.ts` | Regroupement des points, fond de carte et métro, quartiers |
 | `app/src/lib/geo/lyon-plan.test.ts`, `plan-view.test.ts` | Plan dessiné : arrondissements, position des adresses, cadrage, ordre des étapes ; photos de quartiers créditées, une par thème |
 | `app/src/lib/soiree/vibes.test.ts` | Préparer une soirée : chaque ambiance propose des lieux qui lui correspondent et qui ne sont pas fermés ce soir-là |
 | `app/src/lib/visite/visite.test.ts`, `generate.test.ts` | Visiter Lyon : fermetures, horaires, budget, distances, aucun doublon, toutes les combinaisons de durée et d'envies |
 | `scripts/agenda/lecture.test.ts` | Collecte : chaque lecteur sur des extraits enregistrés (`scripts/agenda/echantillons/`), récurrences ICS, horaires écrits en toutes lettres |
-| `scripts/lieux/lieux.test.ts` | Lieux : horaires en français, choix entre sources, corrections gardées, fermetures, garde-fou de 5 %, lecture des sites officiels, issue de surveillance |
+| `scripts/lieux/lieux.test.ts` | Lieux : horaires en français, choix entre sources, corrections gardées, fermetures, garde-fou de 5 %, lecture des sites officiels, issue de surveillance, une seule fiche par lieu, aucun lien vers un domaine qui a changé de propriétaire |
 | `scripts/agenda/collecte.test.ts` | Collecte : doublons, lieux du guide, source en panne, validation avant écriture |
 | `app/src/lib/agenda/agenda.test.ts` | Filtres de l'agenda, flux calendrier, prochaines dates des rendez-vous réguliers, `data/associations.json`, formulaire de proposition |
 | `app/src/lib/rag/retriever.test.ts` | Critères lus dans la conversation et appliqués à la recherche de l'assistant |
+| `app/src/lib/rag/when.test.ts` | Jour et heure d'une question, en français et en anglais ; ouvert, fermé ou inconnu à ce moment |
+| `app/src/app/api/chat/route.test.ts` | Route de l'assistant, avec un faux modèle : jour demandé, langue de la réponse, plafond du jour |
 | `app/src/lib/rag/eval/evaluate.test.ts` | Calcul des mesures de l'évaluation, cohérence des questions annotées, chiffres de ce README |
 | `app/src/lib/chat/chat.test.ts` | Assistant : repli d'un modèle à l'autre, délais, limites par IP |
 | `app/src/lib/search/events.test.ts`, `app/src/lib/data/events.test.ts` | Agenda : événements à venir, source et date de chacun, rattachement à une adresse du guide |
@@ -213,7 +232,7 @@ Tests unitaires :
 | `app/src/app/contrast.test.ts` | Couleurs des deux thèmes : contraste AA de chaque texte, 3:1 pour les éléments graphiques |
 | `app/src/lib/utils/` | Dates de l'agenda, distances, mêmes clés de traduction dans les deux langues, configuration Vercel et PWA |
 
-Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (cinq entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `visiter.spec.ts` compose un parcours, le modifie, le partage par son adresse, l'exporte et l'imprime. `sorties.spec.ts` crée une sortie, y répond depuis un second navigateur, vote, tranche et télécharge le `.ics`. `agenda.spec.ts` couvre les filtres de l'agenda, l'abonnement, la proposition d'événement et « Trouver son groupe ». `correctifs.spec.ts` rejoue les défauts de l'audit de décembre 2026 et les redirections des pages retirées. `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
+Tests de bout en bout (`app/e2e/`) : `guide.spec.ts` suit l'explorateur (rubriques, types, filtres dans l'adresse, adresses sans l'information, état vide), une fiche du soir et une fiche de jour, la carte et la sélection à emporter. `programme.spec.ts` vérifie la mise en page de 390 à 1440 px (six entrées et assistant sur l'accueil, aucun débordement ni bouton recouvert), le plan cliquable, le comparateur, le thème de nuit et le passage d'une réponse de l'assistant (enregistrée) à la carte. `visiter.spec.ts` compose un parcours, le modifie, le partage par son adresse, l'exporte et l'imprime. `sorties.spec.ts` crée une sortie, y répond depuis un second navigateur, vote, tranche et télécharge le `.ics`. `agenda.spec.ts` couvre les filtres de l'agenda, l'abonnement, la proposition d'événement et « Trouver son groupe ». `correctifs.spec.ts` rejoue les défauts de l'audit de décembre 2026 et les redirections des pages retirées. `soiree.spec.ts` parcourt « Préparer une soirée », `smoke.spec.ts` ouvre les pages principales. Playwright démarre `next start` lui-même et l'arrête à la fin.
 
 `npm run test:live` (`app/e2e/live.spec.ts`) parcourt la démo déployée (`E2E_BASE_URL`, par défaut `https://lyon-inky.vercel.app`) : accueil, explorateur puis fiche d'un lieu, carte, comparateur, préparation de soirée, événements, mentions légales, version anglaise, bulle d'un lieu sur la carte dans les deux thèmes et `/api/guide`, en échouant à la moindre erreur de console. Une ressource tierce qui ne se charge pas est tolérée et notée dans le rapport.
 
@@ -259,7 +278,6 @@ Les scripts de `scripts/` se lancent depuis la racine avec `npx tsx` :
 | `scrape-lieux.ts`, `lieux/` | Mise à jour des lieux et de leurs horaires, voir ci-dessous |
 | `surveillance.ts` | Issue GitHub quand une source échoue deux fois de suite |
 | `guide/construire.mjs` | Première construction du guide. Ne sert plus qu'à tout refaire (`RECONSTRUIRE=1`) ; ses règles de classement (`guide/classer.mjs`) servent aussi à la mise à jour |
-| `run-migrations.ts` | Migrations SQL de Supabase |
 
 ```bash
 npm ci                             # dépendances de la racine
