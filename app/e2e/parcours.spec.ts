@@ -133,3 +133,34 @@ test.describe("with the position of the phone", () => {
     await expect(page.getByTestId("tonight-open").getByRole("link", { name: "Tous les bars" })).toHaveAttribute("href", /pres=45\.767,4\.834/);
   });
 });
+
+test("on a phone the programme is one tap from the answer, and comes back at the next visit", async ({ page }) => {
+  await page.goto("/fr/visiter");
+  await expect(page.getByRole("button", { name: "Commencer maintenant" })).toBeEnabled();
+  await expect(page.locator("#visite-date")).toBeHidden();
+  await expect(page.getByTestId("resume-trip")).toHaveCount(0);
+  await page.getByText("Week-end", { exact: true }).click();
+  const see = page.getByTestId("see-programme");
+  await expect(see).toContainText(/^Voir mon programme : \d+ étapes, \d/);
+  await see.click();
+  await expect(page.getByTestId("trip-step").first()).toBeInViewport();
+  await expect(see).toHaveCount(0);
+  const stops = await page.getByTestId("trip-step").evaluateAll((all) => all.map((x) => x.getAttribute("data-id")));
+
+  await page.getByRole("link", { name: "Agenda", exact: true }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/\/evenements/);
+  await page.getByRole("link", { name: "Visiter", exact: true }).filter({ visible: true }).click();
+  await expect(page).toHaveURL(/\/visiter$/);
+  await page.getByTestId("resume-trip").click();
+  await expect(page).toHaveURL(/d=weekend/);
+  await expect
+    .poll(() => page.getByTestId("trip-step").evaluateAll((all) => all.map((x) => x.getAttribute("data-id"))))
+    .toEqual(stops);
+});
+
+test("the folded settings open when the calendar needs a date", async ({ page }) => {
+  await page.goto("/fr/visiter");
+  await expect(page.getByRole("button", { name: "Commencer maintenant" })).toBeEnabled();
+  await page.getByRole("button", { name: "Agenda (.ics)" }).click();
+  await expect(page.locator("#visite-date")).toBeFocused();
+});

@@ -892,7 +892,10 @@
     "practical_checked": "Checked on {date}.",
     "festivals": "Festivals of the year",
     "price_meal_from": "From {price}",
-    "holiday_day": "Public holiday: hours may differ. Check before you go."
+    "holiday_day": "Public holiday: hours may differ. Check before you go.",
+    "more_settings": "More settings",
+    "resume": "Back to my programme ({duration}, {stops})",
+    "see_programme": "See my programme: {stops}, {distance}"
   },
   "sortie": {
     "meta_title": "Plan a night out, Lyon Night Guide",

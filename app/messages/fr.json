@@ -892,7 +892,10 @@
     "practical_checked": "Vérifié le {date}.",
     "festivals": "Les festivals de l'année",
     "price_meal_from": "À partir de {price}",
-    "holiday_day": "Jour férié : les horaires peuvent changer. Vérifiez avant d'y aller."
+    "holiday_day": "Jour férié : les horaires peuvent changer. Vérifiez avant d'y aller.",
+    "more_settings": "Plus de réglages",
+    "resume": "Reprendre mon programme ({duration}, {stops})",
+    "see_programme": "Voir mon programme : {stops}, {distance}"
   },
   "sortie": {
     "meta_title": "Organiser une sortie, Lyon Night Guide",
