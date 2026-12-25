@@ -172,3 +172,19 @@ test("the English page of a place says its short notes in English", async ({ pag
   await expect(facts).toContainText("Price depends on the night");
   await expect(facts).not.toContainText(/à vol d'oiseau|électronique|convivial|festif/);
 });
+
+test("places put aside are taken to an outing to vote on", async ({ page }) => {
+  await page.goto("/fr/explorer?univers=sortir");
+  const rows = page.getByTestId("lieu-row");
+  await expect(rows.nth(1)).toBeVisible();
+  const names = (await rows.locator("h3").allInnerTexts()).slice(0, 2);
+  for (const i of [0, 1]) await rows.nth(i).getByRole("button", { name: "Ajouter aux favoris" }).click();
+  await page.goto("/fr/explorer?favoris=1");
+  await page.getByRole("link", { name: "Faire voter mes amis" }).click();
+  await expect(page).toHaveURL(/\/sortie\?lieux=[^,]+,[^,]+$/);
+  for (const name of names) await expect(page.locator("form").getByText(name, { exact: true }).first()).toBeVisible();
+
+  // An unknown place is left out, and no more than an outing can hold are taken.
+  await page.goto("/fr/sortie?lieux=nulle-part,mimo");
+  await expect(page.locator("form").getByText("MIMO", { exact: true }).first()).toBeVisible();
+});

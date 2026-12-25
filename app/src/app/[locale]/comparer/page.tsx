@@ -266,9 +266,17 @@ export default function ComparerPage() {
 
   return (
     <div className="pb-24" style={{ "--n": selected.length } as React.CSSProperties}>
-      <div className="mx-auto flex max-w-[84rem] items-end justify-between gap-4 px-4 pb-6 pt-8 md:px-8 md:pt-10">
+      <div className="mx-auto flex max-w-[84rem] flex-wrap items-end justify-between gap-x-4 gap-y-3 px-4 pb-6 pt-8 md:px-8 md:pt-10">
         <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
-        <ShareButton title={t("title")} />
+        <div className="flex items-center gap-5">
+          <Link
+            href={`/sortie?lieux=${selected.map((l) => l.id).join(",")}`}
+            className="flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground"
+          >
+            {tGuide("vote")}
+          </Link>
+          <ShareButton title={t("title")} />
+        </div>
       </div>
 
       <div className="overflow-x-auto">

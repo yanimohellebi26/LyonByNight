@@ -700,7 +700,9 @@
     "see": "{count, plural, =0 {No places} one {See the place} other {See the # places}}",
     "close_filters": "Close the filters",
     "without_filter": "Remove the filter {filter}",
-    "around_station": "Around {station} station, within {distance}"
+    "around_station": "Around {station} station, within {distance}",
+    "vote": "Let my friends vote",
+    "vote_first": "With your first {count} favourites"
   },
   "visiter": {
     "title": "Visit Lyon",

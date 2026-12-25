@@ -700,7 +700,9 @@
     "see": "{count, plural, =0 {Aucune adresse} one {Voir l'adresse} other {Voir les # adresses}}",
     "close_filters": "Fermer les filtres",
     "without_filter": "Retirer le filtre {filter}",
-    "around_station": "Autour de la station {station}, à moins de {distance}"
+    "around_station": "Autour de la station {station}, à moins de {distance}",
+    "vote": "Faire voter mes amis",
+    "vote_first": "Avec les {count} premiers favoris"
   },
   "visiter": {
     "title": "Visiter Lyon",

@@ -15,6 +15,7 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { useGuideFilters } from "@/hooks/useGuideFilters";
 import { formatDistance } from "@/lib/geo/route";
 import { STATION_RADIUS } from "@/lib/guide/stations";
+import { LIMITS } from "@/lib/sorties/types";
 import type { GuideResults, Sort } from "@/lib/guide/filters";
 import type { LieuListe } from "@/types/guide";
 
@@ -267,6 +268,19 @@ export default function ExplorerPage() {
           <EmptyResults state={state} results={meta} />
         ) : (
           <>
+            {onlyFavorites && favoriteIds.length > 1 && (
+              <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-2">
+                <Link
+                  href={`/sortie?lieux=${favoriteIds.slice(0, LIMITS.lieux).join(",")}`}
+                  className="flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground"
+                >
+                  {t("vote")}
+                </Link>
+                {favoriteIds.length > LIMITS.lieux && (
+                  <span className="text-muted-foreground">{t("vote_first", { count: LIMITS.lieux })}</span>
+                )}
+              </p>
+            )}
             <ul
               className={`grid grid-flow-dense gap-5 sm:grid-cols-2 2xl:grid-cols-3 transition-opacity ${loading ? "opacity-50" : ""}`}
             >
@@ -332,10 +346,15 @@ export default function ExplorerPage() {
         <div className="fixed inset-x-0 bottom-16 z-40 border-t border-border bg-background md:bottom-0">
           <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-4 px-4 py-2 md:px-8">
             <p>{t("compare_count", { count: compareIds.length })}</p>
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center justify-end gap-x-4 gap-y-1">
               <button type="button" onClick={clearCompare} className="min-h-10 underline underline-offset-4">
                 {t("compare_clear")}
               </button>
+              {compareIds.length > 1 && (
+                <Link href={`/sortie?lieux=${compareIds.join(",")}`} className="flex min-h-10 items-center font-semibold underline underline-offset-4">
+                  {t("vote")}
+                </Link>
+              )}
               <Link
                 href={`/comparer?ids=${compareIds.join(",")}`}
                 className="flex min-h-10 items-center rounded-full bg-primary px-4 font-semibold text-primary-foreground"
