@@ -1,7 +1,7 @@
 import { DAY, rangesOfDay } from "./hours";
 import { EMPTY, searchScore, textOf, words } from "./search";
 import { quarterOf } from "@/lib/map/quarters";
-import { CHEAP, CLUB, CUISINES, KINDS, THEMES } from "@/lib/rag/query";
+import { CHEAP, CLUB, CUISINES, KINDS, THEMES } from "@/lib/rag/vocabulary";
 import { normalizeText } from "@/lib/search/keywords";
 import type { Lieu } from "@/types/guide";
 

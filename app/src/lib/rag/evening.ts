@@ -1,7 +1,8 @@
 import { addDays } from "@/lib/calendar/paris";
 import { clock, duration } from "@/lib/guide/line";
 import { NO_CRITERIA, mergeCriteria } from "@/lib/rag/criteria";
-import { CUISINES, readMessage, type Heard, type PlaceQuery } from "@/lib/rag/query";
+import { readMessage, type Heard, type PlaceQuery } from "@/lib/rag/query";
+import { CUISINES } from "@/lib/rag/vocabulary";
 import { formatLieu, searchPlaces, type RetrievedLieu } from "@/lib/rag/retriever";
 import { dayName, stateOn, type Now, type State } from "@/lib/rag/when";
 import { STAY, orderEvening, timesOf } from "@/lib/soiree/plan";

@@ -15,7 +15,8 @@ const scoreOf = (name: keyof typeof demandSets) => {
   return scores.get(name)!;
 };
 
-describe("requests as people type them", () => {
+// Every request searches the whole guide, some of them twice: seconds when the machine is busy.
+describe("requests as people type them", { timeout: 60_000 }, () => {
   it("are many, each once, with a part kept aside", () => {
     expect(demands.length).toBeGreaterThanOrEqual(150);
     expect(new Set(demands.map((d) => d.id)).size).toBe(demands.length);

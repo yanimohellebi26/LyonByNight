@@ -1,4 +1,5 @@
 import { estRecent } from "@/lib/guide/tarifs";
+import { CHEAP } from "@/lib/rag/vocabulary";
 import { normalizeText } from "@/lib/search/keywords";
 import type { Lieu } from "@/types/guide";
 
@@ -24,9 +25,6 @@ export interface Criteria {
 }
 
 export const NO_CRITERIA: Criteria = { cheap: false, wishes: [] };
-
-export const CHEAP =
-  /\b(?:pas|not) (?:trop |too )?(?:chere?s?|expensive)\b|\bbon marche\b|\bmoins chere?s?\b|\btrop chere?s?\b|\bcheap(?:er)?\b|\btoo expensive\b|\babordables?\b|\baffordable\b|\bpetits? (?:budgets?|prix)\b|\beconomiques?\b|\bfauches?\b|\bbudget (?:serre|etudiant)\b|\bon a budget\b|\blow.cost\b|\binexpensive\b/g;
 
 /** "Gluten free" and "we are free on Saturday" are not about the price, nor is "free wifi". */
 const FREE =
