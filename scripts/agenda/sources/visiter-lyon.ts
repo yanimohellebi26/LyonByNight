@@ -8,8 +8,8 @@ import type { Contexte, Evenement, Lu, Source } from "../types";
 const SITE = "https://www.visiterlyon.com";
 const LISTE = `${SITE}/sortir/l-agenda/tous-les-evenements`;
 const PAGES_MAX = 25;
-/** Pages of single events are heavy: only those of the next weeks are opened, once. */
-const FICHES_JOURS = 60;
+/** Pages of single events are heavy: those of the next months only, the nearest first, within what a run may open. */
+const FICHES_JOURS = 180;
 /** Then a page is opened again. */
 const FICHE_JOURS = 21;
 
@@ -125,7 +125,9 @@ export const visiterLyon: Source = {
       if (!/class="[^"]*\bback\b/.test(html)) break;
       for (const lu of lireListe(html)) if (!parUrl.has(lu.url!)) parUrl.set(lu.url!, lu);
     }
-    const aVenir = [...parUrl.values()].filter((lu) => (lu.au ?? lu.seances?.[0]?.date ?? "") >= aujourdhui);
+    const aVenir = [...parUrl.values()]
+      .filter((lu) => (lu.au ?? lu.seances?.[0]?.date ?? "") >= aujourdhui)
+      .sort((a, b) => bornes(a)[0].localeCompare(bornes(b)[0]));
     const lus: Lu[] = [];
     for (const lu of aVenir) lus.push(await completer(lu, contexte));
     return lus;

@@ -2,7 +2,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { describe, expect, it } from "vitest";
 import { creerClient, estPermis, reglesRobots, USER_AGENT, type Client } from "./client";
-import { parseFrDate, parseFrPeriod, parseTime, zonedToLyon } from "./dates";
+import { estFerie, parseFrDate, parseFrPeriod, parseTime, zonedToLyon } from "./dates";
 import { lireIcs } from "./lecteurs/ics";
 import { lireJsonLd } from "./lecteurs/json-ld";
 import { lireOpenAgenda } from "./lecteurs/openagenda";
@@ -314,6 +314,23 @@ describe("opening times in words", () => {
     ]);
   });
 
+  it("takes a start written twice for one", () => {
+    expect(lire("Mardi 2 février 2027 Horaires de représentation de 19h30 à 22h. 19h30.")).toEqual(["2027-02-02 19:30"]);
+    expect(lire("Mardi 2 février 2027 de 19h30 à 22h. 20h30.")).toBeNull();
+  });
+
+  it("reads the exceptions, and gives no time to a day that has two", () => {
+    const [soir, ...autres] = [
+      "Du 02/12/2026 au 02/01/2027, le mercredi, jeudi, vendredi et samedi de 21h à 22h25. sauf les jours fériés. Jeudi 31 décembre de 22h à 23h25.",
+      "Du 12/12/2026 au 16/01/2027, le samedi de 20h à 21h. Séances supplémentaires : jeudi 31 décembre 2026 à 20h; vendredi 8 et vendredi 15 janvier 2027 à 20h.",
+    ].map(lire);
+    expect(soir).toContain("2026-12-30 21:00");
+    expect(soir?.filter((s) => /12-31|12-25|01-01/.test(s))).toEqual(["2026-12-31"]);
+    expect(autres[0]?.slice(-3)).toEqual(["2026-12-31 20:00", "2027-01-08 20:00", "2027-01-15 20:00"]);
+    expect(autres[0]).toHaveLength(9);
+    expect(["2027-03-29", "2027-05-06", "2027-05-17", "2026-12-25", "2027-03-28"].map(estFerie)).toEqual([true, true, true, true, false]);
+  });
+
   it("gives up rather than guess", () => {
     for (const texte of [
       "Du 05/01 au 16/01/2027 le mardi de 20h à 21h45. Relâche le 12/01.",
@@ -321,6 +338,8 @@ describe("opening times in words", () => {
       "Du 11/09/2026 au 14/03/2027 le lundi et mercredi de 10h30 à 18h.",
       "Du jeudi 14 au dimanche 17 janvier 2027.",
       "Dates à confirmer.",
+      "Jeudi 31 décembre de 22h à 23h25.",
+      "Du 02/12/2026 au 12/12/2026, le samedi à 21h. Jeudi 31 décembre à 22h.",
       "",
     ]) {
       expect(lire(texte)).toBeNull();

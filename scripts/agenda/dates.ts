@@ -89,6 +89,19 @@ export const addDays = (date: string, days: number): string =>
   new Date(Date.parse(`${date}T12:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 export const daysBetween = (from: string, to: string): number => (Date.parse(to) - Date.parse(from)) / DAY_MS;
 
+/** Public holidays of France: eleven a year, three of them set by Easter. */
+export function estFerie(date: string): boolean {
+  if (/-(01-01|05-01|05-08|07-14|08-15|11-01|11-11|12-25)$/.test(date)) return true;
+  // Anonymous Gregorian algorithm.
+  const an = Number(date.slice(0, 4));
+  const [a, b, c] = [an % 19, Math.floor(an / 100), an % 100];
+  const h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7;
+  const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  const paques = `${an}-${String(Math.floor(n / 31)).padStart(2, "0")}-${String((n % 31) + 1).padStart(2, "0")}`;
+  return [1, 39, 50].some((jours) => addDays(paques, jours) === date);
+}
+
 /** A wall-clock time in some time zone, told in Lyon time. */
 export function zonedToLyon(local: string, zone: string): { date: string; time: string } {
   const asUtc = Date.parse(`${local}Z`);
