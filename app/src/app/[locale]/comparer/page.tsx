@@ -15,6 +15,7 @@ import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGuidePoints } from "@/hooks/useGuidePoints";
 import { formatDay } from "@/lib/calendar/paris";
+import { listInLanguage } from "@/lib/guide/english";
 import { euros, placeLine } from "@/lib/guide/line";
 import type { Lieu, LieuListe } from "@/types/guide";
 
@@ -145,8 +146,8 @@ export default function ComparerPage() {
     { label: tLieu("food"), value: (l) => yesNo(l.manger) },
     { label: tGuide("filter_wifi"), value: (l) => yesNo(l.wifi) },
     { label: tLieu("wheelchair"), value: (l) => yesNo(l.acces_fauteuil) },
-    { label: tLieu("music"), value: (l) => l.musique.join(", ") },
-    { label: tLieu("mood"), value: (l) => l.ambiance.join(", ") },
+    { label: tLieu("music"), value: (l) => listInLanguage(l.musique, locale) },
+    { label: tLieu("mood"), value: (l) => listInLanguage(l.ambiance, locale) },
     { label: tLieu("address"), value: (l) => placeLine(l) },
   ];
   const filled = rows.filter((row) => selected.some((l) => row.value(l) || row.drawing?.(l)));

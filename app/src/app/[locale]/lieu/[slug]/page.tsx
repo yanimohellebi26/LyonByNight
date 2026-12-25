@@ -17,6 +17,7 @@ import { StickyActionBar } from "@/components/shared/StickyActionBar";
 import { getLieu } from "@/lib/data/guide";
 import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
+import { inLanguage, listInLanguage } from "@/lib/guide/english";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
 import { duration, euros, latestSource, placeLine, zoneOf } from "@/lib/guide/line";
@@ -136,7 +137,16 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const visite = lieu.visite;
   const latest = dateText(latestSource(lieu), locale);
 
-  const french = (text: string | null | undefined) => text && <span lang="fr">{text}</span>;
+  /** Written in French in the record: in English where a translation exists. */
+  const noted = (text: string | null | undefined, className?: string) => {
+    if (!text) return null;
+    const said = inLanguage(text, locale);
+    return (
+      <span lang={said.lang} className={className}>
+        {said.text}
+      </span>
+    );
+  };
   const fee =
     visite && visite.tarif_plein_eur !== null
       ? visite.tarif_plein_eur === 0
@@ -158,11 +168,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
       (fee || visite?.note_tarif) && (
         <>
           {fee}
-          {visite?.note_tarif && (
-            <span lang="fr" className={`block font-normal ${fee ? "text-sm text-muted-foreground" : ""}`}>
-              {visite.note_tarif}
-            </span>
-          )}
+          {noted(visite?.note_tarif, `block font-normal ${fee ? "text-sm text-muted-foreground" : ""}`)}
         </>
       ),
     ],
@@ -177,19 +183,19 @@ export default async function LieuPage({ params }: LieuPageProps) {
       visite?.moments?.length && visite.moments.map((m) => t(`moment_${m}` as "moment_soir")).join(", "),
     ],
     [t("booking"), visite?.reservation && t(BOOKING[visite.reservation])],
-    [t("season"), french(visite?.saison)],
-    [t("closures"), french(visite?.fermetures)],
-    [t("transport"), french(visite?.transport)],
+    [t("season"), noted(visite?.saison)],
+    [t("closures"), noted(visite?.fermetures)],
+    [t("transport"), noted(visite?.transport)],
     [
       t("music"),
       lieu.musique.length > 0 && (
         <>
-          <span lang="fr">{lieu.musique.join(", ")}</span>
+          <span>{listInLanguage(lieu.musique, locale)}</span>
           {indicative("musique")}
         </>
       ),
     ],
-    [t("mood"), lieu.ambiance.length > 0 && <span lang="fr">{lieu.ambiance.join(", ")}</span>],
+    [t("mood"), lieu.ambiance.length > 0 && listInLanguage(lieu.ambiance, locale)],
     [t("terrace"), yesNo(lieu.terrasse)],
     [t("food"), yesNo(lieu.manger)],
     ["Wi-Fi", yesNo(lieu.wifi)],

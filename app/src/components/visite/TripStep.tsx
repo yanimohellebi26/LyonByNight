@@ -247,7 +247,8 @@ export function TripStep({
                   value ? (
                     <div key={key} className="contents">
                       <dt className="text-muted-foreground">{t(`detail_${key}`)}</dt>
-                      <dd lang="fr">{value}</dd>
+                      {/* Only the hours stay as their source writes them. */}
+                      <dd lang={key === "hours" ? "fr" : undefined}>{value}</dd>
                     </div>
                   ) : null,
                 )}

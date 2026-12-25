@@ -1,5 +1,6 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { OpenHash } from "@/components/shared/OpenHash";
+import { inLanguage } from "@/lib/guide/english";
 import { euros } from "@/lib/guide/line";
 import { rangeOf } from "@/lib/visite/highlights";
 import { loadHighlights, loadPractical } from "@/lib/visite/load";
@@ -93,7 +94,7 @@ export async function Practical() {
                       {range ? (
                         `${day(range.from)} – ${day(range.to)}`
                       ) : (
-                        <span lang="fr">{h.saison?.toLowerCase()}</span>
+                        h.saison && (lang === "en" ? inLanguage(h.saison, lang).text : h.saison.toLowerCase())
                       )}
                     </p>
                     <p className="text-[0.95rem] text-muted-foreground">

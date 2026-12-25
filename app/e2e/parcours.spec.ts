@@ -164,3 +164,11 @@ test("the folded settings open when the calendar needs a date", async ({ page })
   await page.getByRole("button", { name: "Agenda (.ics)" }).click();
   await expect(page.locator("#visite-date")).toBeFocused();
 });
+
+test("the English page of a place says its short notes in English", async ({ page }) => {
+  await page.goto("/en/lieu/le-sucre-club");
+  const facts = page.locator("main dl").first();
+  await expect(facts).toContainText("450\u00a0m away, straight line");
+  await expect(facts).toContainText("Price depends on the night");
+  await expect(facts).not.toContainText(/à vol d'oiseau|électronique|convivial|festif/);
+});

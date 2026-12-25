@@ -1,6 +1,7 @@
 import type { PlacePhoto } from "@/types/guide";
 import type { Coordonnees } from "@/types";
 import { codeOf } from "./address";
+import { inLanguage } from "@/lib/guide/english";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { closedDays } from "./hours";
 import { readClosures } from "./closures";
@@ -186,6 +187,7 @@ export function toPlace(r: GuideRecord, locale: string, works: readonly LineWork
       : (r.genre ?? "");
   const closures = Array.isArray(v?.fermetures) ? v.fermetures.join(", ") : ((v?.fermetures as string | null) ?? null);
   const read = readClosures(closures);
+  const noted = (text: string | null | undefined) => (text ? inLanguage(text, lang).text : null);
   const usual = USUAL_MINUTES[r.type ?? genre] ?? 60;
   const [low, high] = [r.tarif_min ?? null, r.tarif_max ?? null];
   const meal = rolesOf(r).includes("meal");
@@ -213,16 +215,16 @@ export function toPlace(r: GuideRecord, locale: string, works: readonly LineWork
       ...read,
       weekdays: [...new Set([...(r.ouvertures ? closedDays(r.ouvertures) : []), ...read.weekdays])].sort(),
     },
-    closures,
-    season: v?.saison ?? null,
+    closures: noted(closures),
+    season: noted(v?.saison),
     months: readMonths(v?.saison ?? null),
     free: r.gratuit ?? (v?.tarif_plein_eur === 0 ? true : null),
     price: v?.tarif_plein_eur ?? null,
     studentPrice: v?.tarif_etudiant_eur ?? null,
-    priceNote: v?.note_tarif ?? null,
+    priceNote: noted(v?.note_tarif),
     priceRange: meal && !v && low && high && high >= low ? [low, high] : null,
     booking: typeof v?.reservation === "boolean" ? (v.reservation ? "oui" : null) : (v?.reservation ?? null),
-    transport: v?.transport ?? null,
+    transport: noted(v?.transport),
     why: v?.pourquoi[lang] ?? (lang === "fr" ? r.description : null),
     tip: v?.conseil[lang] ?? null,
     website: r.site_web,

@@ -23,12 +23,7 @@ export function Outings({ places }: { readonly places: readonly Place[] }) {
               {p.why && <p>{p.why}</p>}
               <p className="mt-1 text-[0.95rem] text-muted-foreground">
                 {[t("outing_time", { time: span(p.minutes) }), priceText(p, { meal: null }, t, locale)].join(" · ")}
-                {p.transport && (
-                  <>
-                    {" · "}
-                    <span lang="fr">{p.transport}</span>
-                  </>
-                )}
+                {p.transport && ` · ${p.transport}`}
               </p>
               {p.sources[0] && (
                 <a
