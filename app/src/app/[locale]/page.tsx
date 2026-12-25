@@ -9,7 +9,7 @@ import { DistrictPhotos } from "@/components/home/DistrictPhotos";
 import { LyonPlan } from "@/components/home/LyonPlan";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { Link } from "@/i18n/navigation";
-import { parisToday } from "@/lib/calendar/paris";
+import { addDays, longDay, parisToday } from "@/lib/calendar/paris";
 import { getEvents } from "@/lib/data/events";
 import { getGuide } from "@/lib/data/guide";
 import { ambiance } from "@/lib/data/photos";
@@ -17,16 +17,25 @@ import { filterGuide, parseFilters, toListe } from "@/lib/guide/filters";
 import type { Evenement } from "@/types";
 import type { LieuListe } from "@/types/guide";
 
-async function loadTodayEvents(): Promise<Evenement[]> {
+const EVENTS_SHOWN = 5;
+const NEXT_SHOWN = 3;
+/** Days ahead the agenda is read when nothing is on today. */
+const AHEAD = 6;
+
+/** The events of today or, on a day without any, those of the next day that has some. */
+async function loadEvents(today: string): Promise<{ date: string; events: Evenement[] }> {
   try {
-    return await getEvents({ period: "tonight" });
+    for (let i = 0; i <= AHEAD; i++) {
+      const date = addDays(today, i);
+      const events = await getEvents({ period: "tonight", from: date });
+      if (events.length > 0) return { date, events: events.slice(0, i === 0 ? EVENTS_SHOWN : NEXT_SHOWN) };
+    }
   } catch (err) {
     console.error("[home] events failed:", err);
-    return [];
   }
+  return { date: today, events: [] };
 }
 
-const EVENTS_SHOWN = 5;
 const PLACES_SHOWN = 4;
 
 /** The six things people come for: the page, its photograph, and the district one that stands in for it. */
@@ -71,7 +80,7 @@ function PlaceStrip({ title, more, query, places }: PlaceStripProps) {
         <h2 className="text-4xl md:text-5xl">{title}</h2>
         <MoreLink href={`/explorer?${query}`}>{more}</MoreLink>
       </div>
-      <ul className="scrollbar-hide -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-1 *:w-[17rem] *:shrink-0 *:snap-start *:scroll-ml-4 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:px-0 md:*:w-auto xl:grid-cols-4">
+      <ul className="scrollbar-hide -mx-4 flex snap-x gap-4 overflow-x-auto px-4 pb-1 pt-px *:w-[17rem] *:shrink-0 *:snap-start *:scroll-ml-4 md:mx-0 md:grid md:grid-cols-2 md:gap-5 md:px-0 md:*:w-auto xl:grid-cols-4">
         {places.map((lieu) => (
           <PlaceTile key={lieu.id} lieu={lieu} sizes="(min-width: 1280px) 20rem, (min-width: 768px) 45vw, 17rem" />
         ))}
@@ -88,7 +97,7 @@ export default async function HomePage() {
   const guide = getGuide();
   const today = parisToday();
   const hero = ambiance("hero-nuit", "presquile");
-  const events = await loadTodayEvents();
+  const { date, events } = await loadEvents(today);
   const lists = LISTS.map(([key, query]) => {
     const filters = parseFilters(new URLSearchParams(query));
     const { lieux } = filterGuide(guide, filters, 0);
@@ -220,9 +229,15 @@ export default async function HomePage() {
 
       <div className="mx-auto max-w-[84rem] px-4 md:px-8">
         <section className="pb-16">
-          <h2 className="mb-5 text-4xl md:text-5xl">{t("today")}</h2>
+          <h2 className="mb-5 text-4xl first-letter:uppercase md:text-5xl">
+            {date === today
+              ? t("today")
+              : date === addDays(today, 1)
+                ? t("tomorrow", { day: longDay(date, locale, today) })
+                : longDay(date, locale, today)}
+          </h2>
           {events.length > 0 ? (
-            <Agenda events={events.slice(0, EVENTS_SHOWN)} today={today} showDates={false} />
+            <Agenda events={events} today={today} showDates={false} />
           ) : (
             <p className="border-t py-4">{t("no_event_today")}</p>
           )}

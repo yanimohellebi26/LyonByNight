@@ -103,3 +103,33 @@ test("a search without an answer can be asked to the assistant", async ({ page }
   await page.getByRole("button", { name: /Demander à l'assistant/ }).click();
   await expect.poll(() => asked).toContain("xyzzqq");
 });
+
+test("a place without a photograph takes a line, not the room of a picture", async ({ page }) => {
+  await page.goto("/fr/explorer?univers=sport");
+  const plain = page.getByTestId("lieu-row").filter({ hasNot: page.locator("img") });
+  expect((await plain.first().boundingBox())!.height).toBeLessThan(230);
+  await page.setViewportSize({ width: 1366, height: 768 });
+  expect((await plain.first().boundingBox())!.height).toBeLessThan(230);
+});
+
+test("the evening can be asked for around a quarter, and stays there in the lists", async ({ page }) => {
+  await page.goto("/fr/ce-soir");
+  const where = page.getByTestId("where");
+  await where.getByRole("link", { name: "Guillotière" }).click();
+  await expect(page).toHaveURL(/quartier=guillotiere/);
+  const open = page.getByTestId("tonight-open");
+  await expect(open.getByRole("link", { name: "Tous les bars" })).toHaveAttribute("href", /pres=45\.7545,4\.8435&rayon=1&tri=distance/);
+  for (const text of await open.getByTestId("lieu-row").allInnerTexts()) expect(text).toMatch(/à \d+(,\d)?\s(m|km)/);
+  await where.getByRole("link", { name: /^Guillotière/ }).click();
+  await expect(page).toHaveURL(/\/ce-soir$/);
+});
+
+test.describe("with the position of the phone", () => {
+  test.use({ permissions: ["geolocation"], geolocation: { latitude: 45.7672, longitude: 4.8343 } });
+  test("the evening starts around me", async ({ page }) => {
+    await page.goto("/fr/ce-soir");
+    await page.getByRole("button", { name: "Autour de moi" }).click();
+    await expect(page).toHaveURL(/pres=45\.767(%2C|,)4\.834/);
+    await expect(page.getByTestId("tonight-open").getByRole("link", { name: "Tous les bars" })).toHaveAttribute("href", /pres=45\.767,4\.834/);
+  });
+});

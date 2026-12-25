@@ -46,7 +46,8 @@
     "map_text": "Each dot is a place. Tap a district to open its list.",
     "map_evening": "Evening",
     "map_day": "Daytime",
-    "ask_title": "Not sure yet?"
+    "ask_title": "Not sure yet?",
+    "tomorrow": "Tomorrow, {day}"
   },
   "lieu": {
     "music": "Music",
@@ -1181,7 +1182,13 @@
     "home_source": "Source: TCL, travelling at night (in French)",
     "home_lines": "Pleine Lune lines",
     "home_read": "pages read on {date}",
-    "method": "Only places with known opening hours are listed here. The selection changes every day."
+    "method": "Only places with known opening hours are listed here. The selection changes every day.",
+    "where": "Where are you?",
+    "around_me": "Around me",
+    "anywhere": "The whole city",
+    "where_refused": "Your position is not available. Choose a district.",
+    "where_far": "You seem far from Lyon: choose a district.",
+    "none_here": "No place with known hours is open here with these choices."
   },
   "meet": {
     "meta_title": "Meet people in Lyon: languages, sport, games, Erasmus",

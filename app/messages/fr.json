@@ -46,7 +46,8 @@
     "map_text": "Chaque point est une adresse. Touchez un arrondissement pour ouvrir sa liste.",
     "map_evening": "Le soir",
     "map_day": "La journée",
-    "ask_title": "Vous hésitez ?"
+    "ask_title": "Vous hésitez ?",
+    "tomorrow": "Demain, {day}"
   },
   "lieu": {
     "music": "Musique",
@@ -1181,7 +1182,13 @@
     "home_source": "Source : TCL, voyager la nuit",
     "home_lines": "lignes Pleine Lune (en anglais)",
     "home_read": "pages lues le {date}",
-    "method": "Seules les adresses dont les horaires sont connus figurent ici. Le choix change chaque jour."
+    "method": "Seules les adresses dont les horaires sont connus figurent ici. Le choix change chaque jour.",
+    "where": "Où êtes-vous ?",
+    "around_me": "Autour de moi",
+    "anywhere": "Toute la ville",
+    "where_refused": "Votre position n'est pas disponible. Choisissez un quartier.",
+    "where_far": "Vous semblez loin de Lyon : choisissez un quartier.",
+    "none_here": "Aucune adresse aux horaires connus n'est ouverte ici avec ces choix."
   },
   "meet": {
     "meta_title": "Rencontrer du monde à Lyon : langues, sport, jeux, Erasmus",
