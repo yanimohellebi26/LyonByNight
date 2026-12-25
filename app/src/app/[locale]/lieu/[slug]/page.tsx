@@ -7,6 +7,7 @@ import { LieuEvents } from "@/components/cards/LieuEvents";
 import { GoogleRating } from "@/components/guide/GoogleRating";
 import { DrinkFacts } from "@/components/guide/DrinkFacts";
 import { HoursWeek, OpenState } from "@/components/guide/Hours";
+import { KindsOf } from "@/components/guide/KindLinks";
 import { PlaceRow } from "@/components/guide/PlaceRow";
 import { LieuMapSection } from "@/components/map/LieuMapSection";
 import { VenuePlan } from "@/components/plan/VenuePlan";
@@ -20,9 +21,12 @@ import { around, type Neighbour } from "@/lib/guide/around";
 import { inLanguage, listInLanguage } from "@/lib/guide/english";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
+import { isBare } from "@/lib/guide/kinds";
 import { duration, euros, latestSource, placeLine, zoneOf } from "@/lib/guide/line";
 import { placePhrase } from "@/lib/guide/phrase";
 import { directionsTo, reportUrl } from "@/lib/guide/links";
+import { placeTitle } from "@/lib/guide/title";
+import { canonical } from "@/lib/seo";
 import type { Lieu, Source } from "@/types/guide";
 
 interface LieuPageProps {
@@ -56,8 +60,11 @@ export async function generateMetadata({ params }: LieuPageProps): Promise<Metad
   if (!lieu) return { title: (await getTranslations("lieu"))("not_found") };
   const description = [await kindOf(lieu), placeLine(lieu), lieu.description].filter(Boolean).join(". ").slice(0, 160);
   return {
-    title: `${lieu.nom}, Lyon Night Guide`,
+    title: `${placeTitle(lieu, (await getTranslations("genres"))(lieu.genres[0] as "bar"))} | Lyon Night Guide`,
     description,
+    ...canonical(await getLocale(), `/lieu/${lieu.slug}`),
+    // Nothing to read there but a name and a position: open to visitors, not offered to search engines.
+    ...(isBare(lieu) && { robots: { index: false, follow: true } }),
     openGraph: {
       title: lieu.nom,
       description,
@@ -234,7 +241,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
 
   return (
     <div className="pb-36 md:pb-24">
-      <JsonLd data={lieuJsonLd(lieu)} />
+      <JsonLd data={lieuJsonLd(lieu, locale)} />
 
       <header className="night">
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]">
@@ -438,6 +445,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
               ),
           )}
         </div>
+        <KindsOf lieu={lieu} />
       </div>
 
       <StickyActionBar lieuId={lieu.id} lieuNom={lieu.nom} directions={directions} />

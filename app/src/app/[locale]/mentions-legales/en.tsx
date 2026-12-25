@@ -131,6 +131,10 @@ export function MentionsEn() {
             them.
           </li>
           <li>
+            <strong>lyon-night-hors-ligne</strong>: the address, hours and phone number of your favourites, to read them
+            without a network. This copy goes when you remove your favourites.
+          </li>
+          <li>
             <strong>lyon-night-sorties</strong> and <strong>lyon-night-prenom</strong>: the outings you created or joined,
             with the keys that let you change them, and the last first name you typed. They stay in your browser until you
             clear them.

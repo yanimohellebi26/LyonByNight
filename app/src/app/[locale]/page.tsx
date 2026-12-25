@@ -1,8 +1,10 @@
 import Image from "next/image";
+import type { Metadata } from "next";
 import { Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Agenda } from "@/components/events/Agenda";
 import { PlacePicture } from "@/components/guide/PlacePicture";
+import { KindLinks } from "@/components/guide/KindLinks";
 import { PlaceTile } from "@/components/guide/PlaceTile";
 import { AskBox } from "@/components/home/AskBox";
 import { DistrictPhotos } from "@/components/home/DistrictPhotos";
@@ -14,6 +16,7 @@ import { getEvents } from "@/lib/data/events";
 import { getGuide } from "@/lib/data/guide";
 import { ambiance } from "@/lib/data/photos";
 import { filterGuide, parseFilters, toListe } from "@/lib/guide/filters";
+import { canonical } from "@/lib/seo";
 import type { Evenement } from "@/types";
 import type { LieuListe } from "@/types/guide";
 
@@ -88,6 +91,8 @@ function PlaceStrip({ title, more, query, places }: PlaceStripProps) {
     </section>
   );
 }
+
+export const generateMetadata = async (): Promise<Metadata> => canonical(await getLocale(), "");
 
 export default async function HomePage() {
   const t = await getTranslations("home");
@@ -260,6 +265,7 @@ export default async function HomePage() {
         <section className="pb-20">
           <h2 className="mb-6 text-4xl md:text-5xl">{t("neighborhoods")}</h2>
           <DistrictPhotos />
+          <KindLinks heading="h3" />
         </section>
       </div>
     </div>

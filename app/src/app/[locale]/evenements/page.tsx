@@ -17,6 +17,7 @@ import { ambiance } from "@/lib/data/photos";
 import { getEvents } from "@/lib/data/events";
 import { zoneName } from "@/lib/guide/line";
 import { toAgenda } from "@/lib/utils/event-time";
+import { canonical } from "@/lib/seo";
 
 /** Exhibitions listed at once; the others open on demand. */
 const EN_COURS_MONTRES = 8;
@@ -26,7 +27,7 @@ const LIEN = "font-semibold underline underline-offset-4 hover:no-underline";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("agenda");
-  return { title: t("meta_title"), description: t("meta_description") };
+  return { title: t("meta_title"), description: t("meta_description"), ...canonical(await getLocale(), "/evenements") };
 }
 
 interface PageProps {

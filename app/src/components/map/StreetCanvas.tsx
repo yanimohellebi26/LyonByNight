@@ -9,6 +9,7 @@ import { CityPlan } from "@/components/plan/CityPlan";
 import { still } from "@/lib/map/streets";
 import type { Coordonnees } from "@/types";
 import { MetroLayers } from "./MetroLayers";
+import { QuietDots } from "./QuietDots";
 import type { StreetPlanProps } from "./StreetPlan";
 
 const CITY: [[number, number], [number, number]] = [
@@ -31,6 +32,7 @@ export default function StreetCanvas(props: StreetPlanProps) {
   const {
     venues,
     others,
+    othersFrom,
     stops,
     route = false,
     activeId = null,
@@ -44,10 +46,14 @@ export default function StreetCanvas(props: StreetPlanProps) {
   const ref = useRef<MapRef>(null);
   const [ready, setReady] = useState(false);
   const dots = useMemo(() => placed(venues), [venues]);
-  const quiet = useMemo(() => placed(others), [others]);
   const numbered = useMemo(() => placed(stops), [stops]);
 
   const shown = numbered.length > 0 ? numbered : dots;
+  const quiet = useMemo(() => {
+    const above = new Set(shown.map((p) => p.id));
+    return placed(others).filter((p) => !above.has(p.id));
+  }, [others, shown]);
+  const pointed = activeId ? quiet.find((p) => p.id === activeId) : undefined;
   const key = shown.map((p) => p.id).join();
   useEffect(() => {
     if (!ready) return;
@@ -68,6 +74,11 @@ export default function StreetCanvas(props: StreetPlanProps) {
 
   if (failed) return <CityPlan {...props} />;
 
+  const name = (p: Placed) => (
+    <span className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-card px-2 py-0.5 text-sm font-semibold text-foreground shadow-[0_1px_4px_rgb(0_0_0/0.35)]">
+      {p.nom}
+    </span>
+  );
   const line = numbered.map((p) => [p.at.lng, p.at.lat]);
   const mark = (p: Placed, content: React.ReactNode, z: number) => (
     <Marker
@@ -89,11 +100,7 @@ export default function StreetCanvas(props: StreetPlanProps) {
         className={`relative block ${onPick ? "" : "cursor-default"}`}
       >
         {content}
-        {p.id === activeId && (
-          <span className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap rounded-md bg-card px-2 py-0.5 text-sm font-semibold text-foreground shadow-[0_1px_4px_rgb(0_0_0/0.35)]">
-            {p.nom}
-          </span>
-        )}
+        {p.id === activeId && name(p)}
       </button>
     </Marker>
   );
@@ -146,15 +153,20 @@ export default function StreetCanvas(props: StreetPlanProps) {
               />
             </Source>
           )}
-          {quiet
-            .filter((q) => !shown.some((s) => s.id === q.id))
-            .map((p) =>
-              mark(
-                p,
-                <span className="block size-3.5 rounded-full border-2 border-card bg-muted-foreground hover:bg-primary" />,
-                1,
-              ),
-            )}
+          {quiet.length > 0 && <QuietDots places={quiet} from={othersFrom} onActive={onActive} onPick={onPick} />}
+          {pointed && (
+            <Marker
+              latitude={pointed.at.lat}
+              longitude={pointed.at.lng}
+              anchor="center"
+              style={{ zIndex: 5, pointerEvents: "none" }}
+            >
+              <span className="relative block">
+                <span className="block size-3.5 rounded-full border-2 border-card bg-primary" />
+                {name(pointed)}
+              </span>
+            </Marker>
+          )}
           {dots.map((p) =>
             mark(
               p,

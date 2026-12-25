@@ -8,6 +8,7 @@ const LINKS = [
   ["/ce-soir", "tonight"],
   ["/rencontrer", "meet"],
   ["/comparer", "compare"],
+  ["/guide", "kinds"],
   ["/soiree", "evening"],
   ["/mes-sorties", "outings"],
   ["/vie-etudiante", "student_life"],

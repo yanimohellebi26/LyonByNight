@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { allCredits } from "@/lib/data/photos";
+import { canonical } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: `${(await getTranslations("photos"))("title")}, Lyon Night Guide` };
+  const [t, tListing, locale] = await Promise.all([getTranslations("photos"), getTranslations("listing"), getLocale()]);
+  return { title: `${t("title")}, Lyon Night Guide`, description: tListing("photos_meta"), ...canonical(locale, "/photos") };
 }
 
 export default async function PhotosPage() {

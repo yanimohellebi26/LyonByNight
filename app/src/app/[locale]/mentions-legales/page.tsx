@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { getLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
+import { canonical } from "@/lib/seo";
 import { MentionsEn } from "./en";
 import { MentionsFr } from "./fr";
 
@@ -24,7 +25,7 @@ const language = async () => ((await getLocale()) === "en" ? "en" : "fr");
 
 export async function generateMetadata(): Promise<Metadata> {
   const { title, description } = TEXTS[await language()];
-  return { title: `${title}, Lyon Night Guide`, description };
+  return { title: `${title}, Lyon Night Guide`, description, ...canonical(await language(), "/mentions-legales") };
 }
 
 export default async function LegalPage() {

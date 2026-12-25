@@ -15,12 +15,13 @@ import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGuidePoints } from "@/hooks/useGuidePoints";
 import { formatDay } from "@/lib/calendar/paris";
+import { MAX, OFFERED, askFor } from "@/lib/guide/compare";
 import { listInLanguage } from "@/lib/guide/english";
 import { euros, placeLine } from "@/lib/guide/line";
 import type { Lieu, LieuListe } from "@/types/guide";
 
-const MAX = 4;
-const OFFERED = 6;
+/** The other places of the city are drawn from this zoom: from afar they would hide those offered. */
+const OTHERS_ZOOM = 14;
 
 /** Ids of the venues with the lowest score, unless they all share it or one of them is not known. */
 function best(lieux: readonly Lieu[], score: (l: Lieu) => number): ReadonlySet<string> {
@@ -40,7 +41,14 @@ interface Row {
   readonly drawing?: (l: Lieu) => React.ReactNode;
 }
 
-export default function ComparerPage() {
+interface CompareProps {
+  /** The places named in the address, whole, each under the id written there. */
+  readonly named: readonly (readonly [id: string, lieu: Lieu])[];
+  /** What is offered before anything is typed, and the search that gives it. */
+  readonly first: { readonly asked: string; readonly lieux: readonly LieuListe[] };
+}
+
+export function Compare({ named, first: { asked: given, lieux: suggested } }: CompareProps) {
   const t = useTranslations("compare");
   const tLieu = useTranslations("lieu");
   const tGuide = useTranslations("guide");
@@ -49,9 +57,12 @@ export default function ComparerPage() {
   const labels = useLabels();
   // The address holds the selection: a comparison is shared as a link.
   const [ids, setIds] = useQueryState("ids", parseAsArrayOf(parseAsString).withDefault([]));
-  const [known, setKnown] = useState<ReadonlyMap<string, Lieu>>(new Map());
+  const [known, setKnown] = useState<ReadonlyMap<string, Lieu>>(() => new Map(named));
   const [query, setQuery] = useState("");
-  const [matches, setMatches] = useState<readonly LieuListe[] | null>(null);
+  const [matches, setMatches] = useState<{ readonly asked: string; readonly lieux: readonly LieuListe[] } | null>({
+    asked: given,
+    lieux: suggested,
+  });
   const [activeId, setActiveId] = useState<string | null>(null);
 
   // Only the records compared are loaded, whole, and kept once they are.
@@ -78,27 +89,22 @@ export default function ComparerPage() {
   const facing = selected.length >= 2;
   const duel = selected.length === 2;
 
-  // By name; before anything is typed, the most cited places or the neighbours of the first choice.
   const term = useDebounce(query.trim(), 250);
   const first = selected[0];
-  const params = new URLSearchParams({ limit: String(OFFERED + MAX) });
-  if (term) params.set("q", term);
-  else if (first) {
-    params.set("univers", first.univers);
-    params.set("pres", `${first.coordonnees.lat},${first.coordonnees.lng}`);
-    params.set("tri", "distance");
-  }
-  const asked = params.toString();
+  const asked = askFor(term, first);
+  const answered = matches?.asked === asked;
   useEffect(() => {
+    if (answered) return;
     const controller = new AbortController();
     fetch(`/api/guide?${asked}`, { signal: controller.signal })
       .then((r) => r.json())
-      .then((json) => setMatches(json.success ? json.data : []))
+      .then((json) => setMatches({ asked, lieux: json.success ? json.data : [] }))
       .catch(() => {});
     return () => controller.abort();
-  }, [asked]);
-  const offered = (matches ?? []).filter((l) => !selected.some((s) => s.id === l.id)).slice(0, OFFERED);
-  const { points } = useGuidePoints(facing ? null : "");
+  }, [asked, answered]);
+  const offered = (matches?.lieux ?? []).filter((l) => !selected.some((s) => s.id === l.id)).slice(0, OFFERED);
+  const [mapNear, setMapNear] = useState(false);
+  const { points } = useGuidePoints(mapNear && !facing ? "" : null);
 
   const box = useMemo(() => boxOfVenues(selected, { margin: 90, min: 300 }), [selected]);
   const apart = duel ? distanceBetween(selected[0], selected[1]) : null;
@@ -251,6 +257,8 @@ export default function ComparerPage() {
           <StreetPlan
             venues={offered}
             others={points}
+            othersFrom={OTHERS_ZOOM}
+            onNear={() => setMapNear(true)}
             stops={selected}
             box={selected.length > 0 ? boxOfVenues([...selected, ...offered], { margin: 40, min: 220 }) : undefined}
             activeId={activeId}

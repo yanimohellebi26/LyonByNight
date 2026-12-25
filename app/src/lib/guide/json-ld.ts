@@ -1,8 +1,10 @@
+import { addDays, parisOffset } from "@/lib/calendar/paris";
+import { SITE } from "@/lib/site";
 import type { SortieLieu } from "@/lib/sorties/types";
 import type { Evenement } from "@/types";
 import type { Lieu } from "@/types/guide";
 import { DAY } from "./hours";
-import { streetOf } from "./line";
+import { VILLEURBANNE, streetOf } from "./line";
 
 /** schema.org types, from the main kind of a place, then from its part of the guide. */
 const BY_GENRE: Record<string, string> = {
@@ -42,12 +44,12 @@ const time = (minutes: number) => {
  * What search engines read about a place: only what its sources say. No rating
  * and no price range, which no open source gives.
  */
-export function lieuJsonLd(lieu: Lieu): Record<string, unknown> {
+export function lieuJsonLd(lieu: Lieu, locale = "fr"): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
     "@type": BY_GENRE[lieu.genres[0]] ?? BY_UNIVERS[lieu.univers] ?? "Place",
     name: lieu.nom,
-    url: `https://lyon-inky.vercel.app/fr/lieu/${lieu.slug}`,
+    url: `${SITE}/${locale}/lieu/${lieu.slug}`,
     description: lieu.description ?? undefined,
     address: {
       "@type": "PostalAddress",
@@ -73,21 +75,38 @@ export function lieuJsonLd(lieu: Lieu): Record<string, unknown> {
   };
 }
 
-/** An event of the agenda, at the place the guide knows or at the name its source gives. */
-export function eventJsonLd(event: Evenement, place: SortieLieu | null): Record<string, unknown> {
+/** "27 rue Burdeau, 69001 Lyon" in parts; only those that are written, or that the zone of the agenda gives. */
+function eventAddress({ adresse, zone }: Pick<Evenement, "adresse" | "zone">): Record<string, unknown> {
+  const [, postalCode, town] = adresse?.match(/\b(69\d{3})\b\s*([^,(]*)/) ?? [];
+  const known = zone === VILLEURBANNE ? "Villeurbanne" : zone?.match(/^\de(r)?$/) ? "Lyon" : undefined;
+  return {
+    "@type": "PostalAddress",
+    streetAddress: streetOf(adresse ?? null) ?? undefined,
+    postalCode,
+    addressLocality: known ?? (town?.trim() || undefined),
+    addressCountry: "FR",
+  };
+}
+
+/** An event of the agenda, at the place the guide knows or at the name and address its source gives. */
+export function eventJsonLd(event: Evenement, place: SortieLieu | null, locale = "fr"): Record<string, unknown> {
+  const { date, heure_debut: from, heure_fin: to } = event;
+  const at = (day: string, hour: string) => `${day}T${hour}:00${parisOffset(day, hour)}`;
   return {
     "@context": "https://schema.org",
     "@type": "Event",
     name: event.titre,
     description: event.description || undefined,
     // Without a known time, the day alone is a valid schema.org date.
-    startDate: event.heure_debut ? `${event.date}T${event.heure_debut}:00` : event.date,
-    endDate: event.heure_fin ? `${event.date}T${event.heure_fin}:00` : undefined,
-    url: event.url,
+    startDate: event.du ?? (from ? at(date, from) : date),
+    // An end earlier than the start is past midnight.
+    endDate: event.au ?? (from && to ? at(to < from ? addDays(date, 1) : date, to) : undefined),
+    url: `${SITE}/${locale}/evenement/${encodeURIComponent(event.id)}`,
+    sameAs: event.url,
     location: {
       "@type": "Place",
-      name: place?.nom ?? "Lyon",
-      address: place?.adresse ?? "Lyon",
+      name: place?.nom,
+      address: event.adresse || !place?.adresse ? eventAddress(event) : place.adresse,
       ...(place?.coordonnees && {
         geo: { "@type": "GeoCoordinates", latitude: place.coordonnees.lat, longitude: place.coordonnees.lng },
       }),

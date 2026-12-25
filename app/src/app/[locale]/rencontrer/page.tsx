@@ -14,6 +14,7 @@ import { getEvents } from "@/lib/data/events";
 import { getGuide } from "@/lib/data/guide";
 import { ambiance } from "@/lib/data/photos";
 import { lieuxPourParler } from "@/lib/rencontrer/lieux";
+import { canonical } from "@/lib/seo";
 import type { Association } from "@/types/associations";
 
 /** The next meetings are counted from today. */
@@ -30,7 +31,7 @@ const BUTTON = "inline-flex min-h-12 items-center rounded-full px-5 font-semibol
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("meet");
-  return { title: t("meta_title"), description: t("meta_description") };
+  return { title: t("meta_title"), description: t("meta_description"), ...canonical(await getLocale(), "/rencontrer") };
 }
 
 /** Those that say one can come without French, then those with a set day, then those open to all. */

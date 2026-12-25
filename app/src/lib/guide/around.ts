@@ -1,12 +1,11 @@
 import { getGuide } from "@/lib/data/guide";
+import { REACH_KM } from "@/lib/guide/reach";
 import { normalizeText } from "@/lib/search/keywords";
 import { haversineDistance } from "@/lib/utils/geo";
 import type { Lieu, Univers } from "@/types/guide";
 
 /** Good to know, but nobody looks for one on the page of another place. */
 const PLAIN = new Set(["basket", "ping-pong", "petanque", "musculation-plein-air", "skatepark"]);
-/** As the crow flies: about ten minutes on foot. */
-const REACH_KM = 0.8;
 
 export interface Neighbour {
   readonly lieu: Lieu;

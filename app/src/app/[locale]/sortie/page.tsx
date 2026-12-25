@@ -5,13 +5,15 @@ import { parisToday } from "@/lib/calendar/paris";
 import { ambiance } from "@/lib/data/photos";
 import { getLieu } from "@/lib/data/guide";
 import { getEventById } from "@/lib/data/events";
+import { canonical } from "@/lib/seo";
 import { LIMITS } from "@/lib/sorties/types";
 import { placeOfEvent, resolveLieu, withHours } from "@/lib/sorties/lieux";
 
-export async function generateMetadata(): Promise<Metadata> {
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
   const t = await getTranslations("sortie");
   const [title, description] = [t("meta_title"), t("meta_description")];
-  return { title, description, openGraph: { title, description, type: "website", images: ["/partage.jpg"] } };
+  return { title, description, openGraph: { title, description, type: "website", images: ["/partage.jpg"] }, ...canonical(locale, "/sortie") };
 }
 
 interface PageProps {

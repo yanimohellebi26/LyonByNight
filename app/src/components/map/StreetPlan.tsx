@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState, type ComponentProps } from "react";
+import { useEffect, useEffectEvent, useRef, useState, type ComponentProps } from "react";
 import type { CityPlan } from "@/components/plan/CityPlan";
 
 export type StreetPlanProps = Pick<
@@ -17,7 +17,12 @@ export type StreetPlanProps = Pick<
   | "label"
   | "className"
   | "testId"
->;
+> & {
+  /** Zoom from which `others` are drawn; always when left out. */
+  readonly othersFrom?: number;
+  /** Called once, when the map is about to be seen: time to load what only it needs. */
+  readonly onNear?: () => void;
+};
 
 /** The map library is heavy: it comes after the page, and only once the map is about to be seen. */
 const Canvas = dynamic(() => import("./StreetCanvas"), { ssr: false });
@@ -27,8 +32,12 @@ const NEAR = "300px";
 export function StreetPlan(props: StreetPlanProps) {
   const place = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
+  const onNear = useEffectEvent(() => {
+    setNear(true);
+    props.onNear?.();
+  });
   useEffect(() => {
-    const seen = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: NEAR });
+    const seen = new IntersectionObserver(([entry]) => entry.isIntersecting && onNear(), { rootMargin: NEAR });
     if (place.current) seen.observe(place.current);
     return () => seen.disconnect();
   }, []);

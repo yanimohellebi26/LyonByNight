@@ -10,11 +10,10 @@ import { BottomNav } from "@/components/layout/BottomNav";
 import { ChatPanel } from "@/components/chat/ChatPanel";
 import { ChatProvider } from "@/components/chat/ChatProvider";
 import { ThemeSync } from "@/components/layout/ThemeSync";
+import { KeepFavorites } from "@/components/pwa/KeepFavorites";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
-// Sofia Sans (OFL) ships with the site: the build does not depend on Google Fonts.
-import "@fontsource-variable/sofia-sans";
-import "@fontsource-variable/sofia-sans-condensed";
+import { FONTS } from "../fonts";
 import "../globals.css";
 
 const THEME_SCRIPT = `try{if(localStorage.getItem("lng-theme")==="dark")document.documentElement.classList.add("dark")}catch{}`;
@@ -43,11 +42,12 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = (await import(`../../../messages/${locale}.json`)).default;
+  // The names of the lists by kind are only read on the server.
+  const messages = { ...(await import(`../../../messages/${locale}.json`)).default, listing: undefined };
   const t = await getTranslations("common");
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={FONTS} suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#EDEFEE" />
@@ -77,6 +77,7 @@ export default async function LocaleLayout({
             <BottomNav />
             <ChatPanel />
             <ServiceWorkerRegister />
+            <KeepFavorites />
             <InstallPrompt />
           </ChatProvider>
           </NuqsAdapter>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LieuPoint } from "@/types/guide";
-import { QUARTERS, quarterMarks, quarterOf } from "./quarters";
+import { QUARTERS, countQuarters, quarterMarks, quarterOf } from "./quarters";
 
 const at = (lat: number, lng: number, i = 0) =>
   ({
@@ -26,10 +26,11 @@ describe("quarters of the map", () => {
 
   it("keeps every place, however far the map is zoomed out", () => {
     const places = QUARTERS.flatMap((q, i) => Array.from({ length: i + 1 }, (_, n) => at(q.lat, q.lng, n)));
+    const counts = countQuarters(places);
     for (const zoom of [9, 11, 12, 13, 15]) {
-      expect(quarterMarks(places, zoom).reduce((n, m) => n + m.count, 0)).toBe(places.length);
+      expect(quarterMarks(counts, zoom).reduce((n, m) => n + m.count, 0)).toBe(places.length);
     }
-    expect(quarterMarks(places, 15)).toHaveLength(QUARTERS.length);
-    expect(quarterMarks(places, 11).length).toBeLessThan(QUARTERS.length);
+    expect(quarterMarks(counts, 15)).toHaveLength(QUARTERS.length);
+    expect(quarterMarks(counts, 11).length).toBeLessThan(QUARTERS.length);
   });
 });

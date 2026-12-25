@@ -5,8 +5,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: "Sofia Sans Variable", system-ui, sans-serif;
-  --font-display: "Sofia Sans Condensed Variable", "Arial Narrow", sans-serif;
+  --font-sans: var(--font-sofia-ext), var(--font-sofia), system-ui, sans-serif;
+  --font-display: var(--font-sofia-condensed-ext), var(--font-sofia-condensed), "Arial Narrow", sans-serif;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

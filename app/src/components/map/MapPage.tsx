@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Check, ChevronLeft, ChevronRight, ChevronUp, Plus, Search, SlidersHorizontal } from "lucide-react";
+import dynamic from "next/dynamic";
 import { parseAsArrayOf, parseAsString, useQueryState } from "nuqs";
 import { useLocale, useTranslations } from "next-intl";
 import { GuideFilters } from "@/components/guide/GuideFilters";
@@ -9,7 +10,6 @@ import { OpenState } from "@/components/guide/Hours";
 import { PlaceSymbol } from "@/components/guide/PlaceSymbol";
 import { EmptyResults, UnknownNote } from "@/components/guide/ResultNotes";
 import { useLabels } from "@/components/guide/useLabels";
-import { MapView } from "@/components/map/MapView";
 import { PlaceCard } from "@/components/map/PlaceCard";
 import { AddressSearch } from "@/components/shared/AddressSearch";
 import { useDebounce } from "@/hooks/useDebounce";
@@ -17,11 +17,19 @@ import { useGuideFilters } from "@/hooks/useGuideFilters";
 import { useGuidePoints } from "@/hooks/useGuidePoints";
 import { Link } from "@/i18n/navigation";
 import { formatDistance } from "@/lib/geo/route";
-import { TOGGLES, type GuideResults } from "@/lib/guide/filters";
+import type { GuideAnswer } from "@/lib/guide/answer";
+import { TOGGLES } from "@/lib/guide/filters";
 import { placeLine } from "@/lib/guide/line";
+import { MAP_ROWS } from "@/lib/guide/page-size";
+import type { QuarterCounts } from "@/lib/map/quarters";
 import { UNIVERS, type LieuListe, type LieuPoint } from "@/types/guide";
 
-const PAGE_SIZE = 30;
+/** The map library is heavy: the list and its filters answer before it is there. */
+const MapView = dynamic(() => import("./MapView").then((m) => m.MapView), {
+  ssr: false,
+  loading: () => <div className="h-full w-full animate-pulse bg-secondary" aria-hidden="true" />,
+});
+
 /** A day out rarely holds more. */
 const MAX_CHOSEN = 8;
 
@@ -29,15 +37,18 @@ interface Answer {
   readonly query: string;
   readonly data: readonly LieuListe[];
   readonly page: number;
-  readonly meta: Omit<GuideResults, "lieux"> & {
-    readonly total: number;
-    readonly pages: number;
-  };
+  readonly meta: GuideAnswer["meta"];
+}
+
+interface MapPageProps {
+  /** The first rows, and the places of each quarter, for the address as it was asked for. */
+  readonly first: GuideAnswer;
+  readonly quarters: QuarterCounts;
 }
 
 const ICON_BUTTON = "grid size-11 shrink-0 place-items-center rounded-sm";
 
-export default function CartePage() {
+export function MapPage({ first, quarters }: MapPageProps) {
   const t = useTranslations("map");
   const tNav = useTranslations("nav");
   const tGuide = useTranslations("guide");
@@ -50,8 +61,10 @@ export default function CartePage() {
   const [focusSlug, setFocusSlug] = useQueryState("lieu", parseAsString);
   const [chosen, setChosen] = useQueryState("choix", parseAsArrayOf(parseAsString).withDefault([]));
 
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const [loading, setLoading] = useState(true);
+  const mapQuery = query(["page", "tri"]);
+  const listQuery = query(["page"]);
+  const [answer, setAnswer] = useState<Answer | null>({ ...first, query: listQuery, page: 1 });
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
   const [page, setPage] = useState(1);
   const [search, setSearch] = useState(params.q ?? "");
@@ -61,9 +74,11 @@ export default function CartePage() {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const debounced = useDebounce(search, 300);
 
-  const mapQuery = query(["page", "tri"]);
-  const listQuery = query(["page"]);
-  const { points } = useGuidePoints(mapQuery);
+  // The quarters are enough for the whole city: the places come once the map is drawn, or as soon as one matters.
+  const [mapDrawn, setMapDrawn] = useState(false);
+  const [firstQuery] = useState(mapQuery);
+  const needed = mapDrawn || mapQuery !== firstQuery || focusSlug || chosen.length > 0 || filters.arrondissement;
+  const { points, loaded } = useGuidePoints(needed ? mapQuery : null);
 
   useEffect(() => {
     if (debounced !== (params.q ?? "")) set({ q: debounced || null });
@@ -77,7 +92,7 @@ export default function CartePage() {
       setLoading(true);
       setError(false);
       try {
-        const res = await fetch(`/api/guide?${listQuery}&limit=${PAGE_SIZE}&page=${wanted}`, {
+        const res = await fetch(`/api/guide?${listQuery}&limit=${MAP_ROWS}&page=${wanted}`, {
           signal: controller.signal,
         });
         const json = await res.json();
@@ -256,7 +271,7 @@ export default function CartePage() {
             className="min-h-11 w-full rounded-sm border border-input font-semibold hover:bg-secondary"
           >
             {t("more", {
-              count: Math.min(PAGE_SIZE, answer.meta.total - answer.data.length),
+              count: Math.min(MAP_ROWS, answer.meta.total - answer.data.length),
             })}
           </button>
         </div>
@@ -343,9 +358,11 @@ export default function CartePage() {
       <div className="relative min-w-0 flex-1">
         <MapView
           places={points}
+          quarters={loaded ? undefined : quarters}
           chosen={picked}
           selected={selected}
           onSelect={select}
+          onDrawn={() => setMapDrawn(true)}
           activeId={activeId}
           around={around}
           district={filters.arrondissement}

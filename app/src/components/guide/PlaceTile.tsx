@@ -20,6 +20,8 @@ interface PlaceTileProps {
   readonly active?: boolean;
   readonly onActive?: (id: string | null) => void;
   readonly sizes?: string;
+  /** The first picture of the page: asked for at once. */
+  readonly priority?: boolean;
   /** Said in place of the opening state, on nights when ordinary hours may not hold. */
   readonly state?: React.ReactNode;
 }
@@ -38,6 +40,7 @@ export function PlaceTile({
   active,
   onActive,
   sizes = "(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 92vw",
+  priority,
   state,
 }: PlaceTileProps) {
   const t = useTranslations("guide");
@@ -70,6 +73,7 @@ export function PlaceTile({
         photo={lieu.photo}
         univers={lieu.univers}
         sizes={sizes}
+        priority={priority}
         className={lieu.photo ? "aspect-[3/2] w-full" : "my-4 ml-4 size-16 shrink-0 rounded-lg"}
       />
       {buttons > 0 && (
