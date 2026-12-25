@@ -82,8 +82,8 @@ function Choice({ title, options, chosen, busy, onChoose }: ChoiceProps) {
 }
 
 /** Where the organiser settles the day and the place. Nothing to show when there is one of each. */
-export function DecidePanel(props: OrganiserProps) {
-  const { sortie } = props;
+export function DecidePanel(props: OrganiserProps & { readonly children?: React.ReactNode }) {
+  const { sortie, children } = props;
   const t = useTranslations("sortie");
   const locale = useLocale();
   const { busy, error, manage } = useManage(props);
@@ -128,6 +128,7 @@ export function DecidePanel(props: OrganiserProps) {
       <p role="alert" className="mt-2 font-semibold text-destructive empty:hidden">
         {error}
       </p>
+      {children}
     </section>
   );
 }

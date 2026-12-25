@@ -9,6 +9,7 @@ import { longDay } from "@/lib/calendar/paris";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { sortiesApi } from "@/lib/sorties/client";
+import { isSettled, messageOf, publicTitle } from "@/lib/sorties/apercu";
 import { decided, type SortiePublique } from "@/lib/sorties/types";
 import { formatHour } from "@/lib/utils/event-time";
 import { AnswerForm } from "./AnswerForm";
@@ -18,7 +19,7 @@ import { Expenses } from "./Expenses";
 import { Invitation } from "./Invitation";
 import { Discussion } from "./Discussion";
 import { DecidePanel, ManagePanel } from "./OrganiserPanel";
-import { SharePanel } from "./SharePanel";
+import { SharePanel, TellGroup } from "./SharePanel";
 import { SortieCalendar } from "./SortieCalendar";
 import { LEFT_EDGE, LINK } from "./styles";
 import { WhoComes } from "./WhoComes";
@@ -107,7 +108,9 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
   const when = date
     ? [longDay(date, locale, today), sortie.heure && t("at_hour", { hour: formatHour(sortie.heure, locale) })].filter(Boolean).join(" ")
     : t("days_open", { count: sortie.dates.length });
-  const message = t("message", { name: sortie.organisateur, title: sortie.titre, when });
+  const title = publicTitle(sortie) ?? t(sortie.formule ? `formules.${sortie.formule}` : "untitled");
+  const settled = isSettled(sortie);
+  const sending = { url, title, message: messageOf(sortie, { title, when }, t) };
 
   async function removePerson(id: string) {
     if (!cle) return;
@@ -138,10 +141,10 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
   const share = (
     <section aria-labelledby="share">
       <h2 id="share" className="text-3xl md:text-4xl">
-        {cle ? t("ready") : t("invite_others")}
+        {settled ? t("tell") : cle ? t("ready") : t("invite_others")}
       </h2>
-      <p className="mb-3 mt-1 text-lg">{cle ? t("ready_text") : t("invite_others_text")}</p>
-      <SharePanel url={url} message={message} title={sortie.titre} />
+      <p className="mb-3 mt-1 text-lg">{settled ? t("tell_text") : cle ? t("ready_text") : t("invite_others_text")}</p>
+      <SharePanel {...sending} announce={settled} />
     </section>
   );
 
@@ -222,7 +225,13 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
             {cle ? (
               <>
                 {share}
-                <DecidePanel sortie={sortie} cle={cle} onChange={change} />
+                <DecidePanel sortie={sortie} cle={cle} onChange={change}>
+                  {settled && (
+                    <div className="mt-4" data-testid="tell">
+                      <TellGroup {...sending} />
+                    </div>
+                  )}
+                </DecidePanel>
                 {answer}
               </>
             ) : (

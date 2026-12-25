@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { hasAddress, publicTitle } from "./apercu";
-import type { SortieLieu } from "./types";
+import { hasAddress, messageOf, publicTitle } from "./apercu";
+import messages from "../../../messages/fr.json";
+import type { SortieLieu, SortiePublique } from "./types";
 
 const typed = (nom: string): SortieLieu => ({ id: "x-1", nom, adresse: null, coordonnees: null, slug: null });
 const venue: SortieLieu = { ...typed("Le Sucre"), id: "l1", slug: "le-sucre" };
@@ -22,5 +23,27 @@ describe("what leaves the page with its link", () => {
       expect(hasAddress(titre), titre).toBe(false);
     }
     expect(publicTitle({ titre: "Le Sucre", lieux: [venue] })).toBe("Le Sucre");
+  });
+});
+
+describe("the message sent with the link", () => {
+  const t = (key: string, values: Record<string, string> = {}) =>
+    (messages.sortie as unknown as Record<string, string>)[key].replace(/\{(\w+)\}/g, (_, name) => values[name]);
+  const outing = (over: Partial<SortiePublique>) =>
+    ({ organisateur: "Inès", titre: "Pique-nique", dates: ["2027-01-02", "2027-01-03"], dateRetenue: null, lieux: [venue], lieuRetenu: null, passee: false, ...over }) as SortiePublique;
+  const say = (over: Partial<SortiePublique>) => messageOf(outing(over), { title: over.titre ?? "Pique-nique", when: "dimanche 3 janvier à 20 h" }, t);
+
+  it("asks, then tells the decision, then calls for the accounts", () => {
+    const dateRetenue = "2027-01-03";
+    expect(say({})).toBe("Inès propose : Pique-nique, dimanche 3 janvier à 20 h. Vous venez ?");
+    expect(say({ dateRetenue })).toBe("C'est décidé : Pique-nique, dimanche 3 janvier à 20 h, Le Sucre.");
+    expect(say({ dateRetenue, titre: "Le Sucre" })).toBe("C'est décidé : Le Sucre, dimanche 3 janvier à 20 h.");
+    expect(say({ dateRetenue, lieux: [venue, typed("Ailleurs")] })).toMatch(/Le lieu reste à choisir\.$/);
+    expect(say({ dateRetenue, passee: true })).toBe("Pique-nique : les comptes sont sur la page.");
+  });
+
+  it("leaves a typed address on the page", () => {
+    const text = say({ dateRetenue: "2027-01-03", lieux: [typed(home)] });
+    expect(text).toBe("C'est décidé : Pique-nique, dimanche 3 janvier à 20 h. L'adresse est sur la page.");
   });
 });

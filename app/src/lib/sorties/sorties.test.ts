@@ -282,6 +282,11 @@ describe("the outing in a calendar", () => {
     expect(second[0].uid).toBe(first[0].uid);
     expect(second[0].sequence).toBeGreaterThan(first[0].sequence!);
     expect(second[0]).toMatchObject({ date: d2, hour: "21:30" });
+    // A reminder three hours before, once the day is settled and has a time.
+    const file = (entries: ReturnType<typeof sortieEntries>) => toIcs(entries);
+    expect(file(second)).toMatch(/BEGIN:VALARM\r\n[\s\S]*TRIGGER:-PT3H\r\nEND:VALARM\r\nEND:VEVENT/);
+    expect(file(open)).not.toContain("VALARM");
+    expect(file([{ ...second[0], hour: null }])).not.toContain("VALARM");
   });
 
   it("never holds the names of the people", async () => {

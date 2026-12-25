@@ -18,6 +18,8 @@ export interface CalendarEntry {
   /** Goes up with each change. */
   readonly sequence?: number;
   readonly updatedAt: Date;
+  /** Hours before the start when the calendar reminds, for an entry with a time. */
+  readonly remindHours?: number;
   /** Not settled yet. */
   readonly tentative?: boolean;
 }
@@ -107,6 +109,15 @@ function eventLines(entry: CalendarEntry): string[] {
     `STATUS:${entry.tentative ? "TENTATIVE" : "CONFIRMED"}`,
     // A proposed date, or a day without a time, must not mark the person as busy.
     ...(entry.tentative || !entry.hour ? ["TRANSP:TRANSPARENT"] : []),
+    ...(entry.remindHours && entry.hour && !entry.tentative
+      ? [
+          "BEGIN:VALARM",
+          "ACTION:DISPLAY",
+          `DESCRIPTION:${escapeText(entry.title)}`,
+          `TRIGGER:-PT${entry.remindHours}H`,
+          "END:VALARM",
+        ]
+      : []),
     "END:VEVENT",
   ];
 }

@@ -26,6 +26,7 @@ export function sortieEntries(sortie: SortiePublique, url: string, locale: strin
   const base = {
     hour: sortie.heure,
     minutes: 180,
+    remindHours: 3,
     place: placeText(lieu),
     coordinates: lieu?.coordonnees,
     description: [

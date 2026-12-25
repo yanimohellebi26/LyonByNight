@@ -1,4 +1,4 @@
-import type { SortieLieu, SortiePublique } from "./types";
+import { decided, type SortieLieu, type SortiePublique } from "./types";
 
 /**
  * What may leave the page: the preview of the link, its title, its image and
@@ -26,4 +26,30 @@ export function publicTitle({ titre, lieux }: Pick<SortiePublique, "titre" | "li
     return title === name || (/[\d,]/.test(name) && title.includes(name));
   });
   return told || hasAddress(titre) ? null : titre;
+}
+
+/** Whether there is a choice to announce, and not only a day proposed from the start. */
+export const isSettled = (sortie: SortiePublique): boolean =>
+  sortie.dateRetenue !== null || (sortie.dates.length === 1 && sortie.lieuRetenu !== null);
+
+interface Words {
+  (key: "message" | "message_decided" | "message_accounts" | "message_address" | "message_place_open", values?: Record<string, string>): string;
+}
+
+/**
+ * The sentence sent with the link: a question while the day is open, the
+ * decision once it is taken, the accounts afterwards. `title` is the public one.
+ */
+export function messageOf(sortie: SortiePublique, { title, when }: { title: string; when: string }, t: Words): string {
+  if (sortie.passee) return t("message_accounts", { title });
+  if (!isSettled(sortie)) return t("message", { name: sortie.organisateur, title, when });
+  const { lieu } = decided(sortie);
+  const named = lieu && isPublicPlace(lieu) && lieu.nom !== title ? `, ${lieu.nom}` : "";
+  return [
+    t("message_decided", { title, when: when + named }),
+    lieu && !isPublicPlace(lieu) && t("message_address"),
+    !lieu && sortie.lieux.length > 1 && t("message_place_open"),
+  ]
+    .filter(Boolean)
+    .join(" ");
 }
