@@ -2,7 +2,7 @@ import { addDays, isDay } from "@/lib/calendar/paris";
 import { DAY, WEEK, isEve, isHoliday, lyonDate, weekMinute } from "@/lib/guide/hours";
 import { clock, weekday } from "@/lib/guide/line";
 import { weekdayOf } from "@/lib/visite/calendar";
-import { closedOn, readClosures } from "@/lib/visite/closures";
+import { closedOn, closuresInHours, readClosures, type Closures } from "@/lib/visite/closures";
 import type { Lieu, Ouverture } from "@/types/guide";
 
 /** The clock in Lyon when a question is asked */
@@ -81,6 +81,7 @@ const monthOf = (name: string) => MONTHS.findIndex((names) => names.split("|").i
 const FEASTS: readonly (readonly [RegExp, number, number])[] = [
   [/\b(?:reveillon de noel|veille de noel|christmas eve)\b/g, 12, 24],
   [/\b(?:(?:reveillon|soir) (?:du nouvel an|du jour de l'an|de la saint.sylvestre)|saint.sylvestre|new year'?s eve)\b/g, 12, 31],
+  [/\b(?:(?:la )?(?:saint|st).valentin|valentine'?s(?: day)?)\b/g, 2, 14],
   [/\b(?:jour de l'an|nouvel an(?! chinois)|new year'?s day)\b/g, 1, 1],
   // The Christmas market lasts a month.
   [/(?<!\b(?:marches?|sapins?|cadeaux?) de )\b(?:jour de noel|noel|christmas day|christmas)\b(?! (?:market|present|gift|tree))/g, 12, 25],
@@ -142,7 +143,7 @@ function readDates(words: Reader, today: string): { dates: string[]; weekly: boo
   };
 
   words.take(/\b(20\d\d)-(\d\d)-(\d\d)\b/g, ([, y, m, d]) => add(dated(Number(m), Number(d), y, today)));
-  words.take(new RegExp(`\\b(?:(?:le|the) )?${DAY_NUMBER}(?: of)? ${MONTH}\\b(?:,? (20\\d\\d)\\b)?`, "g"), ([, d, m, y]) =>
+  words.take(new RegExp(`\\b(?:(?:le|the) )?${DAY_NUMBER}(?: of)? ${MONTH}\\b(?! 19\\d\\d)(?:,? (20\\d\\d)\\b)?`, "g"), ([, d, m, y]) =>
     add(dated(monthOf(m!), Number(d), y, today))
   );
   words.take(new RegExp(`\\b${MONTH} (?:the )?${DAY_NUMBER}\\b(?! ?(?:h|heures?|personnes|people)\\b)(?:,? (20\\d\\d)\\b)?`, "g"), ([, m, d, y]) =>
@@ -192,6 +193,7 @@ function readDates(words: Reader, today: string): { dates: string[]; weekly: boo
   return { dates: [...dates].sort(), weekly };
 }
 
+const HOURS_AHEAD = /\b(?:dans|in) (une?|an?|\d{1,2}) ?(?:h|heures?|hours?)\b(?! ?\d)/g;
 const HOUR = "(\\d{1,2})(?: ?(?:h|heures?)(?: ?(\\d\\d))?|:(\\d\\d)(?: ?([ap])\\.?m\\b\\.?)?| ?([ap])\\.?m\\b\\.?)";
 const PART = "( (?:du|de l'|ce|cet|in the|this) ?(?:matin|apres-midi|soir|morning|afternoon|evening))?";
 const minuteOf = ([h, a, b, ap1, ap2]: readonly (string | undefined)[]): number | null => {
@@ -216,6 +218,11 @@ function readMoment(words: Reader, now: Now): { moment?: Moment; today: boolean 
     const start = now.minute < NIGHT_CUT ? now.minute + DAY : now.minute;
     keep(between(NOW, start, start + 30, 30), true);
   }
+
+  words.take(HOURS_AHEAD, ([, n]) => {
+    const start = now.minute + (Number(n) || 1) * 60;
+    keep(between(`vers ${hourName(start)}`, start, start + 30, 30), true);
+  });
 
   const evening = /\b(?:soir|tonight|evening|night|diner|dinner)\b/.test(words.text);
   const place = (minute: number, part = "") => {
@@ -349,13 +356,31 @@ function openMinutes(hours: readonly Ouverture[], day: number, { from, to }: Mom
 /** `check`: open on an ordinary week, but that day is a public holiday or the eve of one. */
 export type State = "open" | "check" | "closed" | "unknown";
 
-/** Closed that day whatever the week says: a yearly closure, works, or holidays its hours leave out. */
-function closedByDate(lieu: Pick<Lieu, "visite" | "horaires_osm">, date: string, weekly: boolean): boolean {
-  const closures = readClosures(lieu.visite?.fermetures ?? null);
-  if (weekly) return closures.weekdays.includes(weekdayOf(date));
-  if (isHoliday(date) && /\bPH\b[^;]*\b(?:off|closed)\b/.test(lieu.horaires_osm ?? "")) return true;
-  return closedOn(closures, date);
+type Sheet = Pick<Lieu, "visite" | "horaires_osm" | "horaires_texte">;
+const closures = new WeakMap<Sheet, readonly Closures[]>();
+function closuresOf(lieu: Sheet): readonly Closures[] {
+  let found = closures.get(lieu);
+  if (!found) {
+    found = [readClosures(lieu.visite?.fermetures ?? null), ...closuresInHours(lieu.horaires_osm, lieu.horaires_texte)];
+    closures.set(lieu, found);
+  }
+  return found;
 }
+
+/** Closed that day whatever the week says: a yearly closure, works, or holidays its hours leave out. */
+function closedByDate(lieu: Sheet, date: string, weekly: boolean): boolean {
+  const all = closuresOf(lieu);
+  // "Le lundi": closed this Monday and the next ones, not for a single public holiday.
+  if (weekly) return all.some((c) => [0, 7, 14].every((n) => closedOn(c, addDays(date, n))));
+  if (isHoliday(date) && /\bPH\b[^;]*\b(?:off|closed)\b/.test(lieu.horaires_osm ?? "")) return true;
+  return all.some((c) => closedOn(c, date));
+}
+
+const NEXT_DAYS = [0, 1, 2, 3, 4, 5, 6];
+
+/** Closed today and all week, for works or for the season: not a place to give, even when no day is named. */
+export const isShut = (lieu: Sheet, now: Now): boolean =>
+  NEXT_DAYS.every((n) => closedByDate(lieu, addDays(now.date, n), false));
 
 /** Whether the guide knows the place to be open on that day, at the time asked for. */
 export function stateOn(lieu: Lieu, when: When, date: string, now: Now): State {
@@ -370,9 +395,10 @@ export function stateOn(lieu: Lieu, when: When, date: string, now: Now): State {
 /** The best answer over the days asked for; over the whole week when none is. */
 export function stateOf(lieu: Lieu, when: When, now: Now): State {
   if (!when.dates) {
+    if (isShut(lieu, now)) return "closed";
     if (!lieu.ouvertures) return "unknown";
     const { moment = WHOLE_DAY } = when;
-    return [0, 1, 2, 3, 4, 5, 6].some((d) => openMinutes(lieu.ouvertures!, d, moment) >= moment.need) ? "open" : "closed";
+    return NEXT_DAYS.some((d) => openMinutes(lieu.ouvertures!, d, moment) >= moment.need) ? "open" : "closed";
   }
   const states = when.dates.map((date) => stateOn(lieu, when, date, now));
   return (["open", "check", "unknown"] as const).find((s) => states.includes(s)) ?? "closed";

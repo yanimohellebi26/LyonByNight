@@ -95,6 +95,7 @@ export function readClosures(text: string | null): Closures {
     take(/dimanche de paques/, [0]);
     take(/lundi de paques/, [1]);
     take(/lundi de pentecote/, [50]);
+    take(/(?:jeudi de l')?ascension/, [39]);
     if (/jours? feries?/.test(t)) holidays = true;
 
     const spans = rangesIn(t);
@@ -129,3 +130,64 @@ export function closedOn(c: Closures, date: string): boolean {
 /** Closed for more than a month at a stretch, works for instance: not a place to give without a date. */
 export const longClosure = (c: Closures) =>
   c.ranges.some((r) => r.from.length > 5 && (Date.parse(r.to) - Date.parse(r.from)) / 86_400_000 > 31);
+
+const OSM_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const OSM_DAYS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const OSM_DATE = `(?:(\\d{4}) )?(${OSM_MONTHS.join("|")})(?: (\\d{2}))?`;
+const OSM_SPAN = new RegExp(`^${OSM_DATE}(?:-(?:${OSM_DATE}|(\\d{2})))?$`);
+const OSM_DAY = `(?:${OSM_DAYS.join("|")})`;
+const OSM_HEAD = new RegExp(`^(.*?):?(?: (${OSM_DAY}(?:[-,]${OSM_DAY})*))?$`);
+
+/** "Aug 13-17 off", "2026 Dec 21-2026 Dec 30 off", "Jul 09-Aug 31: Su-We off": the periods an ordinary week leaves out. */
+function rangesInOsm(hours: string): Closures["ranges"] {
+  return hours.split(";").flatMap((rule) => {
+    const head = OSM_HEAD.exec(/^(.*?) (?:off|closed)\b/.exec(rule.trim())?.[1] ?? "");
+    if (!head) return [];
+    const weekdays = head[2]?.split(",").flatMap((part) => {
+      const [first, last = first] = part.split("-").map((d) => OSM_DAYS.indexOf(d));
+      return Array.from({ length: ((last - first + 7) % 7) + 1 }, (_, i) => (first + i) % 7);
+    });
+    return head[1].split(",").flatMap((span) => {
+      const m = OSM_SPAN.exec(span.trim());
+      if (!m) return [];
+      const [, y1, m1, d1, y2, m2, d2, sameMonth] = m;
+      const day = (month: string, d: string) => `${two(OSM_MONTHS.indexOf(month) + 1)}-${d}`;
+      const from = day(m1, d1 ?? "01");
+      const to = day(m2 ?? m1, sameMonth ?? d2 ?? (m2 ? "31" : (d1 ?? "31")));
+      const last = y1 && (y2 ?? (to < from ? Number(y1) + 1 : y1));
+      return [{ from: y1 ? `${y1}-${from}` : from, to: last ? `${last}-${to}` : to, ...(weekdays && { weekdays }) }];
+    });
+  });
+}
+
+const CLOSED = /(?<!\p{L})ferm(?:ée?s?|etures?)(?: \p{L}+)?(?: :)? (?:les?|du|en|au mois) [^.]*/giu;
+const NUMERIC = "(\\d{1,2})/(\\d{1,2})(?:/(?:20)?(\\d\\d))?";
+
+/** The closing sentence of the tourist office, written the way readClosures expects it. */
+const simpler = (sentence: string) =>
+  plain(sentence)
+    .replace(new RegExp(`${NUMERIC} au ${NUMERIC}`, "g"), (_, d1, m1, y1, d2, m2, y2) =>
+      [d1, MONTHS[m1 - 1], y1 && `20${y1}`, "au", d2, MONTHS[m2 - 1], y2 && `20${y2}`].filter(Boolean).join(" ")
+    )
+    .replace(/ a \d{1,2} ?h(?:\d\d)?\b/g, "")
+    .replace(new RegExp(`\\b(?:${WEEKDAYS.join("|")}) (?=\\d)`, "g"), "")
+    .replace(new RegExp(`\\b(?:en|au mois d[e']) ?${MONTH}`, "g"), "du 1 $1 au 31 $1")
+    .replace(/week-ends?/g, "samedis et dimanches");
+
+/**
+ * Closing days written in the hours themselves, which the ordinary week does
+ * not show: annual holidays, public holidays, works.
+ */
+export function closuresInHours(osm: string | null, text: string | null): readonly Closures[] {
+  const found: Closures[] = (text?.match(CLOSED) ?? []).map((sentence) => {
+    const closures = readClosures(simpler(sentence));
+    // "Fermé le lundi" is a rule, unless readable hours already say it; next to a date or an exception, it is not one.
+    return osm || /\d|sauf|midi|matin|soir/.test(sentence) ? { ...closures, weekdays: [] } : closures;
+  });
+  if (osm) found.push({ ...NO_CLOSURES, ranges: rangesInOsm(osm) });
+  if (text && /ferm[ée]e? temporairement/i.test(text)) {
+    const back = /r[ée]ouverture en (20\d\d)/i.exec(text)?.[1];
+    found.push({ ...NO_CLOSURES, ranges: [{ from: "2000-01-01", to: back ? `${Number(back) - 1}-12-31` : "9999-12-31" }] });
+  }
+  return found;
+}

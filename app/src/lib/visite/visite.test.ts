@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { codeOf, decodeTrip, DEFAULTS, encodeTrip, type Trip } from "./address";
 import { addDays, easter, isDate, isHoliday, sunsetOf, weekdayOf } from "./calendar";
-import { closedOn, longClosure, readClosures } from "./closures";
+import { closedOn, closuresInHours, longClosure, readClosures } from "./closures";
 import { dayCalendar, mapsRoute } from "./export";
 import { city, place } from "./fixtures";
 import { isOpen, openOn } from "./hours";
@@ -111,6 +111,43 @@ describe("closing days", () => {
     expect(readMonths("Juin et juillet")).toEqual([6, 7]);
     expect(readMonths("Baignade de juin à début septembre")).toEqual([6, 7, 8, 9]);
     expect(readMonths(null)).toBeNull();
+  });
+});
+
+describe("closing days written in the hours", () => {
+  const closed = (date: string, osm: string | null, text: string | null = null) =>
+    closuresInHours(osm, text).some((c) => closedOn(c, date));
+
+  it.each([
+    ["2026 Dec 21-2026 Dec 30 off", ["2026-12-21", "2026-12-30"], ["2026-12-31", "2027-12-25"]],
+    ["Jan 01,May 01,Dec 25 off", ["2027-01-01", "2028-12-25"], ["2027-01-02"]],
+    ["Oct 15-Feb 15 off", ["2026-12-01", "2027-02-15"], ["2027-02-16"]],
+    ["Nov-Mar off", ["2027-03-31"], ["2027-04-01"]],
+    ["Aug 13-17 off", ["2027-08-17"], ["2027-08-18"]],
+    ["Jul 09-Aug 31: Su-We off", ["2027-07-11", "2027-07-14"], ["2027-07-15"]],
+    ['2027 Mar 29 closed "Lundi de Pâques"', ["2027-03-29"], ["2027-03-30"]],
+    ["Mo,Su off", [], ["2027-01-11"]],
+  ])("OpenStreetMap: %s", (rule, yes, no) => {
+    const osm = `Mo-Su 10:00-18:00; ${rule}`;
+    expect([yes.filter((d) => !closed(d, osm)), no.filter((d) => closed(d, osm))]).toEqual([[], []]);
+  });
+
+  it.each([
+    ["Tous les jours. Fermetures exceptionnelles les 1er janvier, Jeudi de l'Ascension et 25 décembre.", ["2027-01-01", "2027-05-06"], ["2027-05-13"]],
+    ["Fermé du 21/12/26 AU 10/03/27.", ["2027-02-01"], ["2027-03-11"]],
+    ["Fermeture annuelle du 26 décembre à 17h au lundi 2 janvier inclus.", ["2026-12-28"], ["2027-01-04"]],
+    ["Fermé en août.", ["2027-08-31"], ["2027-09-01"]],
+    ["Fermé les lundis en août.", ["2027-08-02"], ["2027-08-03", "2027-09-06"]],
+    ["Fermé les week-ends.", ["2027-01-16"], ["2027-01-15"]],
+    ["Fermé temporairement. Réouverture en 2028", ["2027-06-01"], ["2028-06-01"]],
+    ["Ouvert de 10h à 18h. En été, le magasin est fermé de 13h à 14h.", [], ["2027-07-20"]],
+  ])("the tourist office: %s", (text, yes, no) => {
+    expect([yes.filter((d) => !closed(d, null, text)), no.filter((d) => closed(d, null, text))]).toEqual([[], []]);
+  });
+
+  it("leaves the days of the week to the hours, when they can be read", () => {
+    expect(closed("2027-01-11", "Mo-Su 10:00-18:00", "Fermé le lundi.")).toBe(false);
+    expect(closed("2027-01-11", null, "Fermé le lundi.")).toBe(true);
   });
 });
 

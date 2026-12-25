@@ -1,9 +1,9 @@
 import fr from "../../../messages/fr.json";
 import { getGuide } from "@/lib/data/guide";
-import { rangesOfDay } from "@/lib/guide/hours";
+import { isEve, isHoliday, rangesOfDay } from "@/lib/guide/hours";
 import { clock, euros, placeLine, weekday, zoneName, zoneOf } from "@/lib/guide/line";
 import { THEMES, parseConversation, readWords, withoutKinds, type PlaceQuery } from "@/lib/rag/query";
-import { dayName, describeWhen, nowInLyon, readWhen, stateOf, stateOn, type Now, type State, type When } from "@/lib/rag/when";
+import { dayName, describeWhen, isShut, nowInLyon, readWhen, stateOf, stateOn, type Now, type State, type When } from "@/lib/rag/when";
 import { keywordPattern, normalizeText } from "@/lib/search/keywords";
 import { addDays } from "@/lib/calendar/paris";
 import { weekdayOf } from "@/lib/visite/calendar";
@@ -173,7 +173,7 @@ export async function retrieveLieux(
       const misses = named ? [] : missesOf(lieu, query, theme);
       // Only unknown words to go by: a place without them is a miss.
       if (!constrained && words.length > 0 && found === 0) misses.push("thème");
-      const state = when && stateOf(lieu, when, now);
+      const state = when ? stateOf(lieu, when, now) : isShut(lieu, now) ? "closed" : undefined;
       if (state === "closed") misses.push("horaire");
       return {
         lieu,
@@ -246,24 +246,33 @@ function hoursText(lieu: Lieu, { when }: PlaceQuery, now: Now): string {
   const { ouvertures } = lieu;
   // No day named: today, and the week in case the question is about the hours themselves.
   if (!when) {
-    if (!ouvertures) return "NON CONNUS";
-    const today = ranges(rangesOfDay(ouvertures, weekdayOf(now.date)));
-    return `aujourd'hui ${today || "fermé"} (semaine ordinaire : ${weekText(ouvertures)})`;
+    // The whole of today: what has just closed is not "closed" for someone who names no day.
+    const state = stateOn(lieu, {}, now.date, { ...now, minute: 0 });
+    if (!ouvertures) return state === "closed" ? `FERMÉ ${dayName(now.date)}` : "NON CONNUS";
+    const hours = ranges(rangesOfDay(ouvertures, weekdayOf(now.date)));
+    const today =
+      state === "closed" ? "FERMÉ" : state === "check" ? `À VÉRIFIER${doubt(now.date)}, horaires habituels ${hours}` : hours;
+    return `aujourd'hui ${today} (semaine ordinaire : ${weekText(ouvertures)})`;
   }
   if (!when.dates) return ouvertures ? `semaine ordinaire : ${weekText(ouvertures)}` : "NON CONNUS";
   return when.dates.map((date) => dayText(lieu, when, date, now)).join(" ; ");
 }
 
+/** Why hours have to be checked, when the name of the day does not say it */
+const doubt = (date: string): string =>
+  isHoliday(date) ? " (jour férié)" : isEve(date) ? " (veille de fête)" : " (sources qui se contredisent)";
+
 function dayText(lieu: Lieu, when: When, date: string, now: Now): string {
   const day = when.weekly ? `le ${weekday(weekdayOf(date), "fr")}` : dayName(date);
   const hours = lieu.ouvertures ? ranges(rangesOfDay(lieu.ouvertures, weekdayOf(date))) : "";
+  const allDay = stateOn(lieu, { weekly: when.weekly }, date, { ...now, minute: 0 }) === "closed";
   switch (stateOn(lieu, when, date, now)) {
     case "open":
       return `OUVERT ${day}, ${hours || "depuis la veille"}`;
     case "check":
-      return `À VÉRIFIER ${day}, horaires habituels ${hours}`;
+      return `À VÉRIFIER ${isHoliday(date) || isEve(date) ? day : day + doubt(date)}, horaires habituels ${hours || "depuis la veille"}`;
     case "closed":
-      return `FERMÉ ${day}${when.moment && hours ? ` à ce moment-là (${hours})` : ""}`;
+      return `FERMÉ ${day}${hours && !allDay ? ` à ce moment-là (${hours})` : ""}`;
     case "unknown":
       return `NON CONNUS ${day}`;
   }

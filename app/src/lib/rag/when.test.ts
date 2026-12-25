@@ -61,6 +61,10 @@ describe("readWhen", () => {
     ["un bar ouvert tard", "1440-1470"],
     ["a bar open late", "1440-1470"],
     ["un café ouvert le soir", "1140-1680"],
+    ["un bar dans 2 heures", "2027-01-13 1020-1050"],
+    ["open in an hour", "2027-01-13 960-990"],
+    ["un restaurant pour la Saint-Valentin", "2027-02-14"],
+    ["Valentine's day dinner", "2027-02-14 1140-1680"],
   ])("%s", (text, expected) => {
     expect(short(text)).toBe(expected);
   });
@@ -80,6 +84,7 @@ describe("readWhen", () => {
     "un premier verre",
     "Mardi Gras",
     "un brunch",
+    "près de la place du 8 mai 1945",
   ])("no day and no time in %s", (text) => {
     expect(read(text).when).toEqual({});
   });
@@ -167,5 +172,25 @@ describe("state of a place", () => {
     expect(state(place({ ouvertures: everyDay, horaires_osm: "Mo-Su 10:00-18:00; PH off" }), "le 25 décembre", now)).toBe("closed");
     const museum = getGuide().find((l) => /25 décembre/.test(l.visite?.fermetures ?? "") && l.ouvertures)!;
     expect(stateOn(museum, {}, "2026-12-25", now)).toBe("closed");
+  });
+
+  it("says closed for the days its own hours leave out: holidays, season, works", () => {
+    const everyDay = [0, 1, 2, 3, 4, 5, 6].map((d) => [d * D + 600, d * D + 1080] as const);
+    const now = { date: "2026-12-25", minute: 900 };
+    const osm = place({ ouvertures: everyDay, horaires_osm: "Mo-Su 10:00-18:00; 2026 Dec 21-2026 Dec 30 off" });
+    expect(state(osm, "lundi", now)).toBe("closed");
+    expect(state(osm, "le 4 janvier", now)).toBe("open");
+    // Every Monday is another question than this one.
+    expect(state(osm, "le lundi", now)).toBe("open");
+
+    const text = place({ ouvertures: everyDay, horaires_osm: "Mo-Su 10:00-18:00", horaires_texte: "Tous les jours de 10h à 18h. Fermé du 21/12/26 AU 10/03/27." });
+    expect(state(text, "le 15 février", now)).toBe("closed");
+    expect(state(text, "le lundi", now)).toBe("closed");
+    expect(state(text, "le 11 mars", now)).toBe("open");
+
+    const works = place({ ouvertures: null, horaires_texte: "Fermé temporairement. Réouverture en 2028" });
+    expect(state(works, "demain", now)).toBe("closed");
+    expect(state(works, "tard", now)).toBe("closed");
+    expect(state(works, "le 3 mars 2028", now)).toBe("unknown");
   });
 });

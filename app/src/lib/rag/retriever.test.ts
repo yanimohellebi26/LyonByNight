@@ -234,6 +234,22 @@ describe("retrieveLieux", () => {
       expect((await ask("que faire dimanche ?")).results.length).toBeGreaterThan(0);
     });
 
+    it("does not say open today on a public holiday, when no day is named either", async () => {
+      const christmas = { date: "2026-12-25", minute: 11 * 60 };
+      const context = formatRetrievalForContext(await retrieveLieux(["un restaurant italien dans le 2e"], { now: christmas }));
+      expect(context).toContain("aujourd'hui À VÉRIFIER (jour férié), horaires habituels");
+      expect(context).not.toMatch(/aujourd'hui \d/);
+    });
+
+    const shut = getGuide().filter((l) => /^Fermé temporairement(?!.*ouverture)/.test(l.horaires_texte ?? "") && l.genres.includes("musee"));
+    it.skipIf(shut.length === 0)("does not offer a place closed for works", async () => {
+      const { results } = await ask("un musée");
+      expect(results.some((r) => r.state === "closed")).toBe(false);
+      const named = await ask(shut[0].nom);
+      expect(named.results[0]).toMatchObject({ lieu: { id: shut[0].id }, state: "closed" });
+      expect(formatRetrievalForContext(named)).toContain("Horaires : FERMÉ");
+    });
+
     it("gives the whole week when no day is named", async () => {
       const context = formatRetrievalForContext(await ask("quels sont les horaires du Musée des Confluences ?"));
       expect(context).toMatch(/aujourd'hui 10.*semaine ordinaire : lundi fermé ; mardi/);
