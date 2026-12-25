@@ -32,9 +32,10 @@ export function DayProgramme({ day, near }: DayProgrammeProps) {
   const timed = (slots: readonly Slot[], title: string, className = "") =>
     slots.length > 0 && (
       <div className={className}>
-        <h3 className="text-lg font-semibold">{title}</h3>
+        {/* On a phone the hours, and the night sheet, say enough. */}
+        <h3 className="text-lg font-semibold max-md:sr-only">{title}</h3>
         {slots.map(({ hour, events }) => (
-          <div key={hour} className="mt-2 items-baseline gap-x-4 sm:mt-0 sm:grid sm:grid-cols-[8rem_minmax(0,1fr)]">
+          <div key={hour} className="mt-2 items-baseline gap-x-4 first-of-type:mt-0 sm:mt-0 sm:grid sm:grid-cols-[8rem_minmax(0,1fr)]">
             <p className="font-display text-3xl font-extrabold leading-none sm:text-5xl">{formatHour(hour!, locale)}</p>
             <ul>
               {events.map((event) => (
@@ -49,11 +50,11 @@ export function DayProgramme({ day, near }: DayProgrammeProps) {
   return (
     <section
       id={dayAnchor(day.date)}
-      className="scroll-mt-16 border-t border-border py-6 md:grid md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
+      className="scroll-mt-16 border-t border-border py-3.5 md:grid md:py-6 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-x-8 lg:grid-cols-[15rem_minmax(0,1fr)]"
     >
-      <h2 className="mb-5 flex items-end gap-3 md:sticky md:top-20 md:block md:self-start">
-        <span className="text-8xl leading-[0.8] md:text-[8.5rem] lg:text-[10rem]">{date.getUTCDate()}</span>
-        <span className="block font-sans text-lg font-normal leading-snug md:mt-4">
+      <h2 className="mb-2.5 flex items-end gap-3 md:mb-5 md:sticky md:top-20 md:block md:self-start">
+        <span className="text-5xl leading-[0.85] md:leading-[0.8] md:text-[8.5rem] lg:text-[10rem]">{date.getUTCDate()}</span>
+        <span className="block font-sans text-lg font-normal leading-tight md:mt-4 md:leading-snug">
           <span
             className={`block first-letter:uppercase ${near ? "w-fit bg-signal px-1.5 font-bold text-signal-foreground" : "font-bold"}`}
           >
@@ -66,7 +67,7 @@ export function DayProgramme({ day, near }: DayProgrammeProps) {
       </h2>
 
       <div className="min-w-0 space-y-6">
-        {timed(evening, t("evening"), "night rounded-xl px-4 pb-2 pt-4 sm:px-6")}
+        {timed(evening, t("evening"), "night rounded-xl px-4 pb-2 pt-1.5 md:pt-4 sm:px-6")}
         {timed(daytime, t("daytime"))}
         {untimed.length > 0 && (
           <div>

@@ -27,11 +27,12 @@ for (const path of ["/fr", "/en"]) {
 
 test("a district chip filters the list", async ({ page }) => {
   await page.goto("/fr/explorer");
-  const chips = page.getByTestId("guide-filters");
+  const chips = page.getByRole("dialog").getByTestId("guide-filters");
   const count = page.getByTestId("result-count");
   await expect(count).toHaveText(/\d+ adresses/);
   const before = await count.innerText();
 
+  await page.getByRole("button", { name: "Filtres" }).click();
   const chip = chips.getByRole("button", { name: "4e", exact: true });
   await chip.click();
   await expect(chip).toHaveAttribute("aria-pressed", "true");

@@ -63,6 +63,10 @@ export function useGuideFilters() {
     clear,
     drop,
     query,
+    /** Choices that narrow the list, the words typed left out: what a "Filters" button counts. */
+    count:
+      TOGGLES.filter((k) => filters[k]).length +
+      [filters.genre.length, filters.ouvert, filters.arrondissement, filters.pres, params.favoris].filter(Boolean).length,
     active: KEYS.some((k) => params[k] && !NEUTRAL.includes(k)),
   };
 }

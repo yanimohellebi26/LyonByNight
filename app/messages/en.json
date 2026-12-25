@@ -690,7 +690,10 @@
     "corrected": "Nothing for “{typed}”. Here are the places for “{used}”.",
     "near_kinds": "Or see every place of one kind:",
     "state_check": "hours to be checked",
-    "whole_week": "Whole week"
+    "whole_week": "Whole week",
+    "see": "{count, plural, =0 {No places} one {See the place} other {See the # places}}",
+    "close_filters": "Close the filters",
+    "without_filter": "Remove the filter {filter}"
   },
   "visiter": {
     "title": "Visit Lyon",

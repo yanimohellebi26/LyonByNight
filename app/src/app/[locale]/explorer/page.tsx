@@ -2,10 +2,11 @@
 
 import { Fragment, useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Heart, Map as MapIcon, Search } from "lucide-react";
+import { Heart, Map as MapIcon, Search, SlidersHorizontal } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { FilterSheet } from "@/components/explorer/FilterSheet";
 import { NightPanel } from "@/components/explorer/NightPanel";
-import { GuideFilters } from "@/components/guide/GuideFilters";
+import { GuideFilters, QuickFilters } from "@/components/guide/GuideFilters";
 import { PlaceTile, PlaceTileSkeletons } from "@/components/guide/PlaceTile";
 import { EmptyResults, UnknownNote } from "@/components/guide/ResultNotes";
 import { useCompare } from "@/hooks/useCompare";
@@ -29,6 +30,9 @@ interface Answer {
 }
 
 const FIELD = "h-11 rounded-full border border-input bg-card px-4 text-base";
+const PILL = "flex h-11 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-base";
+const ON = "border-signal bg-signal text-signal-foreground";
+const OFF = "border-input hover:bg-secondary";
 
 export default function ExplorerPage() {
   const t = useTranslations("guide");
@@ -36,7 +40,7 @@ export default function ExplorerPage() {
   const tCommon = useTranslations("common");
 
   const state = useGuideFilters();
-  const { params, filters, set, clear, query, active: hasFilter } = state;
+  const { params, filters, set, clear, query, active: hasFilter, count } = state;
   const { compareIds, addToCompare, removeFromCompare, isInCompare, clearCompare } = useCompare();
   const { toggleFavorite, isFavorite, favoriteIds, isHydrated } = useFavorites();
 
@@ -46,6 +50,7 @@ export default function ExplorerPage() {
   const [retries, setRetries] = useState(0);
   const [searchInput, setSearchInput] = useState(params.q ?? "");
   const [activeId, setActiveId] = useState<string | null>(null);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const debouncedSearch = useDebounce(searchInput, 300);
 
   // Favourites live in the browser; only a list limited to them has to change when one is added.
@@ -118,13 +123,51 @@ export default function ExplorerPage() {
     "nom",
   ];
 
+  const favorites = (
+    <button
+      type="button"
+      aria-pressed={onlyFavorites}
+      onClick={() => set({ favoris: onlyFavorites ? null : "1" })}
+      className={`${PILL} ${onlyFavorites ? `${ON} font-semibold` : OFF}`}
+    >
+      <Heart className="size-4" aria-hidden="true" />
+      {t("favorites")}
+    </button>
+  );
+  const onMap = (
+    <Link href={`/carte?${query(["page", "tri"])}`} className={`${PILL} ${OFF}`}>
+      <MapIcon className="size-4" aria-hidden="true" />
+      {t("on_map")}
+    </Link>
+  );
+  const clearing = hasFilter && (
+    <button type="button" onClick={reset} className="min-h-9 underline underline-offset-4 hover:no-underline">
+      {t("clear")}
+    </button>
+  );
+  const sorting = (
+    <select
+      aria-label={t("sort")}
+      value={params.tri ?? ""}
+      onChange={(e) => set({ tri: e.target.value || null })}
+      className={`${FIELD} pr-1 md:h-10`}
+    >
+      {!meta?.guides && <option value="">{t("sort_default")}</option>}
+      {sorts.map((key) => (
+        <option key={key} value={key === "guides" ? "" : key}>
+          {t(`sort_${key}`)}
+        </option>
+      ))}
+    </select>
+  );
+
   return (
     <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,36vw)]">
-      <div className="min-w-0 px-4 pb-24 pt-8 md:px-8 md:pt-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))]">
-        <h1 className="mb-6 text-5xl md:text-6xl">{t("title")}</h1>
+      <div className="min-w-0 px-4 pb-24 pt-4 md:px-8 md:pt-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))]">
+        <h1 className="mb-3 text-4xl md:mb-6 md:text-6xl">{t("title")}</h1>
 
-        <div className="mb-4 flex flex-wrap gap-2">
-          <div className="relative w-full sm:w-auto sm:min-w-64 sm:flex-1">
+        <div className="mb-3 flex gap-2 md:mb-4 md:flex-wrap">
+          <div className="relative min-w-0 flex-1 sm:min-w-64">
             <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
               type="search"
@@ -137,56 +180,53 @@ export default function ExplorerPage() {
           </div>
           <button
             type="button"
-            aria-pressed={onlyFavorites}
-            onClick={() => set({ favoris: onlyFavorites ? null : "1" })}
-            className={`flex h-11 items-center gap-2 whitespace-nowrap rounded-full border px-3 text-base ${
-              onlyFavorites
-                ? "border-signal bg-signal font-semibold text-signal-foreground"
-                : "border-input hover:bg-secondary"
-            }`}
+            aria-haspopup="dialog"
+            aria-expanded={filtersOpen}
+            onClick={() => setFiltersOpen(true)}
+            className={`${PILL} font-semibold md:hidden ${count > 0 ? ON : OFF}`}
           >
-            <Heart className="size-4" aria-hidden="true" />
-            {t("favorites")}
+            <SlidersHorizontal className="size-4" aria-hidden="true" />
+            {t("filters")}
+            {count > 0 && <span className="tabular-nums">{count}</span>}
           </button>
-          <Link
-            href={`/carte?${query(["page", "tri"])}`}
-            className="flex h-11 items-center gap-2 whitespace-nowrap rounded-full border border-input px-3 text-base hover:bg-secondary"
-          >
-            <MapIcon className="size-4" aria-hidden="true" />
-            {t("on_map")}
-          </Link>
+          <span className="hidden gap-2 md:flex">
+            {favorites}
+            {onMap}
+          </span>
         </div>
 
-        <GuideFilters state={state} facettes={meta?.facettes ?? null} />
+        <div className="md:hidden">
+          <QuickFilters state={state} />
+        </div>
+        <div className="hidden md:block">
+          <GuideFilters state={state} facettes={meta?.facettes ?? null} />
+        </div>
+        {filtersOpen && (
+          <FilterSheet count={loading ? null : total} onClose={() => setFiltersOpen(false)}>
+            <GuideFilters state={state} facettes={meta?.facettes ?? null} stacked />
+            <div className="flex flex-wrap items-center gap-2 border-t border-border pt-4">
+              {favorites}
+              {sorting}
+            </div>
+            {clearing}
+          </FilterSheet>
+        )}
 
-        <div className="mb-3 mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+        <div className="mb-2 mt-2 flex items-center justify-between gap-x-4 gap-y-2 md:mb-3 md:mt-5 md:flex-wrap">
           <p aria-live="polite">
             <span data-testid="result-count" className="font-semibold">
               {!meta ? tCommon("loading") : t("results", { count: total })}
             </span>
-            {hasFilter && (
-              <button
-                type="button"
-                onClick={reset}
-                className="ml-3 min-h-9 underline underline-offset-4 hover:no-underline"
-              >
-                {t("clear")}
-              </button>
-            )}
+            {clearing && <span className="ml-3">{clearing}</span>}
           </p>
-          <select
-            aria-label={t("sort")}
-            value={params.tri ?? ""}
-            onChange={(e) => set({ tri: e.target.value || null })}
-            className={`${FIELD} h-10 pr-1`}
+          <span className="hidden md:block">{sorting}</span>
+          <Link
+            href={`/carte?${query(["page", "tri"])}`}
+            className="flex min-h-10 items-center gap-1.5 whitespace-nowrap underline underline-offset-4 md:hidden"
           >
-            {!meta?.guides && <option value="">{t("sort_default")}</option>}
-            {sorts.map((key) => (
-              <option key={key} value={key === "guides" ? "" : key}>
-                {t(`sort_${key}`)}
-              </option>
-            ))}
-          </select>
+            <MapIcon className="size-4" aria-hidden="true" />
+            {t("on_map")}
+          </Link>
         </div>
         {(meta?.ferie || meta?.veille) && (
           <p className="mb-3 border-l-4 border-signal pl-3">{t(meta.ferie ? "holiday" : "eve")}</p>

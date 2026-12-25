@@ -690,7 +690,10 @@
     "corrected": "Rien pour « {typed} ». Voici les adresses pour « {used} ».",
     "near_kinds": "Ou voyez toutes les adresses de ce type :",
     "state_check": "horaires à vérifier",
-    "whole_week": "Toute la semaine"
+    "whole_week": "Toute la semaine",
+    "see": "{count, plural, =0 {Aucune adresse} one {Voir l'adresse} other {Voir les # adresses}}",
+    "close_filters": "Fermer les filtres",
+    "without_filter": "Retirer le filtre {filter}"
   },
   "visiter": {
     "title": "Visiter Lyon",

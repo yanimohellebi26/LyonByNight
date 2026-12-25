@@ -46,7 +46,7 @@ test.describe("on a phone", () => {
 
   test("the agenda leads to the student groups", async ({ page }) => {
     await page.goto("/fr/evenements");
-    await page.locator('main a[href="/fr/vie-etudiante"]').first().tap();
+    await page.locator('main a[href="/fr/vie-etudiante"]:visible').first().tap();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Trouver son groupe");
   });
 });

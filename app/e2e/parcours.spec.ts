@@ -33,3 +33,40 @@ test("the programme of a visit is illustrated", async ({ page }) => {
   expect(await page.getByTestId("trip-step").locator("img").count()).toBeGreaterThanOrEqual(5);
   await expect(page.locator("#parcours-prets li img")).toHaveCount(6);
 });
+
+const HIGH = 480;
+for (const [path, first] of [
+  ["/fr/explorer", '[data-testid="lieu-row"]'],
+  ["/fr/explorer?univers=sortir&genre=cocktails&pinte=1&pres=45.7545,4.8435&rayon=5&tri=distance", '[data-testid="lieu-row"]'],
+  ["/fr/evenements", '[id^="jour-"] li'],
+  ["/fr/evenements?cat=famille&quand=30-jours", '[id^="jour-"] li'],
+]) {
+  test(`${path}: the first result is in sight on a phone`, async ({ page }) => {
+    await page.goto(path);
+    await expect(page.locator(first).first()).toBeVisible();
+    expect(await top(page, first)).toBeLessThan(HIGH);
+  });
+}
+
+test("on a phone the filters open over the list, and those in use are one tap from going", async ({ page }) => {
+  await page.goto("/fr/explorer?univers=sortir&pinte=1");
+  await page.getByRole("button", { name: /^Filtres/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Filtres" });
+  await sheet.getByRole("button", { name: /^Cocktails/ }).click();
+  await expect(page).toHaveURL(/genre=cocktails/);
+  await sheet.getByRole("button", { name: /^Voir les \d+ adresses/ }).click();
+  await expect(sheet).toHaveCount(0);
+  await expect(page.getByRole("button", { name: /^Filtres/ })).toHaveText(/2$/);
+  await page.getByTestId("quick-filters").getByRole("button", { name: "Retirer le filtre Pinte à 6 € ou moins" }).click();
+  await expect(page).not.toHaveURL(/pinte=1/);
+});
+
+test("in the agenda, the town and the search wait behind « Filtres »", async ({ page }) => {
+  await page.goto("/fr/evenements?quand=30-jours");
+  await expect(page.getByRole("button", { name: "30 jours" })).toBeInViewport();
+  await expect(page.getByLabel("Titre ou lieu")).toBeHidden();
+  await page.getByRole("button", { name: "Filtres" }).click();
+  await page.getByLabel("Quartier").selectOption("7e");
+  await expect(page).toHaveURL(/zone=7e/);
+  await expect(page.getByRole("button", { name: /^Filtres/ })).toHaveText(/1$/);
+});
