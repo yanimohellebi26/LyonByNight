@@ -1,5 +1,5 @@
 import { readFile } from "fs/promises";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 
 /**
  * Outings by link, from the organiser's browser to a guest's. The server keeps
@@ -221,6 +221,15 @@ test("house party: who brings what, a scanned receipt, the cost shared", async (
 
   await host.reload();
   await expect(spend(host).getByTestId("refunds")).toContainText(/Vous → Tom\s?: 13,00/);
+
+  // Paid back, said by the one who received it; a late answer then moves nothing.
+  await spend(guest).getByRole("button", { name: "Remboursé" }).click();
+  await expect(spend(guest)).toContainText("Tout est réglé");
+  await answers(guest).getByRole("button", { name: "Pas cette fois" }).click();
+  await expect(spend(guest).getByTestId("split-notice")).toContainText("Tom ne vient plus");
+  await expect(spend(guest).getByTestId("share")).toContainText("Chacun, à 2");
+  await host.reload();
+  await expect(spend(host)).toContainText("Tout est réglé");
   expect(await host.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
@@ -247,4 +256,124 @@ test("a shared link always comes with a picture", async ({ request }) => {
     expect(image, path).toBeTruthy();
     expect((await request.get(new URL(image!).pathname)).headers()["content-type"], path).toMatch(/^image\//);
   }
+});
+
+/** An outing made without the page, for the tests of what comes after. */
+async function outing(request: APIRequestContext, over: object = {}) {
+  const data = { titre: "Pique-nique", prenom: "Inès", heure: "20:00", dates: [day(3), day(4)], lieux: [], formule: "pique-nique", ...over };
+  const { code, cle } = (await (await request.post("/api/sorties", { data })).json()).data as { code: string; cle: string };
+  const join = async (prenom: string, dates: string[] = []) => {
+    const res = await request.post(`/api/sorties/${code}/reponses`, { data: { prenom, reponse: "oui", dates } });
+    return (await res.json()).data.participant as { id: string; cle: string };
+  };
+  return { code, cle, join };
+}
+
+test("the day is settled: whoever had not picked it is asked again, and the message says the decision", async ({ browser, request }) => {
+  const { code, cle, join } = await outing(request);
+  await join("Tom", [day(3), day(4)]);
+  const zoe = await join("Zoé", [day(4)]);
+  const host = await (await browser.newContext(PHONE)).newPage();
+  await host.goto(`/fr/sortie/${code}#moi=${cle}`);
+  await host.getByTestId("decide").getByRole("button").last().click();
+  await host.getByTestId("decide").getByRole("button", { pressed: true }).click();
+  await host.getByTestId("decide").getByRole("button").filter({ hasText: "2 voix" }).click();
+  await expect(who(host).getByTestId("coming")).toContainText("Tom");
+  await expect(who(host).getByTestId("to_confirm")).toContainText("Zoé");
+  await expect(host.getByTestId("share-message")).toContainText(/^C'est décidé : Pique-nique, .* à 20\sh\.$/);
+  const link = await host.getByTestId("tell").getByRole("link").getAttribute("href");
+  expect(decodeURIComponent(link!)).toContain("C'est décidé");
+
+  const guest = await (await browser.newContext(PHONE)).newPage();
+  await guest.goto(`/fr/sortie/${code}#moi=${zoe.cle}`);
+  await expect(guest.getByTestId("reconfirm")).toBeVisible();
+  expect(guest.url()).not.toContain(zoe.cle);
+  await answers(guest).getByRole("button", { name: "Je viens quand même" }).click();
+  await expect(who(guest).getByTestId("coming")).toContainText("Zoé");
+});
+
+test("another device: the name is not enough, the personal link is", async ({ browser, request }) => {
+  const { code, cle } = await outing(request);
+  const context = await browser.newContext({ ...PHONE, permissions: ["clipboard-read", "clipboard-write"] });
+  const first = await context.newPage();
+  const reply = async (page: Page) => {
+    await page.goto(`/fr/sortie/${code}`);
+    await answers(page).getByLabel("Votre prénom ou surnom").fill("Tom");
+    await answers(page).getByRole("button", { name: "Je viens" }).click();
+  };
+  await reply(first);
+  await first.getByTestId("my-link").click();
+  await expect(first.getByTestId("my-link")).toContainText("Copié");
+  const link = await first.evaluate(() => navigator.clipboard.readText());
+
+  const second = await (await browser.newContext(PHONE)).newPage();
+  await reply(second);
+  await expect(answers(second)).toContainText("C'est vous, depuis un autre appareil ?");
+  // Pasted in the page already open.
+  await second.goto(link);
+  await expect(answers(second).getByRole("button", { name: "Je viens" })).toHaveAttribute("aria-pressed", "true");
+  await expect(who(second)).toContainText("Tom (vous)");
+
+  // Lost: the organiser makes another one, and the count stays the same.
+  const host = await (await browser.newContext({ ...PHONE, permissions: ["clipboard-read", "clipboard-write"] })).newPage();
+  await host.goto(`/fr/sortie/${code}#moi=${cle}`);
+  await host.getByText("Quelqu'un a changé d'appareil").click();
+  await host.getByTestId("host-tools").getByRole("button", { name: "Tom" }).click();
+  await host.getByTestId("new-link").click();
+  await expect(host.getByTestId("new-link")).toContainText("Copié");
+  const third = await (await browser.newContext(PHONE)).newPage();
+  await third.goto(await host.evaluate(() => navigator.clipboard.readText()));
+  await expect(who(third)).toContainText("Tom (vous)");
+  await expect(who(third).getByRole("listitem")).toHaveCount(2);
+  await third.goto(link.replace(/moi=.*/, `moi=${"x".repeat(32)}`));
+  await expect(third.getByText("Ce lien personnel ne marche plus")).toBeVisible();
+});
+
+test("a co-organiser answers and writes under their own name", async ({ browser, request }) => {
+  const { code, cle } = await outing(request);
+  const page = await (await browser.newContext(PHONE)).newPage();
+  await page.goto(`/fr/sortie/${code}#gestion=${cle}`);
+  await expect(page.getByTestId("manage")).toBeVisible();
+  await expect(who(page)).not.toContainText("(vous)");
+  await answers(page).getByLabel("Votre prénom ou surnom").fill("Léa");
+  await answers(page).getByRole("button", { name: "Je viens" }).click();
+  await expect(who(page)).toContainText("Léa (vous)");
+  await expect(page.getByTestId("manage")).toBeVisible();
+});
+
+test("a picnic: a park of the guide, no hour by default, directions, and links in the discussion", async ({ page }) => {
+  await page.goto("/fr/sortie");
+  await page.getByRole("button", { name: "Entre nous" }).click();
+  await page.getByRole("button", { name: "Pique-nique" }).click();
+  await expect(page.getByRole("button", { name: "À préciser" })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("combobox").fill("parc blandan");
+  await page.getByRole("option").first().click();
+  await page.locator('[data-field="days"] button').nth(2).click();
+  await page.getByLabel("Votre prénom ou surnom").fill("Inès");
+  await page.getByRole("button", { name: "Créer le lien" }).click();
+  await expect(page.getByRole("link", { name: /^Itinéraire vers/ })).toHaveAttribute("href", /google\.com\/maps\/dir/);
+
+  const talk = page.getByTestId("discussion");
+  await talk.getByLabel("Votre message").fill("La liste : https://open.spotify.com/playlist/abc.");
+  await talk.getByRole("button", { name: "Envoyer" }).click();
+  await expect(talk.getByRole("link")).toHaveText("open.spotify.com/playlist/abc");
+  await expect(talk.getByRole("link")).toHaveAttribute("rel", /noopener/);
+  await talk.getByLabel("Votre message").fill("https://mal.test/x");
+  await talk.getByRole("button", { name: "Envoyer" }).click();
+  await expect(talk.getByRole("alert")).toContainText("Ce lien n'est pas accepté");
+});
+
+test("a dinner out has its expenses too, folded until someone pays", async ({ browser, request }) => {
+  const { code, cle, join } = await outing(request, { titre: "Resto", formule: null, lieux: [{ nom: "Chez Karim, 12 rue de la Part-Dieu" }] });
+  await join("Tom");
+  const host = await (await browser.newContext(PHONE)).newPage();
+  await host.goto(`/en/sortie/${code}#moi=${cle}`);
+  await expect(host.getByRole("link", { name: /^Directions to Chez Karim/ })).toBeVisible();
+  const spend = host.getByTestId("expenses");
+  await expect(spend.getByRole("heading")).toHaveCount(0);
+  await spend.getByRole("button", { name: "Share an expense" }).click();
+  await spend.getByRole("button", { name: "Type an amount" }).click();
+  await spend.getByLabel("Amount (€)").fill("50");
+  await spend.getByRole("button", { name: "Share it" }).click();
+  await expect(spend.getByTestId("refunds")).toContainText(/Tom → You: €25.00/);
 });

@@ -84,7 +84,7 @@ export function SharePanel({ url, message, title, announce = false }: SharePanel
             {t("share")}
           </Button>
         )}
-        <Button size="lg" variant={canShare ? "outline" : "default"} onClick={() => copy(announce ? `${message} ${url}` : url)} className="px-3 sm:px-6">
+        <Button size="lg" variant={canShare ? "outline" : "default"} onClick={() => copy(announce ? `${message} ${url}` : url)} className={`px-3 sm:px-6 ${announce ? "max-sm:col-span-2" : ""}`}>
           {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
           <span aria-live="polite">{copied ? t("copied") : t(announce ? "copy_message" : "copy_link")}</span>
         </Button>

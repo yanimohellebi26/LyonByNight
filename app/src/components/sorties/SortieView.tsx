@@ -204,13 +204,13 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
     </section>
   );
   /* Afterwards there is only one thing left to send: the accounts. */
-  const share = (!over || sortie.depenses.length > 0) && (
+  const share = (!over || (sortie.depenses.length > 0 && (cle || mine))) && (
     <section aria-labelledby="share" className={blocks.share}>
       <h2 id="share" className="text-3xl md:text-4xl">
-        {over ? t("send_accounts") : settled ? t("tell") : cle ? t("ready") : t("invite_others")}
+        {over ? t("send_accounts") : !cle ? t("invite_others") : settled ? t("tell") : t("ready")}
       </h2>
       <p className="mb-3 mt-1 text-lg">
-        {over || settled ? t("tell_text") : cle ? t("ready_text") : t("invite_others_text")}
+        {over || (cle && settled) ? t("tell_text") : cle ? t("ready_text") : t("invite_others_text")}
       </p>
       <SharePanel {...sending} announce={over || settled} />
       {cle && <ManageLink url={url} cle={cle} />}
@@ -295,7 +295,7 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
               {notice}
             </p>
           )}
-          <div className="space-y-12 max-lg:contents">
+          <div className="max-lg:contents lg:space-y-12">
             {cle && !over && share}
             {cle && !(over && date) && (
               <div className={`empty:hidden ${blocks.decide}`}>
@@ -325,7 +325,7 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
               </div>
             )}
           </div>
-          <div className="space-y-12 max-lg:contents">
+          <div className="max-lg:contents lg:space-y-12">
             <div className={blocks.who}>
               <WhoComes sortie={sortie} meId={mine?.id ?? null} onRemove={cle ? removePerson : undefined}>
                 {cle && <HostTools sortie={sortie} cle={cle} url={url} onChange={change} />}
