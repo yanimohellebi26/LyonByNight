@@ -27,6 +27,8 @@ interface PresetListProps {
 export function PresetList({ presets, places, pathname, onChoose }: PresetListProps) {
   const t = useTranslations("visiter");
   const locale = useLocale();
+  // Several trips go through the same must-see: each shows a picture no other has.
+  const taken = new Set<string>();
 
   return (
     <section id="parcours-prets" className="mx-auto max-w-[84rem] scroll-mt-20 px-4 pb-16 md:px-8">
@@ -40,7 +42,9 @@ export function PresetList({ presets, places, pathname, onChoose }: PresetListPr
             ),
           );
           const first = lists[0].map((s) => s.place);
-          const picture = lists.flat().find((s) => s.place.photo)?.place.photo;
+          const photos = lists.flat().flatMap((s) => s.place.photo ?? []);
+          const picture = photos.find((p) => !taken.has(p.fichier)) ?? photos[0];
+          if (picture) taken.add(picture.fichier);
           const count = lists.reduce((n, l) => n + l.length, 0);
           const walk = lists.reduce((n, l) => n + totalsOf(l, false).walkMeters, 0);
           return (
