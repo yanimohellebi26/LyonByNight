@@ -24,7 +24,7 @@ export async function GET(request: NextRequest) {
   }
 
   const supabase = createClient(url, key, { auth: { persistSession: false } })
-  const { error } = await supabase.from("groups").select("id", { count: "exact", head: true })
+  const { error } = await supabase.from("evenements").select("id", { count: "exact", head: true })
   if (error) {
     return NextResponse.json({ ok: false, error: error.message }, { status: 502 })
   }
