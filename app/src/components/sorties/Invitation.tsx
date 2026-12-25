@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { formatDay } from "@/lib/calendar/paris";
 import type { SortieLieu } from "@/lib/sorties/types";
 import { formatHour } from "@/lib/utils/event-time";
+import { FreeText } from "./FreeText";
 
 interface InvitationProps {
   readonly organisateur: string;
@@ -69,7 +70,7 @@ export function Invitation({ organisateur, titre, mot, heure, dates, lieux, date
           </p>
         )
       )}
-      {mot && <p className="mt-5 max-w-[55ch] whitespace-pre-line text-lg [overflow-wrap:anywhere]">{mot}</p>}
+      {mot && <p className="mt-5 max-w-[55ch] whitespace-pre-line text-lg [overflow-wrap:anywhere]"><FreeText>{mot}</FreeText></p>}
     </>
   );
 }

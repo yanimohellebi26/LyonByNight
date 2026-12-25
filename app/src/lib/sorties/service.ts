@@ -29,7 +29,7 @@ function parse<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
   const result = schema.safeParse(input);
   if (result.success) return result.data;
   const messages = result.error.issues.map((i) => i.message);
-  throw new SortieError(messages.includes("lien") ? "lien" : messages.includes("contact") ? "contact" : "invalide");
+  throw new SortieError((["lien", "lien_site", "contact"] as const).find((code) => messages.includes(code)) ?? "invalide");
 }
 
 async function load(store: SortieStore, code: string) {

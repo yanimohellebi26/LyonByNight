@@ -1054,7 +1054,8 @@
     "see_agenda": "Voir l'agenda",
     "erreurs": {
       "invalide": "Quelque chose ne va pas dans ce que vous avez saisi. Vérifiez et réessayez.",
-      "lien": "Les liens ne sont pas acceptés dans les textes.",
+      "lien": "Les liens ne sont pas acceptés ici. Vous pouvez en mettre un dans la discussion.",
+      "lien_site": "Ce lien n'est pas accepté. Passent, trois au plus : Google Maps, Plans, OpenStreetMap, TCL, Citymapper, Spotify, Deezer, YouTube, Apple Music, SoundCloud, Tricount, Leetchi.",
       "contact": "Un prénom ou un surnom suffit, sans adresse ni numéro.",
       "date_passee": "Ce jour est déjà passé.",
       "cle": "Cet appareil ne peut pas modifier cette réponse.",

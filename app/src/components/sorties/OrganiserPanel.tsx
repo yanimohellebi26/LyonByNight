@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { formatDay } from "@/lib/calendar/paris";
 import { sortiesApi } from "@/lib/sorties/client";
 import type { Gestion } from "@/lib/sorties/schema";
+import { hasRefusedLink, shortenMaps } from "@/lib/sorties/liens";
 import { hasLink } from "@/lib/sorties/texte";
 import { LIMITS, type SortieLieu, type SortiePublique } from "@/lib/sorties/types";
 import { ClosedNote } from "./ClosedNote";
@@ -220,7 +221,9 @@ function Editor({ sortie, today, busy, error, onSave, onCancel }: EditorProps) {
     e.preventDefault();
     if (!titre.trim()) return setProblem(t("missing_title"));
     if (dates.length === 0) return setProblem(t("missing_day"));
-    if (hasLink(titre) || hasLink(mot)) return setProblem(t("erreurs.lien"));
+    if (hasLink(titre)) return setProblem(t("erreurs.lien"));
+    if (hasRefusedLink(mot)) return setProblem(t("erreurs.lien_site"));
+    if (shortenMaps(mot).length > LIMITS.mot) return setProblem(t("erreurs.trop_long"));
     setProblem(null);
     void onSave({ titre, mot, heure, dates, lieux: lieux.map(toInput) });
   }
@@ -262,7 +265,7 @@ function Editor({ sortie, today, busy, error, onSave, onCancel }: EditorProps) {
           id={`${id}-note`}
           value={mot}
           onChange={(e) => setMot(e.target.value)}
-          maxLength={LIMITS.mot}
+          maxLength={LIMITS.mot * 4}
           rows={3}
           className={`${FIELD} resize-y py-2.5`}
         />

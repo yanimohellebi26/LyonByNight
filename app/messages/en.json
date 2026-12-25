@@ -1054,7 +1054,8 @@
     "see_agenda": "See the agenda",
     "erreurs": {
       "invalide": "Something is wrong in what you typed. Check it and try again.",
-      "lien": "Links are not accepted in the texts.",
+      "lien": "Links are not accepted here. You can put one in the discussion.",
+      "lien_site": "This link is not accepted. These are, three at most: Google Maps, Apple Maps, OpenStreetMap, TCL, Citymapper, Spotify, Deezer, YouTube, Apple Music, SoundCloud, Tricount, Leetchi.",
       "contact": "A first name or nickname is enough, without an address or a number.",
       "date_passee": "That day is already past.",
       "cle": "This device cannot change that answer.",

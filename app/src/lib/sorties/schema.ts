@@ -1,9 +1,17 @@
 import { z } from "zod";
 import { isDay } from "@/lib/calendar/paris";
+import { hasRefusedLink, shortenMaps } from "./liens";
 import { cleanLine, cleanText, hasContact, hasLink } from "./texte";
 import { FORMULES, LIMITS, REPONSES } from "./types";
 
 const noLink = (text: string) => !hasLink(text);
+/** A message or a note: a few sites pass (liens.ts). A name, a title or a place never holds a link: they go in the preview. */
+const free = (max: number, min: number) =>
+  z
+    .string()
+    .max(max * 4)
+    .transform((text) => shortenMaps(cleanText(text)))
+    .pipe(z.string().min(min).max(max).refine((text) => !hasRefusedLink(text), "lien_site"));
 
 const line = (max: number, min = 1) =>
   z.string().max(max * 4).transform(cleanLine).pipe(z.string().min(min).max(max).refine(noLink, "lien"));
@@ -12,11 +20,7 @@ export const prenomSchema = line(LIMITS.prenom)
   .refine((s) => !hasContact(s), "contact")
   .refine((s) => /[\p{L}\p{N}\p{Extended_Pictographic}]/u.test(s), "invalide");
 const titreSchema = line(LIMITS.titre);
-const motSchema = z
-  .string()
-  .max(LIMITS.mot * 4)
-  .transform(cleanText)
-  .pipe(z.string().max(LIMITS.mot).refine(noLink, "lien"));
+const motSchema = free(LIMITS.mot, 0);
 
 const unique = <T>(list: readonly T[]) => [...new Set(list)];
 const day = z.string().refine(isDay, "invalide");
@@ -75,11 +79,7 @@ export type Modification = z.input<typeof modificationSchema>;
 
 export const messageSchema = z.strictObject({
   auteur: z.uuid(),
-  texte: z
-    .string()
-    .max(LIMITS.message * 4)
-    .transform(cleanText)
-    .pipe(z.string().min(1).max(LIMITS.message).refine(noLink, "lien")),
+  texte: free(LIMITS.message, 1),
 });
 
 export const apportSchema = z.strictObject({

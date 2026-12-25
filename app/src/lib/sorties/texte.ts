@@ -1,6 +1,7 @@
 /**
- * Free text typed by strangers. The pages never turn it into links, but
- * calendars and messaging apps do so on their own: addresses are refused.
+ * Free text typed by strangers. Calendars and messaging apps turn addresses
+ * into links on their own: they are refused, except in a message or a note,
+ * where those of liens.ts pass.
  */
 const LINK = new RegExp(
   [

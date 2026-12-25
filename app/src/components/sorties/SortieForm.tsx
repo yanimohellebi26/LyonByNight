@@ -12,6 +12,7 @@ import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues, CITY_BOX } from "@/lib/geo/plan-view";
 import { isPublicPlace } from "@/lib/sorties/apercu";
 import { sortiesApi } from "@/lib/sorties/client";
+import { hasRefusedLink, shortenMaps } from "@/lib/sorties/liens";
 import { hasContact, hasLink } from "@/lib/sorties/texte";
 import { FORMULES, LIMITS, type Formule, type SortieLieu } from "@/lib/sorties/types";
 import type { Evenement } from "@/types";
@@ -124,7 +125,9 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
     if (days.length === 0) found.days = t("missing_day");
     if (!name.trim()) found.name = t("missing_name");
     else if (hasContact(name) || hasLink(name)) found.name = t("erreurs.contact");
-    if ([title, note, atHome ? address : ""].some(hasLink)) found.form = t("erreurs.lien");
+    if ([title, atHome ? address : ""].some(hasLink)) found.form = t("erreurs.lien");
+    else if (hasRefusedLink(note)) found.form = t("erreurs.lien_site");
+    else if (shortenMaps(note).length > LIMITS.mot) found.form = t("erreurs.trop_long");
     return found;
   }
 
@@ -358,7 +361,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
                   id={`${id}-note`}
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
-                  maxLength={LIMITS.mot}
+                  maxLength={LIMITS.mot * 4}
                   rows={2}
                   placeholder={t("note_placeholder")}
                   className={`${FIELD} resize-y py-2.5`}

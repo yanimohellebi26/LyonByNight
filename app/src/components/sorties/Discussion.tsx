@@ -4,9 +4,10 @@ import { useEffect, useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { SendHorizontal, X } from "lucide-react";
 import { sortiesApi } from "@/lib/sorties/client";
-import { hasLink } from "@/lib/sorties/texte";
+import { hasRefusedLink, shortenMaps } from "@/lib/sorties/liens";
 import { LIMITS, type MessagePublic } from "@/lib/sorties/types";
 import type { GroupProps } from "./BringList";
+import { FreeText } from "./FreeText";
 import { FIELD } from "./styles";
 
 /** What the group says, oldest first. The page reads it again every few seconds. */
@@ -34,9 +35,10 @@ export function Discussion({ sortie, mine, cle, onChange }: GroupProps) {
 
   async function send(event: React.FormEvent) {
     event.preventDefault();
-    const texte = text.trim();
+    const texte = shortenMaps(text.trim());
     if (!mine || !texte || sending) return;
-    if (hasLink(texte)) return setError(t("erreurs.lien"));
+    if (hasRefusedLink(texte)) return setError(t("erreurs.lien_site"));
+    if (texte.length > LIMITS.message) return setError(t("erreurs.trop_long"));
     setSending(true);
     const result = await sortiesApi.write(sortie.code, mine, texte);
     setSending(false);
@@ -85,7 +87,9 @@ export function Discussion({ sortie, mine, cle, onChange }: GroupProps) {
                       </button>
                     )}
                   </p>
-                  <p className="whitespace-pre-line text-lg [overflow-wrap:anywhere]">{m.texte}</p>
+                  <p className="whitespace-pre-line text-lg [overflow-wrap:anywhere]">
+                    <FreeText>{m.texte}</FreeText>
+                  </p>
                 </div>
               </li>
             );
@@ -104,7 +108,8 @@ export function Discussion({ sortie, mine, cle, onChange }: GroupProps) {
               setText(e.target.value);
               setError(null);
             }}
-            maxLength={LIMITS.message}
+            // Room to paste an address, which is then shortened: cut in the middle, it would lead nowhere.
+            maxLength={LIMITS.message * 4}
             placeholder={t("message_placeholder")}
             autoComplete="off"
             enterKeyHint="send"

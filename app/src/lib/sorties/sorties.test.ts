@@ -106,7 +106,7 @@ describe("creating an outing", () => {
   it("refuses long texts, links and contact details", async () => {
     await refused(create({ titre: "a".repeat(LIMITS.titre + 1) }), "invalide");
     await refused(create({ titre: "   " }), "invalide");
-    await refused(create({ mot: "Infos sur https://mal.test/x" }), "lien");
+    await refused(create({ mot: "Infos sur https://mal.test/x" }), "lien_site");
     await refused(create({ titre: "Gagnez sur promo.com" }), "lien");
     await refused(create({ lieux: [{ nom: "www.mal.test" }] }), "lien");
     await refused(create({ prenom: "ines@exemple.fr" }), "lien");
@@ -367,7 +367,7 @@ describe("the discussion", () => {
     await refused(writeMessage(store, code, lea.cle, { auteur: tom.id, texte: "Faux" }), "cle");
     await refused(writeMessage(store, code, null, { auteur: tom.id, texte: "Faux" }), "cle");
     await refused(writeMessage(store, code, tom.cle, { auteur: tom.id, texte: " " }), "invalide");
-    await refused(writeMessage(store, code, tom.cle, { auteur: tom.id, texte: "voir https://x.example" }), "lien");
+    await refused(writeMessage(store, code, tom.cle, { auteur: tom.id, texte: "voir https://x.example" }), "lien_site");
   });
 
   it("lets the author and the organiser delete, nobody else", async () => {
