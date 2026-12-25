@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import Map, { GeolocateControl, Layer, Marker, NavigationControl, ScaleControl, Source } from "react-map-gl/maplibre";
 import type { MapRef } from "react-map-gl/maplibre";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -30,6 +30,8 @@ interface MapViewProps {
   readonly chosen: readonly LieuPoint[];
   readonly selected: LieuPoint | null;
   readonly onSelect: (place: LieuPoint | null) => void;
+  /** The streets are there, or never will be. */
+  readonly onDrawn?: () => void;
   /** The place pointed at in the list. */
   readonly activeId: string | null;
   readonly around: Around | null;
@@ -39,7 +41,7 @@ interface MapViewProps {
 
 /** Every place on the streets of Lyon, grouped where they would overlap. */
 export function MapView(props: MapViewProps) {
-  const { places, quarters: given, chosen, selected, onSelect, activeId, around, district, className = "" } = props;
+  const { places, quarters: given, chosen, selected, onSelect, onDrawn, activeId, around, district, className = "" } = props;
   const t = useTranslations("map");
   const { style, theme, failed, fail } = useStreetStyle();
   const mapRef = useRef<MapRef>(null);
@@ -67,6 +69,11 @@ export function MapView(props: MapViewProps) {
         bounds: [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()],
       });
   }, []);
+
+  const drawn = useEffectEvent(() => onDrawn?.());
+  useEffect(() => {
+    if (ready || failed) drawn();
+  }, [ready, failed]);
 
   const goTo = useCallback((lat: number, lng: number, zoom: number, offset: [number, number] = [0, 0]) => {
     const map = mapRef.current;
@@ -137,6 +144,8 @@ export function MapView(props: MapViewProps) {
             "GeolocateControl.LocationNotAvailable": t("find_me_off"),
           }}
           onClick={() => onSelect(null)}
+          // The quarters do not wait for the drawing of the streets under them.
+          onStyleData={() => view === null && readView()}
           onLoad={() => {
             readView();
             setReady(true);

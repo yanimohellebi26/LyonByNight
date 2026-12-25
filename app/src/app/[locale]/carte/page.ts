@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { createElement } from "react";
+import { preconnect } from "react-dom";
 import { MapPage } from "@/components/map/MapPage";
 import { getGuide } from "@/lib/data/guide";
 import { addressOf, guideAnswer, type SearchParams } from "@/lib/guide/answer";
@@ -17,6 +18,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function CartePage({ searchParams }: { readonly searchParams: SearchParams }) {
+  // The streets come from there as soon as the map is on the screen.
+  preconnect("https://tiles.openfreemap.org", { crossOrigin: "anonymous" });
   const params = await addressOf(searchParams);
   params.delete("page");
   const { lieux } = filterGuide(getGuide(), parseFilters(params), weekMinute());

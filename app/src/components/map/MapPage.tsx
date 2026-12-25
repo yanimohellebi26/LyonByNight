@@ -74,7 +74,11 @@ export function MapPage({ first, quarters }: MapPageProps) {
   const [filtersOpen, setFiltersOpen] = useState(false);
   const debounced = useDebounce(search, 300);
 
-  const { points, loaded } = useGuidePoints(mapQuery);
+  // The quarters are enough for the whole city: the places come once the map is drawn, or as soon as one matters.
+  const [mapDrawn, setMapDrawn] = useState(false);
+  const [firstQuery] = useState(mapQuery);
+  const needed = mapDrawn || mapQuery !== firstQuery || focusSlug || chosen.length > 0 || filters.arrondissement;
+  const { points, loaded } = useGuidePoints(needed ? mapQuery : null);
 
   useEffect(() => {
     if (debounced !== (params.q ?? "")) set({ q: debounced || null });
@@ -358,6 +362,7 @@ export function MapPage({ first, quarters }: MapPageProps) {
           chosen={picked}
           selected={selected}
           onSelect={select}
+          onDrawn={() => setMapDrawn(true)}
           activeId={activeId}
           around={around}
           district={filters.arrondissement}
