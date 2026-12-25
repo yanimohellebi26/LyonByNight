@@ -187,6 +187,8 @@ describe("retrieveLieux", () => {
   describe("on a given day", () => {
     const now = { date: "2027-01-13", minute: 15 * 60 }; // a Wednesday
     const ask = (...messages: string[]) => retrieveLieux(messages, { now });
+    /** Open that day, unless the week's collection found that the hours of the place are disputed. */
+    const fits = ({ lieu, state }: { lieu: Lieu; state: string }) => state === (lieu.horaires_a_verifier ? "check" : "open");
     const opensOn = (hours: Lieu["ouvertures"], day: number) =>
       hours!.some(([a, b]) => a < (day + 1) * 1440 && b > day * 1440);
 
@@ -198,8 +200,8 @@ describe("retrieveLieux", () => {
       ] as const) {
         const { results } = await ask(text);
         expect(results.length, text).toBeGreaterThanOrEqual(3);
-        for (const { lieu, state } of results) {
-          expect(state, lieu.nom).toBe("open");
+        expect(results.filter((r) => !fits(r)).map((r) => r.lieu.nom), text).toEqual([]);
+        for (const { lieu } of results) {
           expect(opensOn(lieu.ouvertures, day), `${text}: ${lieu.nom}`).toBe(true);
         }
       }
@@ -240,8 +242,8 @@ describe("retrieveLieux", () => {
     it("answers a request that only gives the time", async () => {
       const out = (await ask("je veux sortir ce soir")).results;
       expect(out).toHaveLength(10);
-      expect(out.every((r) => r.lieu.univers === "sortir" && r.state === "open")).toBe(true);
-      expect((await ask("que faire dimanche ?")).results.every((r) => r.state === "open")).toBe(true);
+      expect(out.every((r) => r.lieu.univers === "sortir" && fits(r))).toBe(true);
+      expect((await ask("que faire dimanche ?")).results.every(fits)).toBe(true);
       expect((await ask("que faire dimanche ?")).results.length).toBeGreaterThan(0);
     });
 
@@ -263,7 +265,7 @@ describe("retrieveLieux", () => {
 
     it("gives the whole week when no day is named", async () => {
       const context = formatRetrievalForContext(await ask("quels sont les horaires du Musée des Confluences ?"));
-      expect(context).toMatch(/aujourd'hui 10.*semaine ordinaire : lundi fermé ; mardi/);
+      expect(context).toMatch(/aujourd'hui .*10.*semaine ordinaire : lundi fermé ; mardi/);
     });
   });
 });
