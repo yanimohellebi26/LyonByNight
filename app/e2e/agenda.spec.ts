@@ -20,8 +20,15 @@ test("filters live in the address and survive a reload", async ({ page }) => {
 
 test("sources and the time of the last update are shown", async ({ page }) => {
   await page.goto("/fr/evenements");
-  await expect(page.getByText(/Dernière mise à jour/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Crous de Lyon" }).last()).toBeVisible();
+  const block = page.locator("#sources");
+  await expect(block.getByText(/Dernière mise à jour/)).toBeVisible();
+  // Any source can vanish between two collections: it keeps its name and loses its link.
+  const sources = await block.getByRole("listitem").all();
+  expect(sources.length).toBeGreaterThan(5);
+  for (const source of sources) {
+    const gone = /Sa page n'existe plus/.test(await source.innerText());
+    await expect(source.getByRole("link")).toHaveCount(gone ? 0 : 1);
+  }
 });
 
 test("the calendar follows the selection", async ({ page, request }) => {

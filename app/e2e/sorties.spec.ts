@@ -162,8 +162,11 @@ test("an event has its page, its preview image, its calendar file and its outing
   await line.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
 
-  const image = await page.locator('meta[property="og:image"]').getAttribute("content");
-  const picture = await request.get(new URL(image!).pathname + new URL(image!).search);
+  // Read as a messaging app does, from the address: after a click, tags of the page before may linger in the browser.
+  const html = await (await request.get(new URL(page.url()).pathname)).text();
+  const images = [...html.matchAll(/<meta property="og:image" content="([^"]+)"/g)].map((m) => m[1].replaceAll("&amp;", "&"));
+  expect(images).toHaveLength(1);
+  const picture = await request.get(new URL(images[0]).pathname + new URL(images[0]).search);
   expect(picture.headers()["content-type"]).toBe("image/png");
 
   await page.getByRole("button", { name: "Ajouter à mon agenda" }).first().click();
