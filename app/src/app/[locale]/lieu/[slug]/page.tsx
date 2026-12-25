@@ -60,7 +60,8 @@ export async function generateMetadata({ params }: LieuPageProps): Promise<Metad
       title: lieu.nom,
       description,
       type: "website",
-      ...(lieu.photo && { images: [lieu.photo.fichier] }),
+      // Said again here: what a page writes replaces the whole block of the layout.
+      images: [lieu.photo?.fichier ?? "/partage.jpg"],
     },
   };
 }

@@ -10,7 +10,7 @@ import { placeOfEvent, resolveLieu, withHours } from "@/lib/sorties/lieux";
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("sortie");
   const [title, description] = [t("meta_title"), t("meta_description")];
-  return { title, description, openGraph: { title, description, type: "website" } };
+  return { title, description, openGraph: { title, description, type: "website", images: ["/partage.jpg"] } };
 }
 
 interface PageProps {

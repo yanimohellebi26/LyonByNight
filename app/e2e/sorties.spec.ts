@@ -239,3 +239,12 @@ test("the preview of a link never says where someone lives", async ({ request })
     }
   }
 });
+
+test("a shared link always comes with a picture", async ({ request }) => {
+  for (const path of ["/fr/sortie", "/en/sortie", "/fr/lieu/soda-bar", "/fr/lieu/le-sucre"]) {
+    const html = await (await request.get(path)).text();
+    const image = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+    expect(image, path).toBeTruthy();
+    expect((await request.get(new URL(image!).pathname)).headers()["content-type"], path).toMatch(/^image\//);
+  }
+});
