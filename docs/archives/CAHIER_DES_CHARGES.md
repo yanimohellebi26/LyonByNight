@@ -2,7 +2,7 @@
 
 > Guide complet de la vie nocturne lyonnaise : bars, clubs, événements, recommandations personnalisées.
 
-> Document de départ, gardé pour mémoire. Le projet a changé depuis : les données ne viennent plus de Yelp ni de Foursquare, et le guide couvre aussi la journée. Le [README](README.md) décrit l'état actuel.
+> Document de départ, gardé pour mémoire. Le projet a changé depuis : les données ne viennent plus de Yelp ni de Foursquare, et le guide couvre aussi la journée. Le [README](../../README.md) décrit l'état actuel.
 
 ---
 
