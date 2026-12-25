@@ -60,7 +60,7 @@ La recherche est mesurée sur 65 questions annotées (`app/src/lib/rag/eval/ques
 |---|---|---|---|---|
 | Lieux les plus cités (référence) | 7 % | 8 % | 2 % | 5 % |
 | Champ de recherche d'Explorer (référence) | 22 % | 10 % | 16 % | 14 % |
-| **Assistant** | **96 %** | **99 %** | **94 %** | **100 %** |
+| **Assistant** | **96 %** | **100 %** | **94 %** | **100 %** |
 
 - *Contraintes respectées* : part des lieux renvoyés (10 au plus) qui respectent tous les critères annotés de la question.
 - *Rappel à 10* : lieux pertinents renvoyés, rapportés au nombre qu'il était possible de renvoyer.
