@@ -1,4 +1,5 @@
 import { createUIMessageStream, streamText, type ModelMessage, type UIMessageChunk } from "ai";
+import { createGuard, type GuardRules } from "@/lib/chat/guard";
 import type { ChatModel } from "@/lib/chat/models";
 
 export const LIMITS = {
@@ -13,6 +14,10 @@ export const LIMITS = {
 export interface AnswerRequest {
   readonly system: string;
   readonly messages: ModelMessage[];
+  /** What the answer may recommend; anything else is taken out on its way to the visitor */
+  readonly guard?: GuardRules;
+  /** Told once the answer is over: the model, the wait before its first words, the recommendations taken out */
+  readonly onDone?: (done: { readonly name: string; readonly firstMs: number; readonly removed: number }) => void;
 }
 
 interface StartedAnswer {
@@ -82,12 +87,18 @@ export async function streamAnswer(
   let lastError: unknown = new Error("no model configured");
   for (const candidate of models) {
     try {
+      const asked = Date.now();
       const { name, text } = await start(candidate, request, limits);
+      const firstMs = Date.now() - asked;
+      const guard = request.guard && createGuard(request.guard);
       return createUIMessageStream({
         execute: async ({ writer }) => {
+          const write = (delta: string) => delta && writer.write({ type: "text-delta", id: "answer", delta });
           writer.write({ type: "text-start", id: "answer" });
-          for await (const delta of text) writer.write({ type: "text-delta", id: "answer", delta });
+          for await (const delta of text) write(guard ? guard.push(delta) : delta);
+          if (guard) write(guard.end());
           writer.write({ type: "text-end", id: "answer" });
+          request.onDone?.({ name, firstMs, removed: guard?.removed() ?? 0 });
           console.info(`[chat] answered by ${name}`);
         },
         onError: (err) => {
