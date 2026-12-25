@@ -10,6 +10,7 @@ import type { PlacePhoto } from "@/types/guide";
 import { Link, useRouter } from "@/i18n/navigation";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
 import { boxOfVenues, CITY_BOX } from "@/lib/geo/plan-view";
+import { isPublicPlace } from "@/lib/sorties/apercu";
 import { sortiesApi } from "@/lib/sorties/client";
 import { hasContact, hasLink } from "@/lib/sorties/texte";
 import { FORMULES, LIMITS, type Formule, type SortieLieu } from "@/lib/sorties/types";
@@ -76,7 +77,9 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
       : start === "place"
         ? places.length > 1
           ? t("title_many")
-          : (places[0]?.nom ?? "")
+          : places[0] && !isPublicPlace(places[0])
+            ? t("title_typed") // the name of the outing travels with its link, an address must not
+            : (places[0]?.nom ?? "")
         : start === "together"
           ? t(`formules.${formule}`)
           : "";

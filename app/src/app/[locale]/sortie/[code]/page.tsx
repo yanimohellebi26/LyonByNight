@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { SortieView } from "@/components/sorties/SortieView";
 import { longDay, parisToday } from "@/lib/calendar/paris";
 import { siteOrigin } from "@/lib/site";
+import { isPublicPlace, publicTitle } from "@/lib/sorties/apercu";
 import { loadSortie } from "@/lib/sorties/page";
 import { decided } from "@/lib/sorties/types";
 import { formatHour } from "@/lib/utils/event-time";
@@ -15,7 +16,7 @@ interface PageProps {
   params: Promise<{ code: string }>;
 }
 
-/** The preview seen in the messaging app: what, when and who asks, never who comes. */
+/** The preview seen in the messaging app: what, when and who asks, never who comes nor where someone lives. */
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const sortie = await loadSortie((await params).code);
   const t = await getTranslations("sortie");
@@ -23,19 +24,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!sortie) return { title: t("gone_title"), robots };
   const locale = await getLocale();
   const { date, lieu } = decided(sortie);
+  const title = publicTitle(sortie) ?? t(sortie.formule ? `formules.${sortie.formule}` : "untitled");
   const description = [
     t("proposes", { name: sortie.organisateur }),
     date ? longDay(date, locale) : t("days_open", { count: sortie.dates.length }),
     sortie.heure && formatHour(sortie.heure, locale),
-    lieu?.nom,
+    lieu && (isPublicPlace(lieu) ? lieu.nom : t("address_on_page")),
   ]
     .filter(Boolean)
     .join(", ");
   return {
-    title: `${sortie.titre}, Lyon Night Guide`,
+    title: `${title}, Lyon Night Guide`,
     description,
     robots,
-    openGraph: { title: sortie.titre, description, type: "website", siteName: "Lyon Night Guide" },
+    openGraph: { title, description, type: "website", siteName: "Lyon Night Guide" },
     twitter: { card: "summary_large_image" },
   };
 }

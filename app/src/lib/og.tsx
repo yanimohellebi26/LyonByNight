@@ -7,7 +7,7 @@ import type { Coordonnees } from "@/types";
 export const OG_SIZE = { width: 1200, height: 630 };
 
 /** The night sheet of globals.css (.night): the image generator reads no stylesheet. */
-const INK = { paper: "#18226F", text: "#EDEFEE", quiet: "#BAC3F0", red: "#FF5F5A", land: "#212D90", line: "#4655BF", water: "#7F8CE2" };
+const INK = { paper: "#2B1424", text: "#FFF6FA", quiet: "#D9BFCD", dot: "#FFC93C", land: "#3A2032", line: "#6B4A5E", water: "#5FA6D0" };
 
 /* Static cuts of the site's two typefaces (SIL Open Font License), which the generator needs as WOFF. */
 const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
@@ -73,7 +73,7 @@ export async function affiche({ lead, title, day, when, place, coordinates }: Af
               <path key={d.id} d={d.d} fill={INK.land} stroke={INK.line} strokeWidth="3" />
             ))}
             <path d={RIVERS} fill={INK.water} />
-            {dot && <circle cx={dot.x} cy={dot.y} r="26" fill={INK.red} stroke={INK.paper} strokeWidth="8" />}
+            {dot && <circle cx={dot.x} cy={dot.y} r="26" fill={INK.dot} stroke={INK.paper} strokeWidth="8" />}
           </svg>
           <div
             style={{ display: "flex", position: "absolute", right: 40, bottom: 40, fontFamily: "Display", fontSize: 40, lineHeight: 1 }}

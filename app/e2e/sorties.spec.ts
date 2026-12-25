@@ -223,3 +223,19 @@ test("house party: who brings what, a scanned receipt, the cost shared", async (
   await expect(spend(host).getByTestId("refunds")).toContainText(/Vous → Tom\s?: 13,00/);
   expect(await host.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
+
+test("the preview of a link never says where someone lives", async ({ request }) => {
+  const home = "Chez Inès, 12 rue Mercière, code 4B12";
+  const create = async (over: object) => {
+    const data = { titre: "Soirée à la maison", prenom: "Inès", heure: "20:00", dates: [day(3)], lieux: [{ nom: home }], ...over };
+    return (await (await request.post("/api/sorties", { data })).json()).data.code as string;
+  };
+  for (const over of [{ formule: "maison" }, { titre: home }, { titre: `Fête ${home}`, formule: "maison" }]) {
+    for (const lang of ["fr", "en"]) {
+      const html = await (await request.get(`/${lang}/sortie/${await create(over)}`)).text();
+      const head = [...html.matchAll(/<title>.*?<\/title>|<meta [^>]*>/g)].join("\n");
+      expect(head).toContain(lang === "fr" ? "adresse sur la page" : "address on the page");
+      expect(head).not.toMatch(/Mercière|4B12/);
+    }
+  }
+});
