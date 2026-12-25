@@ -46,29 +46,45 @@ function joursDe(selection) {
   });
 }
 
+/** Heures d'une règle, en minutes ; une nuit passe 24 h. */
+const heuresDe = (heures) =>
+  heures.split(",").map((plage) => {
+    const [a, b] = plage.split("-").map((h) => h.trim().split(":").reduce((t, n) => t * 60 + Number(n), 0));
+    return [a, b > a ? b : b + 1440];
+  });
+const seTouchent = (x, y) => x.some(([a, b]) => y.some(([c, d]) => a <= d && c <= b));
+
 /**
  * « We 18:00-01:00; Th 18:00-03:00 » : pour la bibliothèque, la règle du jeudi efface tout le jeudi, y compris l'heure
  * qui finit la nuit du mercredi. Quand les règles parlent de jours différents, la virgule les ajoute sans rien effacer.
+ * Même chose pour « Mo-Sa 12:00-14:00; Tu-Sa 19:00-22:00 » : le midi et le soir, pas le soir à la place du midi.
  */
 export function sansCoupure(texte) {
   const regles = texte.split(";").map((r) => r.trim()).filter(Boolean);
-  const vus = new Set();
+  const vus = new Map();
   let n = 0;
   for (; n < regles.length; n++) {
-    const jours = joursDe(regles[n].match(REGLE)?.[1] ?? "");
-    if (jours.includes(-1) || jours.some((j) => vus.has(j))) break;
-    for (const j of jours) vus.add(j);
+    const [, selection = "", heures = ""] = regles[n].match(REGLE) ?? [];
+    const jours = joursDe(selection);
+    if (jours.includes(-1)) break;
+    const plagesDuJour = /^\d/.test(heures) ? heuresDe(heures) : null;
+    if (jours.some((j) => vus.has(j) && !(plagesDuJour && vus.get(j) && !seTouchent(plagesDuJour, vus.get(j))))) break;
+    for (const j of jours) vus.set(j, plagesDuJour && [...(vus.get(j) ?? []), ...plagesDuJour]);
   }
   const semaine = regles.slice(0, n).filter((r) => !/ (off|closed)$/.test(r));
   return n < 2 || !semaine.length ? texte : [semaine.join(", "), ...regles.slice(n)].join("; ");
 }
+
+/** « Fr 13:45-13:45, 17:00-19:00 » : une plage sans durée est une faute de frappe, la bibliothèque y lit un jour entier. */
+const sansPlageVide = (texte) =>
+  texte.replace(/(?!00:00)(\d\d:\d\d)-\1, ?/g, "").replace(/, ?(?!00:00)(\d\d:\d\d)-\1/g, "");
 
 /** [[début, fin], …] en minutes depuis le lundi 0 h, ou null si les horaires sont absents ou illisibles. */
 export function plages(texte, lundi = LUNDI) {
   if (!texte) return null;
   try {
     const minutes = depuis(lundi);
-    const l = new OpeningHours(sansCoupure(texte), LIEU, { locale: "fr" }).getOpenIntervals(lundi, plus(lundi, 7))
+    const l = new OpeningHours(sansCoupure(sansPlageVide(texte)), LIEU, { locale: "fr" }).getOpenIntervals(lundi, plus(lundi, 7))
       .filter(([, , incertain]) => !incertain)
       .map(([a, b]) => [minutes(a), minutes(b)]);
     return l.length ? l : null;

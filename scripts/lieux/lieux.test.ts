@@ -80,6 +80,19 @@ describe("une nuit qui finit le lendemain", () => {
     expect(nuit("Mo-Su 10:00-20:00; Th 10:00-15:00", 3)).toEqual([[600, 900]]);
     for (const h of ["24/7", "Mo-Su 10:00-20:00", "Jan-Mar Mo-Fr 10:00-12:00; Sa 10:00-12:00"]) expect(sansCoupure(h)).toBe(h);
   });
+
+  it("garde le midi quand une autre règle donne le soir", () => {
+    const lundi = (h: string) => semaine(h, JOUR)!.filter(([a]) => a < 1440);
+    expect(lundi("Mo-Sa 12:00-14:30; Mo-Su 19:00-22:30")).toEqual([[720, 870], [1140, 1350]]);
+    expect(lundi("Mo-Fr 14:00-19:00; Mo-Tu 09:00-13:00")).toEqual([[540, 780], [840, 1140]]);
+    // Hours that touch or overlap replace the first ones, as the notation says.
+    expect(lundi("Mo-Su 10:00-24:00; Mo 10:00-01:00")).toEqual([[600, 1500]]);
+  });
+
+  it("ne lit pas un jour entier dans une plage sans durée", () => {
+    expect(semaine("Fr 13:45-13:45, 17:00-19:00", JOUR)).toEqual([[4 * 1440 + 1020, 4 * 1440 + 1140]]);
+    expect(semaine("Fr 00:00-00:00", JOUR)).toEqual([[4 * 1440, 5 * 1440]]);
+  });
 });
 
 describe("choisir", () => {
