@@ -59,7 +59,7 @@ export default async function EvenementPage({ params }: PageProps) {
 
   return (
     <div className="pb-20">
-      <JsonLd data={eventJsonLd(event, place)} />
+      <JsonLd data={eventJsonLd(event, place, locale)} />
       <header
         className={`night ${located.length > 0 ? "lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]" : ""}`}
       >

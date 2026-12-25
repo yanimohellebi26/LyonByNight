@@ -225,7 +225,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
 
   return (
     <div className="pb-36 md:pb-24">
-      <JsonLd data={lieuJsonLd(lieu)} />
+      <JsonLd data={lieuJsonLd(lieu, locale)} />
 
       <header className="night">
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]">
