@@ -51,7 +51,9 @@ export function domainePerdu(url: string): boolean {
   const hote = /^(?:https?:\/\/)?(?:[^/@]*@)?([^/:?#]+)/i.exec(url.trim())?.[1].toLowerCase() ?? "";
   return DOMAINES_PERDUS.some((d) => hote === d || hote.endsWith(`.${d}`));
 }
-const site = (u: string | undefined | null) => (u && !INTERDITS.test(u) && !domainePerdu(u) ? (lien(u) as string) : null);
+/** An e-mail address typed in the field of the site is not a site. */
+const COURRIEL = /^(?:https?:\/\/)?[^/?#]*@/i;
+const site = (u: string | undefined | null) => (u && !INTERDITS.test(u) && !COURRIEL.test(u.trim()) && !domainePerdu(u) ? (lien(u) as string) : null);
 
 /** Fields copied as they are from the sources, OpenStreetMap first. */
 export function champs(suivi: Suivi, fiche: Pick<Fiche, "univers">, aujourdhui: string): Record<string, unknown> {
@@ -96,7 +98,8 @@ export function candidats(suivi: Suivi, aujourdhui: string): Horaires[] {
     sortie.push({ osm: lu, du, source: { ...TOURISME, date: du, lu_le: aujourdhui } });
   }
   if (piscine) sortie.push({ osm: piscine.horaires, du: piscine.date, source: { ...PISCINES, date: piscine.date, lu_le: aujourdhui } });
-  if (officiel?.statut === "horaires" && officiel.horaires && officiel.url) {
+  // Beside another source, the site is compared with what is shown (maj.ts): a page read by a program does not replace it.
+  if (officiel?.statut === "horaires" && officiel.horaires && officiel.url && !sortie.some((c) => lisible(c.osm, aujourdhui))) {
     sortie.push({
       osm: officiel.horaires,
       du: officiel.lu_le,
@@ -111,7 +114,3 @@ export function horaires(suivi: Suivi, aujourdhui: string): Choix | null {
   const tous = candidats(suivi, aujourdhui);
   return choisir(tous, aujourdhui) ?? (tous[0] ? { horaires: tous[0], aVerifier: false } : null);
 }
-
-/** True when nothing but the place's own site can give its hours. */
-export const sansAutreHoraires = (suivi: Suivi, aujourdhui: string) =>
-  !candidats({ ...suivi, site: undefined }, aujourdhui).some((c) => lisible(c.osm, aujourdhui));

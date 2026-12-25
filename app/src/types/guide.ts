@@ -105,6 +105,10 @@ export interface Lieu {
   readonly horaires_source: HorairesSource | null;
   /** Two sources disagree and no date tells which is right, or the only one cannot be right (`ouvertures` is then null). */
   readonly horaires_a_verifier: boolean;
+  /** The place's own site gives other hours: the page read, and the day. */
+  readonly horaires_site?: { readonly url: string; readonly lu_le: string };
+  /** The national register gives the company as closed: a sign, not a proof. */
+  readonly fermeture_signalee?: { readonly date: string; readonly url: string };
 
   readonly site_web: string | null;
   readonly instagram: string | null;
@@ -180,6 +184,7 @@ export interface LieuListe extends Pick<
 > {
   /** Number of guides that name it. */
   readonly guides: number;
+  readonly horaires_a_verifier?: true;
   /** Why go on a first visit, and for how long: only when the list is about that. */
   readonly visite?: Pick<Visite, "pourquoi" | "duree_min">;
   /** Km from the point asked for, when there is one. */

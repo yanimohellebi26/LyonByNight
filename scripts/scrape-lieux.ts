@@ -5,21 +5,24 @@
  *   npm run scrape-lieux -- --essai     reads them and writes nothing
  *   npm run scrape-lieux -- --accepter  writes even when more than 5 % of the records move
  *   npm run scrape-lieux -- --rattraper does nothing unless a source was down last time
+ *   npm run scrape-lieux -- --detail    names every place that changed
  *   npm run scrape-lieux -- --amorcer <folder>  first run, from the raw files of construire.mjs
  *
  * What may change and what never does: scripts/lieux/maj.ts.
  */
 import { appendFileSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "fs";
-import { creerClient } from "./agenda/client";
+import { creerClient, type ClientPages, type Page } from "./agenda/client";
 import { lyonDateTime } from "./agenda/dates";
 import { cle, memeAdresse } from "./guide/commun.mjs";
 import { amorcer } from "./lieux/amorcer";
-import { sansAutreHoraires } from "./lieux/deriver";
-import { mettreAJour, refus, type Bilan, type Lectures } from "./lieux/maj";
+import { joursEntre } from "./lieux/dates";
+import { aRelire as lienARelire, domaine, lireLien, lisibleParRobot, suivre } from "./lieux/liens";
+import { SANS_DECISION, mettreAJour, refus, type Bilan, type Lectures } from "./lieux/maj";
+import { plusMontrees } from "./lieux/montrees";
 import { aVerifier, etat as etatSirene } from "./lieux/sirene";
 import { lireSite, siteOfficiel } from "./lieux/sites";
 import { adresseProche, chercherSirene, lireArrondissements, lireOsm, lireParcs, lirePiscines, lireTourisme, relireOsm } from "./lieux/sources";
-import type { ARelire, EtatLieux, Ferme, Fiche, LectureSite, Suivi, SuiviLieux } from "./lieux/types";
+import type { ARelire, Decisions, EtatLieux, Ferme, Fiche, LectureLien, LectureSite, Suivi, SuiviLieux } from "./lieux/types";
 
 const donnees = (nom: string) => new URL(`../data/${nom}`, import.meta.url);
 
@@ -50,13 +53,18 @@ const SOURCES = {
   tourisme: ["ONLYLYON Tourisme", "https://data.grandlyon.com", "Licence Ouverte 2.0."],
   metropole: ["Métropole de Lyon, arrondissements, piscines et parcs", "https://data.grandlyon.com", "Licence Ouverte 2.0."],
   sirene: ["Répertoire SIRENE", "https://annuaire-entreprises.data.gouv.fr", "Données publiques, Licence Ouverte 2.0."],
-  sites: ["Sites officiels des lieux", "https://schema.org/openingHours", "Horaires seulement, robots.txt et réserves de fouille respectés, relus une fois par mois."],
+  sites: ["Sites officiels des lieux", "https://schema.org/openingHours", "Horaires seulement, robots.txt et réserves de fouille respectés, relus une fois par mois, chaque semaine pour les lieux les plus montrés."],
+  liens: ["Liens vers les sites des lieux", "https://lyon-inky.vercel.app", "Contrôle d'un lien par mois, rien n'est copié."],
 } as const;
 type Cle = keyof typeof SOURCES;
 
 /** A source that suddenly holds far less than last time is broken, whatever it answers. */
 const CHUTE = 0.7;
 const DELAI_RELECTURE: Record<LectureSite["statut"], number> = { horaires: 28, rien: 56, panne: 7, refus: 84 };
+/** The places most people see: their hours are read again at each weekly run. */
+const DELAI_MONTREES: typeof DELAI_RELECTURE = { ...DELAI_RELECTURE, horaires: 6, rien: 28 };
+/** Domains are lost a few at a time. So many links to hide at once is a network that lies, or a rule that is wrong. */
+const PART_LIENS_MAX = 0.15;
 
 async function main() {
   const maintenant = new Date();
@@ -120,20 +128,35 @@ async function main() {
     piscines: metropole?.piscines ?? null,
     polygones: metropole?.polygones ?? null,
     sites: new Map(),
+    liens: new Map(),
     sirene: sirene ?? new Map(),
   };
-  const guide = { soir, jour, suivi, redirections: lire<Record<string, string>>("redirections.json"), fermes: lire<Ferme[]>("fermes.json", []), aRelire: lire<ARelire[]>("suivi/a-relire.json", []) };
+  const decisions = lire<Decisions>("suivi/decisions.json", SANS_DECISION);
+  const guide = { soir, jour, suivi, redirections: lire<Record<string, string>>("redirections.json"), fermes: lire<Ferme[]>("fermes.json", []), aRelire: lire<ARelire[]>("suivi/a-relire.json", []), decisions };
 
-  // A first pass tells which places still have no hours: only those are asked to their own site.
+  // A first pass gives the links of the day, and the new places.
   const premier = mettreAJour(guide, lectures, aujourdhui);
-  const sites = await lireSites([...premier.soir, ...premier.jour], premier.suivi.fiches, aujourdhui);
+  const { sites, liens } = await lireSites([...premier.soir, ...premier.jour], premier.suivi.fiches, decisions, aujourdhui);
   const lus = [...sites.values()];
   const repondus = lus.filter((s) => s.statut !== "panne").length;
   compte.sites = { nombre: 0, erreur: lus.length > 10 && repondus < lus.length / 4 ? `${lus.length - repondus} sites sur ${lus.length} ne répondent pas` : null };
 
-  const { bilan, ...resultat } = mettreAJour(guide, { ...lectures, sites: compte.sites.erreur ? new Map() : sites }, aujourdhui);
+  const suivables = [...premier.soir, ...premier.jour].filter((f) => lisibleParRobot(f.site_web)).length;
+  const masques = [...liens].filter(([id, l]) => l.masque && !premier.suivi.fiches[id]?.lien?.masque).length;
+  const muets = [...liens.values()].filter((l) => l.muet).length;
+  compte.liens = {
+    nombre: 0,
+    erreur:
+      masques > suivables * PART_LIENS_MAX ? `${masques} liens à masquer sur ${suivables}`
+      : liens.size > 40 && muets > liens.size / 2 ? `${muets} liens sur ${liens.size} sans réponse`
+      : null,
+  };
+
+  const lusSurSites = { sites: compte.sites.erreur ? new Map() : sites, liens: compte.liens.erreur ? new Map() : liens };
+  const { bilan, ...resultat } = mettreAJour(guide, { ...lectures, ...lusSurSites }, aujourdhui);
   let toutes = [...resultat.soir, ...resultat.jour];
   compte.sites.nombre = Object.values(resultat.suivi.fiches).filter((s) => s.site?.statut === "horaires").length;
+  compte.liens.nombre = Object.values(resultat.suivi.fiches).filter((s) => s.lien && !s.lien.masque).length;
 
   const nouveaux = new Set(bilan.nouveaux);
   for (const f of toutes.filter((x) => nouveaux.has(x.slug) && !x.adresse)) f.adresse = await adresseProche(f.coordonnees).catch(() => null);
@@ -166,6 +189,7 @@ async function main() {
 
   const motif = option("accepter") ? null : refus(bilan);
   const rapport = compteRendu(etat, bilan, resultat.aRelire, motif);
+  if (option("detail")) console.log(bilan.modifies.map((m) => `${m.slug} : ${m.champs.join(", ")}`).join("\n"));
   console.log(rapport);
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, rapport);
   if (motif) throw new Error(`Garde-fou : ${motif} Rien n'est écrit.`);
@@ -194,22 +218,46 @@ async function lireSirene(fiches: readonly Fiche[], aujourdhui: string) {
   return lus;
 }
 
-async function lireSites(fiches: readonly Fiche[], suivis: Readonly<Record<string, Suivi>>, aujourdhui: string) {
+/** One request for a page that several questions are about: is the link right, does it give hours, for each shop of a chain. */
+function avecMemoire(client: ClientPages): Pick<ClientPages, "page"> {
+  const pages = new Map<string, Promise<Page>>();
+  return {
+    page: (url) => {
+      const connue = pages.get(url) ?? client.page(url);
+      pages.set(url, connue);
+      return connue;
+    },
+  };
+}
+
+/** Opens the sites that are due, once for the link and for the hours. */
+async function lireSites(fiches: readonly Fiche[], suivis: Readonly<Record<string, Suivi>>, decisions: Decisions, aujourdhui: string) {
   const client = creerClient({ delai: 20_000 });
-  const age = (s: LectureSite) => (Date.parse(aujourdhui) - Date.parse(s.lu_le)) / 86_400_000;
-  const file = fiches.filter((f) => {
-    const s = suivis[f.id];
-    const main = f.horaires_osm !== ((s.ecrit.horaires_osm as string | undefined) ?? null);
-    return siteOfficiel(f.site_web) && !main && sansAutreHoraires(s, aujourdhui) && (!s.site || age(s.site) >= DELAI_RELECTURE[s.site.statut]);
-  });
-  const lus = new Map<string, LectureSite>();
-  // Eight sites side by side; the client keeps to one request at a time on each.
+  const montrees = plusMontrees(fiches);
+  const acceptes = new Set(Object.keys(decisions.domaines).map((d) => domaine(`https://${d}`)));
+  const [sites, liens] = [new Map<string, LectureSite>(), new Map<string, LectureLien>()];
+
+  const parSite = new Map<string, Fiche[]>();
+  for (const f of fiches) if (lisibleParRobot(f.site_web)) parSite.set(f.site_web, [...(parSite.get(f.site_web) ?? []), f]);
+  const file = [...parSite];
+  const visiter = async (site: string, lieux: readonly Fiche[]) => {
+    const memoire = avecMemoire(client);
+    for (const f of lieux) {
+      const s = suivis[f.id];
+      if (lienARelire(site, s.lien, aujourdhui)) liens.set(f.id, suivre(site, s.lien, await lireLien(memoire, { ...f, site }, acceptes), aujourdhui));
+      const lien = liens.get(f.id) ?? s.lien;
+      const delais = montrees.has(f.slug) ? DELAI_MONTREES : DELAI_RELECTURE;
+      if (lien?.motif || !siteOfficiel(site) || (s.site && joursEntre(s.site.lu_le, aujourdhui) < delais[s.site.statut])) continue;
+      sites.set(f.id, await lireSite(memoire, { adresse: f.adresse, site }, aujourdhui));
+    }
+  };
+  // Twelve sites side by side; the client keeps to one request at a time on each.
   await Promise.all(
-    Array.from({ length: 8 }, async () => {
-      for (let f = file.shift(); f; f = file.shift()) lus.set(f.id, await lireSite(client, { adresse: f.adresse, site: f.site_web! }, aujourdhui));
+    Array.from({ length: 12 }, async () => {
+      for (let suivant = file.shift(); suivant; suivant = file.shift()) await visiter(...suivant);
     })
   );
-  return lus;
+  return { sites, liens };
 }
 
 function compteRendu(etat: EtatLieux, { avant, nouveaux, fermes, modifies }: Bilan, relire: readonly ARelire[], motif: string | null): string {
@@ -229,7 +277,7 @@ function compteRendu(etat: EtatLieux, { avant, nouveaux, fermes, modifies }: Bil
     "",
     ...(nouveaux.length ? [`Nouveaux : ${nouveaux.slice(0, 40).join(", ")}`, ""] : []),
     ...(fermes.length ? [`Fermés : ${fermes.slice(0, 40).join(", ")}`, ""] : []),
-    ...(relire.length ? ["À relire, rien n'a été changé :", ...relire.slice(0, 30).map((r) => `- ${r.slug} : ${cellule(r.motif)}`), ""] : []),
+    ...(relire.length ? ["À relire, rien n'a été changé :", ...relire.slice(0, 60).map((r) => `- ${r.slug} : ${cellule(r.motif)}`), ""] : []),
   ].join("\n");
 }
 

@@ -38,26 +38,37 @@ function tourisme(lieu: LieuTourisme | undefined): Verdict | null {
     : null;
 }
 
+const urlEtablissement = (siret: string) => `https://annuaire-entreprises.data.gouv.fr/etablissement/${siret}`;
+
 /** The register closes a company, not always the place: another owner may keep the name, and the map says so. */
-function sirene(suivi: Suivi): Verdict | null {
+function sirene(suivi: Suivi, vuOuvert: string | undefined): Verdict | null {
   const s = suivi.sirene;
   if (s?.etat !== "ferme") return null;
+  // Seen open since: by a contributor of the map who checked the place, or by the person who keeps the guide.
+  const t = suivi.osm?.t ?? {};
+  const visites = [vuOuvert, t["check_date:opening_hours"], t.check_date, t["survey:date"]];
+  if (s.fermeture && visites.some((d) => d && d > s.fermeture!)) return null;
   // A company closed ten years ago at that address says nothing of the place mapped there today.
   if (!s.fermeture || Date.parse(s.lu_le) - Date.parse(s.fermeture) > 3 * 365 * 86_400_000) return null;
-  const url = `https://annuaire-entreprises.data.gouv.fr/etablissement/${s.siret}`;
-  const depuis = s.fermeture ? ` depuis le ${s.fermeture}` : "";
-  const encore = suivi.osm ? "OpenStreetMap" : suivi.tourisme && suivi.tourisme.p.datemaj.slice(0, 10) > (s.fermeture ?? "") ? "ONLYLYON Tourisme" : null;
+  const url = urlEtablissement(s.siret!);
+  const depuis = ` depuis le ${s.fermeture}`;
+  const encore = suivi.osm ? "OpenStreetMap" : suivi.tourisme && suivi.tourisme.p.datemaj.slice(0, 10) > (s.fermeture) ? "ONLYLYON Tourisme" : null;
   return encore
     ? { ferme: false, motif: `fermé au registre des entreprises${depuis}, toujours présent dans ${encore}`, url }
     : { ferme: true, raison: `fermé au registre des entreprises${depuis}`, source: "Répertoire SIRENE", url };
 }
 
+/** What the page of the place says of the register, when the place stays in the guide. */
+export function signalRegistre(suivi: Suivi, vuOuvert?: string): Fiche["fermeture_signalee"] {
+  return sirene(suivi, vuOuvert) ? { date: suivi.sirene!.fermeture!, url: urlEtablissement(suivi.sirene!.siret!) } : undefined;
+}
+
 export function verdict(
   fiche: Fiche,
   suivi: Suivi,
-  { element, lieu }: { element: ElementOsm | null | undefined; lieu: LieuTourisme | undefined }
+  { element, lieu, vuOuvert }: { element: ElementOsm | null | undefined; lieu: LieuTourisme | undefined; vuOuvert?: string }
 ): Verdict | null {
-  const avis = [osm(fiche, suivi, element), tourisme(lieu), sirene(suivi)].filter((v) => v !== null);
+  const avis = [osm(fiche, suivi, element), tourisme(lieu), sirene(suivi, vuOuvert)].filter((v) => v !== null);
   const ferme = avis.find((v) => v.ferme);
   // A must-see was written by hand: a person takes it down, not a run.
   if (ferme?.ferme && fiche.visite) return { ferme: false, motif: ferme.raison, url: ferme.url };

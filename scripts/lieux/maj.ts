@@ -8,11 +8,14 @@
 import { metres, ressemblance } from "../guide/commun.mjs";
 import { dateSource } from "../guide/classer.mjs";
 import { champs, garderOsm, garderTourisme, horaires } from "./deriver";
-import { verdict } from "./fermetures";
-import { normaliserOsm, semaine } from "./horaires";
+import { joursEntre } from "./dates";
+import { signalRegistre, verdict } from "./fermetures";
+import { ECART_MIN, ecart, joursSpeciaux, normaliserOsm, semaine } from "./horaires";
+import { MOTIFS } from "./liens";
+import { plusMontrees } from "./montrees";
 import { creer, dejaLa, nomDe, rangNouveau, rangTourisme } from "./nouveaux";
 import type { Polygones } from "./sources";
-import type { ARelire, ElementOsm, Ferme, Fiche, LectureSite, LieuTourisme, Piscine, Suivi, SuiviLieux } from "./types";
+import type { ARelire, Decisions, ElementOsm, Ferme, Fiche, GenreRelecture, LectureLien, LectureSite, LieuTourisme, Piscine, Suivi, SuiviLieux } from "./types";
 
 export interface Guide {
   readonly soir: readonly Fiche[];
@@ -21,7 +24,10 @@ export interface Guide {
   readonly fermes: readonly Ferme[];
   readonly aRelire: readonly ARelire[];
   readonly suivi: SuiviLieux;
+  readonly decisions?: Decisions;
 }
+
+export const SANS_DECISION: Decisions = { domaines: {}, liens: {}, horaires: {}, ouverts: {} };
 
 /** null for a source that did not answer. */
 export interface Lectures {
@@ -33,6 +39,7 @@ export interface Lectures {
   readonly polygones: Polygones | null;
   /** By id of record. */
   readonly sites: ReadonlyMap<string, LectureSite>;
+  readonly liens?: ReadonlyMap<string, LectureLien>;
   readonly sirene: ReadonlyMap<string, NonNullable<Suivi["sirene"]>>;
 }
 
@@ -45,7 +52,6 @@ export interface Bilan {
 
 /** A reading repeated without change is only dated again after that many days. */
 const RAFRAICHIR = 28;
-const joursEntre = (a: string, b: string) => Math.round((Date.parse(b) - Date.parse(a)) / 86_400_000);
 const egal = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 const vide = (v: unknown) => v === null || v === undefined || (Array.isArray(v) && !v.length);
 
@@ -106,14 +112,15 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
   const jour = structuredClone(guide.jour) as Fiche[];
   const suivis: Record<string, Suivi> = structuredClone(guide.suivi.fiches);
   const vus = new Set(guide.suivi.vus);
+  const { liens, horaires: lusParErreur, ouverts } = guide.decisions ?? SANS_DECISION;
   const redirections = { ...guide.redirections };
   const fermes = [...guide.fermes];
   const relire = new Map<string, ARelire>();
   const bilan: Bilan = { avant: soir.length + jour.length, nouveaux: [], fermes: [], modifies: [] };
   const toutes = () => [...soir, ...jour];
-  const signaler = (f: Fiche, motif: string, url: string | null) => {
+  const signaler = (f: Fiche, genre: GenreRelecture, motif: string, url: string | null) => {
     const connu = guide.aRelire.find((r) => r.slug === f.slug && r.motif === motif);
-    relire.set(f.slug, connu ?? { slug: f.slug, nom: f.nom, motif, url, depuis: aujourdhui });
+    relire.set(`${f.slug} ${genre}`, { slug: f.slug, nom: f.nom, genre, motif, url, depuis: connu?.depuis ?? aujourdhui });
   };
   for (const f of toutes()) suivis[f.id] ??= { ecrit: {} };
 
@@ -180,7 +187,7 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
     const lieu = s.tourisme && lu.tourisme?.get(s.tourisme.id);
     if (lu.sirene.has(f.id)) s.sirene = lu.sirene.get(f.id);
 
-    const v = verdict(f, s, { element, lieu: lieu || undefined });
+    const v = verdict(f, s, { element, lieu: lieu || undefined, vuOuvert: ouverts[f.slug] });
     if (v?.ferme) {
       retires.add(f.id);
       bilan.fermes.push(f.slug);
@@ -188,8 +195,10 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
       fermes.push({ id: f.id, slug: f.slug, nom: f.nom, raison: v.raison, source: v.source, url: v.url, refs, date: aujourdhui });
       continue;
     }
-    if (v) signaler(f, v.motif, v.url);
-    else if (s.site?.detail?.startsWith("renvoie vers")) signaler(f, `son site ${s.site.detail}`, f.site_web);
+    const registre = signalRegistre(s, ouverts[f.slug]);
+    if (v) signaler(f, registre && v.url === registre.url ? "fermeture" : "carte", v.motif, v.url);
+    if (registre) f.fermeture_signalee = registre;
+    else delete f.fermeture_signalee;
 
     // An element that became something else no longer describes this place.
     if (element && !(v && /changé de nature|s'appelle/.test(v.motif))) s.osm = garderOsm(element);
@@ -202,6 +211,27 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
     s.site = lectureSite(s.site, lu.sites.get(f.id), aujourdhui);
     if (!s.site) delete s.site;
     const changes = rafraichir(f, s, aujourdhui);
+
+    if (lu.liens?.has(f.id)) s.lien = lu.liens.get(f.id);
+    if (s.lien && s.lien.url !== f.site_web) delete s.lien;
+    const lien = s.lien && liens[f.slug] !== s.lien.url ? s.lien : undefined;
+    const masque = lien?.masque && lien.motif;
+    if (f.site_masque !== masque) changes.push("lien");
+    if (masque) f.site_masque = masque;
+    else delete f.site_masque;
+    if (lien?.motif && masque) signaler(f, "lien", [MOTIFS[lien.motif], lien.motif === "ailleurs" && lien.detail].filter(Boolean).join(" "), f.site_web);
+    else if (lien?.doute) signaler(f, "lien", lien.doute, f.site_web);
+
+    // Hours that a person checked are compared too: they were right that day.
+    const officiel = s.site?.statut === "horaires" && !lien?.motif && lusParErreur[f.slug] !== s.site.horaires ? s.site : undefined;
+    const differe = officiel ? (ecart(f.horaires_osm, officiel.horaires!, aujourdhui, joursSpeciaux(officiel.lu_le)) ?? 0) >= ECART_MIN : false;
+    if (differe !== (f.horaires_site !== undefined)) changes.push("désaccord");
+    if (differe) {
+      const change = f.horaires_site?.url !== officiel!.url || joursEntre(f.horaires_site!.lu_le, officiel!.lu_le) >= RAFRAICHIR;
+      if (change) f.horaires_site = { url: officiel!.url!, lu_le: officiel!.lu_le };
+      signaler(f, "horaires", `affiche « ${f.horaires_osm} », son site dit « ${officiel!.horaires} »`, officiel!.url!);
+    } else delete f.horaires_site;
+
     daterSources(f, s, avant);
     f.date_maj = dateSource(f, s.osm?.modifie ?? null);
     f.ouvertures = semaine(f.horaires_osm, aujourdhui);
@@ -212,12 +242,14 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
   for (const [ancien, slug] of Object.entries(redirections)) if (slugsRetires.has(slug)) delete redirections[ancien];
   for (const id of Object.keys(suivis)) if (retires.has(id)) delete suivis[id];
   const reste = (l: Fiche[]) => l.filter((f) => !retires.has(f.id));
+  const montrees = plusMontrees([...reste(soir), ...reste(jour)]);
+  for (const r of relire.values()) if (montrees.has(r.slug)) r.montree = true;
   return {
     soir: reste(soir),
     jour: reste(jour),
     redirections,
     fermes,
-    aRelire: [...relire.values()].sort((a, b) => b.depuis.localeCompare(a.depuis) || a.slug.localeCompare(b.slug)),
+    aRelire: [...relire.values()].sort((a, b) => b.depuis.localeCompare(a.depuis) || a.slug.localeCompare(b.slug) || a.genre.localeCompare(b.genre)),
     suivi: { vus: [...vus].sort(), fiches: Object.fromEntries(Object.entries(suivis).sort(([a], [b]) => a.localeCompare(b))) },
     bilan,
   };
@@ -236,7 +268,8 @@ export const PART_MAX = 0.05;
 /** Why this result must not be written, or null. */
 export function refus({ avant, nouveaux, fermes, modifies }: Bilan): string | null {
   const max = Math.floor(avant * PART_MAX);
-  const touchees = modifies.length + fermes.length;
+  // Links have a limit of their own (scrape-lieux.ts): a month of lost domains is no broken source.
+  const touchees = modifies.filter((m) => m.champs.join() !== "lien").length + fermes.length;
   if (touchees > max) return `${modifies.length} fiches modifiées et ${fermes.length} retirées sur ${avant} : plus de 5 % (${max}).`;
   if (nouveaux.length > max) return `${nouveaux.length} nouveaux lieux pour ${avant} fiches : plus de 5 % (${max}).`;
   return null;

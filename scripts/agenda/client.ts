@@ -170,7 +170,10 @@ export function creerClient({
       const { protocol, host } = new URL(suivante);
       if (!/^https?:$/.test(protocol)) throw new Error("adresse illisible");
       const adresse = suivante;
-      const lu = await aSonTour(host, () => etape(adresse));
+      const lu = await aSonTour(host, () => etape(adresse)).catch((erreur: unknown) => {
+        // After redirections, the address that failed is not the one asked for.
+        throw erreur instanceof Error ? Object.assign(erreur, { url: adresse }) : erreur;
+      });
       if (typeof lu !== "string") return lu;
       suivante = lu;
     }

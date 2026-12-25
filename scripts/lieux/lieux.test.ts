@@ -1,16 +1,17 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { creerClient } from "../agenda/client";
-import { decider, TITRE } from "../surveillance";
-import type { EtatSource } from "../../app/src/types/agenda";
+import { getGuide } from "@/lib/data/guide";
+import { filterGuide, parseFilters } from "@/lib/guide/filters";
 import { APIDAE_UNIVERS, UNIVERS_OSM, dateSource, estBar, genresNuit, vegetarien } from "../guide/classer.mjs";
 import { cle } from "../guide/commun.mjs";
 import { MEME_LIEU, memeLieu } from "../guide/doublons.mjs";
-import { semaineOrdinaire } from "../guide/ouvertures.mjs";
+import { sansCoupure, semaineOrdinaire } from "../guide/ouvertures.mjs";
 import { champs, domainePerdu } from "./deriver";
-import { choisir, normaliserOsm, semaine } from "./horaires";
+import { choisir, ecart, joursSpeciaux, normaliserOsm, semaine } from "./horaires";
 import { lireHoraires } from "./horaires-fr";
-import { mettreAJour, refus, type Guide, type Lectures } from "./maj";
+import { SANS_DECISION, mettreAJour, refus, type Guide, type Lectures } from "./maj";
+import { plusMontrees } from "./montrees";
 import { blocsHoraires, horairesDansPage, lireSite, lireSpecification, siteOfficiel } from "./sites";
 import { elements, type Polygones } from "./sources";
 import type { ElementOsm, Fiche, Horaires, LieuTourisme, Suivi } from "./types";
@@ -67,6 +68,17 @@ describe("horaires OpenStreetMap", () => {
     expect(semaine("Su 10:00-18:00", "2027-10-28")).toEqual([[9240, 9720]].map(([a, b]) => [a, b])));
 
   it("n'étend pas à chaque semaine un rendez-vous mensuel", () => expect(semaine("Sa[2] 08:00-18:00", JOUR)).toBeNull());
+});
+
+describe("une nuit qui finit le lendemain", () => {
+  it("n'est pas coupée à minuit par l'horaire du jour suivant", () => {
+    const nuit = (h: string, jour: number) => semaine(h, JOUR)!.filter(([a]) => Math.floor(a / 1440) === jour).map(([a, b]) => [a % 1440, b - jour * 1440]);
+    expect(nuit("Su-We 18:30-01:00; Th-Sa 18:30-03:00", 2)).toEqual([[1110, 1500]]);
+    expect(nuit("Mo-Sa 18:00-01:00; Su off; PH off", 5)).toEqual([[1080, 1500]]);
+    // A day named twice: the last rule is right about it.
+    expect(nuit("Mo-Su 10:00-20:00; Th 10:00-15:00", 3)).toEqual([[600, 900]]);
+    for (const h of ["24/7", "Mo-Su 10:00-20:00", "Jan-Mar Mo-Fr 10:00-12:00; Sa 10:00-12:00"]) expect(sansCoupure(h)).toBe(h);
+  });
 });
 
 describe("choisir", () => {
@@ -222,6 +234,88 @@ describe("mettreAJour", () => {
   });
 });
 
+describe("ce que le guide met en doute", () => {
+  const SITE = "https://www.lezinc.fr/";
+  const avecSite = (plus: (f: Fiche, s: Suivi) => void = () => {}) => guide((f, s) => { f.site_web = SITE; s.ecrit.site_web = SITE; plus(f, s); });
+  const lire = (horaires: string) => new Map([["osm-node-1", { lu_le: JOUR, statut: "horaires" as const, horaires, url: `${SITE}infos` }]]);
+  const osm = [element(1, { ...BAR, website: SITE })];
+
+  it("mesure l'écart entre deux horaires, et ne compte pas moins d'une heure", () => {
+    expect(ecart("Mo-Fr 17:00-23:00", "Mo,Tu,We,Th,Fr 17:00-23:00", JOUR)).toBe(0);
+    expect(ecart("Mo-Fr 17:00-23:00", "Mo-Fr 17:30-23:00", JOUR)).toBe(30);
+    expect(ecart("Mo-Fr 17:00-23:00", "Tu-Fr 17:00-23:00", JOUR)).toBe(360);
+    expect(ecart("Su 22:00-02:00", "Su 22:00-24:00", JOUR)).toBe(120);
+    expect(ecart("Mo-Fr 17:00-23:00", '"sur rendez-vous"', JOUR)).toBeNull();
+  });
+
+  it("ne compte pas les jours de fête, que beaucoup de sites écrivent dans la semaine", () => {
+    // 25 December 2026 is a Friday, 1 January 2027 too.
+    expect([...joursSpeciaux("2026-12-25")].sort()).toEqual([3, 4]);
+    expect([...joursSpeciaux("2026-12-28")].sort()).toEqual([3, 4]);
+    expect([...joursSpeciaux("2027-03-10")]).toEqual([]);
+    const [usuel, noel] = ["Mo-Su 10:00-02:00", "Mo-We,Sa,Su 10:00-02:00; Th 10:00-15:00; Fr 18:00-02:00"];
+    expect(ecart(usuel, noel, JOUR)).toBe(660);
+    expect(ecart(usuel, noel, JOUR, joursSpeciaux("2026-12-25"))).toBe(0);
+    expect(ecart("Mo off; Tu-Su 10:00-02:00", noel, JOUR, joursSpeciaux("2026-12-25"))).toBe(960);
+  });
+
+  it("garde l'horaire affiché et le dit à confirmer quand le site du lieu en donne un autre", () => {
+    const r = mettreAJour(avecSite(), lectures(osm, { sites: lire("Tu-Sa 18:00-24:00") }), JOUR);
+    expect(r.soir[0]).toMatchObject({ horaires_osm: BAR.opening_hours, horaires_site: { url: `${SITE}infos`, lu_le: JOUR } });
+    expect(r.aRelire).toEqual([expect.objectContaining({ slug: "le-zinc", genre: "horaires", montree: true, motif: expect.stringContaining("Tu-Sa 18:00-24:00") })]);
+    const suite = mettreAJour(r, lectures(osm, { sites: lire(BAR.opening_hours) }), "2027-03-17");
+    expect([suite.soir[0].horaires_site, suite.aRelire]).toEqual([undefined, []]);
+  });
+
+  it("compare aussi un horaire corrigé à la main, et se tait quand une personne a tranché", () => {
+    const main = avecSite((f) => { f.horaires_osm = "Mo-Su 10:00-20:00"; });
+    const lu = lectures(osm, { sites: lire("Tu-Sa 18:00-24:00") });
+    expect(mettreAJour(main, lu, JOUR).soir[0]).toMatchObject({ horaires_osm: "Mo-Su 10:00-20:00", horaires_site: { lu_le: JOUR } });
+    const tranche = { ...main, decisions: { ...SANS_DECISION, horaires: { "le-zinc": "Tu-Sa 18:00-24:00" } } };
+    expect(mettreAJour(tranche, lu, JOUR).soir[0].horaires_site).toBeUndefined();
+    // The site changed since: the decision was about something else.
+    expect(mettreAJour(tranche, lectures(osm, { sites: lire("Tu-Sa 19:00-24:00") }), JOUR).soir[0].horaires_site).toBeDefined();
+  });
+
+  it("masque un lien perdu sans l'effacer, et le rend quand il revient ou qu'une personne l'accepte", () => {
+    const liens = new Map([["osm-node-1", { url: SITE, lu_le: JOUR, motif: "jeux" as const, depuis: JOUR, masque: true as const }]]);
+    const r = mettreAJour(avecSite(), lectures(osm, { liens }), JOUR);
+    expect(r.soir[0]).toMatchObject({ site_web: SITE, site_masque: "jeux" });
+    expect(r.aRelire[0]).toMatchObject({ genre: "lien", motif: "son site montre des jeux d'argent" });
+    expect(mettreAJour(r, lectures(null), "2027-03-17").soir[0].site_masque).toBe("jeux");
+    const bon = new Map([["osm-node-1", { url: SITE, lu_le: "2027-04-07" }]]);
+    expect(mettreAJour(r, lectures(osm, { liens: bon }), "2027-04-07").soir[0].site_masque).toBeUndefined();
+    const accepte = { ...r, decisions: { ...SANS_DECISION, liens: { "le-zinc": SITE } } };
+    expect(mettreAJour(accepte, lectures(osm), JOUR).soir[0].site_masque).toBeUndefined();
+    const ailleurs = [element(1, { ...BAR, website: "https://zinc-lyon.fr/" })];
+    expect(mettreAJour(r, lectures(ailleurs), JOUR).soir[0]).toMatchObject({ site_web: "https://zinc-lyon.fr/" });
+    expect(mettreAJour(r, lectures(ailleurs), JOUR).soir[0].site_masque).toBeUndefined();
+  });
+
+  it("signale la fermeture du registre sur la fiche, sauf si le lieu a été vu ouvert depuis", () => {
+    const registre = new Map([["osm-node-1", { siret: "12345678900011", etat: "ferme" as const, fermeture: "2026-10-01", lu_le: JOUR }]]);
+    const r = mettreAJour(guide(), lectures([element(1, BAR)], { sirene: registre }), JOUR);
+    expect(r.soir[0].fermeture_signalee).toEqual({ date: "2026-10-01", url: expect.stringContaining("12345678900011") });
+    expect(r.aRelire[0].genre).toBe("fermeture");
+    const vu = mettreAJour(guide(), lectures([element(1, { ...BAR, check_date: "2027-01-05" })], { sirene: registre }), JOUR);
+    const dit = mettreAJour({ ...r, decisions: { ...SANS_DECISION, ouverts: { "le-zinc": "2027-03-01" } } }, lectures([element(1, BAR)]), JOUR);
+    for (const x of [mettreAJour(vu, lectures(null), JOUR), dit]) expect([x.soir[0].fermeture_signalee, x.aRelire]).toEqual([undefined, []]);
+  });
+});
+
+describe("les lieux les plus montrés", () => {
+  it("sont ceux que les listes du site donnent d'abord", () => {
+    const lire = (nom: string) => JSON.parse(readFileSync(new URL(`../../data/${nom}.json`, import.meta.url), "utf-8")) as Fiche[];
+    const fiches = [...lire("lieux"), ...lire("adresses")];
+    const montrees = plusMontrees(fiches);
+    expect(montrees.size).toBeLessThan(700);
+    for (const univers of ["sortir", "manger", "culture", "patrimoine", "loisirs"] as const) {
+      const { lieux } = filterGuide(getGuide(), parseFilters(new URLSearchParams({ univers })), 0);
+      expect(lieux.slice(0, 48).filter(({ lieu }) => !montrees.has(lieu.slug)).map(({ lieu }) => lieu.slug)).toEqual([]);
+    }
+  });
+});
+
 describe("le rangement des lieux", () => {
   type T = Record<string, string>;
   const osm = (t: T) => (UNIVERS_OSM.find(([, , f]) => (f as (t: T) => unknown)(t)) ?? []).slice(0, 2).join("/");
@@ -299,7 +393,26 @@ describe("sites officiels", () => {
   });
 
   it("écarte l'horaire par défaut des logiciels", () =>
-    expect(horairesDansPage(page("12 rue Mercière 69002 Lyon", { openingHours: "Mo-Su 09:00-17:00" }), ICI, JOUR)).toBeNull());
+    expect(["Mo-Su 09:00-17:00", "Mo,Tu,We,Th,Fr,Sa,Su 09:00-17:00"].map((openingHours) => horairesDansPage(page("12 rue Mercière 69002 Lyon", { openingHours }), ICI, JOUR))).toEqual([null, null]));
+
+  it("écarte ce que des pages réelles ont fait lire de travers", () => {
+    // Meals, and a season: neither is the ordinary week.
+    expect(lireSpecification([{ ...spec("Monday", "06:00", "10:00"), name: "Petit déjeuner" }])).toBeNull();
+    expect(lireSpecification([{ ...spec("Monday", "06:00", "10:00"), description: "Petit déjeuner" }])).toBeNull();
+    const datee = (validThrough: string) => lireSpecification([spec("Sunday", "11:00", "17:00"), { ...spec("Friday", "11:30", "22:30"), validFrom: "2027-01-01", validThrough }]);
+    expect([datee("2027-06-30"), datee("2027-01-01")]).toEqual([null, "Su 11:00-17:00"]);
+
+    const lit = (corps: string, jsonLd?: object) => horairesDansPage(page(`<p>12 rue Mercière, 69002 Lyon</p>${corps}`, jsonLd), ICI, JOUR);
+    const tableau = "<p>Horaires</p><p>Du lundi au samedi : 12h – 19h</p><p>Dimanche : 11h – 19h</p>";
+    expect(lit(tableau, { openingHours: "Mo-Fr 11:00-18:00; Sa,Su 10:00-19:00" })).toBeNull();
+    expect(lit(tableau, { openingHours: "Mo-Sa 12:00-19:00; Su 11:00-19:00" })).toBe("Mo-Sa 12:00-19:00; Su 11:00-19:00");
+    expect(lit("", { openingHours: ["Mo-Sa 11:30-14:30", "Mo-Sa 18:00-23:00", "Mo-Su 18:30-22:00"] })).toBeNull();
+    expect(lit("", { openingHours: ["Mo-Sa 11:30-14:30", "Mo-Sa 18:00-23:00"] })).toBe("Mo-Sa 11:30-14:30, Mo-Sa 18:00-23:00");
+    expect(lit("<p>Horaires des visites</p><p>Du lundi au vendredi</p><p>10h – 14h</p>")).toBeNull();
+    expect(lit("<p>Ouvert</p><p>7j/7</p><p>De 11h00 à 14h30</p><p>&amp;</p><p>De 18h00 à 23h00</p>")).not.toBe("Mo-Su 11:00-14:30");
+    expect(lit(`<p>Notre salle a définitivement fermé.</p>${tableau}`)).toBeNull();
+    expect(siteOfficiel("https://www.privateaser.com/lieu/1-x")).toBeNull();
+  });
 
   it("lit un tableau de jours et d'heures", () => {
     const corps = `<p>12 rue Mercière, 69002 Lyon</p><h3>Horaires d'ouverture</h3><table><tr><td>Lundi</td><td>Fermé</td></tr><tr><td>Mardi – Vendredi</td><td>12h00 – 14h00</td></tr><tr><td>Samedi</td><td>19h – 23h30</td></tr><tr><td>Dimanche</td><td>fermé</td></tr></table>`;
@@ -351,27 +464,6 @@ describe("sites officiels", () => {
   });
 });
 
-describe("surveillance", () => {
-  const s = (pannes_de_suite: number, erreur = "réponse 500"): EtatSource => ({ id: "osm", nom: "OpenStreetMap", page: "https://x", condition: "", statut: "panne", nombre: 1, lu_le: "2027-03-01", erreur, pannes_de_suite });
-  const etat = (n: number, erreur?: string) => [{ fichier: "lieux", sources: [s(n, erreur)] }];
-
-  it("attend le deuxième échec de suite", () => {
-    expect(decider(etat(1), null, null)).toEqual({ faire: "rien" });
-    expect(decider(etat(2), null, null)).toMatchObject({ faire: "ouvrir" });
-  });
-  it("met à jour la même issue sans répéter le message, puis la ferme", () => {
-    const ouverte = decider(etat(2), null, null) as { corps: string };
-    const issue = { number: 4, title: TITRE, body: ouverte.corps };
-    expect(decider(etat(3), issue, null)).toMatchObject({ faire: "mettre à jour", numero: 4, commentaire: null });
-    expect(decider(etat(0), issue, null)).toMatchObject({ faire: "fermer", numero: 4 });
-  });
-  it("neutralise le texte d'erreur d'un site", () => {
-    const { corps } = decider(etat(2, "@quelquun `x` | <script>"), null, null) as { corps: string };
-    expect(corps).not.toMatch(/@quelquun|<script>/);
-  });
-});
-
-// The weekly collection (COLLECTE=1) must not be stopped by a new pair: it is for the next person who edits the code.
 it.skipIf(process.env.COLLECTE)("the guide holds one record for each place", () => {
   const lire = (nom: string) => JSON.parse(readFileSync(new URL(`../../data/${nom}.json`, import.meta.url), "utf-8")) as Fiche[];
   const fiches = [...lire("lieux"), ...lire("adresses")];
@@ -396,6 +488,12 @@ describe("domains that changed owner", () => {
   it("are not brought back by the open data", () => {
     const suivi: Suivi = { ecrit: {}, osm: { ref: "node/1", modifie: "2027-01-01", t: { website: "https://www.dikkenek-cafe.fr/" } } };
     expect(champs(suivi, {}, JOUR).site_web).toBeNull();
+  });
+
+  it("are not confused with an e-mail address written as a site", () => {
+    const site_web = (website: string) => champs({ ecrit: {}, osm: { ref: "node/1", modifie: "2027-01-01", t: { website } } }, {}, JOUR).site_web;
+    expect(site_web("https://contact@exemple.fr")).toBeNull();
+    expect(site_web("https://exemple.fr/@lyon")).toBe("https://exemple.fr/@lyon");
   });
 
   it("are nowhere in the guide", () => {

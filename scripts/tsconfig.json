@@ -11,7 +11,7 @@
     "skipLibCheck": true,
     "typeRoots": ["../app/node_modules/@types"],
     "types": ["node"],
-    "paths": { "vitest": ["../app/node_modules/vitest"] }
+    "paths": { "@/*": ["../app/src/*"], "vitest": ["../app/node_modules/vitest"] }
   },
   "include": ["scrape-events.ts", "scrape-lieux.ts", "surveillance.ts", "agenda", "lieux"]
 }

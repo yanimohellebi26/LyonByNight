@@ -1,4 +1,5 @@
 /** Choosing between the hours of several sources, and turning them into an ordinary week. */
+import { estFerie } from "../agenda/dates";
 import { plages, semaineOrdinaire } from "../guide/ouvertures.mjs";
 import type { Horaires } from "./types";
 
@@ -34,6 +35,39 @@ export function lisible(osm: string, aujourdhui: string): boolean {
     semaine(osm, aujourdhui) !== null ||
     [`${annee + 1}-02-01`, `${annee + 1}-04-05`, `${annee + 1}-06-14`, `${annee + 1}-08-02`, `${annee + 1}-10-04`].some((d) => semaine(osm, d) !== null)
   );
+}
+
+const SEMAINE = 7 * 1440;
+const FIN_DE_NUIT = 5 * 60;
+/** Under an hour, two sources say the same: a last order, a door that opens early. */
+export const ECART_MIN = 60;
+
+const EVES = /-12-(?:24|31)$/;
+/** Days of the week, 0 = Monday, that hold a public holiday or its eve around a reading: many sites show the week as it is, not the usual one. */
+export function joursSpeciaux(luLe: string): Set<number> {
+  const jour = (i: number) => new Date(Date.parse(luLe) + i * 86_400_000);
+  const rang = (d: Date) => (d.getUTCDay() + 6) % 7;
+  const dates = Array.from({ length: rang(jour(0)) + 7 }, (_, i) => jour(i - rang(jour(0))));
+  return new Set(dates.filter((d) => EVES.test(d.toISOString().slice(0, 10)) || estFerie(d.toISOString().slice(0, 10))).map(rang));
+}
+
+/** Longest time in a row, in minutes, when one says open and the other closed, but for some days; null when one of the two cannot be read. */
+export function ecart(a: string | null, b: string | null, aujourdhui: string, sauf: ReadonlySet<number> = new Set()): number | null {
+  const semaines = [semaine(a, aujourdhui), semaine(b, aujourdhui)];
+  if (!semaines[0] || !semaines[1]) return null;
+  const [x, y] = semaines.map((plages) => {
+    const ouvert = new Uint8Array(SEMAINE);
+    for (const [debut, fin] of plages!) for (let m = debut; m < fin; m++) ouvert[((m % SEMAINE) + SEMAINE) % SEMAINE] = 1;
+    return ouvert;
+  });
+  let [plus, suite] = [0, 0];
+  // Twice around: a night from Sunday to Monday is one stretch.
+  for (let m = 0; m < 2 * SEMAINE && suite < SEMAINE; m++) {
+    const jour = Math.floor(((m - FIN_DE_NUIT + SEMAINE) % SEMAINE) / 1440);
+    suite = sauf.has(jour) || x[m % SEMAINE] === y[m % SEMAINE] ? 0 : suite + 1;
+    plus = Math.max(plus, suite);
+  }
+  return plus;
 }
 
 export interface Choix {

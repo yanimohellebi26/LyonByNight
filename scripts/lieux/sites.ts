@@ -9,13 +9,13 @@ import { load, type CheerioAPI } from "cheerio";
 import { memeAdresse, voie } from "../guide/commun.mjs";
 import { Refus, type ClientPages, type Page } from "../agenda/client";
 import { simple } from "../agenda/texte";
-import { lisible, normaliserOsm, semaine } from "./horaires";
+import { ECART_MIN, ecart, lisible, normaliserOsm, semaine } from "./horaires";
 import { ecrireSemaine, lireHoraires } from "./horaires-fr";
 import type { LectureSite } from "./types";
 
 /** Platforms, not the place's own site; the first ones forbid it, or were ruled out by the owner of the guide. */
-const PAS_OFFICIELS =
-  /(^|\.)(google\.[a-z.]+|goo\.gl|facebook\.com|fb\.(com|me)|instagram\.com|yelp\.[a-z.]+|tripadvisor\.[a-z.]+|twitter\.com|x\.com|tiktok\.com|linktr\.ee|linkedin\.com|youtube\.com|foursquare\.com|thefork\.[a-z.]+|lafourchette\.com|pagesjaunes\.fr|petitfute\.com|ubereats\.com|deliveroo\.fr|wikipedia\.org|booking\.com)$/;
+export const PAS_OFFICIELS =
+  /(^|\.)(google\.[a-z.]+|goo\.gl|facebook\.com|fb\.(com|me)|instagram\.com|yelp\.[a-z.]+|tripadvisor\.[a-z.]+|twitter\.com|x\.com|tiktok\.com|linktr\.ee|linkedin\.com|youtube\.com|foursquare\.com|thefork\.[a-z.]+|lafourchette\.com|pagesjaunes\.fr|petitfute\.com|ubereats\.com|deliveroo\.fr|wikipedia\.org|booking\.com|privateaser\.com)$/;
 
 /** Sites of the city and its services: one page for a hundred places, with the hours of a front desk at the bottom. */
 const INSTITUTIONS = /^((www|mobilites)\.)?(lyon\.fr|grandlyon\.com|bm-lyon\.fr|villeurbanne\.fr)$|^mairie\d\.lyon\.fr$/;
@@ -42,14 +42,21 @@ function minutes(heure: unknown): number | null {
   return m && +m[1] <= 24 && +m[2] < 60 ? +m[1] * 60 + +m[2] : null;
 }
 
+const SAISON_MS = 31 * 86_400_000;
+
 /** OpeningHoursSpecification → OpenStreetMap syntax; null as soon as one line is not understood. */
 export function lireSpecification(lignes: readonly unknown[]): string | null {
   const jours = new Map<number, [number, number][]>();
   for (const ligne of lignes) {
     if (typeof ligne !== "object" || !ligne) return null;
     const l = ligne as Noeud;
-    // A line with dates is about a holiday or a season, not about the ordinary week.
-    if (l.validFrom || l.validThrough) continue;
+    // The hours of a meal or of the front desk are not those of the place.
+    if (AUTRE_CHOSE.test(simple(`${l.name ?? ""} ${l.description ?? ""}`))) return null;
+    // A line with dates is about a holiday, not about the ordinary week; one that lasts is a season, and the rest says too little.
+    if (l.validFrom || l.validThrough) {
+      if (Date.parse(String(l.validThrough)) - Date.parse(String(l.validFrom)) > SAISON_MS) return null;
+      continue;
+    }
     const quand = liste(l.dayOfWeek).map((j) => String((j as Noeud)?.["@id"] ?? (j as Noeud)?.name ?? j).split(/[/#]/).at(-1)!.toLowerCase());
     if (quand.length === 1 && quand[0] === "publicholidays") continue;
     const nums = quand.filter((j) => j !== "publicholidays").map((j) => CODES[j] ?? ABREGES[j]);
@@ -75,6 +82,7 @@ export function lireSpecification(lignes: readonly unknown[]): string | null {
 
 /** "Every day from 9 to 5" is what a site builder writes when nobody filled the form in. */
 const PAR_DEFAUT = /^(Mo-Su|Mo-Fr|Mo-Sa) (09:00-17:00|00:00-24:00)$/;
+const parDefaut = (osm: string) => PAR_DEFAUT.test(osm.replace(/^Mo,Tu,We,Th,Fr(,Sa)?(,Su)?(?= )/, (_, sa, su) => (su ? "Mo-Su" : sa ? "Mo-Sa" : "Mo-Fr")));
 
 function noeuds(valeur: unknown, sortie: Noeud[] = []): Noeud[] {
   if (Array.isArray(valeur)) for (const v of valeur) noeuds(v, sortie);
@@ -90,7 +98,13 @@ interface Trouve {
   readonly adresse: string | null;
 }
 
-function structurees($: CheerioAPI): Trouve[] {
+/** Two lines that open the same hour twice: several places in one list. */
+function seChevauchent(lignes: readonly string[], aujourdhui: string): boolean {
+  const duree = (osm: string) => (semaine(osm, aujourdhui) ?? []).reduce((total, [a, b]) => total + b - a, 0);
+  return lignes.length > 1 && lignes.reduce((total, l) => total + duree(l), 0) > duree(lignes.join(", "));
+}
+
+function structurees($: CheerioAPI, aujourdhui: string): Trouve[] {
   const trouves: Trouve[] = [];
   $('script[type="application/ld+json"]').each((_, script) => {
     let donnees: unknown;
@@ -102,8 +116,8 @@ function structurees($: CheerioAPI): Trouve[] {
     for (const n of noeuds(donnees)) {
       const osm = n.openingHoursSpecification
         ? lireSpecification(liste(n.openingHoursSpecification))
-        : n.openingHours
-          ? normaliserOsm(liste(n.openingHours).map(String).join("; "))
+        : n.openingHours && !seChevauchent([...new Set(liste(n.openingHours).map(String))], aujourdhui)
+          ? normaliserOsm(liste(n.openingHours).map(String).join(", "))
           : null;
       if (!osm) continue;
       const a = liste(n.address)[0];
@@ -118,7 +132,7 @@ function structurees($: CheerioAPI): Trouve[] {
     .get()
     .filter(Boolean);
   if (micro.length) {
-    const osm = normaliserOsm(micro.join("; "));
+    const osm = normaliserOsm(micro.join(", "));
     if (osm) trouves.push({ osm, adresse: null });
   }
   return trouves;
@@ -133,7 +147,7 @@ const SAISON = new RegExp(`^du (?:1er|\\d{1,2}) ${MOIS} au (?:1er|\\d{1,2}) ${MO
 const HEURE = /\b\d{1,2} ?(?:h|:) ?(?:\d{2})?\b/;
 /** Hours, but not those of the doors. */
 const AUTRE_CHOSE =
-  /telephon|appel|d'accueil|standard|secretariat|permanence|livraison|a emporter|click|cours|stage|atelier|messe|office|culte|visite guidee|groupe|billetterie|bureau|administrati|service client|hotline|cuisine|dejeuner|diner|brunch|happy|concert|spectacle|seance|parking|creneau|planning|entrainement|adhesion|inscription|noel|vacances|exceptionnel/;
+  /telephon|appel|d'accueil|standard|secretariat|permanence|livraison|a emporter|click|cours|stage|visites|atelier|messe|office|culte|visite guidee|groupe|billetterie|bureau|administrati|service client|hotline|cuisine|dejeuner|diner|brunch|happy|concert|spectacle|seance|parking|creneau|planning|entrainement|adhesion|inscription|noel|vacances|exceptionnel/;
 
 export function lignes($: CheerioAPI): string[] {
   const corps = $("body").clone();
@@ -154,7 +168,7 @@ export function lignes($: CheerioAPI): string[] {
 /** Blocks of lines that give days and times, with the title above them. */
 export function blocsHoraires(texte: readonly string[]): string[] {
   const s = texte.map((l) => simple(l));
-  const utile = (l: string) => l.length < 200 && (JOUR.test(l) || SAISON.test(l) || /^(?:de )?\d{1,2} ?(?:h|:)/.test(l) || /^ferme/.test(l) || /^(?:-|a|et|:)$/.test(l));
+  const utile = (l: string) => l.length < 200 && (JOUR.test(l) || SAISON.test(l) || /^(?:de )?\d{1,2} ?(?:h|:)/.test(l) || /^ferme/.test(l) || /^(?:-|a|et|&|:)$/.test(l));
   const blocs: string[] = [];
   for (let i = 0; i < s.length; i++) {
     if (!utile(s[i]) || !(JOUR.test(s[i]) || SAISON.test(s[i]))) continue;
@@ -216,29 +230,37 @@ export interface Cible {
   readonly site: string;
 }
 
-const nommeRue = (texte: string, adresse: string | null) => {
+export const nommeRue = (texte: string, adresse: string | null) => {
   const rue = adresse ? voie(adresse).replace(/^\d+ /, "").split(" ").at(-1)! : "";
   return rue.length > 3 && ` ${simple(texte).replace(/[^a-z0-9]+/g, " ")} `.includes(` ${rue} `);
 };
 
+export const FERME_POUR_DE_BON = /(?:ferme|fermes) definitivement|definitivement (?:ferme|baisse|cesse)|fermeture definitive/;
+
 /** Hours of that place in a page, or null. */
 export function horairesDansPage({ html }: Pick<Page, "html">, { adresse }: Pick<Cible, "adresse">, aujourdhui: string): string | null {
   const $ = load(html);
-  const cp = adresse?.match(/\b\d{5}\b/)?.[0];
   const texte = lignes($);
   const tout = simple(texte.join(" "));
+  if (FERME_POUR_DE_BON.test(tout)) return null;
+  const cp = adresse?.match(/\b\d{5}\b/)?.[0];
   const codes = new Set(tout.match(/\b(?:0[1-9]|[1-8]\d|9[0-5])\d{3}\b(?= ?[a-z-]{3})/g) ?? []);
   /** The page names the street of the place, or no other address than one in its postcode. */
   const ici = nommeRue(tout, adresse) || (codes.size === 1 && !!cp && codes.has(cp));
 
-  const lus = structurees($).filter((s) => lisible(s.osm, aujourdhui) && !PAR_DEFAUT.test(s.osm));
+  const lus = structurees($, aujourdhui).filter((s) => lisible(s.osm, aujourdhui) && !parDefaut(s.osm));
   const memeLieu = lus.filter((s) => s.adresse && adresse && memeAdresse(s.adresse, adresse));
   const possibles = memeLieu.length ? memeLieu : lus.filter((s) => (!s.adresse ? ici : !!cp && s.adresse.includes(cp) && !/\d+ ?,? .*[a-z]{4}.*\d{5}/i.test(s.adresse)));
   const structures = new Set(possibles.map((s) => s.osm));
-  if (structures.size === 1) return [...structures][0];
   if (structures.size > 1) return null;
+  const [structure] = structures;
+  const ecrit = ici ? horairesEcrits(texte, aujourdhui) : null;
+  // The table that visitors read and the data that engines read come from two hands: when they differ, the site says nothing.
+  if (structure && ecrit && (ecart(structure, ecrit, aujourdhui) ?? 0) >= ECART_MIN) return null;
+  return structure ?? ecrit;
+}
 
-  if (!ici) return null;
+function horairesEcrits(texte: readonly string[], aujourdhui: string): string | null {
   const blocs = blocsHoraires(texte);
   const ecrits = new Set<string>();
   for (const b of blocs) {
@@ -248,7 +270,7 @@ export function horairesDansPage({ html }: Pick<Page, "html">, { adresse }: Pick
     ecrits.add(h);
   }
   const [seul] = ecrits;
-  return ecrits.size === 1 && joursOuverts(seul, aujourdhui) >= 3 && !PAR_DEFAUT.test(seul) ? seul : null;
+  return ecrits.size === 1 && joursOuverts(seul, aujourdhui) >= 3 && !parDefaut(seul) ? seul : null;
 }
 
 export async function lireSite(client: Pick<ClientPages, "page">, cible: Cible, aujourdhui: string): Promise<LectureSite> {
