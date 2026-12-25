@@ -58,6 +58,9 @@ export const STATIONS: readonly Station[] = [
   { nom: "Vieux Lyon - Cathédrale Saint-Jean", lat: 45.76004, lng: 4.82588, metro: ["vieux lyon"] },
 ];
 
+/** Stops of the two funiculars only: near them, "métro" would be wrong. */
+export const FUNICULAR = ["Fourvière", "Minimes - Théâtres romains", "Saint-Just"];
+
 /** Km: some eight minutes on foot. */
 export const STATION_RADIUS = 0.6;
 

@@ -84,7 +84,7 @@ test("the search finds the associations, a metro station and the tickets", async
   await expect(dialog.getByRole("link").first()).toHaveAttribute("href", /\/rencontrer#langues$/);
 
   await openSearch(page, "Ampère");
-  await expect(dialog.getByRole("heading", { name: "Autour du métro Ampère - Victor Hugo" })).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Autour de la station Ampère - Victor Hugo" })).toBeVisible();
 
   await openSearch(page, "ticket de métro");
   await dialog.getByRole("link", { name: /Tickets TCL/ }).click();

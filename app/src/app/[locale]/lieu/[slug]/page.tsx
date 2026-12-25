@@ -20,6 +20,7 @@ import { around, type Neighbour } from "@/lib/guide/around";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
 import { duration, euros, latestSource, placeLine, zoneOf } from "@/lib/guide/line";
+import { placePhrase } from "@/lib/guide/phrase";
 import { directionsTo, reportUrl } from "@/lib/guide/links";
 import type { Lieu, Source } from "@/types/guide";
 
@@ -118,6 +119,8 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const t = await getTranslations("lieu");
   const lang = locale === "en" ? "en" : "fr";
   const kind = await kindOf(lieu);
+  const [tPhrase, tCuisine] = await Promise.all([getTranslations("phrase"), getTranslations("cuisine")]);
+  const phrase = placePhrase(lieu, tPhrase, (id) => tCuisine(id as "french"), locale);
   const place = placeLine(lieu);
   const directions = directionsTo(lieu);
   const { all, same, others } = around(lieu);
@@ -249,8 +252,27 @@ export default async function LieuPage({ params }: LieuPageProps) {
               >
                 {lieu.nom}
               </h1>
-              <p className="mt-4 text-lg">{kind}</p>
-              {place && <p className="text-lg text-muted-foreground">{place}</p>}
+              {phrase ? (
+                <>
+                  <p className="mt-4 max-w-[56ch] text-lg" data-testid="phrase">
+                    {phrase}
+                  </p>
+                  <p className="mt-2 text-muted-foreground">
+                    {kind}
+                    {place && (
+                      <>
+                        <br />
+                        {place}
+                      </>
+                    )}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-4 text-lg">{kind}</p>
+                  {place && <p className="text-lg text-muted-foreground">{place}</p>}
+                </>
+              )}
               <p className="mt-1 text-lg">
                 <OpenState lieu={lieu} />
               </p>
