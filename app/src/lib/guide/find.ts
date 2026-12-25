@@ -1,7 +1,7 @@
 import { DAY, rangesOfDay } from "./hours";
 import { EMPTY, searchScore, textOf, words } from "./search";
 import { quarterOf } from "@/lib/map/quarters";
-import { CHEAP, CLUB, CUISINES, KINDS, THEMES } from "@/lib/rag/query";
+import { CHEAP, CLUB, CUISINES, KINDS, THEMES } from "@/lib/rag/vocabulary";
 import { normalizeText } from "@/lib/search/keywords";
 import type { Lieu } from "@/types/guide";
 
@@ -16,6 +16,8 @@ interface Meaning {
   /** On the text without accents; `g` so that every match is taken out */
   readonly ask: RegExp;
   readonly test: Test;
+  /** A bar, a club or a restaurant: a table called "…Bar" is not one. A theatre filed under another kind still is. */
+  readonly kind?: boolean;
 }
 
 /** Euros: a pint or a cocktail at or under this is cheap in Lyon. */
@@ -102,9 +104,9 @@ const MEANINGS: readonly Meaning[] = [
   },
   ...KINDS.map(([ask, genres]) => ({ ask, test: kind(...genres) })),
   { ask: /\bwi-?fi\b/g, test: (l) => l.wifi === true },
-  { ask: /\b(?:restaurants?|restos?)\b/g, test: kind("restaurant", "bouchon", "vegetarien") },
-  { ask: g(CLUB), test: kind("club") },
-  { ask: /\b(?:bars?|pubs?)\b/g, test: kind("bar", "pub") },
+  { ask: /\b(?:restaurants?|restos?)\b/g, test: kind("restaurant", "bouchon", "vegetarien"), kind: true },
+  { ask: g(CLUB), test: kind("club"), kind: true },
+  { ask: /\b(?:bars?|pubs?)\b/g, test: kind("bar", "pub"), kind: true },
   { ask: /\b(?:etudiante?s?|students?|erasmus)\b/g, test: kind("etudiant") },
   { ask: /\b(?:lgbt\w*|gays?|queer|lesbien\w*|lesbian)\b/g, test: either(kind("lgbt"), says(["gay", "queer", "lgbt"])) },
   { ask: /\bterrasses?\b|\bterraces?\b/g, test: (l) => l.terrasse === true },
@@ -118,7 +120,7 @@ const MEANINGS: readonly Meaning[] = [
 ];
 
 interface Reading {
-  readonly meanings: readonly { readonly words: string; readonly test: Test }[];
+  readonly meanings: readonly { readonly words: string; readonly test: Test; readonly kind?: boolean }[];
   /** What no meaning explains: looked up as written */
   readonly rest: string;
 }
@@ -128,11 +130,11 @@ const LINKS = /\b(?:avec|with|pour|for|ouverte?s?|open|sans|qui|est|is|are|near|
 
 function read(query: string): Reading {
   let rest = normalizeText(query).replace(/[^a-z0-9'-]+/g, " ");
-  const meanings: { words: string; test: Test }[] = [];
-  for (const { ask, test } of MEANINGS) {
+  const meanings: { words: string; test: Test; kind?: boolean }[] = [];
+  for (const { ask, test, kind } of MEANINGS) {
     const found = rest.match(ask);
     if (!found) continue;
-    meanings.push({ words: found.join(" "), test });
+    meanings.push({ words: found.join(" "), test, kind });
     rest = rest.replace(ask, " ");
   }
   const left = meanings.length > 0 ? rest.replace(LINKS, " ") : rest;
@@ -141,11 +143,16 @@ function read(query: string): Reading {
 
 function score(lieu: Lieu, query: string, { meanings, rest }: Reading): number {
   const literal = searchScore(lieu, query);
+  const { name } = textOf(lieu);
+  // "Bar pas cher" asks for a bar: a name with that word is not enough, unless it was typed as it is.
+  const typed = words(query);
+  const called = typed.trim().includes(" ") && `${name} `.includes(`${typed} `);
+  const other = !called && !rest && meanings.some((m) => m.kind && !m.test(lieu));
+  if (other) return 0;
   // The words themselves come before what they may mean.
   if (literal > 0) return literal + 1;
   if (meanings.length === 0) return 0;
   if (rest && searchScore(lieu, rest) === 0) return 0;
-  const { name } = textOf(lieu);
   let total = 1;
   for (const m of meanings) {
     // The words of the name count more: "musée confluences" is one museum first.

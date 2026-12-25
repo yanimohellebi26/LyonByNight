@@ -123,6 +123,44 @@ test("the assistant opens from the navigation and closes with Escape", async ({ 
   await expect(page.getByTestId("chat-panel")).toHaveCount(0);
 });
 
+test("the code of the assistant is fetched when it is needed, and the conversation outlives the panel", async ({ page }) => {
+  const scripts: string[] = [];
+  page.on("request", (r) => r.resourceType() === "script" && scripts.push(r.url()));
+  await page.route("**/api/chat", (route) =>
+    route.fulfill({
+      headers: { "content-type": "text/event-stream", "x-vercel-ai-ui-message-stream": "v1" },
+      body:
+        [
+          { type: "start" },
+          { type: "text-start", id: "0" },
+          { type: "text-delta", id: "0", delta: "Un concert samedi.\n\n[event:nuit-du-jazz] **La Nuit du jazz** : à 20 h 30.\n\n[asso:esn-cosmolyon] **ESN CosmoLyon** : des sorties." },
+          { type: "text-end", id: "0" },
+          { type: "finish" },
+        ]
+          .map((e) => `data: ${JSON.stringify(e)}\n\n`)
+          .join("") + "data: [DONE]\n\n",
+    }),
+  );
+  await page.goto("/fr/explorer");
+  await page.waitForLoadState("networkidle");
+  const before = scripts.length;
+  await page.locator("header").getByRole("button", { name: "Assistant" }).click();
+  const panel = page.getByTestId("chat-panel");
+  await panel.getByRole("textbox").fill("un concert samedi");
+  await panel.getByRole("textbox").press("Enter");
+  expect(scripts.length).toBeGreaterThan(before);
+
+  await expect(panel.getByRole("link", { name: "La Nuit du jazz" })).toHaveAttribute("href", /\/evenement\/nuit-du-jazz$/);
+  await expect(panel.getByRole("link", { name: "ESN CosmoLyon" })).toHaveAttribute("href", /\/vie-etudiante#esn-cosmolyon$/);
+  await expect(panel).not.toContainText("[");
+
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator("header").getByRole("button", { name: "Assistant" })).toBeFocused();
+  await page.locator("header").getByRole("button", { name: "Assistant" }).click();
+  await expect(panel).toContainText("La Nuit du jazz");
+});
+
 test("the night theme is kept from one page and one language to the next", async ({ page }) => {
   await page.goto("/fr");
   const html = page.locator("html");

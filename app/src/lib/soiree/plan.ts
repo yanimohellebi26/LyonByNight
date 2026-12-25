@@ -18,7 +18,7 @@ export interface Etape {
 
 const EVENING = 19 * 60;
 /** From one stop to the next, the walk included. */
-const STAY = 90;
+export const STAY = 90;
 /** Still open this long after getting there, or it is not worth going. */
 const WORTH_IT = 60;
 /** Nobody starts a new place after that: 02:00. */

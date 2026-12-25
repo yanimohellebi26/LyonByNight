@@ -1,5 +1,6 @@
 /**
- * Scores the assistant's search on the annotated questions.
+ * Scores what the assistant gives to the model, on the annotated questions and
+ * on requests as people type them.
  * No API key, no network, a few seconds:
  *
  *   npm run eval:rag            dev questions only (use this while tuning)
@@ -17,6 +18,7 @@ import {
   timedQuestions,
   type Search,
 } from "@/lib/rag/eval/evaluate";
+import { demandSets, evaluateDemands, siteAssistant } from "@/lib/rag/eval/demandes";
 
 const searches: Record<string, Search> = {
   "Lieux les plus cités (référence)": mostCited,
@@ -52,6 +54,16 @@ async function main() {
     if (process.argv.includes("--detail")) {
       for (const r of t.perQuestion) {
         console.log(`   ${r.id}  proposés ${r.given}  fermés ${r.closed}  rappel ${r.recall === null ? "-" : pct(r.recall)}`);
+      }
+    }
+
+    const requests = demandSets[split === "dev" ? "Mise au point" : "Gardées de côté"];
+    const d = await evaluateDemands(siteAssistant, requests);
+    console.log(`\n${split}, demandes telles qu'on les tape (${requests.length})`);
+    console.log(`  justes ${d.juste}, en partie ${d.partiel}, ratées ${d.echec}, lieux donnés à tort comme convenant ${d.wronglyClaimed}`);
+    if (process.argv.includes("--detail")) {
+      for (const j of d.each.filter((x) => x.verdict !== "juste")) {
+        console.log(`   ${j.id} ${j.verdict.padEnd(7)} ${requests.find((r) => r.id === j.id)!.turns.join(" >> ")}`);
       }
     }
   }

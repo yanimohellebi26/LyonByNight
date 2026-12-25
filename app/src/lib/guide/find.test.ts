@@ -56,6 +56,17 @@ describe("search of the guide, as people type", () => {
     expect(old.filter((l) => quarterOf(l.coordonnees).id === "vieux-lyon").length / old.length).toBeGreaterThan(0.8);
   });
 
+  it("does not take a name for a kind of place", () => {
+    // "Pampa Restaurant & Bar" and "Bartholomé" are restaurants.
+    for (const q of ["bar pas cher", "cheap bar", "bar"]) {
+      expect(search(q).lieux.filter((l) => !has("bar")(l) && !has("pub")(l)).map((l) => l.nom), q).toEqual([]);
+    }
+    // Typed as it is written, the name still wins; and a theatre may be filed under "salle".
+    const table = guide.find((l) => l.nom === "Pampa Restaurant & Bar");
+    if (table) expect(search("Pampa Restaurant & Bar").lieux[0]).toBe(table);
+    expect(search("théâtre").lieux.some((l) => !has("theatre")(l))).toBe(true);
+  });
+
   it("reads a typing mistake, and says so", () => {
     expect(search("cocktial").corrected).toBe("cocktail");
     expect(search("ninkassi").lieux[0].nom).toMatch(/Ninkasi/);

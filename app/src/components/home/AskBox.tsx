@@ -8,11 +8,11 @@ import { useAssistant } from "@/components/chat/ChatProvider";
 /** The assistant on the home page: a question field and three questions to try. */
 export function AskBox() {
   const t = useTranslations("chat");
-  const { ask } = useAssistant();
+  const { ask, preload } = useAssistant();
   const [question, setQuestion] = useState("");
 
   return (
-    <div data-testid="ask-box">
+    <div data-testid="ask-box" onPointerEnter={preload} onFocus={preload}>
       <form
         onSubmit={(e) => {
           e.preventDefault();

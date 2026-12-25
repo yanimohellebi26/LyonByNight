@@ -46,8 +46,8 @@ describe("parseConversation", () => {
 
   it("takes a low price as a preference, and the time as asked", () => {
     for (const text of ["bar pas cher", "un truc abordable", "a cheap bar", "petit budget"])
-      expect(read(text).cheap, text).toBe(true);
-    expect(read("un bar").cheap).toBe(false);
+      expect(read(text).criteria.cheap, text).toBe(true);
+    expect(read("un bar").criteria.cheap).toBe(false);
     expect(read("un club ouvert tard").when?.moment?.name).toBe("après minuit");
     expect(read("un café ouvert maintenant").when?.moment?.name).toBe("maintenant");
     expect(read("un café").when).toBeUndefined();
@@ -69,7 +69,7 @@ describe("parseConversation", () => {
       type: "bar",
       arrondissements: ["1er"],
       themes: ["jazz"],
-      cheap: true,
+      criteria: { cheap: true },
     });
     expect(read("un musée", "et dans le 2e ?")).toMatchObject({ genres: ["musee"], arrondissements: ["2e"] });
   });
@@ -92,7 +92,7 @@ describe("parseConversation", () => {
       type: "club",
       themes: ["techno"],
       arrondissements: undefined,
-      cheap: false,
+      criteria: { cheap: false },
     });
   });
 });

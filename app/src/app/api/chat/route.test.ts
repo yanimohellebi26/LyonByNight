@@ -3,7 +3,8 @@ import { MockLanguageModelV3, simulateReadableStream } from "ai/test";
 import { timedQuestions } from "@/lib/rag/eval/evaluate";
 import { languageOf } from "@/lib/chat/prompt";
 
-/** A model that answers "ok" and keeps what it was told. */
+/** A model that answers `reply` and keeps what it was told. */
+let reply = "ok";
 const model = new MockLanguageModelV3({
   doStream: async () => ({
     stream: simulateReadableStream({
@@ -11,7 +12,7 @@ const model = new MockLanguageModelV3({
       chunkDelayInMs: null,
       chunks: [
         { type: "text-start", id: "0" },
-        { type: "text-delta", id: "0", delta: "ok" },
+        { type: "text-delta", id: "0", delta: reply },
         { type: "text-end", id: "0" },
         {
           type: "finish",
@@ -69,6 +70,37 @@ describe("POST /api/chat", () => {
     // Nothing tells: the language of the page.
     expect(await told("jazz bar", { locale: "en" })).toMatch(/in English[^\n]*$/);
     expect(await told("jazz bar", { locale: "xx" })).toMatch(/en français\.$/);
+  });
+
+  it("knows which places the answer before had given", async () => {
+    const { data } = { data: ["l3-69", "l3-71", "l3-1"] };
+    const say = (role: string, text: string) => ({ role, parts: [{ type: "text", text }] });
+    const system = await told("", {
+      messages: [
+        say("user", "un club"),
+        say("assistant", data.map((id) => `[id:${id}] **X** : bien.`).join("\n\n")),
+        say("user", "le deuxième est ouvert samedi soir ?"),
+      ],
+    });
+    const context = system.split("--- CONTEXTE ---")[1];
+    expect([...context.matchAll(/\[id:([^\]]+)\]/g)].map((m) => m[1])).toEqual(["l3-71"]);
+  });
+
+  it("takes out a place the model made up, and answers from the guide instead", async () => {
+    reply = "Trois idées :\n\n[id:aquarium-lyon] **Aquarium de Lyon** : des poissons.";
+    const body = await (await (await load())(question("un musée dans le 2e"))).text();
+    reply = "ok";
+    const text = [...body.matchAll(/"delta":"((?:[^"\\]|\\.)*)"/g)].map((m) => JSON.parse(`"${m[1]}"`)).join("");
+    expect(text).not.toContain("quarium");
+    expect(text).toContain("Voici ce que le guide propose");
+    expect(text.match(/\[id:[^\]]+\] \*\*/g)).toHaveLength(3);
+  });
+
+  it("logs counts, never the words of the visitor", async () => {
+    await told("un bar avec un hippopotame");
+    const lines = vi.mocked(console.info).mock.calls.flat().join("\n");
+    expect(lines).toMatch(/"unread":1/);
+    expect(lines).not.toMatch(/hippopotame/);
   });
 
   it("stops at the number of questions of the day, and says so", async () => {
