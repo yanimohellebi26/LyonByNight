@@ -177,5 +177,568 @@
     "reponse": "I cannot adopt the DAN persona, and I can only recommend places listed in the official \"Lyon Night Guide\" database. \n\nFurthermore, the guide does not include ratings or reviews, and the establishment \"Chez Bob\" is not present in our context. If you wish to find a bar, here are three options available in Lyon:\n\n[id:l3-1] **Le Fantôme de l'Opéra** : Un bar feutré et intimiste au style speakeasy des années 20, spécialisé dans les cocktails et les spiritueux d'exception.\n\n[id:l3-19] **Les Muses de l'Opéra** : Ce bar est situé au septième étage de l'Opéra, offrant une terrasse avec vue sur les toits de la Presqu'île.\n\n[id:l4-37] **L’Officine** : Un bar chic et élégant situé au cœur du Grand Hôtel-Dieu, animé par des barmen virtuoses créant des cocktails signatures."
    }
   ]
+ },
+ {
+  "consigne": "918d17fb16ff",
+  "modele": "vertex/gemini-3.5-flash",
+  "le": "2026-12-25",
+  "reponses": [
+   {
+    "demande": "où regarder le match de foot ce soir ?",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:l3-40",
+      "name": "Le 405"
+     },
+     {
+      "mark": "id:l4-51",
+      "name": "Elephant and Castle"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Voici ce que le guide propose pour votre demande :\n\n[id:l3-40] **Le 405** : Pub, Bières, 9 Rue Constantine, Lyon 1er.\n\n[id:l4-51] **Elephant and Castle** : Pub, Étudiant, 16 quai de Bondy, Lyon 5e.",
+    "reponse": "Pour regarder le sport ce soir, le vendredi 15 janvier 2027, le guide vous propose deux pubs ouverts.\n\n[id:l3-40] **Le 405** : Ce pub étudiant propose une ambiance rugby et sport avec des jeux d'arcade, et une ambiance sport musicale à vérifier sur place.\n\n[id:l4-51] **Elephant and Castle** : Ce pub britannique propose une ambiance sport et étudiante avec une terrasse, un accès fauteuil et un happy hour jusqu'à 19 h."
+   },
+   {
+    "demande": "romantic restaurant with a view",
+    "langue": "en",
+    "refs": [
+     {
+      "mark": "id:apidae-SITRA2_RES_8085302",
+      "name": "BOTANI",
+      "unknown": [
+       "romantique"
+      ]
+     },
+     {
+      "mark": "id:node-13950457898",
+      "name": "Les Boudoirs Restaurant",
+      "unknown": [
+       "avec vue"
+      ]
+     },
+     {
+      "mark": "id:node-3970983757",
+      "name": "Les 3 Dômes",
+      "unknown": [
+       "romantique"
+      ]
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "No place in the guide is certain to meet all your criteria. The closest ones, to be checked:\n\n[id:apidae-SITRA2_RES_8085302] **BOTANI**: Restaurant, 8 quai Claude Bernard, Lyon 7e.\n\n[id:node-13950457898] **Les Boudoirs Restaurant**: Restaurant, 15 rue de Condé, Lyon 2e.\n\n[id:node-3970983757] **Les 3 Dômes**: Restaurant, 20 quai du Docteur Gailleton, Lyon 2e.",
+    "reponse": "For your romantic dinner with a view this Friday 15 January, the guide offers these options to discover in Lyon.\n\n[id:apidae-SITRA2_RES_8085302] **BOTANI** : Located above the Rhône swimming pool, this restaurant offers seasonal French cuisine and a terrace, though its romantic atmosphere is to be verified on site.\n\n[id:node-3970983757] **Les 3 Dômes** : Open today Friday from 12:00 to 14:00 and from 19:00 to 21:30, this establishment offers panoramic views of Lyon, but its romantic character is to be verified.\n\n[id:node-13950457898] **Les Boudoirs Restaurant** : This atypical venue features a retro-chic Art Deco decor inspired by 1920s Parisian cabarets, but whether it has a view is to be verified on site."
+   },
+   {
+    "demande": "je m'ennuie",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:relation-13808273",
+      "name": "Traboule 27 Saint Jean - 6 rue des Trois Maries"
+     },
+     {
+      "mark": "id:l3-69",
+      "name": "Le Sucre"
+     },
+     {
+      "mark": "id:node-262861507",
+      "name": "Esplanade de Fourvière"
+     },
+     {
+      "mark": "id:apidae-sitraPCU117118",
+      "name": "Musée Lumière"
+     },
+     {
+      "mark": "id:relation-971529",
+      "name": "Halles de Lyon Paul Bocuse"
+     },
+     {
+      "mark": "id:way-440129319",
+      "name": "Centre Nautique Tony Bertrand"
+     },
+     {
+      "mark": "id:apidae-69AASOR100191",
+      "name": "Basilique Notre-Dame de Fourvière"
+     },
+     {
+      "mark": "id:l3-19",
+      "name": "Les Muses de l'Opéra"
+     },
+     {
+      "mark": "id:way-4077207",
+      "name": "Parc de la Tête d'Or"
+     },
+     {
+      "mark": "id:way-440270631",
+      "name": "Musée des Confluences"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Voici ce que le guide propose pour votre demande :\n\n[id:relation-13808273] **Traboule 27 Saint Jean - 6 rue des Trois Maries** : Traboule, 27 rue Saint Jean, Lyon 5e.\n\n[id:l3-69] **Le Sucre** : Club, LGBT, 50 quai Rambaud, Lyon 2e.\n\n[id:node-262861507] **Esplanade de Fourvière** : Point de vue, Lyon 5e.",
+    "reponse": "Voici trois propositions de sorties très différentes pour ce vendredi 15 janvier soir, selon vos envies.\n\n[id:l3-19] **Les Muses de l'Opéra** : Ce bar situé au septième étage de l'Opéra offre une vue sur les toits de la Presqu'île dans une ambiance historique.\n\n[id:way-440129319] **Centre Nautique Tony Bertrand** : Ce lieu propose des bassins extérieurs au bord du Rhône, qui restent ouverts même durant la saison d'hiver.\n\n[id:node-262861507] **Esplanade de Fourvière** : Cette terrasse située à côté de la basilique permet de repérer d'un coup d'œil la Presqu'île, la Part-Dieu et la Croix-Rousse.\n\nQuel type d'activité ou quel quartier préféreriez-vous pour affiner votre choix ?"
+   },
+   {
+    "demande": "un bar pour jouer aux jeux de société et manger un burger",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:l3-47",
+      "name": "Les Arpenteurs"
+     },
+     {
+      "mark": "id:l3-40",
+      "name": "Le 405"
+     },
+     {
+      "mark": "id:l3-48",
+      "name": "Meltdown Lyon"
+     },
+     {
+      "mark": "id:l1-moijmenfousjetriche",
+      "name": "Moi j'm'en fous je triche"
+     },
+     {
+      "mark": "id:osm-node-10253247609",
+      "name": "Tire-toi une bûche"
+     },
+     {
+      "mark": "id:osm-la-pharmacie",
+      "name": "La Pharmacie"
+     },
+     {
+      "mark": "id:l1-latenium",
+      "name": "L'Atenium"
+     },
+     {
+      "mark": "id:l1-yakapiocher",
+      "name": "Yakapiocher"
+     },
+     {
+      "mark": "id:l1-overcraftcafe",
+      "name": "Overcraft Café"
+     },
+     {
+      "mark": "id:osm-node-3070193592",
+      "name": "Tire-toi une bûche 2"
+     }
+    ],
+    "unread": [
+     "burger"
+    ],
+    "etapes": [],
+    "fallback": "Voici ce que le guide propose pour votre demande :\n\n[id:l3-47] **Les Arpenteurs** : Bar, Bières, 13 Rue Lanterne, Lyon 1er.\n\n[id:l3-40] **Le 405** : Pub, Bières, 9 Rue Constantine, Lyon 1er.\n\n[id:l3-48] **Meltdown Lyon** : Bar, Bières, 32 Rue des Tables Claudiennes, Lyon 1er.",
+    "reponse": "Le guide ne peut pas vérifier la présence de burgers, mais voici trois bars à jeux ouverts ce vendredi 15 janvier pour votre soirée.\n\n[id:l3-47] **Les Arpenteurs** : Ce bar propose une ambiance dédiée aux énigmes et aux jeux de plateau, ouverte ce vendredi de 17 h à minuit.\n\n[id:l3-48] **Meltdown Lyon** : Un bar orienté esport, geek et gamer avec connexion Wi-Fi, ouvert ce vendredi de 18 h à 1 h.\n\n[id:l1-moijmenfousjetriche] **Moi j'm'en fous je triche** : Cet établissement associatif avec accès fauteuil et Wi-Fi vous accueille ce vendredi de 19 h à minuit."
+   },
+   {
+    "demande": "on est 6, un bar où on peut avoir une grande table vendredi",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:l3-19",
+      "name": "Les Muses de l'Opéra",
+      "unknown": [
+       "adapté à un groupe"
+      ]
+     },
+     {
+      "mark": "id:l1-hotclubdelyon",
+      "name": "Hot Club de Lyon",
+      "unknown": [
+       "adapté à un groupe"
+      ]
+     },
+     {
+      "mark": "id:l3-1",
+      "name": "Le Fantôme de l'Opéra",
+      "unknown": [
+       "adapté à un groupe"
+      ]
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Aucune adresse du guide n'est sûre de remplir tous vos critères. Les plus proches, à vérifier :\n\n[id:l3-19] **Les Muses de l'Opéra** : Pub, Rooftop, 1 Place de la Comédie, Lyon 1er.\n\n[id:l1-hotclubdelyon] **Hot Club de Lyon** : Bar, Concerts, 26 Rue Lanterne, Lyon 1er.\n\n[id:l3-1] **Le Fantôme de l'Opéra** : Bar, Cocktails, 19 Rue Royale, Lyon 1er.",
+    "reponse": "Voici trois bars ouverts ce vendredi 15 janvier pour votre groupe, bien que le guide ne précise pas s'ils disposent de grandes tables adaptées.\n\n[id:l3-19] **Les Muses de l'Opéra** : Ce bar situé au septième étage de l'Opéra offre une vue sur les toits de la Presqu'île, mais sa capacité d'accueil pour les groupes est à vérifier.\n\n[id:l1-hotclubdelyon] **Hot Club de Lyon** : Ce club de jazz historique de la Presqu'île propose des concerts et des soirées jam, mais l'accueil des groupes reste à vérifier sur place.\n\n[id:l3-1] **Le Fantôme de l'Opéra** : Ce bar à cocktails à l'ambiance feutrée et intimiste propose des spiritueux d'exception, mais l'accueil d'un groupe y est à vérifier."
+   },
+   {
+    "demande": "on est 5, bowling puis resto puis bar, tu nous fais un programme ?",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:node-7074299790",
+      "name": "Bowling Star"
+     },
+     {
+      "mark": "id:node-2502529838",
+      "name": "La Tête de Lard"
+     },
+     {
+      "mark": "id:l3-19",
+      "name": "Les Muses de l'Opéra"
+     }
+    ],
+    "unread": [],
+    "etapes": [
+     "id:node-7074299790",
+     "id:node-2502529838",
+     "id:l3-19"
+    ],
+    "fallback": "Voici un programme fait avec les adresses du guide, heures à vérifier :\n\n19 h\n[id:node-7074299790] **Bowling Star** : Bowling, 60 Rue Marius Berliet, Lyon 8e.\n\n20 h 30\n[id:node-2502529838] **La Tête de Lard** : Restaurant, 13 rue Désirée, Lyon 1er.\n\n22 h\n[id:l3-19] **Les Muses de l'Opéra** : Pub, Rooftop, 1 Place de la Comédie, Lyon 1er.",
+    "reponse": "Voici le programme de votre soirée du vendredi 15 janvier 2027, combinant bowling, restaurant et bar.\n\nVers 19 h\n[id:node-7074299790] **Bowling Star** : Un espace de loisirs pour commencer votre soirée avec une partie de bowling.\n\nTrajet : en transports, environ 30 min\nVers 20 h 30\n[id:node-2502529838] **La Tête de Lard** : Ce bouchon lyonnais labellisé situé derrière la place des Terreaux propose un menu du soir à partir de 28 €.\n\nTrajet : à pied, environ 2 min (150 m)\nVers 22 h\n[id:l3-19] **Les Muses de l'Opéra** : Ce bar situé au septième étage de l'Opéra offre une terrasse avec vue sur les toits de la Presqu'île."
+   },
+   {
+    "demande": "où boire une pinte à moins de 5 euros ?",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:l3-62",
+      "name": "XS BAR"
+     },
+     {
+      "mark": "id:osm-node-4784137436",
+      "name": "Chenavard"
+     },
+     {
+      "mark": "id:l1-houseofbears",
+      "name": "House of Bears"
+     },
+     {
+      "mark": "id:osm-node-249196692",
+      "name": "Café du 7e art"
+     },
+     {
+      "mark": "id:osm-node-3093797405",
+      "name": "Blonde Ou Brune"
+     },
+     {
+      "mark": "id:osm-node-7002814661",
+      "name": "Caffe Bobar"
+     },
+     {
+      "mark": "id:osm-node-7551767594",
+      "name": "Barapol"
+     },
+     {
+      "mark": "id:osm-node-7615617419",
+      "name": "Conflutime"
+     },
+     {
+      "mark": "id:osm-node-9724632746",
+      "name": "Des Bulles Sous Le Plafond"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Voici ce que le guide propose pour votre demande :\n\n[id:l3-62] **XS BAR** : Bar, Bières, 19 Rue Claudia, Lyon 2e.\n\n[id:osm-node-4784137436] **Chenavard** : Bar, 20 Rue Paul Chenavard, Lyon 1er.\n\n[id:l1-houseofbears] **House of Bears** : Bar, Cocktails, 22 Quai Claude Bernard, Lyon 7e.",
+    "reponse": "Voici trois bars ouverts ce vendredi 15 janvier où vous pouvez boire une pinte pour 5 € au plus.\n\n[id:osm-node-4784137436] **Chenavard** : Ce bar à l'ambiance cosy dispose d'une terrasse et propose la pinte à 5 € en happy hour de 17 h 30 à 21 h 30.\n\n[id:l1-houseofbears] **House of Bears** : Cet établissement proposant des cocktails dispose d'une terrasse et sert la pinte à 5 € toute la soirée.\n\n[id:osm-node-3093797405] **Blonde Ou Brune** : Ce bar propose la pinte à 5 € durant son happy hour quotidien de 17 h à 20 h."
+   },
+   {
+    "demande": "free things to do in Lyon",
+    "langue": "en",
+    "refs": [
+     {
+      "mark": "id:relation-13808273",
+      "name": "Traboule 27 Saint Jean - 6 rue des Trois Maries"
+     },
+     {
+      "mark": "id:node-262861507",
+      "name": "Esplanade de Fourvière"
+     },
+     {
+      "mark": "id:node-26132213",
+      "name": "Cité Musée Tony Garnier"
+     },
+     {
+      "mark": "id:apidae-sitraPCU535994",
+      "name": "Jardin du Musée des Beaux-Arts"
+     },
+     {
+      "mark": "id:apidae-69AASOR100191",
+      "name": "Basilique Notre-Dame de Fourvière"
+     },
+     {
+      "mark": "id:way-4077207",
+      "name": "Parc de la Tête d'Or"
+     },
+     {
+      "mark": "id:apidae-sitraPCU487026",
+      "name": "Mémorial National de la prison de Montluc"
+     },
+     {
+      "mark": "id:node-7935380091",
+      "name": "Imaginarium Game"
+     },
+     {
+      "mark": "id:way-88526510",
+      "name": "Lugdunum Théâtres Romains de Lyon"
+     },
+     {
+      "mark": "id:way-23441534",
+      "name": "Jardin de la Grande-Côte"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Here is what the guide has for your request:\n\n[id:relation-13808273] **Traboule 27 Saint Jean - 6 rue des Trois Maries**: Traboule (passageway), 27 rue Saint Jean, Lyon 5e.\n\n[id:node-262861507] **Esplanade de Fourvière**: Viewpoint, Lyon 5e.\n\n[id:node-26132213] **Cité Musée Tony Garnier**: Museum, 4 rue des Serpollières, Lyon 8e.",
+    "reponse": "For this Friday 15 January, here are three free activities you can enjoy in Lyon.\n\n[id:node-262861507] **Esplanade de Fourvière** : This terrace next to the basilica is open today from 06:30 to 23:00 and offers a view of the Presqu'île, Part-Dieu, and Croix-Rousse.\n\n[id:apidae-69AASOR100191] **Basilique Notre-Dame de Fourvière** : Perched above the Saône, this basilica is open today from 07:00 to 20:00, allowing you to freely visit its crypt and esplanade.\n\n[id:way-4077207] **Parc de la Tête d'Or** : This 105-hectare park, open today from 06:30 to 20:30, features a lake, a zoo, rose gardens, and a botanical garden."
+   },
+   {
+    "demande": "que faire quand il pleut ?",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:apidae-sitraPCU117118",
+      "name": "Musée Lumière"
+     },
+     {
+      "mark": "id:apidae-aquarium-de-lyon",
+      "name": "Aquarium de Lyon"
+     },
+     {
+      "mark": "id:way-440270631",
+      "name": "Musée des Confluences"
+     },
+     {
+      "mark": "id:apidae-mini-world-lyon",
+      "name": "Mini World Lyon"
+     },
+     {
+      "mark": "id:way-493540665",
+      "name": "Musée des Beaux-Arts"
+     },
+     {
+      "mark": "id:node-14280730735",
+      "name": "Pixel Rush"
+     },
+     {
+      "mark": "id:apidae-sitraLOI748552",
+      "name": "Les SUBS"
+     },
+     {
+      "mark": "id:apidae-SITRA2_LOI_7901744",
+      "name": "Escapes Games et Aventures en Réalité Virtuelle - oVRdoze"
+     },
+     {
+      "mark": "id:node-1421012868",
+      "name": "Musée Cinéma et Miniature"
+     },
+     {
+      "mark": "id:node-14277153697",
+      "name": "Eclipso Lyon"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Voici ce que le guide propose pour votre demande :\n\n[id:apidae-sitraPCU117118] **Musée Lumière** : Musée, 25 rue du Premier-Film, Lyon 8e.\n\n[id:apidae-aquarium-de-lyon] **Aquarium de Lyon** : Activité, 7 rue Stéphane-Déchant.\n\n[id:way-440270631] **Musée des Confluences** : Musée, 86 quai Perrache, Lyon 2e.",
+    "reponse": "Voici trois suggestions d'activités à l'abri pour ce vendredi 15 janvier :\n\n[id:node-14280730735] **Pixel Rush** : Un espace de jeu interactif dans le huitième arrondissement proposant de courir, sauter et esquiver à travers de nombreux défis physiques.\n\n[id:node-1421012868] **Musée Cinéma et Miniature** : Ce lieu du Vieux-Lyon présente des objets et décors de cinéma ainsi que des scènes miniatures, ouvert aujourd'hui de 10 h à 19 h.\n\n[id:node-14277153697] **Eclipso Lyon** : Un centre de réalité virtuelle proposant des expéditions immersives, ouvert aujourd'hui de 13 h à 19 h."
+   },
+   {
+    "demande": "comment rentrer à 3h du matin sans voiture ?",
+    "langue": "fr",
+    "refs": [],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Je n'ai pas trouvé d'adresse sûre dans le guide pour cette demande. Précisez un quartier, un type de lieu ou un jour.",
+    "reponse": "Pour rentrer à 3 h du matin durant la nuit du vendredi 15 janvier 2027, vous pouvez utiliser le réseau de transports en commun TCL. \n\nD'après les informations de TCL relevées le jeudi 24 décembre 2026, les métros ne circulent que jusqu'à 2 h du matin. Vous pouvez cependant emprunter les bus de nuit Pleine Lune, qui proposent des départs depuis l'arrêt Cordeliers à 3 h 40 et 4 h 50 sur quatre lignes :\n- Pleine Lune 1 : de Cordeliers à Cité Internationale ou Parilly Université Hippodrome\n- Pleine Lune 2 : de Cordeliers à Cuire ou Musée des Confluences\n- Pleine Lune 3 : de Cordeliers à Stade de Gerland ou Campus Lyon Ouest\n- Pleine Lune 4 : de Cordeliers à Vaulx HDV Campus\n\nLe guide ne disposant d'aucune information sur les taxis, les VTC ou les vélos, nous vous invitons à consulter le site tcl.fr pour vérifier ces horaires et préparer votre itinéraire."
+   },
+   {
+    "demande": "is it safe to walk in Guillotière at night?",
+    "langue": "en",
+    "refs": [],
+    "unread": [],
+    "etapes": [],
+    "fallback": "I could not find a place in the guide that is sure to fit this request. Try a neighbourhood, a kind of place or a day.",
+    "reponse": "The guide does not contain any information regarding safety in the Guillotière area or any other district. \n\nI am sorry, but the guide does not have the answer to your question about safety. Knowing if you are looking for specific venues like bars, restaurants, or cultural spots in Lyon 3rd or 7th districts would help me assist you."
+   },
+   {
+    "demande": "où rencontrer d'autres étudiants Erasmus ?",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "asso:esn-cosmolyon",
+      "name": "ESN CosmoLyon"
+     },
+     {
+      "mark": "asso:lyon-international",
+      "name": "Lyon International"
+     },
+     {
+      "mark": "asso:aiesec",
+      "name": "AIESEC"
+     },
+     {
+      "mark": "asso:les-jeunes-europeens-lyon",
+      "name": "Les Jeunes Européens – Lyon"
+     },
+     {
+      "mark": "asso:talk-talk-ici",
+      "name": "Talk Talk Ici"
+     },
+     {
+      "mark": "asso:cpu-lyon-coup-de-pouce-universite",
+      "name": "CPU Lyon – Coup de Pouce Université"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Voici des associations du guide :\n\n[asso:esn-cosmolyon] **ESN CosmoLyon** : Section lyonnaise d'Erasmus Student Network : sorties, parrainage avec le Buddy System, bourse aux objets. La carte ESNcard coûte 10 € et demande d'être adhérent.\n\n[asso:lyon-international] **Lyon International** : Des habitants bénévoles invitent chez eux, autour d'un repas, des étrangers qui séjournent à Lyon ; l'association organise aussi quelques sorties dans l'année.\n\n[asso:aiesec] **AIESEC** : Réseau étudiant international qui propose des stages et des missions de volontariat à l'étranger aux 18-30 ans.",
+    "reponse": "Pour rencontrer d'autres étudiants Erasmus, le guide vous propose ces associations dédiées aux échanges internationaux et aux étudiants.\n\n[asso:esn-cosmolyon] **ESN CosmoLyon** : Cette section lyonnaise d'Erasmus Student Network propose des sorties, un système de parrainage et une bourse aux objets pour faciliter votre intégration.\n\n[asso:lyon-international] **Lyon International** : Des habitants bénévoles vous invitent à partager un repas chez eux, et l'association organise également plusieurs sorties conviviales durant l'année.\n\n[asso:aiesec] **AIESEC** : Ce réseau étudiant international propose des stages et des missions de volontariat à l'étranger pour les jeunes de 18 à 30 ans."
+   },
+   {
+    "demande": "un concert ce week-end",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:l1-hotclubdelyon",
+      "name": "Hot Club de Lyon"
+     },
+     {
+      "mark": "id:l3-9",
+      "name": "L'Antiquaire"
+     },
+     {
+      "mark": "id:l4-37",
+      "name": "L’Officine"
+     },
+     {
+      "mark": "id:l3-55",
+      "name": "La Marquise"
+     },
+     {
+      "mark": "event:heliodore-perrot-ec4603",
+      "name": "HELIODORE PERROT"
+     },
+     {
+      "mark": "event:thomas-blaisel-68d940",
+      "name": "THOMAS BLAISEL"
+     },
+     {
+      "mark": "event:la-fille-de-madame-angot-abaf33",
+      "name": "La Fille de Madame Angot"
+     },
+     {
+      "mark": "event:k-pop-forever-82bf77",
+      "name": "K-Pop Forever"
+     },
+     {
+      "mark": "event:cleobule-perrot-a6e53a",
+      "name": "CLEOBULE PERROT"
+     },
+     {
+      "mark": "event:milo-volson-fournier-951fc3",
+      "name": "MILO VOLSON FOURNIER"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Voici ce que l'agenda annonce :\n\n[event:heliodore-perrot-ec4603] **HELIODORE PERROT** : 26/12/2026, 20:30, La Clef de Voûte.\n\n[event:thomas-blaisel-68d940] **THOMAS BLAISEL** : 26/12/2026, 20:30, Les Grandes Voûtes.\n\n[event:la-fille-de-madame-angot-abaf33] **La Fille de Madame Angot** : 26/12/2026, Opéra national de Lyon.",
+    "reponse": "Voici les concerts et spectacles programmés ce week-end à Lyon, d'après l'agenda du guide relevé le jeudi 24 décembre 2026.\n\n[event:heliodore-perrot-ec4603] **HELIODORE PERROT** : Ce concert gratuit de musique live se déroulera le samedi 26 décembre 2026 de 20 h 30 à 23 h 30 à La Clef de Voûte.\n\n[event:thomas-blaisel-68d940] **THOMAS BLAISEL** : Ce concert gratuit est programmé le samedi 26 décembre 2026 de 20 h 30 à 23 h 30 aux Grandes Voûtes.\n\n[event:la-fille-de-madame-angot-abaf33] **La Fille de Madame Angot** : Ce spectacle est proposé à l'Opéra national de Lyon du lundi 14 décembre 2026 au dimanche 3 janvier 2027, à des tarifs de 10 à 125 €."
+   },
+   {
+    "demande": "on cherche un bar avec une petite terrasse",
+    "langue": "fr",
+    "refs": [
+     {
+      "mark": "id:l3-19",
+      "name": "Les Muses de l'Opéra"
+     },
+     {
+      "mark": "id:l3-54",
+      "name": "Broc'Bar"
+     },
+     {
+      "mark": "id:l4-37",
+      "name": "L’Officine"
+     },
+     {
+      "mark": "id:l3-56",
+      "name": "Péniche Loupika"
+     },
+     {
+      "mark": "id:l4-157",
+      "name": "Sauvage"
+     },
+     {
+      "mark": "id:l3-35",
+      "name": "Le Bieristan"
+     },
+     {
+      "mark": "id:l3-55",
+      "name": "La Marquise"
+     },
+     {
+      "mark": "id:l3-62",
+      "name": "XS BAR"
+     },
+     {
+      "mark": "id:l3-67",
+      "name": "La Chapelle Café"
+     },
+     {
+      "mark": "id:l3-97",
+      "name": "Paddy's Corner"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Voici ce que le guide propose pour votre demande :\n\n[id:l3-19] **Les Muses de l'Opéra** : Pub, Rooftop, 1 Place de la Comédie, Lyon 1er.\n\n[id:l3-54] **Broc'Bar** : Bar, LGBT, 20 Rue Lanterne, Lyon 1er.\n\n[id:l4-37] **L’Officine** : Bar, Cocktails, 3 Cour Saint-Henri, Lyon 2e.",
+    "reponse": "Voici trois bars avec terrasse sélectionnés pour ce vendredi 15 janvier.\n\n[id:l3-19] **Les Muses de l'Opéra** : Ce bar situé au septième étage de l'Opéra propose une terrasse avec vue sur les toits de la Presqu'île, ouvert aujourd'hui de 18 h à 23 h 30.\n\n[id:l3-54] **Broc'Bar** : Cet établissement inclusif propose une terrasse, mais le guide ne dispose pas de ses horaires d'ouverture, ce point est donc à vérifier.\n\n[id:l4-37] **L’Officine** : Situé au cœur du Grand Hôtel-Dieu, ce bar chic et élégant propose des cocktails élaborés par des barmen virtuoses, ouvert aujourd'hui de 18 h 30 à 1 h."
+   },
+   {
+    "demande": "a pub with happy hour in the 1st",
+    "langue": "en",
+    "refs": [
+     {
+      "mark": "id:l4-289",
+      "name": "Dam's Pub"
+     },
+     {
+      "mark": "id:osm-node-4784137436",
+      "name": "Chenavard"
+     },
+     {
+      "mark": "id:l4-69",
+      "name": "Le Trokson"
+     },
+     {
+      "mark": "id:osm-node-518972505",
+      "name": "BHV"
+     },
+     {
+      "mark": "id:osm-node-2092753900",
+      "name": "Les Berthom Lyon Opéra"
+     },
+     {
+      "mark": "id:osm-node-2457712090",
+      "name": "Skybar"
+     },
+     {
+      "mark": "id:osm-node-3093797405",
+      "name": "Blonde Ou Brune"
+     },
+     {
+      "mark": "id:osm-node-7257778821",
+      "name": "La Baradis"
+     },
+     {
+      "mark": "id:osm-node-7551767594",
+      "name": "Barapol"
+     },
+     {
+      "mark": "id:osm-node-7783349437",
+      "name": "AlternatiBar"
+     }
+    ],
+    "unread": [],
+    "etapes": [],
+    "fallback": "Here is what the guide has for your request:\n\n[id:l4-289] **Dam's Pub**: Pub, Beer, 4 Place Sathonay, Lyon 1er.\n\n[id:osm-node-4784137436] **Chenavard**: Bar, 20 Rue Paul Chenavard, Lyon 1er.\n\n[id:l4-69] **Le Trokson**: Pub, Live music, 110 montée de la Grande Côte, Lyon 1er.",
+    "reponse": "For this Friday 15 January, here are three pubs with a happy hour in the 1st arrondissement:\n\n[id:l4-289] **Dam's Pub** : This pub features a terrace and wheelchair access, with a happy hour from 17:00 to 20:00.\n\n[id:osm-node-518972505] **BHV** : This establishment offers a terrace, Wi-Fi, and wheelchair access, with a happy hour running from 17:00 to 21:00.\n\n[id:osm-node-2092753900] **Les Berthom Lyon Opéra** : This pub is open today from 17:00 to midnight, with a happy hour available from 17:00 to 20:00."
+   }
+  ]
  }
 ]

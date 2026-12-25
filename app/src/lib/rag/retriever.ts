@@ -364,7 +364,8 @@ export async function retrieveLieux(messages: readonly (string | Turn)[], { limi
   );
   // "Is it safe to walk in Guillotière?", "météo demain": no address answers that.
   if (criteria.wishes.some((w) => w === "sécurité" || w === "météo") && !heard.type && !heard.genres && !heard.univers?.includes("manger") && meant.length === 0) {
-    return { ...answer([]), query };
+    // Without the park read in "walk": the model would say it found none.
+    return { ...answer([]), query: { ...query, univers: undefined, near: undefined } };
   }
   const asked = constrained ? widen(query, said) : query;
   const scored = rank(asked, query.near, (l) => meant.includes(l), now);
@@ -508,8 +509,10 @@ export function formatLieu(l: Lieu, query: PlaceQuery, now: Now): string {
     price && `Prix : ${price}`,
     query.near && `à ${Math.round(metersTo(l.coordonnees, query.near) / 50) * 50} m à vol d'oiseau de ${query.near.label}`,
     l.visite?.reservation && `Réservation : ${l.visite.reservation}`,
+    // Nobody checked it: only worth a word when the music is what they ask for.
     l.musique.length > 0 &&
-      `Musique : ${l.musique.join(", ")}${l.non_verifie.includes("musique") ? " (indicatif)" : ""}`,
+      (!l.non_verifie.includes("musique") || query.themes.some((t) => THEMES[t]?.match.some((m) => l.musique.join(" ").toLowerCase().includes(m)))) &&
+      `Musique : ${l.musique.join(", ")}${l.non_verifie.includes("musique") ? " (non vérifiée)" : ""}`,
     l.ambiance.length > 0 && `Ambiance : ${l.ambiance.join(", ")}`,
     [l.terrasse && "terrasse", l.wifi && "Wi-Fi", l.acces_fauteuil && "accès fauteuil"].filter(Boolean).join(", "),
     l.guides.length > 0 && `Cité par : ${l.guides.map((g) => g.nom).join(", ")}`,

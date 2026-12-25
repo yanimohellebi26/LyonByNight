@@ -166,11 +166,22 @@ describe("retrieveLieux", () => {
     expect(retrieval.results.length === 0 || formatRetrievalForContext(retrieval).includes("AUCUN lieu")).toBe(true);
   });
 
-  it("gives the model no rating, and says what is only indicative", async () => {
+  it("gives the model no rating, and unchecked music only when asked for, as such", async () => {
     const context = formatRetrievalForContext(await retrieveLieux(["un bar à cocktails"]));
     expect(context).not.toMatch(/★|€€|note|undefined|null|NaN/i);
     expect(getLieu("les-muses-de-l-opera")!.non_verifie).toContain("musique");
-    expect(formatRetrievalForContext(await retrieveLieux(["Les Muses de l'Opéra"]))).toMatch(/\(indicatif\)/);
+    expect(formatRetrievalForContext(await retrieveLieux(["Les Muses de l'Opéra"]))).not.toMatch(/Musique/);
+    expect(formatRetrievalForContext(await retrieveLieux(["un bar techno"]))).toMatch(/Musique : [^|]*techno[^|]*\(non vérifiée\)/i);
+  });
+
+  it("does not look for a park when asked whether a street is safe", async () => {
+    const found = await retrieveLieux(["is it safe to walk in Guillotière at night?"]);
+    expect(found.results).toEqual([]);
+    expect(formatRetrievalForContext(found)).not.toMatch(/Nature/);
+  });
+
+  it("does not take boredom for a wish", async () => {
+    expect((await retrieveLieux(["je m'ennuie"])).unread).toEqual([]);
   });
 
   describe("on a given day", () => {

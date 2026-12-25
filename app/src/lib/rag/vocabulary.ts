@@ -209,6 +209,7 @@ export const STOP_WORDS = new Set(
   petit petite petits petites grand grande grands grandes belle beau beaux jolie joli vrai vraie
   mat heure min minutes minute moment instant fois date an ans annee table tables adresse adresses place places spot spots endroit rue
   idee idees idea ideas something anything else other another everything nothing thing things option options choix
+  ennui ennuie ennuies ennuyons bored boring
   hier semaine semaines week weeks mois month prochain prochaine next coming
   euros euro budget prix price prices cost costs tarif tarifs payer pay expensive menu
   drink drinks boisson boissons bouche soif faim hungry thirsty bouger bouffe
