@@ -268,7 +268,7 @@ export default function ExplorerPage() {
         ) : (
           <>
             <ul
-              className={`grid gap-5 sm:grid-cols-2 2xl:grid-cols-3 transition-opacity ${loading ? "opacity-50" : ""}`}
+              className={`grid grid-flow-dense gap-5 sm:grid-cols-2 2xl:grid-cols-3 transition-opacity ${loading ? "opacity-50" : ""}`}
             >
               {answer.data.map((lieu, i) => (
                 <Fragment key={lieu.id}>
