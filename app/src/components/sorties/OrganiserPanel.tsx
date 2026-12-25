@@ -2,7 +2,6 @@
 
 import { useId, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { formatDay } from "@/lib/calendar/paris";
 import { sortiesApi } from "@/lib/sorties/client";
@@ -13,8 +12,7 @@ import { ClosedNote } from "./ClosedNote";
 import { DayPicker } from "./DayPicker";
 import { HourPicker } from "./HourPicker";
 import { PlacePicker, toInput } from "./PlacePicker";
-import { useCopy } from "./SharePanel";
-import { CHOSEN, FIELD, LABEL, LINK, UNCHOSEN } from "./styles";
+import { CHOSEN, FIELD, LABEL, UNCHOSEN } from "./styles";
 
 interface OrganiserProps {
   readonly sortie: SortiePublique;
@@ -133,15 +131,14 @@ export function DecidePanel(props: OrganiserProps & { readonly children?: React.
   );
 }
 
-/** Edit, close, delete, and the private link to do it from another device. */
-export function ManagePanel(props: OrganiserProps & { readonly today: string; readonly origin: string; readonly onDeleted: () => void }) {
-  const { sortie, cle, today, origin, onDeleted } = props;
+/** Edit, close, delete. */
+export function ManagePanel(props: OrganiserProps & { readonly today: string; readonly onDeleted: () => void }) {
+  const { sortie, cle, today, onDeleted } = props;
   const t = useTranslations("sortie");
   const { busy, error, manage } = useManage(props);
   const [editing, setEditing] = useState(false);
   const [asking, setAsking] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
-  const [copied, copy] = useCopy();
 
   async function remove() {
     const result = await sortiesApi.remove(sortie.code, cle);
@@ -171,9 +168,11 @@ export function ManagePanel(props: OrganiserProps & { readonly today: string; re
             <Button size="lg" variant="outline" onClick={() => setEditing(true)}>
               {t("edit")}
             </Button>
-            <Button size="lg" variant="outline" disabled={busy} onClick={() => void manage({ close: !sortie.close })}>
-              {sortie.close ? t("reopen") : t("close")}
-            </Button>
+            {!sortie.passee && (
+              <Button size="lg" variant="outline" disabled={busy} onClick={() => void manage({ close: !sortie.close })}>
+                {sortie.close ? t("reopen") : t("close")}
+              </Button>
+            )}
             {asking ? (
               <span role="group" aria-label={t("delete")} className="flex flex-wrap items-center gap-2">
                 <Button size="lg" autoFocus onClick={() => void remove()} className="bg-destructive text-background">
@@ -192,16 +191,6 @@ export function ManagePanel(props: OrganiserProps & { readonly today: string; re
           <p role="alert" className="mt-2 font-semibold text-destructive empty:hidden">
             {deleteError ?? error}
           </p>
-          <p className="mt-4 max-w-[60ch]">{t("manage_link_text")}</p>
-          <button
-            type="button"
-            onClick={() => copy(`${origin}/sortie/${sortie.code}#gestion=${cle}`)}
-            className={`${LINK} gap-2`}
-            data-testid="manage-link"
-          >
-            {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-            <span aria-live="polite">{copied ? t("copied") : t("manage_link")}</span>
-          </button>
         </>
       )}
     </section>

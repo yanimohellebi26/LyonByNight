@@ -122,7 +122,7 @@ export function Discussion({ sortie, mine, cle, onChange }: GroupProps) {
           </button>
         </form>
       ) : (
-        <p className="text-lg">{t("discussion_first")}</p>
+        <p className="text-lg">{sortie.passee ? t("over_first", { name: sortie.organisateur }) : t("discussion_first")}</p>
       )}
       {error && (
         <p id={`${id}-error`} role="alert" className="mt-2 font-semibold text-destructive">

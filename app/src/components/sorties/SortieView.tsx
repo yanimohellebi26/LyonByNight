@@ -7,6 +7,7 @@ import { forgetSortie, identityOf, rememberSortie, sortieLocale, useMesSorties }
 import { Link, useRouter } from "@/i18n/navigation";
 import { longDay } from "@/lib/calendar/paris";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
+import { CONTACT } from "@/lib/guide/links";
 import { boxOfVenues } from "@/lib/geo/plan-view";
 import { sortiesApi } from "@/lib/sorties/client";
 import { isSettled, messageOf, publicTitle } from "@/lib/sorties/apercu";
@@ -18,6 +19,7 @@ import { BringList } from "./BringList";
 import { ClosedNote } from "./ClosedNote";
 import { Expenses } from "./Expenses";
 import { HostTools } from "./HostTools";
+import { ManageLink, MyLink } from "./KeyLinks";
 import { Invitation } from "./Invitation";
 import { Discussion } from "./Discussion";
 import { DecidePanel, ManagePanel } from "./OrganiserPanel";
@@ -145,7 +147,33 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
     else forgetSortie(sortie.code);
   }
 
-  const answer = (
+  const { passee: over } = sortie;
+  const group = { sortie, mine, cle, onChange: change };
+  /* On a phone the two columns are one, in this order. */
+  const blocks = {
+    share: over ? "max-lg:order-5" : cle ? "max-lg:order-1" : "max-lg:order-8",
+    decide: "max-lg:order-2",
+    answer: "max-lg:order-3",
+    who: "max-lg:order-4",
+    bring: "max-lg:order-5",
+    expenses: over ? "max-lg:order-3" : "max-lg:order-6",
+    discussion: "max-lg:order-7",
+    calendar: "max-lg:order-7",
+    manage: "max-lg:order-9",
+    end: "max-lg:order-10",
+  } as const;
+
+  const answer = over ? (
+    <section aria-labelledby="answer">
+      <h2 id="answer" className="text-3xl md:text-4xl">
+        {date ? t("was_on", { date: longDay(date, locale, today) }) : t("was_over")}
+      </h2>
+      <p className="mt-1 max-w-[60ch] text-lg">
+        {t("over_text", { date: longDay(sortie.expireLe, locale, today) })} {cle && t("over_put_off")}
+      </p>
+      {mine && mine.id !== sortie.organisateurId && <MyLink url={url} cle={mine.cle} />}
+    </section>
+  ) : (
     <section aria-labelledby="answer">
       <h2 id="answer" className={sortie.close ? "sr-only" : "mb-4 text-3xl md:text-4xl"}>
         {mine ? t("your_answer") : t("are_you_coming")}
@@ -161,17 +189,23 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
       <AnswerForm sortie={sortie} mine={mine} url={url} onChange={change} />
     </section>
   );
-  const group = { sortie, mine, cle, onChange: change };
-  const discussion = <Discussion {...group} />;
-  const calendar = <SortieCalendar sortie={sortie} origin={origin} />;
-  const share = (
-    <section aria-labelledby="share">
+  /* Afterwards there is only one thing left to send: the accounts. */
+  const share = (!over || sortie.depenses.length > 0) && (
+    <section aria-labelledby="share" className={blocks.share}>
       <h2 id="share" className="text-3xl md:text-4xl">
-        {settled ? t("tell") : cle ? t("ready") : t("invite_others")}
+        {over ? t("send_accounts") : settled ? t("tell") : cle ? t("ready") : t("invite_others")}
       </h2>
-      <p className="mb-3 mt-1 text-lg">{settled ? t("tell_text") : cle ? t("ready_text") : t("invite_others_text")}</p>
-      <SharePanel {...sending} announce={settled} />
+      <p className="mb-3 mt-1 text-lg">
+        {over || settled ? t("tell_text") : cle ? t("ready_text") : t("invite_others_text")}
+      </p>
+      <SharePanel {...sending} announce={over || settled} />
+      {cle && <ManageLink url={url} cle={cle} />}
     </section>
+  );
+  const expenses = (
+    <div className={`empty:hidden ${blocks.expenses}`}>
+      <Expenses {...group} />
+    </div>
   );
 
   return (
@@ -188,7 +222,7 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
             ))}
           </ul>
         )}
-        {!sortie.evenement && (
+        {!sortie.evenement && !over && (
           <ClosedNote
             lieux={lieu ? [lieu] : sortie.lieux}
             dates={date ? [date] : sortie.dates}
@@ -243,51 +277,62 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
       <div className="order-2 lg:order-none lg:col-span-2">
         <div className="mx-auto grid max-w-[84rem] grid-cols-1 gap-x-16 gap-y-12 px-4 pb-14 pt-8 md:px-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:pt-12">
           {notice && (
-            <p role="alert" className="border-l-4 border-signal py-1 pl-4 text-lg lg:col-span-2">
+            <p role="alert" className="border-l-4 border-signal py-1 pl-4 text-lg max-lg:order-first lg:col-span-2">
               {notice}
             </p>
           )}
-          <div className="space-y-12">
-            {cle ? (
-              <>
-                {share}
+          <div className="space-y-12 max-lg:contents">
+            {cle && !over && share}
+            {cle && !(over && date) && (
+              <div className={`empty:hidden ${blocks.decide}`}>
                 <DecidePanel sortie={sortie} cle={cle} onChange={change}>
-                  {settled && (
+                  {settled && !over && (
                     <div className="mt-4" data-testid="tell">
                       <TellGroup {...sending} />
                     </div>
                   )}
                 </DecidePanel>
-                {answer}
-              </>
-            ) : (
-              answer
+              </div>
             )}
-            {sortie.formule && <BringList {...group} />}
-            {sortie.formule && <Expenses {...group} />}
-            {discussion}
-            {calendar}
+            <div className={blocks.answer}>{answer}</div>
+            {over && expenses}
+            {sortie.formule && !over && (
+              <div className={blocks.bring}>
+                <BringList {...group} />
+              </div>
+            )}
+            {!over && expenses}
+            <div className={blocks.discussion}>
+              <Discussion {...group} />
+            </div>
+            {!over && (
+              <div className={blocks.calendar}>
+                <SortieCalendar sortie={sortie} origin={origin} />
+              </div>
+            )}
           </div>
-          <div className="space-y-12">
-            <WhoComes sortie={sortie} meId={mine?.id ?? null} onRemove={cle ? removePerson : undefined}>
-              {cle && <HostTools sortie={sortie} cle={cle} url={url} onChange={change} />}
-            </WhoComes>
-            {cle ? (
-              <ManagePanel
-                sortie={sortie}
-                cle={cle}
-                today={today}
-                origin={origin}
-                onChange={change}
-                onDeleted={() => {
-                  forgetSortie(sortie.code);
-                  router.push("/mes-sorties");
-                }}
-              />
-            ) : (
-              share
+          <div className="space-y-12 max-lg:contents">
+            <div className={blocks.who}>
+              <WhoComes sortie={sortie} meId={mine?.id ?? null} onRemove={cle ? removePerson : undefined}>
+                {cle && <HostTools sortie={sortie} cle={cle} url={url} onChange={change} />}
+              </WhoComes>
+            </div>
+            {(!cle || over) && share}
+            {cle && (
+              <div className={blocks.manage}>
+                <ManagePanel
+                  sortie={sortie}
+                  cle={cle}
+                  today={today}
+                  onChange={change}
+                  onDeleted={() => {
+                    forgetSortie(sortie.code);
+                    router.push("/mes-sorties");
+                  }}
+                />
+              </div>
             )}
-            <div className="border-t pt-4 text-muted-foreground">
+            <div className={`border-t pt-4 text-muted-foreground ${blocks.end}`}>
               <p className="max-w-[60ch]">
                 {t("privacy", { date: longDay(sortie.expireLe, locale, today) })}{" "}
                 <Link href="/mentions-legales" className="underline underline-offset-2">
@@ -303,6 +348,9 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
                 <Link href="/mes-sorties" className={LINK}>
                   {t("mine")}
                 </Link>
+                <a href={CONTACT} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline underline-offset-4">
+                  {t("report_page")}
+                </a>
               </p>
             </div>
           </div>

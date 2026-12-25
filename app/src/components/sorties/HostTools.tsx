@@ -2,17 +2,13 @@
 
 import { useId, useState } from "react";
 import { useTranslations } from "next-intl";
-import { Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sortiesApi } from "@/lib/sorties/client";
 import type { Erreur } from "@/lib/sorties/erreurs";
 import { hasContact, hasLink } from "@/lib/sorties/texte";
 import { LIMITS, type SortiePublique } from "@/lib/sorties/types";
-import { useCopy } from "./SharePanel";
+import { CopyLink, personalLink } from "./KeyLinks";
 import { FIELD, LABEL, LINK, UNCHOSEN } from "./styles";
-
-/** The page as the person's own browser would open it. The key stays after "#", which is never sent. */
-export const personalLink = (url: string, cle: string) => `${url}#moi=${cle}`;
 
 interface HostToolsProps {
   readonly sortie: SortiePublique;
@@ -29,7 +25,6 @@ export function HostTools({ sortie, cle, url, onChange }: HostToolsProps) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [made, setMade] = useState<{ readonly prenom: string; readonly cle: string } | null>(null);
-  const [copied, copy] = useCopy();
   const others = sortie.participants.filter((p) => p.id !== sortie.organisateurId);
 
   const fail = (code: Erreur | "reseau") => setError(t(`erreurs.${code}`));
@@ -105,10 +100,7 @@ export function HostTools({ sortie, cle, url, onChange }: HostToolsProps) {
             </div>
             <div aria-live="polite">
               {made && (
-                <button type="button" onClick={() => copy(personalLink(url, made.cle))} className={`${LINK} mt-2 gap-2`} data-testid="new-link">
-                  {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
-                  {copied ? t("copied") : t("lost_link_copy", { name: made.prenom })}
-                </button>
+                <CopyLink link={personalLink(url, made.cle)} label={t("lost_link_copy", { name: made.prenom })} testId="new-link" />
               )}
             </div>
           </div>

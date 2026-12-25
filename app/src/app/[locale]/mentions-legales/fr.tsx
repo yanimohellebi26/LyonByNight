@@ -125,8 +125,8 @@ export function MentionsFr() {
             vous validez sont gardés.
           </p>
           <p className="mb-2">
-            Chacun peut retirer sa réponse depuis l&apos;appareil qui l&apos;a donnée, et la personne qui organise peut
-            supprimer la sortie à tout moment. Sinon, tout est effacé automatiquement 30 jours après la dernière date
+            Chacun peut retirer sa réponse depuis l&apos;appareil qui l&apos;a donnée ou avec son lien personnel ; si elle
+            compte dans une dépense partagée, c&apos;est la personne qui organise qui la retire. Celle-ci peut aussi supprimer la sortie à tout moment. Sinon, tout est effacé automatiquement 30 jours après la dernière date
             proposée ou retenue. Votre adresse IP est gardée en mémoire vive, un jour au plus, pour limiter les abus.
           </p>
           <p>

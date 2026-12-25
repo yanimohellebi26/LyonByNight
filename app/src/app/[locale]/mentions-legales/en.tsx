@@ -105,7 +105,8 @@ export function MentionsEn() {
           lines. The site does not store it. Only the items and the amount you confirm are kept.
         </p>
         <p className="mb-2">
-          You can take your answer back from the device that gave it, and the organiser can delete the outing at any time.
+          You can take your answer back from the device that gave it or with your personal link; once it counts in a shared
+          expense, the organiser takes it out. The organiser can also delete the outing at any time.
           Otherwise everything is erased automatically 30 days after the last date suggested or chosen. Your IP address is
           kept in memory, for a day at most, to limit abuse.
         </p>

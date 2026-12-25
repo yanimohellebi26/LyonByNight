@@ -259,7 +259,7 @@ export function Expenses({ sortie, mine, cle, onChange }: GroupProps) {
       )}
 
       {!mine ? (
-        <p className="mt-4 text-lg">{t("spend_first")}</p>
+        <p className="mt-4 text-lg">{sortie.passee ? t("over_first", { name: sortie.organisateur }) : t("spend_first")}</p>
       ) : (
         <div className="mt-5">
           <input
