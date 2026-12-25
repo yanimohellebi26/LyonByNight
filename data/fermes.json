@@ -121,5 +121,15 @@
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98738779200029",
   "refs": [],
   "date": "2026-12-25"
+ },
+ {
+  "id": "osm-le-bosquet",
+  "slug": "le-bosquet",
+  "nom": "Le Bosquet",
+  "raison": "fermé au registre des entreprises depuis le 2024-11-22",
+  "source": "Répertoire SIRENE",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82489815900036",
+  "refs": [],
+  "date": "2026-12-25"
  }
 ]

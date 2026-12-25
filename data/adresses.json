@@ -1651,6 +1651,10 @@
    "url": "https://data.grandlyon.com",
    "date": "2026-04-02",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://lepetitmuseeduvin.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -2007,6 +2011,10 @@
    "url": "https://www.openstreetmap.org/node/8118878211",
    "date": "2026-10-16",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://comptoirphenix.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -2409,6 +2417,10 @@
    "url": "https://data.grandlyon.com",
    "date": "2026-10-15",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.kozybrunch.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -3236,11 +3248,11 @@
    ],
    [
     6840,
-    7200
+    7260
    ],
    [
     7920,
-    8640
+    8700
    ],
    [
     9360,
@@ -7017,7 +7029,7 @@
   },
   "horaires_osm": "Mo,Th,Su 11:00-21:00; We 16:00-21:00; Fr,Sa 11:00-22:00",
   "horaires_texte": "Toute l'année le lundi, jeudi et dimanche de 11h à 21h. Le mercredi de 16h à 21h. Le vendredi et samedi de 11h à 22h.",
-  "site_web": "https://www.instagram.com/theholyhop/",
+  "site_web": "https://theholyhop.com/",
   "instagram": null,
   "telephone": "09 87 15 20 05",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=The+Holy+Hop-+Beer+Spa+6+rue+Ferrachat%2C+69005+Lyon",
@@ -7067,6 +7079,10 @@
    "url": "https://data.grandlyon.com",
    "date": "2026-02-19",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://theholyhop.com/contact/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -8752,11 +8768,11 @@
    "lat": 45.740459,
    "lng": 4.818178
   },
-  "horaires_osm": "Mo-Su 10:30-00:30",
+  "horaires_osm": "Mo 00:00-00:30,10:30-00:30; Tu-Sa 10:30-00:30; Su 10:30-24:00",
   "horaires_texte": null,
   "site_web": "https://www.ugc.fr/cinema.html?id=36",
   "instagram": "https://www.instagram.com/ugc_lyon/",
-  "telephone": null,
+  "telephone": "+33 1 46 40 44 26",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+Cin%C3%A9+Cit%C3%A9+Confluence+112+cours+Charlemagne%2C+69002+Lyon",
   "acces_fauteuil": true,
   "description": "Amateur(s) de films sur grand écran ? Nous vous proposons les derniers films à l'affiche, en VOST ou en français, dans 14 salles associant technologie et confort.",
@@ -8818,9 +8834,9 @@
    ]
   ],
   "horaires_source": {
-   "nom": "ugc.fr",
-   "url": "https://www.ugc.fr/cinema.html?id=36",
-   "date": "2026-12-25",
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/1722048772",
+   "date": "2024-09-20",
    "lu_le": "2026-12-25"
   }
  },
@@ -9003,7 +9019,7 @@
   "horaires_texte": null,
   "site_web": "https://www.ugc.fr/cinema.html?id=58",
   "instagram": "https://www.instagram.com/ugc_lyon/",
-  "telephone": null,
+  "telephone": "+33 1 46 40 44 26",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+Cin%C3%A9+Cit%C3%A9+Part-Dieu+Centre+commercial+Westfield+La+Part-Dieu%2C+niveau+3%2C+17+rue+du+Docteur+Bouchut%2C+69003+Lyon",
   "acces_fauteuil": true,
   "description": null,
@@ -9468,6 +9484,10 @@
    "url": "https://data.grandlyon.com",
    "date": "2026-11-16",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://boutique-cobalt.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -10554,7 +10574,7 @@
    ],
    [
     8280,
-    8640
+    8700
    ],
    [
     9300,
@@ -12105,7 +12125,7 @@
   "horaires_texte": "Du 01/01 au 31/12 tous les jours de 10h à 13h et de 13h30 à 19h. Fermetures exceptionnelles les 1er janvier, 1er mai et 25 décembre.",
   "site_web": "http://www.catham-soie.com",
   "instagram": "https://www.instagram.com/cathamsoie/",
-  "telephone": "09 83 98 04 84",
+  "telephone": "06 35 53 14 05",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=CathAm+Soie+24+Rue+du+Boeuf%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "CathAm, Maison de mode lyonnaise, propose 2 collections : des carrés et rectangles de soie imprimée made in France et des modèles en volume en soie sauvage.",
@@ -12202,7 +12222,7 @@
   },
   "horaires_osm": "Mo,Tu 10:00-13:00,14:00-19:00; We-Sa 10:00-19:00; Su 10:00-13:00,14:00-18:00",
   "horaires_texte": "Toute l'année Ouverture le lundi et mardi de 10h à 13h et de 14h à 19h. Le mercredi, jeudi, vendredi et samedi de 10h à 19h. Le dimanche de 10h à 13h et de 14h à 18h. Fermetures exceptionnelles les 1er janvier et 25 décembre. Les jours fériés de 10h à 13h et de 14h à 18h.",
-  "site_web": "https://shop.brochiersoieries.com/",
+  "site_web": "https://www.brochiersoieries.com/",
   "instagram": "https://www.instagram.com/brochiersoieries/",
   "telephone": "04 81 13 25 51",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Maison+Brochier+Soieries+-+Boutique+du+Grand+H%C3%B4tel-Dieu+18+quai+Jules+Courmont%2C+69002+Lyon",
@@ -12645,7 +12665,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": "Le fort ne se visite pas.",
-  "site_web": "http://www.lyon.fr",
+  "site_web": "http://www.parcblandan.com",
   "instagram": null,
   "telephone": "04 72 10 30 30",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Fort+Lamothe+%28ou+La+Motte%29+37+rue+du+Repos%2Frue+Garibaldi%2C+69007+Lyon",
@@ -13648,7 +13668,7 @@
    "lng": 4.819884
   },
   "horaires_osm": null,
-  "horaires_texte": "Du 01/01 au 31/12 du lundi au samedi de 15h à 17h. sauf les 1er janvier, Lundi de Pâques, Jeudi de l'Ascension, Lundi de Pentecôte, 1er mai, 8 mai, 14 juillet, 15 août, 1er novembre, 11 novembre et 25 décembre. Ouverture du lundi au samedi de 15h à 17h, sauf les jours fériés. Fermetures exceptionnelles : tous les lundis du 6 juillet au 31 août 2026. Fermeture estivale : du 11 au 14 août 2026. Visite guidée de l’église, du cloître et de l’ancienne salle capitulaire : 12€ par personne, gratuit pour les enfants, étudiants 6€. Rendez-vous à l’église , 56 rue Pierre Dupont, Lyon 1er.",
+  "horaires_texte": null,
   "site_web": "https://baroque-stbruno.org/",
   "instagram": null,
   "telephone": "06 02 15 86 24",
@@ -13688,7 +13708,7 @@
   "horaires_texte": null,
   "site_web": "https://lemoulin.fr/",
   "instagram": "https://www.instagram.com/lemoulinlyon/",
-  "telephone": "04 78 47 38 09",
+  "telephone": "+33478473809",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Moulin+Valmy+40+rue+Marietton%2C+69009+Lyon",
   "acces_fauteuil": true,
   "description": "Le Moulin c'est une cuisine artisanale, gourmande d’une entreprise lyonnaise engagée pour vos déjeuners du lundi au vendredi. Le Moulin c’est aussi un service Traiteur pour vos évènements d’entreprise.",
@@ -14097,7 +14117,11 @@
    "lu_le": "2026-12-24"
   },
   "horaires_a_verifier": true,
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.bartholomelyon.fr",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "apidae-SITRA2_ACT_7796200",
@@ -14731,7 +14755,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": "- Parc : toute l'année, tous les jours de 6h à 21h (à 23h du 15 avril au 14 oct) - Maison des Fleurs : d’avril à oct : le dim de 15h à 17h.",
-  "site_web": "http://www.lyon.fr/page/cadre-de-vie/ville-nature/le-parc-de-gerland.html",
+  "site_web": "http://www.mairie7.lyon.fr/vdl/sections/fr/arrondissements/7arrdt/environnement8466/parcs_et_jardins/gerland_2",
   "instagram": null,
   "telephone": "04 72 69 47 60",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Parc+de+Gerland+Entr%C3%A9e+du+parc+%3A+405+avenue+Jean+Jaur%C3%A8s%2C+69007+Lyon",
@@ -16959,7 +16983,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://equilibres-cafe.fr/contact/",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "apidae-SITRA2_RES_6139143",
@@ -17340,6 +17368,10 @@
    "url": "https://data.grandlyon.com",
    "date": "2026-10-29",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://lyon.bombsquad.games/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -17865,7 +17897,7 @@
   "horaires_texte": "Du 1er au 21 août, fermeture estivale.",
   "site_web": "https://www.opera-lyon.com/",
   "instagram": null,
-  "telephone": "04 69 85 54 54",
+  "telephone": "04 72 00 45 00",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Op%C3%A9ra+de+Lyon+18+Rue+Joseph+Serlin%2C+69001+Lyon",
   "acces_fauteuil": true,
   "description": "Surmonté de son dôme majestueux, l’ancien Grand Théâtre, réhabilité par Jean Nouvel est un chef d’oeuvre d’architecture !",
@@ -18328,6 +18360,10 @@
    "url": "https://www.openstreetmap.org/node/5081909122",
    "date": "2025-03-24",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://restaurant-pimprenelle.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -18502,7 +18538,7 @@
   "horaires_texte": null,
   "site_web": "https://www.comhic.com/",
   "instagram": "https://www.instagram.com/comhic_segwaytour_lyon/",
-  "telephone": "06 70 14 26 20",
+  "telephone": "04 72 65 43 86",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=ComhiC+Segway+Tour+7+Quai+Romain+Rolland%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Vous avez envie de (re)découvrir Lyon, mais d’une manière original et en extérieur ? L'équipe ComhiC vous fait visiter Lyon grâce au gyropode Segway.",
@@ -19572,7 +19608,7 @@
   "horaires_osm": null,
   "horaires_texte": "Toute l'année le mercredi, jeudi, vendredi et samedi de 11h à 19h. Fermé les jours fériés. Périodes de fermeture : Du 31 mai au 9 juin inclus Du 28 juin au 8 septembre inclus Du 26 septembre au 6 octobre inclus Du 25 octobre au 3 novembre inclus Du 22 novembre au 1er décembre inclus Horaires d'ouverture vacances scolaires : Lundi - mardi - mercredi - jeudi 10h - 18h Vendredi 10h - 21h Samedi 10h - 20h Dimanche 10h - 18h.",
   "site_web": "https://omart.fr/",
-  "instagram": "https://www.instagram.com/airt_de_famille/",
+  "instagram": "https://www.instagram.com/omartlyon/",
   "telephone": "06 13 63 86 56",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27omarterie+XXL+30+cours+de+Verdun+Gensoul%2C+69002+Lyon",
   "acces_fauteuil": null,
@@ -20018,7 +20054,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "https://concerts-grand-temple-lyon.fr/index.php/orgue-3/",
+  "site_web": "http://www.grandtemple.fr",
   "instagram": null,
   "telephone": "04 78 62 67 59",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Grand+Temple+3+quai+Victor+Augagneur%2C+69003+Lyon",
@@ -20328,9 +20364,9 @@
   },
   "horaires_osm": null,
   "horaires_texte": "Du 01/01 au 31/12 tous les jours. Fermetures exceptionnelles les 1er janvier et 25 décembre. Spectacles à 20h30. Ouverture des portes à 19h30. Accueil téléphonique dès 14h du lun. au sam.",
-  "site_web": "http://www.espacegerson.com",
+  "site_web": "https://www.espacegerson.com/",
   "instagram": null,
-  "telephone": "04 78 27 96 99",
+  "telephone": "+33 4 78 27 96 99",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Espace+Gerson+Caf%C3%A9+Th%C3%A9%C3%A2tre+1+place+Gerson%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Implanté au cœur du Vieux-Lyon depuis 1987, l’Espace Gerson Café-Théâtre propose des spectacles d’humour toute l’année dans une ambiance conviviale. Sur place, grand choix de boissons et d’assiettes à picorer.",
@@ -23234,7 +23270,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": "Ouvert les samedis de 15h à 18h et pour les cultes le dimanche à 10h30",
-  "site_web": null,
+  "site_web": "http://www.templeduchange.fr",
   "instagram": null,
   "telephone": "04 78 34 16 85",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Temple+du+Change+2+Rue+de+la+Loge%2C+69005+Lyon",
@@ -23556,7 +23592,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "http://egliseinfo.catholique.fr",
+  "site_web": "https://3paroisses-lyon5-tassin.eu/",
   "instagram": null,
   "telephone": "04 78 25 15 26",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Eglise+Sainte+Anne+de+M%C3%A9nival+43+avenue+de+M%C3%A9nival%2C+69005+Lyon",
@@ -26039,7 +26075,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "https://lyon.catholique.fr/parish/paroisse-notre-dame-du-point-du-jour/",
+  "site_web": "http://egliseinfo.catholique.fr",
   "instagram": null,
   "telephone": "04 78 25 27 03",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Eglise+Notre+Dame+du+Point+du+Jour+20+rue+des+Aqueducs%2C+69005+Lyon",
@@ -26155,7 +26191,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": "Toute l'année, le mardi et mercredi de 9h30 à 17h30. Le jeudi de 9h30 à 21h30. Le vendredi et samedi de 9h30 à 23h30. Le dimanche de 9h30 à 17h30. Fermeture exceptionnelle le 25 décembre. Pendant les vacances scolaires : Mardi/ Mercredi/ Dimanche et Lundi (9h30-19h), Jeudi (9h30-21h30) Vendredi et Samedi (9h30-23h30).",
-  "site_web": "http://www.lamaisondeguignol.fr",
+  "site_web": "https://www.lamaisondeguignol.fr/",
   "instagram": "https://www.instagram.com/maisondeguignol/",
   "telephone": "04 72 40 26 61",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Caf%C3%A9-Th%C3%A9%C3%A2tre+La+Maison+de+Guignol+2+mont%C3%A9e+du+Gourguillon%2C+69005+Lyon",
@@ -26279,6 +26315,10 @@
    "url": "https://data.grandlyon.com",
    "date": "2026-03-31",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://gameinlyon.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -26296,9 +26336,9 @@
   },
   "horaires_osm": null,
   "horaires_texte": "Toute l'année tous les jours. Fermetures exceptionnelles les 1er janvier et 25 décembre.",
-  "site_web": "http://www.improvidence.fr",
+  "site_web": "https://improvidence.fr/",
   "instagram": "https://www.instagram.com/l_improvidence/",
-  "telephone": "04 78 37 88 25",
+  "telephone": "+33 9 53 36 70 72",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Improvidence+caf%C3%A9-th%C3%A9%C3%A2tre+6+rue+Chaponnay%2C+69003+Lyon",
   "acces_fauteuil": null,
   "description": "Le premier théâtre en France entièrement dédié à l’improvisation, propose une programmation éclectique pour vous faire vivre chaque soir une expérience unique et interactive.",
@@ -28986,7 +29026,7 @@
   "horaires_texte": "Du 01/01 au 31/12, le mardi, mercredi, jeudi, vendredi et samedi de 10h à 18h30. Fermé le lundi et dimanche. Fermetures exceptionnelles les 1er janvier et 25 décembre.",
   "site_web": "https://www.soieriesaintgeorges.com/",
   "instagram": "https://www.instagram.com/soierie_saintgeorges/",
-  "telephone": "04 72 40 25 13",
+  "telephone": "04 78 42 77 38",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Soierie+Saint-Georges+11+rue+Mourguet%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Une visite incontournable dans le patrimoine lyonnais ! Venez admirer les métiers à tisser Jacquard du 19eme siècle.",
@@ -29407,7 +29447,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "fermeture_signalee": {
+   "date": "2026-03-10",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39822572200014"
+  }
  },
  {
   "id": "node-80078832",
@@ -29575,7 +29619,8 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "site_masque": "ailleurs"
  },
  {
   "id": "node-244000021",
@@ -34672,7 +34717,11 @@
    "date": "2024-06-03",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.restaurants-elsombrero.fr",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-2126763042",
@@ -36377,7 +36426,11 @@
    "date": "2024-09-06",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "fermeture_signalee": {
+   "date": "2026-09-18",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89798277300011"
+  }
  },
  {
   "id": "node-2471580366",
@@ -36649,7 +36702,7 @@
    ],
    [
     7860,
-    8640
+    8670
    ],
    [
     9300,
@@ -36990,7 +37043,11 @@
    "date": "2025-01-04",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://loqua.fr",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-2503341161",
@@ -37132,7 +37189,11 @@
    "date": "2024-10-08",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://lerancard.com/fr",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-2569805721",
@@ -38252,7 +38313,11 @@
    "date": "2026-05-15",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://becbec.fr/",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-2848506168",
@@ -39033,7 +39098,7 @@
    ],
    [
     6420,
-    7200
+    7260
    ],
    [
     8220,
@@ -40869,7 +40934,8 @@
    "date": "2025-07-13",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "site_masque": "a-vendre"
  },
  {
   "id": "node-3719796314",
@@ -41190,7 +41256,11 @@
    "date": "2025-05-26",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://ravioli-gourmet.metro.rest/?lang=fr",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-3863058667",
@@ -41900,7 +41970,11 @@
    "date": "2026-10-29",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.dominos.fr/magasin/lyon-8-mermoz_69008",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-4198876747",
@@ -42639,7 +42713,11 @@
    "date": "2026-05-28",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.amorino.com/stores/lyon-vieux-lyon",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-4427608191",
@@ -44038,7 +44116,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "http://thaisuois.free.fr/plan.html",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-4834717323",
@@ -46486,7 +46568,7 @@
   "ouvertures": [
    [
     1080,
-    1440
+    1500
    ],
    [
     2100,
@@ -47675,7 +47757,11 @@
    "date": "2024-02-22",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "fermeture_signalee": {
+   "date": "2025-06-30",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49044662200030"
+  }
  },
  {
   "id": "node-5712979724",
@@ -48247,7 +48333,11 @@
    "date": "2023-06-24",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.bestbagels.fr/restaurant/lyon-lumiere/",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-5760113418",
@@ -48551,7 +48641,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "fermeture_signalee": {
+   "date": "2025-07-22",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90335345600010"
+  }
  },
  {
   "id": "node-5830510485",
@@ -49187,7 +49281,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.restaurantlikeanelephant.fr/",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-6041501286",
@@ -49879,6 +49977,10 @@
    "url": "https://www.openstreetmap.org/node/6222998835",
    "date": "2024-06-29",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.patchwork-cafe.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -53786,6 +53888,10 @@
    "url": "https://www.openstreetmap.org/node/7048681402",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://lyon.virtual-room.com/contact/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -54061,6 +54167,10 @@
    "url": "https://www.openstreetmap.org/node/7088895687",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2026-10-14",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81113142400012"
   }
  },
  {
@@ -56182,7 +56292,11 @@
    "date": "2026-10-14",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://nihonsushi.fr/",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-7523914154",
@@ -56241,6 +56355,10 @@
    "url": "https://www.openstreetmap.org/node/7523914154",
    "date": "2026-09-23",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://unicoglacier.com/fr#boutiques",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -56422,7 +56540,8 @@
    "date": "2026-10-18",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "site_masque": "a-vendre"
  },
  {
   "id": "node-7533987568",
@@ -57058,7 +57177,11 @@
    "date": "2023-08-17",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.terra-ditalia.fr",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-7578480285",
@@ -57876,6 +57999,10 @@
    "url": "https://www.openstreetmap.org/node/7935380091",
    "date": "2026-02-13",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.imaginariumgame.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -61127,7 +61254,8 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "site_masque": "a-vendre"
  },
  {
   "id": "node-8648707350",
@@ -61330,11 +61458,11 @@
    ],
    [
     6180,
-    7200
+    7260
    ],
    [
     7680,
-    8640
+    8700
    ],
    [
     9180,
@@ -61489,7 +61617,7 @@
    ],
    [
     4950,
-    5760
+    5790
    ],
    [
     6390,
@@ -61892,7 +62020,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://city-food-restaurant-lyon.eatbu.com/?lang=fr",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-9311068042",
@@ -62303,7 +62435,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://www.labridudragon.fr/",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-9524384884",
@@ -62379,6 +62515,10 @@
    "url": "https://www.openstreetmap.org/node/9524384884",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://groupe-hotelo.com/chochotelo/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -64215,7 +64355,11 @@
    "date": "2025-03-06",
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "horaires_site": {
+   "url": "https://zeitgeist-cafe.com",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "node-10966297012",
@@ -64376,11 +64520,11 @@
    ],
    [
     6520,
-    7200
+    7210
    ],
    [
     7740,
-    8640
+    8760
    ],
    [
     9180,
@@ -64880,7 +65024,11 @@
    "date": null,
    "lu_le": "2026-12-24"
   },
-  "vegetarien": true
+  "vegetarien": true,
+  "fermeture_signalee": {
+   "date": "2024-06-14",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91141117100018"
+  }
  },
  {
   "id": "node-11253762104",
@@ -70066,7 +70214,7 @@
    ],
    [
     645,
-    1440
+    1470
    ],
    [
     2085,
@@ -70086,7 +70234,7 @@
    ],
    [
     7845,
-    8640
+    8670
    ],
    [
     9285,
@@ -72316,7 +72464,8 @@
   ],
   "date_maj": "2019-03-20",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "site_masque": "a-vendre"
  },
  {
   "id": "node-4227021190",
@@ -72553,7 +72702,8 @@
    "url": "https://www.openstreetmap.org/node/4517237067",
    "date": null,
    "lu_le": "2026-12-24"
-  }
+  },
+  "site_masque": "ailleurs"
  },
  {
   "id": "node-4560922275",
@@ -73199,7 +73349,8 @@
   ],
   "date_maj": "2019-10-24",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "site_masque": "a-vendre"
  },
  {
   "id": "node-5305852539",
@@ -74070,7 +74221,11 @@
   ],
   "date_maj": "2025-08-31",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2026-01-22",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83267104400010"
+  }
  },
  {
   "id": "node-6140068073",
@@ -78365,7 +78520,11 @@
   ],
   "date_maj": "2025-07-19",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2025-04-10",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84761817000033"
+  }
  },
  {
   "id": "node-8742939219",
@@ -81658,6 +81817,10 @@
    "url": "https://www.openstreetmap.org/node/12422981019",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.catherine-mainguy.fr/contact/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -83104,6 +83267,10 @@
    "url": "https://www.openstreetmap.org/node/13596638046",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://rituel-sportclub.fr/salle-de-sport/lyon2-cordeliers/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -86746,7 +86913,7 @@
    ],
    [
     630,
-    1440
+    1455
    ],
    [
     2070,
@@ -86766,7 +86933,7 @@
    ],
    [
     7830,
-    8640
+    8655
    ],
    [
     9270,
@@ -93937,8 +94104,8 @@
    "lng": 4.85674
   },
   "horaires_osm": "Oct-Mar 09:00-17:00; Apr-Sep 09:00-18:00",
-  "horaires_texte": "Ouvert toute l'année, tous les jours. D'oct. à mars : 9h-17h (les serres jusqu'à 16h30) D'avril à sept. : 9h-18h (les serres jusqu'à 17h30, fermeture dim. à 17h.). Le jardin alpin : de mars à oct. : 9h-11h30.",
-  "site_web": "http://www.jardin-botanique-lyon.com",
+  "horaires_texte": null,
+  "site_web": "https://izi.travel/fr/search/jardin%20botanique%20de%20lyon",
   "instagram": null,
   "telephone": "04 72 69 47 78",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+botanique+du+parc+de+la+T%C3%AAte+d'Or+Parc+de+la+t%C3%AAte+d'or%2C+69006+Lyon",
@@ -93961,7 +94128,7 @@
     "date": "2026-04-25"
    }
   ],
-  "date_maj": "2025-07-14",
+  "date_maj": "2026-04-25",
   "visite": {
    "priorite": 2,
    "duree_min": 60,
@@ -101380,6 +101547,10 @@
    "url": "https://www.openstreetmap.org/node/1683865724",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2024-06-01",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50280580700018"
   }
  },
  {
@@ -101597,6 +101768,10 @@
    "url": "https://www.openstreetmap.org/node/1720469503",
    "date": "2026-07-01",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://laboulangeriedemarius.fr",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -102078,6 +102253,10 @@
    "url": "https://www.openstreetmap.org/node/1975395645",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2025-02-25",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84787534100020"
   }
  },
  {
@@ -103474,6 +103653,10 @@
    "url": "https://www.openstreetmap.org/node/2127077806",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2024-01-01",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84231755400017"
   }
  },
  {
@@ -104316,6 +104499,10 @@
    "url": "https://www.openstreetmap.org/node/2433758779",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.leperepenard.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -104605,6 +104792,10 @@
    "url": "https://www.openstreetmap.org/node/2461669167",
    "date": "2021-05-20",
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2026-04-20",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95214350100015"
   }
  },
  {
@@ -106510,6 +106701,10 @@
    "url": "https://www.openstreetmap.org/node/3454821497",
    "date": "2025-06-23",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.boulangerie-achard.com/contact",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -108734,6 +108929,10 @@
    "url": "https://www.openstreetmap.org/node/4652571786",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://boulangerie-sintra-lyon.eatbu.com/?lang=fr",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -109877,6 +110076,10 @@
    "url": "https://www.openstreetmap.org/node/5598980721",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://au-vieux-petrin-lyon.eatbu.com/?lang=fr",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -111419,7 +111622,11 @@
    "date": "2026-12-25",
    "lu_le": "2026-12-25"
   },
-  "horaires_a_verifier": true
+  "horaires_a_verifier": true,
+  "fermeture_signalee": {
+   "date": "2026-10-10",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79798394700012"
+  }
  },
  {
   "id": "node-6280521001",
@@ -112298,6 +112505,10 @@
    "url": "https://www.openstreetmap.org/node/6593265155",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2026-02-26",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38248830200029"
   }
  },
  {
@@ -113553,6 +113764,10 @@
    "url": "https://www.openstreetmap.org/node/6939925999",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.nicolashennemann.com",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -116541,6 +116756,10 @@
    "url": "https://www.openstreetmap.org/node/7382755586",
    "date": "2025-11-17",
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2026-07-24",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75120883600013"
   }
  },
  {
@@ -117077,6 +117296,10 @@
    "url": "https://www.openstreetmap.org/node/7529635965",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.boulangerie-pralus.com/nos-boutiques/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -119854,6 +120077,10 @@
    "url": "https://www.openstreetmap.org/node/8895151928",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.lamiecaline.com/boutiques/lyon-terreaux/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -122835,7 +123062,8 @@
    "url": "https://www.openstreetmap.org/node/12270584501",
    "date": null,
    "lu_le": "2026-12-24"
-  }
+  },
+  "site_masque": "a-vendre"
  },
  {
   "id": "node-12284903895",
@@ -131904,7 +132132,7 @@
    "lng": 4.820488
   },
   "horaires_osm": "Tu-Fr 11:00-18:00; Sa-Su 10:00-18:00; Jan 01,May 01,Dec 25 off",
-  "horaires_texte": null,
+  "horaires_texte": "Toute l'année le mardi, mercredi, jeudi et vendredi de 11h à 18h. Les week-ends de 10h à 18h. Fermetures exceptionnelles les 1er janvier, 1er mai et 25 décembre. Musée : du mardi au vendredi de 11h à 18h, samedi et dimanche de 10h à 18h. En période de canicule, le musée est ouvert de 9h à 18h, du mardi au vendredi. De 10h à 18h samedi et dimanche. Théâtres : tous les jours du 1er mai au 30 sept. de 7h à 21h / du 1er oct. au 30 avr. de 7h à 19h.",
   "site_web": "https://lugdunum.grandlyon.com/fr/",
   "instagram": "https://www.instagram.com/lugdunummtr/",
   "telephone": "04 72 38 49 30",
@@ -132316,10 +132544,10 @@
    ]
   ],
   "horaires_source": {
-   "nom": "visiterlyon.com",
-   "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/l-antiquaille-espace-culturel-du-christianisme-a-lyon",
-   "date": "2026-12-24",
-   "lu_le": "2026-12-24"
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/6126712437",
+   "date": null,
+   "lu_le": "2026-12-25"
   },
   "guides": []
  },
@@ -134419,7 +134647,7 @@
   "horaires_texte": "Ouverture le mercredi de 13h30 à 17h. Le samedi et dimanche de 10h30 à 18h. Vacances de Toussaint : Tous les jours de 10h30 à 18h. Vacances de Noël, hiver, printemps : Tous les jours de 10h30 à 18h. Vacances d’été (jusqu’au 3 août) : Tous les jours de 10h30 à 18h. Fermeture annuelle du lundi 4 août au Lundi 30 septembre Fermeture jours féries : 1er janvier, 1er mai, 14 juillet et 25 décembre.",
   "site_web": "http://www.planetariumvv.com",
   "instagram": null,
-  "telephone": "04 78 79 50 10",
+  "telephone": "04 78 79 50 13",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Plan%C3%A9tarium+de+Vaulx-en-Velin+Place+de+la+Nation%2C+69120+Vaulx-en-Velin",
   "acces_fauteuil": null,
   "description": null,
@@ -135113,7 +135341,7 @@
    ],
    [
     3480,
-    4320
+    4620
    ],
    [
     4920,
@@ -135125,7 +135353,7 @@
    ],
    [
     7800,
-    8640
+    8985
    ],
    [
     9240,
@@ -135216,6 +135444,10 @@
    "url": "https://www.openstreetmap.org/node/954750657",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://pizzeria-ristorante-damario-villeurbanne.eatbu.com/?lang=fr",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -136837,6 +137069,10 @@
    "url": "https://www.openstreetmap.org/node/2297038052",
    "date": "2026-12-17",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://le-shimla.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -138300,7 +138536,7 @@
    ],
    [
     7710,
-    8640
+    8760
    ],
    [
     9180,
@@ -138696,6 +138932,10 @@
    "url": "https://www.openstreetmap.org/node/6012811008",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.oscar-lespuces.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -138878,6 +139118,10 @@
    "url": "https://www.openstreetmap.org/node/6291117572",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.lefilanthrope.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -139210,6 +139454,10 @@
    "url": "https://www.openstreetmap.org/node/6765957596",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://lartisanburger.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -141549,6 +141797,10 @@
    "url": "https://www.openstreetmap.org/node/13032217748",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2025-12-01",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91253290000020"
   }
  },
  {
@@ -141978,11 +142230,11 @@
    ],
    [
     6480,
-    7200
+    7260
    ],
    [
     8220,
-    8640
+    8700
    ],
    [
     9330,
@@ -151829,6 +152081,10 @@
    "url": "https://www.openstreetmap.org/node/3628175955",
    "date": "2023-04-11",
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2025-12-03",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53337966500011"
   }
  },
  {
@@ -156523,7 +156779,7 @@
   "horaires_texte": "Billetterie ouverte du mar. au ven. de 14h00 à 19h, sam. de 15h00 à 19h (uniquement lorsqu'il y a spectacle) Fermé les jours fériés.",
   "site_web": "http://www.tnp-villeurbanne.com",
   "instagram": "https://www.instagram.com/tnp_villeurbanne/",
-  "telephone": "04 78 03 30 30",
+  "telephone": "04 78 03 30 00",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Th%C3%A9%C3%A2tre+National+Populaire+%28TNP%29+8+place+Lazare-Goujon%2C+69100+Villeurbanne",
   "acces_fauteuil": null,
   "description": "Entrez dans un théâtre de création placé sous le signe de la transmission et de l’éducation. Un théâtre poétique profondément ancré dans son territoire.",

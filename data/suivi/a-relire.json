@@ -1,21 +1,766 @@
 [
  {
+  "slug": "alebrije",
+  "nom": "Alebrije",
+  "genre": "lien",
+  "motif": "son site est vide : « Index of / Index of / »",
+  "url": "https://alebrijelyon.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "amorino",
+  "nom": "Amorino",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Th,Su 12:00-23:00; Fr-Sa 12:00-23:30 », son site dit « Mo-Fr 13:00-19:00; Sa,Su 12:30-23:00 »",
+  "url": "https://www.amorino.com/stores/lyon-vieux-lyon",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "au-vieux-petrin",
+  "nom": "Au Vieux Pétrin",
+  "genre": "horaires",
+  "motif": "affiche « Tu-Sa 05:00-19:30; Su 05:00-14:00; PH 05:00-14:00 », son site dit « Tu-Sa 06:00-19:00; Su 05:30-15:00 »",
+  "url": "https://au-vieux-petrin-lyon.eatbu.com/?lang=fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "bartholome",
+  "nom": "Bartholomé",
+  "genre": "horaires",
+  "motif": "affiche « Tu-Fr 10:00-14:00; Sa 10:00-15:00 », son site dit « Mo-Fr 10:00-14:00; Sa,Su 10:00-15:00 »",
+  "url": "https://www.bartholomelyon.fr",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "becbec",
+  "nom": "Becbec",
+  "genre": "horaires",
+  "motif": "affiche « Tu-We 08:00-18:00; Sa 09:30-14:30; Th-Fr 08:00-23:00 », son site dit « Mo 08:00-14:30; Tu,We 08:00-17:30; Th,Fr 08:00-23:00; Sa 09:30-14:30 »",
+  "url": "https://becbec.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "best-bagel-lyon-lumiere",
+  "nom": "Best Bagel Lyon Lumière",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Th 11:30-22:00; Fr,Sa 11:30-22:30; Su off », son site dit « Mo-Th,Sa,Su 11:30-22:00; Fr 11:30-22:30 »",
+  "url": "https://www.bestbagels.fr/restaurant/lyon-lumiere/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "blonde-ou-brune",
+  "nom": "Blonde Ou Brune",
+  "genre": "horaires",
+  "motif": "affiche « Tu,We 17:00-23:30, Th,Fr 17:00-01:00, Sa 17:00-01:00 », son site dit « Mo 18:00-24:00; Tu-Fr 17:00-01:00; Sa 16:00-01:00 »",
+  "url": "https://www.boblyon.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "bombsquad-lyon-action-game-en-plein-centre-ville",
+  "nom": "Bombsquad Lyon : Action Game en plein centre-ville",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 10:00-22:00 », son site dit « Mo,Tu 12:00-22:30; We-Su 10:00-22:30 »",
+  "url": "https://lyon.bombsquad.games/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "boulangerie-achard",
+  "nom": "Boulangerie Achard",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Sa 05:30-20:00; Su 06:00-14:00 », son site dit « Mo-Fr 06:00-19:30; Sa,Su 06:00-14:00 »",
+  "url": "https://www.boulangerie-achard.com/contact",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "boulangerie-de-marius",
+  "nom": "Boulangerie de Marius",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Sa 07:00-19:00 », son site dit « Tu-Sa 07:00-19:00 »",
+  "url": "https://laboulangeriedemarius.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "boulangerie-sintra",
+  "nom": "Boulangerie Sintra",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Fr 06:30-19:30; Sa 07:00-14:00 », son site dit « Mo-Fr 06:30-19:30; Sa,Su 07:00-13:00 »",
+  "url": "https://boulangerie-sintra-lyon.eatbu.com/?lang=fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "bufe",
+  "nom": "Büfe",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2026-04-13, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89403709200026",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "cafe-de-la-soie",
+  "nom": "Café de la Soie",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2026-09-14, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83045373400022",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "cafe-du-gros-caillou",
+  "nom": "Café du Gros Caillou",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 09:30-00:30 », son site dit « We,Th,Su 09:00-00:30; Fr,Sa 09:00-01:00 »",
+  "url": "https://cafedugroscaillou.eatbu.com/?lang=fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "catherine-mainguy",
+  "nom": "Catherine Mainguy",
+  "genre": "horaires",
+  "motif": "affiche « Tu,Fr 10:00-18:00; We,Th 10:00-19:00; Sa 14:00-19:00 », son site dit « Tu-Sa 14:00-19:00 »",
+  "url": "https://www.catherine-mainguy.fr/contact/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "cedrats",
+  "nom": "CEDRATS",
+  "genre": "lien",
+  "motif": "son site renvoie vers alltravelguides.online",
+  "url": "http://www.cedrats.org",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "chef",
+  "nom": "Chëf",
+  "genre": "lien",
+  "motif": "son nom de domaine est à vendre ou en attente",
+  "url": "https://www.chefberliner.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "chef-berliner-kebap",
+  "nom": "CHËF Berliner Kebap",
+  "genre": "lien",
+  "motif": "son nom de domaine est à vendre ou en attente",
+  "url": "https://www.chefberliner.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "choc-hotelo",
+  "nom": "Choc'Hotelo",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 14:00-20:00 », son site dit « Mo-Su 14:00-19:00 »",
+  "url": "https://groupe-hotelo.com/chochotelo/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "city-food",
+  "nom": "City Food",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 11:00-23:00 », son site dit « Mo-Su 10:00-23:00 »",
+  "url": "https://city-food-restaurant-lyon.eatbu.com/?lang=fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "club-104",
+  "nom": "Club 104",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2026-10-29, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99311626800018",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "cobalt",
+  "nom": "Cobalt",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 11:00-19:00 », son site dit « Mo-Sa 11:00-19:00 »",
+  "url": "https://boutique-cobalt.fr/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "comptoir-simone",
+  "nom": "Comptoir Simone",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://www.comptoir-simone.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "conflutime",
+  "nom": "Conflutime",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Fr 10:00-23:30; Sa 15:00-23:30 », son site dit « Mo-Fr 10:00-24:00; Sa 15:00-01:00 »",
+  "url": "https://conflutime.fr/contact-2/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "domino-s-2",
+  "nom": "Domino's",
+  "genre": "horaires",
+  "motif": "affiche « Su-Th 11:30-14:00,18:00-22:30; Fr-Sa 11:30-14:30,18:00-23:00 », son site dit « Mo-Fr 11:00-15:00,17:00-01:00; Sa,Su 11:00-01:00 »",
+  "url": "https://www.dominos.fr/magasin/lyon-8-mermoz_69008",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "el-sombrero",
+  "nom": "El Sombrero",
+  "genre": "horaires",
+  "motif": "affiche « Mo 19:00-23:00, Tu-Sa 12:00-14:00,19:00-24:00 », son site dit « Tu-Fr 19:00-23:00; Sa 12:00-14:00,19:00-23:00 »",
+  "url": "https://www.restaurants-elsombrero.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "elephant-castle",
+  "nom": "Elephant and Castle",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Th 15:30-01:00; Fr 12:00-01:00; Sa-Su 10:00-01:00 », son site dit « Mo-We 11:00-24:00; Th,Fr 11:00-01:00; Sa 10:00-01:00; Su 10:00-24:00 »",
+  "url": "https://www.elephantandcastlepub.fr/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "equilibres-cafe",
+  "nom": "Équilibres Café",
+  "genre": "horaires",
+  "motif": "affiche « We-Sa 10:30-17:30; Su 10:30-15:30 », son site dit « We-Fr 09:30-17:00; Sa 09:30-17:30; Su 09:30-16:00 »",
+  "url": "https://equilibres-cafe.fr/contact/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "falcone-le-bar",
+  "nom": "Falcone - Le Bar",
+  "genre": "horaires",
+  "motif": "affiche « Tu-Sa 18:00-01:00 », son site dit « Tu-Sa 16:00-24:00 »",
+  "url": "https://lebar.restaurantfalcone.com/#diapo-acc",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "fashion-club",
+  "nom": "Fashion Club",
+  "genre": "lien",
+  "motif": "son nom de domaine est à vendre ou en attente",
+  "url": "https://www.fashionclub.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "fresco",
+  "nom": "Fresco",
+  "genre": "horaires",
+  "motif": "affiche « We-Th 13:00-19:00; Sa 13:00-20:00; Su 13:00-19:00 », son site dit « We-Su 13:00-19:00 »",
+  "url": "https://unicoglacier.com/fr#boutiques",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "fruisy-garibaldi",
+  "nom": "Fruisy Garibaldi",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://fruisy.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "game-in-lyon",
+  "nom": "Game in Lyon",
+  "genre": "horaires",
+  "motif": "affiche « Tu-Fr 15:00-22:00; Sa 13:00-22:00; Su 13:00-19:00; Aug 01-Aug 24 off », son site dit « Tu,Th,Fr 15:00-22:00, We 14:00-22:00, Sa 13:00-22:00, Su 13:00-19:00 »",
+  "url": "https://gameinlyon.fr/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "house-of-bears",
+  "nom": "House of Bears",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Sa 13:00-01:00 », son site dit « Tu-Sa 16:00-01:00; Su 16:00-23:30 »",
+  "url": "https://www.house-of-bears.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "imaginarium-game",
+  "nom": "Imaginarium Game",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 10:00-00:00; Sa 09:30-02:00; Su 09:30-22:00 », son site dit « Mo-Th 09:30-24:00; Fr,Sa 09:30-02:00; Su 09:30-22:00 »",
+  "url": "https://www.imaginariumgame.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "intensifit",
+  "nom": "Intensifit",
+  "genre": "lien",
+  "motif": "son site ne parle plus du lieu : « Site en construction Site en construction »",
+  "url": "http://www.intensifit.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "jobaar",
+  "nom": "Jobaar",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 11:00-01:00 », son site dit « Tu,We 17:00-01:00; Th-Sa 17:00-03:00 »",
+  "url": "https://jobaar.fr/contact/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "king-arthur",
+  "nom": "King Arthur",
+  "genre": "horaires",
+  "motif": "affiche « Mo-We 16:00-01:00, Th-Sa 16:00-02:00, Su 13:00-24:00 », son site dit « Mo-We 16:00-01:00; Th,Fr 16:00-02:00; Sa 13:00-02:00; Su 13:00-24:00 »",
+  "url": "https://www.kingarthur.fr/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "kozy-brunch",
+  "nom": "Kozy Brunch",
+  "genre": "horaires",
+  "motif": "affiche « Mo,We-Su 10:00-19:00 », son site dit « Mo,We-Fr 10:00-19:00; Sa,Su 09:00-19:00 »",
+  "url": "https://www.kozybrunch.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "l-abri-du-dragon",
+  "nom": "L’abri du dragon",
+  "genre": "horaires",
+  "motif": "affiche « Mo 18:30-22:30; Tu-Th 11:00-14:30,19:00-22:30; Fr 11:00-14:30,19:00-23:00; Sa 11:00-15:00,19:00-23:00; Su 12:00-15:00 », son site dit « Mo 18:45-22:30; Tu,Th 12:00-14:00,18:45-22:30; We 12:00-14:01,18:45-21:30; Fr 12:00-14:00,19:00-23:00; Sa 12:00-14:30,19:00-23:00; Su 12:00-14:30 »",
+  "url": "https://www.labridudragon.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "la-maison-m",
+  "nom": "La Maison Mère (MM)",
+  "genre": "horaires",
+  "motif": "affiche « We-Sa 19:30-04:00 », son site dit « We-Sa 22:00-04:00 »",
+  "url": "https://mmlyon.com/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "la-mie-caline",
+  "nom": "La Mie Câline",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Sa 07:30-20:00; Su 09:00-19:00 », son site dit « Mo-Su 07:30-20:30 »",
+  "url": "https://www.lamiecaline.com/boutiques/lyon-terreaux/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "lart-isan-burger",
+  "nom": "Lart’isan Burger",
+  "genre": "horaires",
+  "motif": "affiche « Su-Th 11:45-14:45, 18:00-22:30; Fr 18:00-23:30; Sa 11:45-14:45, 18:00-23:30 », son site dit « Mo-Th 11:45-13:45,18:00-22:30; Fr 18:00-23:30; Sa 11:45-13:45,18:00-23:30; Su 18:00-22:30 »",
+  "url": "https://lartisanburger.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-bieristan",
+  "nom": "Le Bieristan",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://www.bieristan.fr",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "le-centsept",
+  "nom": "Le Centsept",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://www.lecentsept.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-comptoir-phenix",
+  "nom": "Le Comptoir Phénix",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Fr 06:00-14:00; Sa,Su 06:00-10:00 », son site dit « Mo-Fr 12:00-16:00 »",
+  "url": "https://comptoirphenix.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-duke",
+  "nom": "Le Duke",
+  "genre": "lien",
+  "motif": "son site est vide : « Coming Soon »",
+  "url": "https://ledukeburger.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-filanthrope",
+  "nom": "Le Filanthrope",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 11:00-00:30 », son site dit « Mo 17:00-22:00; Tu 12:00-13:45,17:00-24:00; We-Sa 11:00-24:00; Su 11:00-22:00 »",
+  "url": "https://www.lefilanthrope.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-fournil-de-l-opera",
+  "nom": "Le Fournil de l'Opéra",
+  "genre": "lien",
+  "motif": "son site ne parle plus du lieu : « Maison Kayser Maison Kayser »",
+  "url": "http://www.maison-kayser.com",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-fournil-de-l-opera-eric-kayzer",
+  "nom": "Le Fournil de l'Opéra - Eric Kayzer",
+  "genre": "lien",
+  "motif": "son site ne parle plus du lieu : « Maison Kayser Maison Kayser »",
+  "url": "https://www.maison-kayser.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-grisbi",
+  "nom": "Le Grisbi",
+  "genre": "horaires",
+  "motif": "affiche « Tu-Sa 19:00-01:00 », son site dit « Tu-Sa 18:00-01:00 »",
+  "url": "https://legrisbi.fr",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "le-pere-penard",
+  "nom": "Le Père Penard",
+  "genre": "horaires",
+  "motif": "affiche « Sa 10:00-19:00; Su 10:00-13:00, 15:00-19:00; Mo, We-Fr 10:00-12:00, 14:00-19:00; Tu 14:00-19:00 », son site dit « Mo,We-Fr 10:00-12:00,14:00-19:00; Tu,Su 14:00-19:00; Sa 10:00-19:00 »",
+  "url": "https://www.leperepenard.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-petit-musee-du-vin",
+  "nom": "Le Petit Musée du Vin",
+  "genre": "horaires",
+  "motif": "affiche « Th-Su 10:00-19:00 », son site dit « Th,Fr 15:00-21:00; Sa 11:00-21:00; Su 14:00-19:00 »",
+  "url": "https://lepetitmuseeduvin.com/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "le-rancard",
+  "nom": "Le Rancard",
+  "genre": "horaires",
+  "motif": "affiche « Mo, We-Sa 10:00-19:00; Su 10:00-17:00, Tu off », son site dit « Mo-Fr 09:00-18:30; Sa,Su 10:00-17:30 »",
+  "url": "https://lerancard.com/fr",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "le-shimla",
+  "nom": "Le Shimla",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Th 12:00-22:00; Fr 19:00-22:00; Sa 12:00-14:00,19:00-22:30 », son site dit « Mo-Th 12:00-14:00,19:00-22:30; Fr 19:00-23:00; Sa 12:00-14:00,19:00-23:00 »",
+  "url": "https://le-shimla.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-textile-lab",
+  "nom": "Le Textile Lab",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2025-04-10, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84761817000033",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "le-wanderlust",
+  "nom": "Wanderlust Lyon",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://www.wanderlust-lyon.com/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "les-4-chemins",
+  "nom": "Les 4 Chemins",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2025-07-30, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82020096200018",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "librairie-tawhid",
+  "nom": "Librairie Tawhid",
+  "genre": "lien",
+  "motif": "son nom de domaine est à vendre ou en attente",
+  "url": "https://librairie-tawhid.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "like-an-elephant",
+  "nom": "Like An Elephant",
+  "genre": "horaires",
+  "motif": "affiche « Tu 19:00-22:00; We-Sa 12:00-14:00,19:00-22:30; Su 12:00-15:00 », son site dit « Tu-Th 19:00-23:00; Fr 12:00-14:30,19:00-23:00; Sa 12:00-15:00,19:00-23:00; Su 12:00-15:00 »",
+  "url": "https://www.restaurantlikeanelephant.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "loqua",
+  "nom": "Loqua",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Fr 08:30-14:30,17:00-21:00 », son site dit « Mo-Fr 08:30-20:30; Sa 12:00-18:00 »",
+  "url": "https://loqua.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "maison-de-l-economie-circulaire",
+  "nom": "Maison de l'Économie Circulaire",
+  "genre": "lien",
+  "motif": "son site ne parle plus du lieu : « ON BOUGE …. »",
+  "url": "https://lamaisondeleconomiecirculaire.wordpress.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "maison-villemanzy",
+  "nom": "Maison Villemanzy",
+  "genre": "lien",
+  "motif": "son site renvoie vers penandpension.com",
+  "url": "http://www.maison-villemanzy.com",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "micro-sillon",
+  "nom": "Micro Sillon",
+  "genre": "horaires",
+  "motif": "affiche « Mo,Th 16:00-24:00 », son site dit « Mo,Th,Fr 17:00-24:00; Sa,Su 12:00-24:00 »",
+  "url": "https://www.microsillon-cave.fr/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "modulo",
+  "nom": "Modulo",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 12:00-01:00; 2026 Dec 21-2026 Dec 30 off », son site dit « Mo-We 10:00-24:00; Th,Fr 10:00-01:00; Sa 09:00-01:00; Su 09:00-19:00 »",
+  "url": "https://www.restaurant-modulo.fr/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "montchat-sushi",
+  "nom": "Montchat Sushi",
+  "genre": "lien",
+  "motif": "son site ne parle plus du lieu : « Site en construction Site en construction »",
+  "url": "http://www.montchat-sushi.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "nicolas-hennemann",
+  "nom": "Nicolas Hennemann",
+  "genre": "horaires",
+  "motif": "affiche « Su-Tu 09:00-12:00,13:00-18:00; We 09:00-12:00,13:00-19:00; Th-Sa 09:00-19:00 », son site dit « Tu-Sa 08:30-18:30 »",
+  "url": "https://www.nicolashennemann.com",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "nihon-sushi",
+  "nom": "Nihon Sushi",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 11:30-14:30,18:00-22:30 », son site dit « Mo-Fr 12:00-14:30,19:00-22:30; Sa 12:00-15:00,19:00-23:00 »",
+  "url": "https://nihonsushi.fr/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "nutopia-lyon",
+  "nom": "Nutopia Lyon",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2025-08-27, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90225495200028",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "octobre",
+  "nom": "Octobre",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2026-09-14, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98299957500011",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "oscar-les-puces-du-canal",
+  "nom": "OSCAR - Les Puces du Canal",
+  "genre": "horaires",
+  "motif": "affiche « Tu-Fr 12:00-15:00; Th 10:00-15:00; Su 08:00-16:00 », son site dit « Mo-Fr,Su 08:00-16:00 »",
+  "url": "https://www.oscar-lespuces.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "palm",
+  "nom": "Palm",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://www.palmrestaurant.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "pasta-e-pizza",
+  "nom": "Pasta e pizza",
+  "genre": "lien",
+  "motif": "son site est vide : « Welcome to nginx! Welcome to nginx! »",
+  "url": "https://pastaepizza.fr/fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "patchwork-cafe",
+  "nom": "Patchwork Café",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Sa 10:30-23:00; We-Fr 10:30-24:00 », son site dit « Mo,Tu 11:00-23:00; We-Fr 11:00-24:00 »",
+  "url": "https://www.patchwork-cafe.com/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "pimprenelle-salon-de-the",
+  "nom": "Pimprenelle - Salon de Thé",
+  "genre": "horaires",
+  "motif": "affiche « We-Mo 08:30-18:30 », son site dit « Mo-Su 08:00-19:00 »",
+  "url": "https://restaurant-pimprenelle.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "pizza-pippo",
+  "nom": "Pizza Pippo",
+  "genre": "lien",
+  "motif": "son nom de domaine est à vendre ou en attente",
+  "url": "http://www.pizzapippo.com/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "pizzeria-da-mario",
+  "nom": "Pizzeria da Mario",
+  "genre": "horaires",
+  "motif": "affiche « Tu-Sa 12:00-14:00, Th-Sa 19:00-22:00 », son site dit « Tu,Th 11:30-13:30; We,Sa 11:30-13:30,18:30-21:30; Fr 11:30-14:00,18:30-21:30 »",
+  "url": "https://pizzeria-ristorante-damario-villeurbanne.eatbu.com/?lang=fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "pop-and-wine",
+  "nom": "Pop and Wine",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://popandwine.fr",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "pralus-la-boulangerie",
+  "nom": "Pralus La Boulangerie",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Sa 08:00-19:00; Su 08:00-15:00 », son site dit « Tu-Sa 08:00-19:00; Su 08:00-15:00 »",
+  "url": "https://www.boulangerie-pralus.com/nos-boutiques/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "ravioli-gourmet",
+  "nom": "Ravioli Gourmet",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Fr 10:00-14:30,17:00-20:00; Sa,Su 10:00-13:30 », son site dit « Mo-Sa 10:00-14:30,16:00-19:00 »",
+  "url": "https://ravioli-gourmet.metro.rest/?lang=fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "rituel-sport-club",
+  "nom": "Rituel Sport Club",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Sa 10:00-19:00 », son site dit « Monday 06:00-23:00, Tuesday 06:00-23:00, Wednesday 06:00-23:00, Thursday 06:00-23:00, Friday 06:00-23:00, Saturday 06:00-23:00, Sunday 06:00-23:00 »",
+  "url": "https://rituel-sportclub.fr/salle-de-sport/lyon2-cordeliers/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "tapas-moove",
+  "nom": "Tapas & Moove",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2026-02-26, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87951737300012",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "tee-time",
+  "nom": "Tee Time",
+  "genre": "horaires",
+  "motif": "affiche « Tu,We 10:00-22:00; Th-Sa 10:00-23:00; Mo 16:00-22:00 », son site dit « Tuesday,Wednesday 09:00-22:00, Thursday,Friday,Saturday 09:00-23:00, Sunday 13:00-20:00 »",
+  "url": "https://itsteetime.golf",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "terra-d-italia",
+  "nom": "Terra d'Italia",
+  "genre": "horaires",
+  "motif": "affiche « We-Fr 11:30-14:30,19:00-22:30; Sa 11:00-23:00; Su 11:00-19:00 », son site dit « Tu-Sa 12:00-22:30 »",
+  "url": "https://www.terra-ditalia.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "thai-suois",
+  "nom": "Thai Suois",
+  "genre": "horaires",
+  "motif": "affiche « Mo-Su 11:45-14:30,19:00-22:30 », son site dit « Mo-Su 11:00-14:30,18:00-23:00 »",
+  "url": "http://thaisuois.free.fr/plan.html",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "the-holy-hop-beer-spa",
+  "nom": "The Holy Hop- Beer Spa",
+  "genre": "horaires",
+  "motif": "affiche « Mo,Th,Su 11:00-21:00; We 16:00-21:00; Fr,Sa 11:00-22:00 », son site dit « Mo,Th 11:00-20:00; We 16:00-20:00; Fr,Sa 11:00-21:30; Su 11:00-21:00 »",
+  "url": "https://theholyhop.com/contact/",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "vertige-x",
+  "nom": "Vertige X",
+  "genre": "lien",
+  "motif": "le certificat de son site n'est pas valable : le navigateur affiche une alerte",
+  "url": "https://www.vertige-strip.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "virtual-room",
+  "nom": "Virtual-Room",
+  "genre": "horaires",
+  "motif": "affiche « Mo 13:00-20:30; Tu-Fr 10:00-21:15; Sa 10:00-22:30; Su 10:00-18:45 », son site dit « Mo-Th,Su 10:00-22:00; Fr,Sa 10:00-23:00 »",
+  "url": "https://lyon.virtual-room.com/contact/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "wereso-lyon",
+  "nom": "weréso Lyon",
+  "genre": "lien",
+  "motif": "son nom de domaine est à vendre ou en attente",
+  "url": "http://wereso-lyon.fr",
+  "depuis": "2026-12-25"
+ },
+ {
+  "slug": "xs-bar",
+  "nom": "XS BAR",
+  "genre": "horaires",
+  "motif": "affiche « 16:00-03:00 », son site dit « Mo-Th,Su 16:00-03:00; Fr,Sa 16:00-04:00 »",
+  "url": "https://xs-bar.fr/",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
+  "slug": "zeitgeist-cafe",
+  "nom": "Zeitgeist Café",
+  "genre": "horaires",
+  "motif": "affiche « We-Su 09:00-18:00 », son site dit « Mo-Su 09:00-18:00 »",
+  "url": "https://zeitgeist-cafe.com",
+  "depuis": "2026-12-25",
+  "montree": true
+ },
+ {
   "slug": "bangkok-factory",
   "nom": "Bangkok Factory",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2025-12-01, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91253290000020",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "barum",
-  "nom": "Barum",
-  "motif": "son site renvoie vers www.zucca.fr",
-  "url": "https://www.barum-lyon.fr/",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "boulangerie-du-grand-lyon",
   "nom": "Boulangerie du Grand Lyon",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2025-02-25, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84787534100020",
   "depuis": "2026-12-24"
@@ -23,76 +768,23 @@
  {
   "slug": "boulangerie-saint-cyr",
   "nom": "Boulangerie Saint-Cyr",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2024-01-01, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/84231755400017",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "casa-nobile-gerland",
-  "nom": "Casa Nobile Gerland",
-  "motif": "son site renvoie vers groupenobile.fr",
-  "url": "https://www.casanobile.fr/",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "chez-antonin",
-  "nom": "Chez Antonin",
-  "motif": "son site renvoie vers chezantonin.com",
-  "url": "https://www.chez-antonin.fr/",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "chez-louis",
   "nom": "Chez Louis",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2025-12-03, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53337966500011",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "domino-s-2",
-  "nom": "Domino's",
-  "motif": "fermé au registre des entreprises depuis le 2024-10-31, toujours présent dans OpenStreetMap",
-  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/43300552700067",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "eglise-notre-dame-saint-vincent",
-  "nom": "Eglise Notre Dame Saint Vincent",
-  "motif": "son site renvoie vers messes.info",
-  "url": "http://egliseinfo.catholique.fr",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "eglise-saint-georges",
-  "nom": "Eglise Saint Georges",
-  "motif": "son site renvoie vers messes.info",
-  "url": "http://egliseinfo.catholique.fr",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "eglise-saint-paul-chapelle-sainte-marguerite",
-  "nom": "Eglise Saint Paul - Chapelle Sainte Marguerite",
-  "motif": "son site renvoie vers messes.info",
-  "url": "http://egliseinfo.catholique.fr",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "eglise-saint-pothin",
-  "nom": "Eglise Saint Pothin",
-  "motif": "son site renvoie vers messes.info",
-  "url": "http://egliseinfo.catholique.fr",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "eglise-sainte-anne-de-menival",
-  "nom": "Eglise Sainte Anne de Ménival",
-  "motif": "son site renvoie vers messes.info",
-  "url": "http://egliseinfo.catholique.fr",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "flam-s-lyon",
   "nom": "Flam's Lyon",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-03-10, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39822572200014",
   "depuis": "2026-12-24"
@@ -100,41 +792,15 @@
  {
   "slug": "green-lab",
   "nom": "Green Lab",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-09-18, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89798277300011",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "halle-tony-garnier",
-  "nom": "Halle Tony Garnier",
-  "motif": "son site renvoie vers www.htg.fr",
-  "url": "https://www.halle-tony-garnier.fr/",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "immersia",
-  "nom": "Immersia",
-  "motif": "son site renvoie vers immersia-experience.com",
-  "url": "https://echo-univers.com/",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "la-bascule",
-  "nom": "La Bascule",
-  "motif": "son site renvoie vers all.accor.com",
-  "url": "https://bit.ly/3uxiAr2",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "la-casa-vito-morreale",
-  "nom": "La Casa Vito Morreale",
-  "motif": "fermé au registre des entreprises depuis le 2026-02-20, toujours présent dans OpenStreetMap",
-  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53822676200036",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "la-fabrik-2",
   "nom": "La Fabrik",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-04-20, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/95214350100015",
   "depuis": "2026-12-24"
@@ -142,20 +808,15 @@
  {
   "slug": "la-fabrique-givree",
   "nom": "La Fabrique Givrée",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-10-14, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/81113142400012",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "la-sucriere",
-  "nom": "La Sucrière",
-  "motif": "son site renvoie vers www.gl-lyonevents.com",
-  "url": "http://www.lasucriere-lyon.com",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "la-toque-blanche",
   "nom": "La Toque Blanche",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-02-26, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38248830200029",
   "depuis": "2026-12-24"
@@ -163,41 +824,24 @@
  {
   "slug": "le-bec-de-jazz",
   "nom": "Le Bec de Jazz",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2024-03-01, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39481530200028",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "le-carre-30",
-  "nom": "Le Carré 30",
-  "motif": "son site renvoie vers carre30.fr",
-  "url": "http://carre30lyon.free.fr/",
-  "depuis": "2026-12-24"
+  "depuis": "2026-12-24",
+  "montree": true
  },
  {
   "slug": "le-centsept",
   "nom": "Le Centsept",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-01-22, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83267104400010",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "le-jardin-botanique-du-parc-de-la-tete-d-or",
-  "nom": "Le Jardin botanique du Parc de la Tête d'Or",
-  "motif": "son site renvoie vers www.lyon.fr",
-  "url": "http://www.jardin-botanique-lyon.com",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "le-meltdown",
-  "nom": "Meltdown Lyon",
-  "motif": "fermé au registre des entreprises depuis le 2024-10-31, toujours présent dans OpenStreetMap",
-  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80921743300022",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "le-moulin-et-le-boulanger",
   "nom": "Le moulin et le boulanger",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-07-24, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/75120883600013",
   "depuis": "2026-12-24"
@@ -205,48 +849,23 @@
  {
   "slug": "les-encaves",
   "nom": "Les Encavés",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2025-07-22, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90335345600010",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "lyon-salsa-bachata",
-  "nom": "Lyon Salsa Bachata",
-  "motif": "son site renvoie vers 668cc66831766.site123.me",
-  "url": "https://lyonsalsabachata.com",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "lyon-tandoori",
-  "nom": "Lyon Tandoori",
-  "motif": "fermé au registre des entreprises depuis le 2024-10-08, toujours présent dans OpenStreetMap",
-  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83236457400018",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "milano",
   "nom": "Milano",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2025-06-30, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/49044662200030",
   "depuis": "2026-12-24"
  },
  {
-  "slug": "mini-world-lyon",
-  "nom": "Mini World Lyon",
-  "motif": "son site renvoie vers miniworldlyon.com",
-  "url": "http://miniworld-lyon.com",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "musi-quiz-lyon",
-  "nom": "Musi'Quiz Lyon",
-  "motif": "son site renvoie vers musiquiz.co",
-  "url": "https://musiquizlejeu.fr/lyon",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "ondo-vernin",
   "nom": "Ondo-Vernin",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2024-06-01, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50280580700018",
   "depuis": "2026-12-24"
@@ -254,57 +873,27 @@
  {
   "slug": "partisan-boulanger",
   "nom": "Partisan Boulanger",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2026-10-10, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/79798394700012",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "rooftop-tetedoie",
-  "nom": "Rooftop Têtedoie",
-  "motif": "son site renvoie vers tetedoie.fr",
-  "url": "http://www.tetedoie.com",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "spa-carlton-m-gallery",
-  "nom": "Spa Carlton M Gallery",
-  "motif": "son site renvoie vers mgallery.accor.com",
-  "url": "https://www.hotel-carlton-lyon.com/",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "tandoor",
-  "nom": "Tandoor",
-  "motif": "fermé au registre des entreprises depuis le 2024-10-01, toujours présent dans OpenStreetMap",
-  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50810182100017",
-  "depuis": "2026-12-24"
+  "depuis": "2026-12-24",
+  "montree": true
  },
  {
   "slug": "the-monkey-club",
   "nom": "The Monkey Club",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2024-10-18, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53948869200010",
-  "depuis": "2026-12-24"
+  "depuis": "2026-12-24",
+  "montree": true
  },
  {
   "slug": "villa-pizza",
   "nom": "Villa Pizza",
+  "genre": "fermeture",
   "motif": "fermé au registre des entreprises depuis le 2024-06-14, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/91141117100018",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "visite-du-groupama-stadium",
-  "nom": "Visite du Groupama Stadium",
-  "motif": "son site renvoie vers www.olvallee.fr",
-  "url": "http://www.groupama-stadium.com",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "xs-bar",
-  "nom": "XS BAR",
-  "motif": "fermé au registre des entreprises depuis le 2025-04-11, toujours présent dans OpenStreetMap",
-  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52457070200018",
   "depuis": "2026-12-24"
  }
 ]

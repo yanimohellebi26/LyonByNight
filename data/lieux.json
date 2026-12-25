@@ -225,6 +225,10 @@
    "url": "https://www.openstreetmap.org/node/2502529853",
    "date": "2024-06-04",
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2024-10-18",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/53948869200010"
   }
  },
  {
@@ -407,7 +411,7 @@
    ],
    [
     6360,
-    7200
+    7260
    ],
    [
     7740,
@@ -518,6 +522,10 @@
    "url": "https://www.openstreetmap.org/node/7610379739",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://legrisbi.fr",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -625,7 +633,7 @@
    ],
    [
     3990,
-    4320
+    4380
    ],
    [
     5430,
@@ -1044,7 +1052,7 @@
   "ouvertures": [
    [
     1080,
-    1440
+    1470
    ],
    [
     2460,
@@ -1410,7 +1418,7 @@
    ],
    [
     8160,
-    8640
+    8700
    ],
    [
     9660,
@@ -2437,7 +2445,7 @@
    ],
    [
     7740,
-    8640
+    8700
    ],
    [
     9180,
@@ -2648,11 +2656,11 @@
    ],
    [
     6780,
-    7200
+    7230
    ],
    [
     8100,
-    8640
+    8670
    ],
    [
     9540,
@@ -2756,7 +2764,7 @@
    ],
    [
     8280,
-    8640
+    8700
    ],
    [
     9540,
@@ -2846,7 +2854,7 @@
    ],
    [
     7800,
-    8640
+    8700
    ],
    [
     9480,
@@ -2956,11 +2964,11 @@
    ],
    [
     6240,
-    7200
+    7260
    ],
    [
     8220,
-    8640
+    8700
    ],
    [
     9345,
@@ -3059,7 +3067,7 @@
    ],
    [
     6360,
-    7200
+    7260
    ],
    [
     8160,
@@ -3247,7 +3255,7 @@
    ],
    [
     3720,
-    4320
+    4380
    ],
    [
     5160,
@@ -3578,6 +3586,10 @@
    "url": "https://www.openstreetmap.org/node/7499147567",
    "date": "2026-08-05",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://xs-bar.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -6088,6 +6100,10 @@
    "url": "https://data.grandlyon.com",
    "date": "2026-12-03",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.restaurant-modulo.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -6168,7 +6184,7 @@
    ],
    [
     8040,
-    8640
+    8820
    ],
    [
     9480,
@@ -7498,7 +7514,7 @@
   },
   "horaires_osm": "Tu-Sa 20:00-01:00",
   "horaires_texte": null,
-  "site_web": "http://www.hotclubjazzlyon.com",
+  "site_web": "https://www.hotclubjazzlyon.com",
   "instagram": "https://www.instagram.com/hotclubdelyon/",
   "telephone": "04 78 39 54 74",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Hot+Club+de+Lyon+26+Rue+Lanterne%2C+69001+Lyon",
@@ -7804,6 +7820,10 @@
    "url": "https://www.openstreetmap.org/node/2913786814",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.house-of-bears.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -9186,11 +9206,11 @@
    ],
    [
     5250,
-    5760
+    5820
    ],
    [
     6480,
-    7200
+    7260
    ],
    [
     7800,
@@ -9206,6 +9226,10 @@
    "url": "https://www.openstreetmap.org/node/246746075",
    "date": "2026-10-16",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.elephantandcastlepub.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -9309,6 +9333,10 @@
    "url": "https://www.openstreetmap.org/node/1868899993",
    "date": "2026-06-01",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.kingarthur.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -9391,11 +9419,11 @@
    ],
    [
     6720,
-    7200
+    7320
    ],
    [
     8100,
-    8640
+    8760
    ],
    [
     9600,
@@ -10588,7 +10616,11 @@
   ],
   "date_maj": "2017-08-18",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2024-03-01",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/39481530200028"
+  }
  },
  {
   "id": "l4-69",
@@ -11495,7 +11527,7 @@
    ],
    [
     6300,
-    7200
+    7260
    ],
    [
     7770,
@@ -11674,7 +11706,7 @@
    ],
    [
     8220,
-    8640
+    8700
    ],
    [
     9510,
@@ -12622,7 +12654,7 @@
    ],
    [
     6360,
-    7200
+    7260
    ],
    [
     8040,
@@ -16476,7 +16508,7 @@
    ],
    [
     8100,
-    8640
+    8700
    ],
    [
     9540,
@@ -17176,6 +17208,10 @@
    "url": "https://www.openstreetmap.org/node/265783525",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2025-07-30",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82020096200018"
   }
  },
  {
@@ -17517,7 +17553,7 @@
    ],
    [
     3960,
-    4320
+    4380
    ],
    [
     5400,
@@ -17529,7 +17565,7 @@
    ],
    [
     8280,
-    8640
+    8820
    ],
    [
     9720,
@@ -17590,7 +17626,11 @@
   ],
   "date_maj": "2023-10-11",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2026-02-26",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/87951737300012"
+  }
  },
  {
   "id": "osm-node-321525535",
@@ -18605,7 +18645,7 @@
    ],
    [
     6720,
-    7200
+    7260
    ],
    [
     8040,
@@ -19138,6 +19178,10 @@
    "url": "https://www.openstreetmap.org/node/1366998920",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://cafedugroscaillou.eatbu.com/?lang=fr",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -19846,6 +19890,10 @@
    "url": "https://www.openstreetmap.org/node/1700611792",
    "date": "2025-10-13",
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2026-09-14",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/83045373400022"
   }
  },
  {
@@ -20869,15 +20917,15 @@
    ],
    [
     5340,
-    5760
+    5820
    ],
    [
     6780,
-    7200
+    7320
    ],
    [
     8160,
-    8640
+    8760
    ],
    [
     9600,
@@ -21077,7 +21125,7 @@
    ],
    [
     3840,
-    4320
+    4500
    ],
    [
     5280,
@@ -21335,7 +21383,7 @@
    ],
    [
     6240,
-    7200
+    7260
    ],
    [
     8100,
@@ -21965,7 +22013,7 @@
    ],
    [
     8220,
-    8640
+    8700
    ],
    [
     9540,
@@ -23099,7 +23147,7 @@
    ],
    [
     7680,
-    8640
+    8700
    ],
    [
     9120,
@@ -23975,7 +24023,7 @@
    ],
    [
     8250,
-    8640
+    8700
    ],
    [
     9300,
@@ -24394,7 +24442,7 @@
    ],
    [
     7830,
-    8640
+    8700
    ],
    [
     9270,
@@ -25175,6 +25223,10 @@
    "url": "https://www.openstreetmap.org/node/3093797405",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.boblyon.fr",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -27154,7 +27206,7 @@
   "ouvertures": [
    [
     570,
-    1440
+    1500
    ],
    [
     2010,
@@ -27174,7 +27226,7 @@
    ],
    [
     7770,
-    8640
+    8880
    ],
    [
     9240,
@@ -28075,7 +28127,7 @@
    ],
    [
     2400,
-    2880
+    2925
    ],
    [
     3450,
@@ -28091,7 +28143,7 @@
    ],
    [
     7770,
-    8640
+    8685
    ],
    [
     9210,
@@ -28849,7 +28901,7 @@
    ],
    [
     8220,
-    8640
+    8790
    ],
    [
     9660,
@@ -29855,6 +29907,10 @@
    "url": "https://www.openstreetmap.org/node/6376343018",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://itsteetime.golf",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -30170,7 +30226,7 @@
    ],
    [
     5460,
-    5760
+    5820
    ],
    [
     6900,
@@ -30518,6 +30574,10 @@
    "url": "https://www.openstreetmap.org/node/6710240387",
    "date": "2026-07-08",
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://lebar.restaurantfalcone.com/#diapo-acc",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -31569,11 +31629,11 @@
    ],
    [
     6390,
-    7200
+    7260
    ],
    [
     7800,
-    8640
+    8700
    ],
    [
     9180,
@@ -33734,6 +33794,10 @@
    "url": "https://www.openstreetmap.org/node/7615617419",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://conflutime.fr/contact-2/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -34677,6 +34741,10 @@
    "url": "https://www.openstreetmap.org/node/8118866901",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "fermeture_signalee": {
+   "date": "2026-09-14",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98299957500011"
   }
  },
  {
@@ -36547,7 +36615,7 @@
    ],
    [
     1980,
-    2880
+    2940
    ],
    [
     3540,
@@ -36559,11 +36627,11 @@
    ],
    [
     6420,
-    7200
+    7260
    ],
    [
     7800,
-    8640
+    8700
    ],
    [
     9240,
@@ -36956,7 +37024,7 @@
    ],
    [
     6810,
-    7200
+    7260
    ],
    [
     8190,
@@ -37606,6 +37674,10 @@
    "url": "https://www.openstreetmap.org/node/11212411784",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://jobaar.fr/contact/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -37954,7 +38026,11 @@
   ],
   "date_maj": "2025-07-08",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2025-08-27",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/90225495200028"
+  }
  },
  {
   "id": "osm-node-11377664921",
@@ -38150,7 +38226,7 @@
    ],
    [
     6480,
-    7200
+    7260
    ],
    [
     8160,
@@ -40830,7 +40906,7 @@
    "lat": 45.763336,
    "lng": 4.827312
   },
-  "horaires_osm": "Mo,Su 16:00-22:30; Tu-Th 18:00-24:00; Fr,Sa 16:00-01:00",
+  "horaires_osm": "Mo 16:00-22:30; Tu-Th 18:00-24:00; Fr-Sa 16:00-01:00; Su 16:00-22:30",
   "horaires_texte": null,
   "site_web": "https://courdesloges.com/fr/bar-lounge-lyon.html",
   "instagram": "https://www.instagram.com/courdesloges/",
@@ -40901,10 +40977,10 @@
    ]
   ],
   "horaires_source": {
-   "nom": "ONLYLYON Tourisme",
-   "url": "https://data.grandlyon.com",
-   "date": "2026-11-23",
-   "lu_le": "2026-12-24"
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/14002615063",
+   "date": null,
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -41003,7 +41079,7 @@
    ],
    [
     5460,
-    5760
+    5940
    ],
    [
     6900,
@@ -41149,7 +41225,7 @@
    ],
    [
     6780,
-    7200
+    7230
    ],
    [
     7860,
@@ -41970,6 +42046,10 @@
    "url": "https://www.openstreetmap.org/node/5387193989",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://mmlyon.com/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -42751,6 +42831,10 @@
    "url": "https://www.openstreetmap.org/node/4767263598",
    "date": null,
    "lu_le": "2026-12-24"
+  },
+  "horaires_site": {
+   "url": "https://www.microsillon-cave.fr/",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -43124,57 +43208,6 @@
   "horaires_source": null
  },
  {
-  "id": "osm-le-bosquet",
-  "nom": "Le Bosquet",
-  "slug": "le-bosquet",
-  "type": "bar",
-  "genres": [
-   "cocktails"
-  ],
-  "adresse": "32 Rue Pasteur, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.753654,
-   "lng": 4.840285
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Bosquet+32+Rue+Pasteur%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "végétal",
-   "rétro"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
-   }
-  ],
-  "sources": [],
-  "date_maj": null,
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
   "id": "osm-le-melhor",
   "nom": "Le Melhor",
   "slug": "le-melhor",
@@ -43193,7 +43226,7 @@
   "horaires_texte": "Du 01/01 au 31/12 du lundi au samedi de 18h à 1h. Fermé le dimanche.",
   "site_web": "https://sofitel.accor.com/hotel/0553/index.fr.shtml",
   "instagram": "https://www.instagram.com/sofitellyon/",
-  "telephone": "04 72 41 20 34",
+  "telephone": "04 72 41 20 20",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Melhor+20+quai+du+Docteur+Gailleton%2C+69002+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
@@ -43362,11 +43395,11 @@
    ],
    [
     6150,
-    7200
+    7290
    ],
    [
     7620,
-    8640
+    8730
    ],
    [
     9060,
@@ -43687,7 +43720,11 @@
   ],
   "date_maj": "2026-07-04",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2026-10-29",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/99311626800018"
+  }
  },
  {
   "id": "osm-le-plouf",

@@ -1,6 +1,6 @@
 {
- "genere_le": "2026-12-24T23:50:08.607Z",
- "total": 877,
+ "genere_le": "2026-12-25T10:13:44.494Z",
+ "total": 876,
  "sources": [
   {
    "id": "crous",
@@ -11,7 +11,8 @@
    "nombre": 45,
    "lu_le": "2026-12-24",
    "erreur": "réponse 404",
-   "pannes_de_suite": 3
+   "pannes_de_suite": 4,
+   "disparue": true
   },
   {
    "id": "associations",
@@ -40,11 +41,11 @@
    "nom": "LDLC ASVEL",
    "page": "https://ldlcasvel.com/calendrier/",
    "condition": "Calendrier public proposé à l'abonnement : affiche, date et salle seulement, source citée.",
-   "statut": "panne",
+   "statut": "ok",
    "nombre": 18,
-   "lu_le": "2026-12-24",
-   "erreur": "réponse 403",
-   "pannes_de_suite": 1
+   "lu_le": "2026-12-25",
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "aaa_lyon",
@@ -107,7 +108,7 @@
    "page": "https://openagenda.com/villeurbanne",
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
-   "nombre": 211,
+   "nombre": 209,
    "lu_le": "2026-12-25",
    "erreur": null,
    "pannes_de_suite": 0
@@ -118,7 +119,7 @@
    "page": "https://openagenda.com/agendas/81756682",
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
-   "nombre": 107,
+   "nombre": 106,
    "lu_le": "2026-12-25",
    "erreur": null,
    "pannes_de_suite": 0
@@ -140,7 +141,7 @@
    "page": "https://openagenda.com/agendas/1168665",
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
-   "nombre": 38,
+   "nombre": 37,
    "lu_le": "2026-12-25",
    "erreur": null,
    "pannes_de_suite": 0
@@ -151,7 +152,7 @@
    "page": "https://openagenda.com/agendas/11020791",
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
-   "nombre": 27,
+   "nombre": 26,
    "lu_le": "2026-12-25",
    "erreur": null,
    "pannes_de_suite": 0
@@ -173,7 +174,7 @@
    "page": "https://www.lyon.fr/agenda",
    "condition": "robots.txt ouvert, aucune clause d'extraction dans les mentions légales.",
    "statut": "ok",
-   "nombre": 67,
+   "nombre": 66,
    "lu_le": "2026-12-25",
    "erreur": null,
    "pannes_de_suite": 0
@@ -183,11 +184,11 @@
    "nom": "ONLYLYON Tourisme",
    "page": "https://www.visiterlyon.com/sortir/l-agenda/tous-les-evenements",
    "condition": "robots.txt ouvert, aucune clause d'extraction dans les conditions d'utilisation.",
-   "statut": "panne",
-   "nombre": 418,
-   "lu_le": "2026-12-24",
-   "erreur": "réponse 403",
-   "pannes_de_suite": 1
+   "statut": "ok",
+   "nombre": 421,
+   "lu_le": "2026-12-25",
+   "erreur": null,
+   "pannes_de_suite": 0
   }
  ]
 }
