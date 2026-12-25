@@ -50,6 +50,8 @@ test("a suggestion is checked, then opens a filled-in issue without storing anyt
   await page.getByLabel("Lieu", { exact: true }).fill("Place des Tapis");
   await page.getByLabel("Page officielle").fill("https://exemple.fr/bal");
   const [onglet] = await Promise.all([context.waitForEvent("page"), page.getByRole("button", { name: "Continuer sur GitHub" }).click()]);
+  // A new tab is empty for an instant.
+  await onglet.waitForURL("https://github.com/**");
   const url = new URL(onglet.url());
   expect(url.pathname).toMatch(/\/issues\/new$/);
   expect(url.searchParams.get("title")).toBe(`Événement : Bal folk, ${demain}`);

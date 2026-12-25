@@ -62,17 +62,16 @@ for (const theme of ["light", "dark"]) {
   test(`a venue opened on the map is readable, ${theme} theme`, async ({ page }) => {
     await page.addInitScript((value) => localStorage.setItem("lng-theme", value), theme);
     await page.goto("/fr/carte?lieu=the-monkey-club");
-    // The one of the street map: the drawn plan shows its own while the tiles load.
-    const popup = page.locator(".maplibregl-popup-content").getByTestId("map-popup");
-    await expect(popup).toContainText("The Monkey Club", { timeout: 30_000 });
-    const look = await popup.evaluate((el) => {
-      const box = el.closest(".maplibregl-popup-content")!;
+    // One card for the street map and for the drawn plan
+    const card = page.getByTestId("map-popup");
+    await expect(card).toContainText("The Monkey Club", { timeout: 30_000 });
+    const look = await card.evaluate((el) => {
       const probe = document.createElement("i");
       probe.style.background = "var(--card)";
       document.body.append(probe);
       return {
-        background: getComputedStyle(box).backgroundColor === getComputedStyle(probe).backgroundColor,
-        inside: box.scrollWidth <= box.clientWidth,
+        background: getComputedStyle(el).backgroundColor === getComputedStyle(probe).backgroundColor,
+        inside: el.scrollWidth <= el.clientWidth,
       };
     });
     expect(look).toEqual({ background: true, inside: true });
