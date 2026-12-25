@@ -12,9 +12,7 @@ import { ChatProvider } from "@/components/chat/ChatProvider";
 import { ThemeSync } from "@/components/layout/ThemeSync";
 import { ServiceWorkerRegister } from "@/components/shared/ServiceWorkerRegister";
 import { InstallPrompt } from "@/components/pwa/InstallPrompt";
-// Sofia Sans (OFL) ships with the site: the build does not depend on Google Fonts.
-import "@fontsource-variable/sofia-sans";
-import "@fontsource-variable/sofia-sans-condensed";
+import { FONTS } from "../fonts";
 import "../globals.css";
 
 const THEME_SCRIPT = `try{if(localStorage.getItem("lng-theme")==="dark")document.documentElement.classList.add("dark")}catch{}`;
@@ -48,7 +46,7 @@ export default async function LocaleLayout({
   const t = await getTranslations("common");
 
   return (
-    <html lang={locale} suppressHydrationWarning>
+    <html lang={locale} className={FONTS} suppressHydrationWarning>
       <head>
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#EDEFEE" />

@@ -91,7 +91,8 @@ export function OpenState({ lieu, className = "" }: { readonly lieu: Place; read
   const t = useTranslations("guide");
   const locale = useLocale();
   const now = useWeekMinute();
-  if (!now) return null;
+  // The server does not have the visitor's clock: the line is kept free, or the page would jump.
+  if (!now) return <span className={`inline-block ${className}`} aria-hidden="true">&nbsp;</span>;
   const status = openStatus(lieu.ouvertures, now.minute);
   // The hours of an ordinary week do not hold on the eves of Christmas and New Year.
   const today = Math.floor(now.minute / DAY);
