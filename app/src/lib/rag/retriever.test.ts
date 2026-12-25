@@ -188,7 +188,7 @@ describe("retrieveLieux", () => {
     const now = { date: "2027-01-13", minute: 15 * 60 }; // a Wednesday
     const ask = (...messages: string[]) => retrieveLieux(messages, { now });
     /** Open that day, unless the week's collection found that the hours of the place are disputed. */
-    const fits = ({ lieu, state }: { lieu: Lieu; state: string }) => state === (lieu.horaires_a_verifier ? "check" : "open");
+    const fits = ({ lieu, state }: { lieu: Lieu; state?: string }) => state === (lieu.horaires_a_verifier ? "check" : "open");
     const opensOn = (hours: Lieu["ouvertures"], day: number) =>
       hours!.some(([a, b]) => a < (day + 1) * 1440 && b > day * 1440);
 
