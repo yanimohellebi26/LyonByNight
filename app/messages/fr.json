@@ -702,7 +702,9 @@
     "without_filter": "Retirer le filtre {filter}",
     "around_station": "Autour de la station {station}, à moins de {distance}",
     "vote": "Faire voter mes amis",
-    "vote_first": "Avec les {count} premiers favoris"
+    "vote_first": "Avec les {count} premiers favoris",
+    "searching": "Recherche…",
+    "free_sessions": "{count, plural, one {# séance gratuite cette semaine, dans l'agenda} other {# séances gratuites cette semaine, dans l'agenda}}"
   },
   "visiter": {
     "title": "Visiter Lyon",

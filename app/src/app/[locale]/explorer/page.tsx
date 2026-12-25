@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Heart, Map as MapIcon, Search, SlidersHorizontal } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { FilterSheet } from "@/components/explorer/FilterSheet";
+import { FreeSessions } from "@/components/explorer/FreeSessions";
 import { NightPanel } from "@/components/explorer/NightPanel";
 import { GuideFilters, QuickFilters } from "@/components/guide/GuideFilters";
 import { PlaceTile, PlaceTileSkeletons } from "@/components/guide/PlaceTile";
@@ -40,7 +41,6 @@ const OFF = "border-input hover:bg-secondary";
 export default function ExplorerPage() {
   const t = useTranslations("guide");
   const tNav = useTranslations("nav");
-  const tCommon = useTranslations("common");
   const locale = useLocale();
 
   const state = useGuideFilters();
@@ -225,7 +225,8 @@ export default function ExplorerPage() {
         <div className="mb-2 mt-2 flex items-center justify-between gap-x-4 gap-y-2 md:mb-3 md:mt-5 md:flex-wrap">
           <p aria-live="polite">
             <span data-testid="result-count" className="font-semibold">
-              {!meta ? tCommon("loading") : t("results", { count: total })}
+              {/* A number is only said of the list on screen. */}
+              {error ? null : loading || !meta ? t("searching") : t("results", { count: total })}
             </span>
             {clearing && <span className="ml-3">{clearing}</span>}
           </p>
@@ -238,6 +239,7 @@ export default function ExplorerPage() {
             {t("on_map")}
           </Link>
         </div>
+        {filters.univers === "sport" && filters.gratuit && <FreeSessions />}
         {(meta?.ferie || meta?.veille) && (
           <p className="mb-3 border-l-4 border-signal pl-3">{t(meta.ferie ? "holiday" : "eve")}</p>
         )}

@@ -188,3 +188,53 @@ test("places put aside are taken to an outing to vote on", async ({ page }) => {
   await page.goto("/fr/sortie?lieux=nulle-part,mimo");
   await expect(page.locator("form").getByText("MIMO", { exact: true }).first()).toBeVisible();
 });
+
+test("an address the site does not have gives its own page, in its language", async ({ page }) => {
+  const answer = await page.goto("/fr/nexiste-pas");
+  expect(answer?.status()).toBe(404);
+  await expect(page.locator("html")).toHaveAttribute("lang", "fr");
+  await expect(page.getByRole("banner")).toBeVisible();
+  await expect(page.locator("main").getByRole("link", { name: "Explorer" })).toBeVisible();
+  expect((await page.goto("/fr/lieu/nexiste-pas"))?.status()).toBe(404);
+});
+
+test("every event that names a place says how to get there", async ({ page, request }) => {
+  const { data } = await (await request.get("/api/events?period=month")).json();
+  const away = data.find((e: { lieu_id: string; adresse?: string }) => !e.lieu_id && /^\d+ .*, 69\d{3}/.test(e.adresse ?? ""));
+  test.skip(!away, "no event with only an address this month");
+  await page.goto(`/fr/evenement/${encodeURIComponent(away.id)}`);
+  await expect(page.getByTestId("directions")).toHaveAttribute("href", /google\.com\/maps\/dir/);
+  await expect(page.locator("main header")).toContainText(away.adresse);
+});
+
+test("a slow page and a slow list say that they are coming, an error has no counter", async ({ page }) => {
+  await page.goto("/fr/explorer");
+  const count = page.getByTestId("result-count");
+  await expect(count).toHaveText(/adresses/);
+
+  let go = () => {};
+  const held = new Promise<void>((resolve) => (go = resolve));
+  await page.route(/\/api\/guide\?/, async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.getByRole("button", { name: "Sortir", exact: true }).first().click();
+  await expect(count).toHaveText("Recherche…");
+  go();
+  await expect(count).toHaveText(/adresses/);
+  await page.unroute(/\/api\/guide\?/);
+
+  await page.route(/\/api\/guide\?/, (route) => route.abort());
+  await page.getByRole("button", { name: "Manger", exact: true }).first().click();
+  await expect(page.locator("main").getByRole("alert")).toBeVisible();
+  await expect(count).toHaveText("");
+
+  await page.route(/_rsc=/, async (route) => {
+    await new Promise((r) => setTimeout(r, 1500));
+    await route.continue();
+  });
+  await page.getByRole("navigation").getByRole("link", { name: "Visiter" }).click();
+  await expect(page.getByTestId("opening")).toBeVisible();
+  await expect(page).toHaveURL(/\/visiter/);
+  await expect(page.getByTestId("opening")).toHaveCount(0);
+});

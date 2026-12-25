@@ -702,7 +702,9 @@
     "without_filter": "Remove the filter {filter}",
     "around_station": "Around {station} station, within {distance}",
     "vote": "Let my friends vote",
-    "vote_first": "With your first {count} favourites"
+    "vote_first": "With your first {count} favourites",
+    "searching": "Searching…",
+    "free_sessions": "{count, plural, one {# free session this week, in the agenda} other {# free sessions this week, in the agenda}}"
   },
   "visiter": {
     "title": "Visit Lyon",

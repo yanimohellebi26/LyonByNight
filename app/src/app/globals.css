@@ -199,6 +199,27 @@
   }
 }
 
+/* A page being opened: nothing for the quick ones, then a line that never quite ends. */
+.opening-line {
+  animation: opening-appear 0.1s 0.15s backwards;
+}
+.opening-line > [aria-hidden] {
+  animation: opening-grow 8s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+@keyframes opening-appear {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes opening-grow {
+  from {
+    transform: scaleX(0.05);
+  }
+  to {
+    transform: scaleX(0.92);
+  }
+}
+
 /* The controls of the street map, in the colours of the site. */
 .maplibregl-map {
   font: inherit;
