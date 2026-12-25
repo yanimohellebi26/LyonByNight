@@ -7,7 +7,7 @@ import { APIDAE_UNIVERS, UNIVERS_OSM, dateSource, estBar, genresNuit, vegetarien
 import { cle } from "../guide/commun.mjs";
 import { MEME_LIEU, memeLieu } from "../guide/doublons.mjs";
 import { semaineOrdinaire } from "../guide/ouvertures.mjs";
-import { champs } from "./deriver";
+import { champs, domainePerdu } from "./deriver";
 import { choisir, normaliserOsm, semaine } from "./horaires";
 import { lireHoraires } from "./horaires-fr";
 import { mettreAJour, refus, type Guide, type Lectures } from "./maj";
@@ -381,4 +381,21 @@ it.skipIf(process.env.COLLECTE)("the guide holds one record for each place", () 
   const parNom = Map.groupBy(fiches, (f) => cle(f.nom).replace(/ /g, ""));
   const doubles = [...parNom.values()].flatMap((l) => l.flatMap((a, i) => l.slice(i + 1).filter((b) => memeLieu(a, b)).map((b) => [a.slug, b.slug])));
   expect(doubles).toEqual([]);
+});
+
+describe("domains that changed owner", () => {
+  it("are recognised however they are written, and only them", () => {
+    for (const url of ["http://www.valseuses.com/info.html", "casaspano.com", "https://WWW.lulucomedy.fr"]) expect(domainePerdu(url)).toBe(true);
+    for (const url of ["https://www.opera-lyon.com", "https://exemple.fr/?de=casaspano.com", "https://mes-valseuses.com"]) expect(domainePerdu(url)).toBe(false);
+  });
+
+  it("are not brought back by the open data", () => {
+    const suivi: Suivi = { ecrit: {}, osm: { ref: "node/1", modifie: "2027-01-01", t: { website: "https://www.dikkenek-cafe.fr/" } } };
+    expect(champs(suivi, {}, JOUR).site_web).toBeNull();
+  });
+
+  it("are nowhere in the guide", () => {
+    const liens = (nom: string) => readFileSync(new URL(`../../data/${nom}.json`, import.meta.url), "utf-8").match(/https?:\/\/[^"\s]+/g) ?? [];
+    expect([...liens("lieux"), ...liens("adresses"), ...liens("events"), ...liens("associations")].filter(domainePerdu)).toEqual([]);
+  });
 });

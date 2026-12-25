@@ -30,7 +30,28 @@ export function encoreValable(texte: string | null | undefined, aujourdhui: stri
 }
 
 const INTERDITS = /yelp\.|tripadvisor\./i;
-const site = (u: string | undefined | null) => (u && !INTERDITS.test(u) ? (lien(u) as string) : null);
+/** Domains that changed owner: the open data still give them, but they no longer lead to the place. */
+const DOMAINES_PERDUS = [
+  "barlesclameurs.com",
+  "burgerandwells.com",
+  "casaspano.com",
+  "chocolatoqueblanche.fr",
+  "dikkenek-cafe.fr",
+  "hotelfortsaintlaurent.com",
+  "lepetitcarron-restaurant.com",
+  "lulucomedy.fr",
+  "otaobom.com",
+  "protestants-lyon.org",
+  "raffinerielyon.fr",
+  "restaurant-le-val-d-isere-lyon.fr",
+  "restaurant-materr.com",
+  "valseuses.com",
+];
+export function domainePerdu(url: string): boolean {
+  const hote = /^(?:https?:\/\/)?(?:[^/@]*@)?([^/:?#]+)/i.exec(url.trim())?.[1].toLowerCase() ?? "";
+  return DOMAINES_PERDUS.some((d) => hote === d || hote.endsWith(`.${d}`));
+}
+const site = (u: string | undefined | null) => (u && !INTERDITS.test(u) && !domainePerdu(u) ? (lien(u) as string) : null);
 
 /** Fields copied as they are from the sources, OpenStreetMap first. */
 export function champs(suivi: Suivi, fiche: Pick<Fiche, "univers">, aujourdhui: string): Record<string, unknown> {

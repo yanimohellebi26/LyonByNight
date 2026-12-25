@@ -98,13 +98,6 @@
   "depuis": "2026-12-24"
  },
  {
-  "slug": "fort-saint-laurent-spa",
-  "nom": "Fort Saint-Laurent Spa",
-  "motif": "son site renvoie vers dewilotre8.com",
-  "url": "https://www.hotelfortsaintlaurent.com",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "green-lab",
   "nom": "Green Lab",
   "motif": "fermé au registre des entreprises depuis le 2026-09-18, toujours présent dans OpenStreetMap",
@@ -217,13 +210,6 @@
   "depuis": "2026-12-24"
  },
  {
-  "slug": "les-valseuses",
-  "nom": "Les Valseuses",
-  "motif": "son site renvoie vers www.nord-attelage.com",
-  "url": "http://www.valseuses.com/info.html",
-  "depuis": "2026-12-24"
- },
- {
   "slug": "lyon-salsa-bachata",
   "nom": "Lyon Salsa Bachata",
   "motif": "son site renvoie vers 668cc66831766.site123.me",
@@ -291,13 +277,6 @@
   "nom": "Tandoor",
   "motif": "fermé au registre des entreprises depuis le 2024-10-01, toujours présent dans OpenStreetMap",
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/50810182100017",
-  "depuis": "2026-12-24"
- },
- {
-  "slug": "temple-du-change",
-  "nom": "Temple du Change",
-  "motif": "son site renvoie vers ee88ssl.com",
-  "url": "http://www.protestants-lyon.org",
   "depuis": "2026-12-24"
  },
  {
