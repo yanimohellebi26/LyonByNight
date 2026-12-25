@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
+import { useLocale } from "next-intl";
 import { useChat } from "@ai-sdk/react";
 
 type Chat = ReturnType<typeof useChat>;
@@ -23,6 +24,7 @@ export function useAssistant(): AssistantValue {
 
 /** One conversation for the whole site, so any page can ask a question. */
 export function ChatProvider({ children }: { readonly children: ReactNode }) {
+  const locale = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const { messages, sendMessage, status, error } = useChat({
     onError: (err) => console.error("Chat error:", err),
@@ -35,9 +37,9 @@ export function ChatProvider({ children }: { readonly children: ReactNode }) {
     (question: string) => {
       const text = question.trim();
       setIsOpen(true);
-      if (text && !busy) void sendMessage({ text });
+      if (text && !busy) void sendMessage({ text }, { body: { locale } });
     },
-    [busy, sendMessage]
+    [busy, locale, sendMessage]
   );
 
   const value = useMemo(

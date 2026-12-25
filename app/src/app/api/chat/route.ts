@@ -2,7 +2,8 @@ import { createUIMessageStreamResponse, type ModelMessage, type UIMessage } from
 import { retrieveLieux, formatRetrievalForContext } from "@/lib/rag/retriever";
 import { streamAnswer } from "@/lib/chat/answer";
 import { getChatModels } from "@/lib/chat/models";
-import { clientIp, createRateLimiter } from "@/lib/chat/rate-limit";
+import { languageOf, systemPrompt } from "@/lib/chat/prompt";
+import { clientIp, createRateLimiter, dailyMax, isDaily } from "@/lib/chat/rate-limit";
 
 export const maxDuration = 30;
 
@@ -12,32 +13,8 @@ const HISTORY_SENT = 10;
 const MAX_USER_CHARS = 500;
 const MAX_ASSISTANT_CHARS = 2000;
 
-const limiter = createRateLimiter();
-
-const SYSTEM_PROMPT = `Tu es l'assistant de « Lyon Night Guide », un guide de Lyon : bars et clubs, restaurants, musées, patrimoine, sport, parcs, loisirs, lieux pour étudier, boutiques.
-
-RÈGLES
-1. Réponds en français et vouvoie. Si l'utilisateur écrit en anglais, réponds en anglais.
-2. Appuie-toi UNIQUEMENT sur les données du CONTEXTE ci-dessous. Ne cite JAMAIS un lieu qui n'y figure pas.
-3. Chaque lieu recommandé DOIT porter son identifiant [id:xxx] tel qu'il apparaît dans le contexte : le site s'en sert pour afficher la fiche du lieu. N'invente JAMAIS un id.
-4. Trois lieux au plus par réponse.
-5. Ne donne ni téléphone ni adresse exacte : la fiche affichée sous ta réponse les montre déjà. Cite un prix ou un horaire seulement si la question porte dessus.
-6. Le contexte sépare les lieux qui respectent tous les critères de ceux qui en manquent un (« NE RESPECTE PAS »). Recommande les premiers. S'il y en a au moins trois, ne cite pas les autres. Si tu cites un lieu du second groupe, dis dans sa phrase quel critère il ne respecte pas.
-7. Si aucun lieu ne correspond, commence par le dire, puis propose les plus proches.
-8. Le guide ne contient ni note ni avis. N'en donne jamais ; si on t'en demande, renvoie vers le bouton Google Maps de la fiche.
-9. Une information marquée « indicatif » n'a pas été vérifiée : dis-le si tu la cites. Des horaires « non connus » ne veulent pas dire que le lieu est fermé, ni qu'il est ouvert. N'invente aucune information absente du contexte.
-
-FORMAT
-Une phrase qui répond à la question, puis une ligne par lieu, séparées par une ligne vide :
-
-[id:xxx] **Nom du lieu** : une phrase, 25 mots au plus, sur ce qui distingue ce lieu d'après le contexte.
-
-Pas de titre, de puce, d'astérisque hors du nom, de crochet hors de l'id, de tiret long ni d'emoji.
-
-TON
-- Précis et simple, sans superlatif ni phrase d'accroche.
-- Si la demande est vague (« je veux sortir ce soir »), propose trois lieux de genres différents, puis demande une précision en une phrase. Sinon, pas de question à la fin.
-- Si l'utilisateur parle d'un lieu précis, donne ce que le contexte en dit : horaires, ambiance, prix, guides qui le citent.`;
+/** Questions a day on one instance, all visitors together: CHAT_MAX_PAR_JOUR changes it */
+const limiter = createRateLimiter(undefined, dailyMax(process.env.CHAT_MAX_PAR_JOUR, 150));
 
 /** Text of a message, cut to a maximum length; empty for anything malformed */
 function textOf(msg: UIMessage, maxChars: number): string {
@@ -65,8 +42,9 @@ function fail(error: string, status: number, headers?: Record<string, string>) {
 
 export async function POST(req: Request) {
   let messages: UIMessage[];
+  let locale: unknown;
   try {
-    ({ messages } = (await req.json()) as { messages: UIMessage[] });
+    ({ messages, locale } = (await req.json()) as { messages: UIMessage[]; locale?: unknown });
   } catch {
     return fail("invalid_request", 400);
   }
@@ -83,16 +61,18 @@ export async function POST(req: Request) {
   if (models.length === 0) return fail("not_configured", 503);
 
   const wait = limiter.hit(clientIp(req.headers));
-  if (wait > 0) return fail("rate_limited", 429, { "Retry-After": String(wait) });
+  if (wait > 0) return fail(isDaily(wait) ? "daily_limit" : "rate_limited", 429, { "Retry-After": String(wait) });
 
   try {
     // All the user's messages: "et dans le 7e ?" only makes sense with the previous ones
     const retrieval = await retrieveLieux(userMessages, { limit: 10 });
     const context =
-      retrieval.results.length > 0 ? formatRetrievalForContext(retrieval) : "(Aucun lieu trouvé pour cette demande)";
+      formatRetrievalForContext(retrieval) +
+      (retrieval.results.length > 0 ? "" : "\n(Aucun lieu trouvé pour cette demande)");
+    const language = languageOf(userMessages[userMessages.length - 1], locale === "en" ? "en" : "fr");
 
     const stream = await streamAnswer(models, {
-      system: `${SYSTEM_PROMPT}\n\n--- CONTEXTE ---\n${context}`,
+      system: systemPrompt(context, language),
       messages: toModelMessages(messages),
     });
     return createUIMessageStreamResponse({ stream });

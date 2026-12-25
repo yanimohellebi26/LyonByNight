@@ -19,6 +19,7 @@ function getMessageText(message: { parts: Array<{ type: string; text?: string }>
 /** Translation key for an error of /api/chat, whose body holds a short code */
 function errorKey(error: Error) {
   if (error.message.includes("rate_limited")) return "error_rate" as const;
+  if (error.message.includes("daily_limit")) return "error_daily" as const;
   if (error.message.includes("conversation_too_long")) return "error_too_long" as const;
   return "error_generic" as const;
 }

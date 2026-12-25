@@ -36,7 +36,7 @@ async function start(
     providerOptions,
     system,
     messages,
-    temperature: 0.7,
+    temperature: 0.3, // days and hours are copied, not invented
     maxOutputTokens: LIMITS.maxOutputTokens,
     maxRetries: 0, // the next model is the retry
     abortSignal: abort.signal,

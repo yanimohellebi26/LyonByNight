@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { clientIp, createRateLimiter } from "@/lib/chat/rate-limit";
+import { clientIp, createRateLimiter, dailyMax } from "@/lib/chat/rate-limit";
 import { ERREURS, SortieError } from "./erreurs";
 import { LIMITS } from "./types";
 
@@ -14,8 +14,8 @@ const DAY = 24 * HOUR;
 const limiters = {
   create: createRateLimiter([{ max: 15, windowMs: HOUR }, { max: 40, windowMs: DAY }], [{ max: 1_000, windowMs: DAY }]),
   write: createRateLimiter([{ max: 60, windowMs: 5 * MINUTE }, { max: 600, windowMs: DAY }], [{ max: 5_000, windowMs: DAY }]),
-  /** Each one costs a call to the model */
-  scan: createRateLimiter([{ max: 6, windowMs: 10 * MINUTE }, { max: 20, windowMs: DAY }], [{ max: 200, windowMs: DAY }]),
+  /** Each one costs a call to the model: TICKETS_MAX_PAR_JOUR for all visitors, on one instance */
+  scan: createRateLimiter([{ max: 6, windowMs: 10 * MINUTE }, { max: 20, windowMs: DAY }], dailyMax(process.env.TICKETS_MAX_PAR_JOUR, 40)),
   read: createRateLimiter([{ max: 300, windowMs: 5 * MINUTE }], [{ max: 5_000, windowMs: 5 * MINUTE }]),
 };
 

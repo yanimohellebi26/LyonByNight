@@ -138,6 +138,7 @@
     "close": "Close",
     "welcome": "Ask about Lyon: where to go out, eat, visit, play sport or work.",
     "error_rate": "Too many questions in a row. Try again in a few minutes.",
+    "error_daily": "The assistant has answered all the questions planned for today. It will be back tomorrow; the search and the filters of the guide still work.",
     "error_too_long": "This conversation is too long. Reload the page to start another one.",
     "error_generic": "The assistant could not answer. Try again in a moment.",
     "ask_label": "Ask the assistant",

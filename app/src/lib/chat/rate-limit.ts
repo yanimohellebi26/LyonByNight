@@ -3,7 +3,8 @@
  *
  * Counters live in the memory of one server instance: they reset on a new
  * deployment and are not shared between instances. That stops one visitor or
- * a simple script from running up the bill; it is not a hard budget.
+ * a simple script from running up the bill; it is not a hard budget. That one
+ * is set outside: a rule of the Vercel firewall and a quota of the provider.
  */
 interface Rule {
   readonly max: number;
@@ -17,8 +18,15 @@ const PER_IP: readonly Rule[] = [
   { max: 8, windowMs: MINUTE },
   { max: 60, windowMs: DAY },
 ];
-/** All visitors together, per instance */
-const EVERYONE: readonly Rule[] = [{ max: 600, windowMs: DAY }];
+
+/** All visitors together, a day, on one instance: an environment variable can change the default, 0 closes. */
+export function dailyMax(value: string | undefined, byDefault: number): readonly Rule[] {
+  const max = /^\d+$/.test(value?.trim() ?? "") ? Number(value) : byDefault;
+  return [{ max, windowMs: DAY }];
+}
+
+/** A wait of hours comes from a limit of the day, not from questions asked too fast. */
+export const isDaily = (wait: number): boolean => wait > 3600;
 
 /** Beyond this many addresses, the idle ones are forgotten */
 const MAX_TRACKED = 5_000;
@@ -30,7 +38,7 @@ export interface RateLimiter {
 
 export function createRateLimiter(
   perIp: readonly Rule[] = PER_IP,
-  everyone: readonly Rule[] = EVERYONE
+  everyone: readonly Rule[]
 ): RateLimiter {
   const hits = new Map<string, number[]>();
   const longest = Math.max(...perIp.map((r) => r.windowMs), ...everyone.map((r) => r.windowMs));
@@ -38,6 +46,7 @@ export function createRateLimiter(
   function waitFor(times: readonly number[], rules: readonly Rule[], now: number): number {
     let wait = 0;
     for (const { max, windowMs } of rules) {
+      if (max === 0) return windowMs / 1000;
       const recent = times.filter((t) => t > now - windowMs);
       if (recent.length >= max) wait = Math.max(wait, recent[recent.length - max] + windowMs - now);
     }
