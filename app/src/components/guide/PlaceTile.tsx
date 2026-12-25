@@ -24,7 +24,9 @@ interface PlaceTileProps {
   readonly state?: React.ReactNode;
 }
 
-const ROUND = "grid size-10 place-items-center rounded-full shadow-[0_1px_4px_rgb(0_0_0/0.3)] transition-colors";
+const ROUND = "grid size-10 place-items-center rounded-full transition-colors";
+/** Over a picture only: on the card itself they need none. */
+const LIFT = "shadow-[0_1px_4px_rgb(0_0_0/0.3)]";
 
 /** A place as a picture first: what makes someone want to go, then what they need to know. */
 export function PlaceTile({
@@ -49,6 +51,9 @@ export function PlaceTile({
     lieu.distance !== undefined && t("away", { distance: formatDistance(lieu.distance, locale) }),
   ].filter(Boolean);
 
+  const buttons = Number(Boolean(onCompare)) + Number(Boolean(onToggleFavorite));
+  const lift = lieu.photo ? LIFT : "";
+
   return (
     <li
       data-testid="lieu-row"
@@ -56,12 +61,18 @@ export function PlaceTile({
       onMouseLeave={onActive && (() => onActive(null))}
       onFocus={onActive && (() => onActive(lieu.id))}
       onBlur={onActive && (() => onActive(null))}
-      className={`group relative flex flex-col overflow-hidden rounded-xl bg-card ring-1 transition-shadow hover:shadow-[0_6px_20px_rgb(40_10_30/0.14)] ${
-        active ? "ring-2 ring-primary" : "ring-border"
-      }`}
+      className={`group relative flex overflow-hidden rounded-xl bg-card ring-1 transition-shadow hover:shadow-[0_6px_20px_rgb(40_10_30/0.14)] ${
+        lieu.photo ? "flex-col sm:row-span-2" : "items-start self-start"
+      } ${active ? "ring-2 ring-primary" : "ring-border"}`}
     >
-      <PlacePicture photo={lieu.photo} univers={lieu.univers} sizes={sizes} className={`w-full ${lieu.photo ? "aspect-[3/2]" : "h-28"}`} />
-      {(onToggleFavorite || onCompare) && (
+      {/* Without a photograph, a line of the list: the drawing of a section is not worth the room of a picture. */}
+      <PlacePicture
+        photo={lieu.photo}
+        univers={lieu.univers}
+        sizes={sizes}
+        className={lieu.photo ? "aspect-[3/2] w-full" : "my-4 ml-4 size-16 shrink-0 rounded-lg"}
+      />
+      {buttons > 0 && (
         <span className="absolute right-2.5 top-2.5 z-10 flex gap-2">
           {onCompare && (
             <button
@@ -69,7 +80,7 @@ export function PlaceTile({
               onClick={() => onCompare(lieu.id)}
               aria-pressed={isCompared}
               aria-label={isCompared ? t("remove_compare") : t("add_compare")}
-              className={`${ROUND} ${isCompared ? "bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-secondary"}`}
+              className={`${ROUND} ${lift} ${isCompared ? "bg-primary text-primary-foreground" : "bg-card text-foreground hover:bg-secondary"}`}
             >
               <GitCompareArrows className="size-5" />
             </button>
@@ -80,15 +91,19 @@ export function PlaceTile({
               onClick={() => onToggleFavorite(lieu.id)}
               aria-pressed={isFavorite}
               aria-label={isFavorite ? t("remove_favorite") : t("add_favorite")}
-              className={`${ROUND} bg-card text-foreground hover:bg-secondary`}
+              className={`${ROUND} ${lift} bg-card text-foreground hover:bg-secondary`}
             >
               <Heart className={`size-5 ${isFavorite ? "fill-primary text-primary" : ""}`} />
             </button>
           )}
         </span>
       )}
-      <div className="flex flex-1 flex-col p-4">
-        <h3 className="font-display text-2xl font-extrabold leading-tight">
+      <div className={`flex min-w-0 flex-1 flex-col ${lieu.photo ? "p-4" : "py-3.5 pl-3.5 pr-4"}`}>
+        <h3
+          className={`font-display text-2xl font-extrabold leading-tight ${
+            lieu.photo || !buttons ? "" : buttons === 2 ? "min-h-9 pr-20" : "min-h-9 pr-10"
+          }`}
+        >
           {/* The whole tile opens the place; the buttons sit above this link. */}
           <Link href={`/lieu/${lieu.slug}`} className="after:absolute after:inset-0 group-hover:text-primary">
             {lieu.nom}

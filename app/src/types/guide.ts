@@ -103,7 +103,7 @@ export interface Lieu {
   readonly horaires_osm: string | null;
   readonly horaires_texte: string | null;
   readonly horaires_source: HorairesSource | null;
-  /** Two sources disagree, and no date tells which is right. */
+  /** Two sources disagree and no date tells which is right, or the only one cannot be right (`ouvertures` is then null). */
   readonly horaires_a_verifier: boolean;
 
   readonly site_web: string | null;

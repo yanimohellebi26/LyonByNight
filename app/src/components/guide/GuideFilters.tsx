@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { LocateFixed } from "lucide-react";
+import { LocateFixed, X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { useChosenInView } from "@/hooks/useChosenInView";
 import type { GuideFiltersState } from "@/hooks/useGuideFilters";
 import { useNearMe } from "@/hooks/useNearMe";
 import { OPENINGS, TOGGLES, type GuideResults } from "@/lib/guide/filters";
@@ -37,12 +37,7 @@ function Line({
   readonly className?: string;
   readonly children: React.ReactNode;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const line = ref.current;
-    const chosen = line?.querySelector<HTMLElement>("[aria-pressed=true]");
-    if (line && chosen) line.scrollLeft = chosen.offsetLeft - line.offsetLeft - 16;
-  }, []);
+  const ref = useChosenInView();
 
   return (
     <div
@@ -62,17 +57,21 @@ function Chip({
   active,
   onClick,
   count,
+  label,
   children,
 }: {
   readonly active: boolean;
   readonly onClick: () => void;
   readonly count?: number;
+  /** Read aloud in place of the text */
+  readonly label?: string;
   readonly children: React.ReactNode;
 }) {
   return (
     <button
       type="button"
       aria-pressed={active}
+      aria-label={label}
       onClick={onClick}
       className={`flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3 text-[0.95rem] transition-colors ${
         active
@@ -88,10 +87,95 @@ function Chip({
   );
 }
 
+/** The nine parts of the guide, one at a time. */
+function Sections({ state: { filters, set }, stacked = false }: Pick<GuideFiltersProps, "state" | "stacked">) {
+  const t = useTranslations("guide");
+  const tUnivers = useTranslations("univers");
+  return (
+    <Line label={t("univers")} stacked={stacked} className="gap-2">
+      {[null, ...UNIVERS].map((id) => {
+        const active = filters.univers === id;
+        return (
+          <button
+            key={id ?? "all"}
+            type="button"
+            aria-pressed={active}
+            onClick={() => set({ univers: id, genre: null })}
+            className={`flex h-11 shrink-0 items-center gap-2 rounded-full border pr-4 font-semibold transition-colors ${id ? "pl-1.5" : "pl-4"} ${
+              active
+                ? "border-foreground bg-foreground text-background"
+                : "border-border bg-card hover:border-foreground"
+            }`}
+          >
+            {id && <PlaceSymbol univers={id} className="size-8" />}
+            {id ? tUnivers(id) : t("all")}
+          </button>
+        );
+      })}
+    </Line>
+  );
+}
+
+/**
+ * What stays on the page of a phone: the parts of the guide, the two choices
+ * made in the street, and the filters in use, each one tap away from going.
+ */
+export function QuickFilters({ state }: Pick<GuideFiltersProps, "state">) {
+  const t = useTranslations("guide");
+  const labels = useLabels();
+  const locale = useLocale();
+  const { params, filters, set } = state;
+  const near = useNearMe((pres) => set({ pres, tri: "distance" }));
+  const noPlace = { pres: null, rayon: null, tri: null };
+
+  const used: readonly (readonly [string, () => void])[] = [
+    ...(filters.ouvert === "tard" ? [[t("open_tard"), () => set({ ouvert: null })] as const] : []),
+    ...(filters.rayon
+      ? [[t("within", { distance: formatDistance(filters.rayon, locale) }), () => set({ rayon: null })] as const]
+      : []),
+    ...filters.genre.map(
+      (g) => [labels.genre(g), () => set({ genre: filters.genre.filter((x) => x !== g).join(",") || null })] as const,
+    ),
+    ...TOGGLES.filter((key) => filters[key]).map((key) => [t(`filter_${key}`), () => set({ [key]: null })] as const),
+    ...(filters.arrondissement
+      ? [[zoneName(filters.arrondissement), () => set({ arrondissement: null })] as const]
+      : []),
+    ...(params.favoris ? [[t("favorites"), () => set({ favoris: null })] as const] : []),
+  ];
+
+  return (
+    <div className="space-y-2" data-testid="quick-filters">
+      <Sections state={state} />
+      <Line label={t("filters")} stacked={false}>
+        <Chip
+          active={filters.ouvert === "maintenant"}
+          onClick={() => set({ ouvert: filters.ouvert === "maintenant" ? null : "maintenant" })}
+        >
+          {t("open_maintenant")}
+        </Chip>
+        <Chip active={filters.pres !== null} onClick={() => (filters.pres ? set(noPlace) : near.locate())}>
+          <LocateFixed className="size-4" aria-hidden="true" />
+          {near.state === "asking" ? t("near_asking") : t("near")}
+        </Chip>
+        {used.map(([name, remove]) => (
+          <Chip key={name} active onClick={remove} label={t("without_filter", { filter: name })}>
+            {name}
+            <X className="size-4" aria-hidden="true" />
+          </Chip>
+        ))}
+      </Line>
+      {(near.state === "refused" || near.state === "far") && (
+        <p role="status" className="text-[0.95rem]">
+          {t(`near_${near.state}`)}
+        </p>
+      )}
+    </div>
+  );
+}
+
 /** The parts of the guide first, then the kinds of the one chosen, then what a visitor needs. */
 export function GuideFilters({ state, facettes, stacked = false, districts = "always" }: GuideFiltersProps) {
   const t = useTranslations("guide");
-  const tUnivers = useTranslations("univers");
   const labels = useLabels();
   const locale = useLocale();
   const { params, filters, set } = state;
@@ -110,27 +194,7 @@ export function GuideFilters({ state, facettes, stacked = false, districts = "al
 
   return (
     <div className="space-y-3" data-testid="guide-filters">
-      <Line label={t("univers")} stacked={stacked} className="gap-2">
-        {[null, ...UNIVERS].map((id) => {
-          const active = filters.univers === id;
-          return (
-            <button
-              key={id ?? "all"}
-              type="button"
-              aria-pressed={active}
-              onClick={() => set({ univers: id, genre: null })}
-              className={`flex h-11 shrink-0 items-center gap-2 rounded-full border pr-4 font-semibold transition-colors ${id ? "pl-1.5" : "pl-4"} ${
-                active
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-card hover:border-foreground"
-              }`}
-            >
-              {id && <PlaceSymbol univers={id} className="size-8" />}
-              {id ? tUnivers(id) : t("all")}
-            </button>
-          );
-        })}
-      </Line>
+      <Sections state={state} stacked={stacked} />
 
       {kinds.length > 0 && (
         <Line label={t("genres")} stacked={stacked}>

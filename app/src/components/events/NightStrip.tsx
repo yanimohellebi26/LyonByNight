@@ -34,14 +34,14 @@ export function NightStrip({ from, days, counts, today }: NightStripProps) {
           const weekend = [0, 5, 6].includes(date.getUTCDay());
           const cell = (
             <>
-              <span className="flex h-16 w-full items-end" aria-hidden="true">
+              <span className="flex h-2 w-full items-end md:h-16" aria-hidden="true">
                 <span
                   className={`w-full transition-colors ${key === today ? "bg-signal" : "bg-input group-hover:bg-primary"}`}
                   style={{ height: `${(count / max) * 100}%` }}
                 />
               </span>
               <span
-                className={`block border-t pt-1 font-display text-3xl font-extrabold leading-none ${key === today ? "border-signal" : "border-input"}`}
+                className={`block border-t pt-1 font-display text-2xl font-extrabold md:text-3xl leading-none ${key === today ? "border-signal" : "border-input"}`}
                 aria-hidden="true"
               >
                 {date.getUTCDate()}

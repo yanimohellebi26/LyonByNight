@@ -130,6 +130,8 @@ export interface GuideResults {
   readonly elargir: Partial<Record<Criterion, number>>;
   /** What was searched instead of the words typed, when those gave nothing: a typing mistake. */
   readonly corrige: string | null;
+  /** The metro station named in the search: the list is that of the places around it, the nearest first. */
+  readonly station: string | null;
 }
 
 const names = new Intl.Collator("fr", { sensitivity: "base", numeric: true });
@@ -159,6 +161,7 @@ export function filterGuide(
   const add = (counts: Record<string, number | undefined>, key: string) => (counts[key] = (counts[key] ?? 0) + 1);
   const ids = f.ids && new Set(f.ids);
   const search = f.q ? finder(all, f.q) : null;
+  const from = f.pres ?? search?.station ?? null;
   let unknownTotal = 0;
 
   for (const lieu of all) {
@@ -182,8 +185,8 @@ export function filterGuide(
     if (f.arrondissement) check("arrondissement", zone === f.arrondissement);
     if (f.ouvert) check("ouvert", (f.ouvert === "tard" ? isOpenLate : isOpenAt)(lieu.ouvertures, minute));
     for (const key of TOGGLES) if (f[key]) check(key, toggleValue(lieu, key, minute, today));
-    const distance = f.pres
-      ? haversineDistance(f.pres.lat, f.pres.lng, lieu.coordonnees.lat, lieu.coordonnees.lng)
+    const distance = from
+      ? haversineDistance(from.lat, from.lng, lieu.coordonnees.lat, lieu.coordonnees.lng)
       : undefined;
     if (f.rayon && distance !== undefined) check("rayon", distance <= f.rayon);
 
@@ -209,7 +212,8 @@ export function filterGuide(
   kept.sort((a, b) => {
     if (a.unknown !== b.unknown) return a.unknown ? 1 : -1;
     if (sort === "nom") return byName(a.lieu, b.lieu);
-    if (sort === "distance" && f.pres) return a.distance! - b.distance!;
+    if (sort === "distance" && from) return a.distance! - b.distance!;
+    if (sort === "guides" && search?.station) return b.score - a.score || a.distance! - b.distance!;
     return (
       (rank.get(a.lieu.id) ?? 0) - (rank.get(b.lieu.id) ?? 0) ||
       b.score - a.score ||
@@ -230,6 +234,7 @@ export function filterGuide(
     facettes: { univers, genres, arrondissements, filtres },
     elargir: Object.fromEntries(active),
     corrige: search?.corrected ?? null,
+    station: search?.station?.nom ?? null,
   };
 }
 

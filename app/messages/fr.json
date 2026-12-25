@@ -46,7 +46,8 @@
     "map_text": "Chaque point est une adresse. Touchez un arrondissement pour ouvrir sa liste.",
     "map_evening": "Le soir",
     "map_day": "La journée",
-    "ask_title": "Vous hésitez ?"
+    "ask_title": "Vous hésitez ?",
+    "tomorrow": "Demain, {day}"
   },
   "lieu": {
     "music": "Musique",
@@ -109,7 +110,8 @@
     "organise": "Organiser une sortie ici",
     "photo_credit": "Photo : {author}, {licence}",
     "latest_source": "Source la plus récente : {date}.",
-    "latest_source_unknown": "Date des sources inconnue."
+    "latest_source_unknown": "Date des sources inconnue.",
+    "hours_wrong": "à vérifier : ceux que donne {source} ne sont pas vraisemblables"
   },
   "compare": {
     "title": "Comparer des adresses",
@@ -358,7 +360,12 @@
     "previous": "Précédent",
     "next": "Suivant",
     "search_examples": "musée|jazz|piscine|bouchon",
-    "search_all": "Voir toutes les adresses"
+    "search_all": "Voir toutes les adresses",
+    "search_groups": "Associations",
+    "search_practical": "Pratique",
+    "search_around": "Autour de la station {station}",
+    "ask_assistant": "Demander à l'assistant : « {question} »",
+    "answers_elsewhere": "Ailleurs sur le site"
   },
   "map": {
     "my_location": "Ma position",
@@ -466,8 +473,8 @@
     "update_button": "Mettre à jour"
   },
   "explorer": {
-    "pick_district": "Choisissez un arrondissement sur le plan pour n'afficher que ses adresses.",
-    "whole_city": "Revenir à tout Lyon"
+    "whole_city": "Revenir à tout Lyon",
+    "map_label": "Carte des adresses de la liste"
   },
   "univers": {
     "sortir": "Sortir",
@@ -687,7 +694,17 @@
     "eve": "Veille de fête : beaucoup de lieux changent leurs horaires aujourd'hui. Vérifiez avant de partir.",
     "state_eve": "{state} (veille de fête, à vérifier)",
     "corrected": "Rien pour « {typed} ». Voici les adresses pour « {used} ».",
-    "near_kinds": "Ou voyez toutes les adresses de ce type :"
+    "near_kinds": "Ou voyez toutes les adresses de ce type :",
+    "state_check": "horaires à vérifier",
+    "whole_week": "Toute la semaine",
+    "see": "{count, plural, =0 {Aucune adresse} one {Voir l'adresse} other {Voir les # adresses}}",
+    "close_filters": "Fermer les filtres",
+    "without_filter": "Retirer le filtre {filter}",
+    "around_station": "Autour de la station {station}, à moins de {distance}",
+    "vote": "Faire voter mes amis",
+    "vote_first": "Avec les {count} premiers favoris",
+    "searching": "Recherche…",
+    "free_sessions": "{count, plural, one {# séance gratuite cette semaine, dans l'agenda} other {# séances gratuites cette semaine, dans l'agenda}}"
   },
   "visiter": {
     "title": "Visiter Lyon",
@@ -879,7 +896,10 @@
     "practical_checked": "Vérifié le {date}.",
     "festivals": "Les festivals de l'année",
     "price_meal_from": "À partir de {price}",
-    "holiday_day": "Jour férié : les horaires peuvent changer. Vérifiez avant d'y aller."
+    "holiday_day": "Jour férié : les horaires peuvent changer. Vérifiez avant d'y aller.",
+    "more_settings": "Plus de réglages",
+    "resume": "Reprendre mon programme ({duration}, {stops})",
+    "see_programme": "Voir mon programme : {stops}, {distance}"
   },
   "sortie": {
     "meta_title": "Organiser une sortie, Lyon Night Guide",
@@ -1223,7 +1243,13 @@
     "home_source": "Source : TCL, voyager la nuit",
     "home_lines": "lignes Pleine Lune (en anglais)",
     "home_read": "pages lues le {date}",
-    "method": "Seules les adresses dont les horaires sont connus figurent ici. Le choix change chaque jour."
+    "method": "Seules les adresses dont les horaires sont connus figurent ici. Le choix change chaque jour.",
+    "where": "Où êtes-vous ?",
+    "around_me": "Autour de moi",
+    "anywhere": "Toute la ville",
+    "where_refused": "Votre position n'est pas disponible. Choisissez un quartier.",
+    "where_far": "Vous semblez loin de Lyon : choisissez un quartier.",
+    "none_here": "Aucune adresse aux horaires connus n'est ouverte ici avec ces choix."
   },
   "meet": {
     "meta_title": "Rencontrer du monde à Lyon : langues, sport, jeux, Erasmus",
@@ -1265,5 +1291,53 @@
     "outing_title": "Organiser une sortie",
     "outing_text": "Choisissez un lieu et une date, puis envoyez le lien. Les invités répondent sans créer de compte.",
     "outing_link": "Proposer une sortie"
+  },
+  "phrase": {
+    "noun_bar": "Bar",
+    "noun_pub": "Pub",
+    "noun_club": "Club",
+    "noun_strip-club": "Club de strip-tease",
+    "noun_restaurant": "Restaurant",
+    "noun_bouchon": "Bouchon",
+    "noun_cafe": "Café",
+    "noun_cafe-wifi": "Café avec Wi-Fi",
+    "noun_restauration-rapide": "Restauration rapide",
+    "noun_boulangerie": "Boulangerie",
+    "noun_marche": "Marché",
+    "noun_chocolatier": "Chocolatier",
+    "noun_glacier": "Glacier",
+    "bar_cocktails": "Bar à cocktails",
+    "bar_vins": "Bar à vins",
+    "bar_bieres": "Bar à bières",
+    "bar_karaoke": "Bar karaoké",
+    "bar_jeux": "Bar à jeux",
+    "bar_lgbt": "Bar LGBT",
+    "bar_etudiant": "Bar étudiant",
+    "restaurant_of": "Restaurant {cuisine}",
+    "setting_peniche": "sur une péniche",
+    "setting_rooftop": "en rooftop",
+    "with_concerts": "avec des concerts",
+    "with_terrace": "avec terrasse",
+    "with_both": "avec terrasse et concerts",
+    "metro": "à environ {meters} m du métro {station}",
+    "every_day": "tous les jours",
+    "every_day_but": "tous les jours sauf le {day}",
+    "on_day": "le {day}",
+    "from_day_to_day": "du {from} au {to}",
+    "every_evening": "ouvert tous les soirs",
+    "evenings": "ouvert le soir {days}",
+    "until": "{days}, jusqu'à {time}",
+    "until_varies": "{days}, {two, select, yes {jusqu'à {first} ou {last}} other {fermeture entre {first} et {last}}} selon le jour",
+    "lunch": "ouvert le midi, {days}",
+    "dinner": "ouvert le soir, {days}",
+    "lunch_and_dinner": "ouvert midi et soir, {days}",
+    "lunch_then_dinner": "ouvert le midi {noon} et le soir {evening}",
+    "open_days": "ouverture {days}",
+    "pint": "Pinte à {price}, relevée en {date}",
+    "cited": "Adresse citée par {guides}",
+    "others": "{count, plural, one {# autre guide} other {# autres guides}}",
+    "every_evening_but": "ouvert tous les soirs sauf le {day}",
+    "evenings_list": "ouvert {days} soir",
+    "some_lunches": "ouvert le soir {days}, et certains midis"
   }
 }

@@ -6,13 +6,17 @@ export const CONTACT = "https://www.yanimohellebi.tech/contact";
 
 export const REPO = "https://github.com/yanimohellebi26/LyonByNight";
 
+/** Google Maps route to what a person would type. */
+export const directionsToText = (where: string): string =>
+  `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(where)}`;
+
 /** Google Maps route: to the address when there is a street, else to the position. */
 export function directionsTo(
   lieu: Pick<Lieu, "nom" | "adresse" | "arrondissement" | "commune" | "coordonnees">
 ): string {
   const { lat, lng } = lieu.coordonnees;
   const to = streetOf(lieu.adresse) ? `${lieu.nom}, ${placeLine(lieu)}` : `${lat},${lng}`;
-  return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(to)}`;
+  return directionsToText(to);
 }
 
 /** A GitHub issue with the place already named: the visitor only writes what is wrong. */

@@ -1,12 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Search, X } from "lucide-react";
+import { AskAssistant } from "@/components/shared/AskAssistant";
 import { useDebounce } from "@/hooks/useDebounce";
+import { fetchPages } from "@/hooks/usePages";
 import { Link, useRouter } from "@/i18n/navigation";
 import { useLabels } from "@/components/guide/useLabels";
 import { placeLine } from "@/lib/guide/line";
+import type { PageResult, PageResults } from "@/lib/search/pages";
 import type { Evenement } from "@/types";
 import type { LieuListe } from "@/types/guide";
 
@@ -41,11 +44,15 @@ interface SearchOverlayProps {
   readonly onClose: () => void;
 }
 
-interface Result {
-  readonly id: string;
-  readonly href: string;
-  readonly title: string;
-  readonly detail: string;
+type Result = PageResult;
+
+interface Found {
+  readonly query: string;
+  readonly venues: readonly Result[];
+  readonly events: readonly Result[];
+  readonly pages: PageResults | null;
+  /** The metro station the words name */
+  readonly station: string | null;
 }
 
 /** Search over the whole site (Ctrl+K). Mounted only while open, so it starts empty each time. */
@@ -59,7 +66,7 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
   const locale = useLocale();
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [found, setFound] = useState<{ query: string; venues: Result[]; events: Result[] } | null>(null);
+  const [found, setFound] = useState<Found | null>(null);
   const [recent] = useState(loadRecent);
   const [active, setActive] = useState(-1);
   const resultsRef = useRef<HTMLDivElement>(null);
@@ -81,13 +88,22 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
     const get = (path: string) =>
       fetch(`${path}?limit=${MAX_RESULTS}&q=${encodeURIComponent(debounced)}`, { signal: controller.signal })
         .then((r) => r.json())
-        .then((json) => (json.success ? json.data.slice(0, MAX_RESULTS) : []));
+        .then((json) => ({
+          data: json.success ? json.data.slice(0, MAX_RESULTS) : [],
+          station: (json.meta?.station as string | undefined) ?? null,
+        }));
 
-    Promise.all([get("/api/guide") as Promise<LieuListe[]>, get("/api/events") as Promise<Evenement[]>])
-      .then(([venues, events]) => {
+    Promise.all([
+      get("/api/guide") as Promise<{ data: LieuListe[]; station: string | null }>,
+      get("/api/events") as Promise<{ data: Evenement[] }>,
+      fetchPages(debounced, locale, controller.signal),
+    ])
+      .then(([{ data: venues, station }, { data: events }, pages]) => {
         setActive(-1);
         setFound({
           query: debounced,
+          station,
+          pages,
           venues: venues.map((v) => ({
             id: v.id,
             href: `/lieu/${v.slug}`,
@@ -113,35 +129,45 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
         });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setFound({ query: debounced, venues: [], events: [] });
+        if (!controller.signal.aborted) setFound({ query: debounced, venues: [], events: [], pages: null, station: null });
       });
     return () => controller.abort();
   }, [debounced, locale]);
 
   const current = searching && found?.query === debounced ? found : null;
-  const all = current ? [...current.venues, ...current.events] : [];
+  const places = current && {
+    title: current.station ? t("search_around", { station: current.station }) : t("search_venues"),
+    results: current.venues,
+  };
+  const pages = [
+    { title: t("search_groups"), results: current?.pages?.groups ?? [] },
+    { title: t("search_practical"), results: current?.pages?.practical ?? [] },
+  ];
+  const events = { title: t("search_events"), results: current?.events ?? [] };
+  // Words that name a page of the site ("language exchange") are answered by it first.
+  const groups = !places ? [] : current.pages?.sure ? [...pages, places, events] : [places, events, ...pages];
+  const all = groups.flatMap((g) => g.results);
 
   const listHref = `/explorer?q=${encodeURIComponent(query.trim())}`;
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        setActive((prev) => Math.max(-1, Math.min(all.length - 1, prev + (e.key === "ArrowDown" ? 1 : -1))));
-      }
-      if (e.key === "Enter" && active >= 0) {
-        e.preventDefault();
-        resultsRef.current?.querySelectorAll("a")[active]?.click();
-      } else if (e.key === "Enter" && e.target instanceof HTMLInputElement && query.trim()) {
-        e.preventDefault();
-        saveRecent(query);
-        router.push(listHref);
-        onClose();
-      }
-    },
-    [active, all.length, onClose, query, listHref, router]
-  );
+  const handleKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === "Escape") onClose();
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      setActive((prev) => Math.max(-1, Math.min(all.length - 1, prev + (e.key === "ArrowDown" ? 1 : -1))));
+    }
+    if (e.key === "Enter" && active >= 0) {
+      e.preventDefault();
+      resultsRef.current?.querySelectorAll("a")[active]?.click();
+    } else if (e.key === "Enter" && e.target instanceof HTMLInputElement && query.trim()) {
+      e.preventDefault();
+      saveRecent(query);
+      // The list of places would be empty: the first page found answers.
+      const page = current && current.venues.length === 0 ? all[0] : undefined;
+      router.push(page?.href ?? listHref);
+      onClose();
+    }
+  };
 
   const terms = (title: string, list: readonly string[]) => (
     <section className="border-t p-4">
@@ -164,7 +190,7 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
 
   const group = (title: string, results: readonly Result[], offset: number) =>
     results.length > 0 && (
-      <section className="border-t pt-3">
+      <section key={title} className="border-t pt-3">
         <h2 className="px-4 font-sans text-base font-normal text-muted-foreground">{title}</h2>
         <ul>
           {results.map((r, i) => (
@@ -223,9 +249,19 @@ function SearchDialog({ onClose }: { readonly onClose: () => void }) {
           {!searching && recent.length > 0 && terms(t("search_recent"), recent)}
           {!searching && terms(t("search_suggestions"), t("search_examples").split("|"))}
           {searching && !current && <p className="border-t p-4 text-muted-foreground">{t("loading")}</p>}
-          {current && all.length === 0 && <p className="border-t p-4">{t("no_results")}</p>}
-          {current && group(t("search_venues"), current.venues, 0)}
-          {current && group(t("search_events"), current.events, current.venues.length)}
+          {current && all.length === 0 && <p className="border-t px-4 pt-4">{t("no_results")}</p>}
+          {groups.map((g, i) =>
+            group(
+              g.title,
+              g.results,
+              groups.slice(0, i).reduce((n, before) => n + before.results.length, 0),
+            ),
+          )}
+          {current && current.venues.length === 0 && (
+            <div className="px-4 py-2">
+              <AskAssistant question={debounced} onAsk={onClose} />
+            </div>
+          )}
           {current && current.venues.length > 0 && (
             <Link
               href={listHref}

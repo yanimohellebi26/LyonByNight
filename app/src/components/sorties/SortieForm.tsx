@@ -35,6 +35,8 @@ const STARTS = [
 export interface SortieFormStart {
   readonly event: Pick<Evenement, "id" | "titre" | "date" | "heure_debut"> | null;
   readonly place: SortieLieu | null;
+  /** Several to choose from, from the favourites or the comparison */
+  readonly places?: readonly SortieLieu[];
 }
 
 interface SortieFormProps {
@@ -63,7 +65,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
   const [days, setDays] = useState<string[]>(from.event && from.event.date >= today ? [from.event.date] : []);
   /* Undefined until chosen: evenings start at eight, a picnic has no usual hour */
   const [typedHour, setHour] = useState<string | null | undefined>(from.event ? from.event.heure_debut || null : undefined);
-  const [places, setPlaces] = useState<SortieLieu[]>(from.place ? [from.place] : []);
+  const [places, setPlaces] = useState<SortieLieu[]>(from.place ? [from.place] : [...(from.places ?? [])]);
   const [note, setNote] = useState("");
   const [typedName, setTypedName] = useState<string | null>(null);
   const [problems, setProblems] = useState<Partial<Record<Field | "form", string>>>({});

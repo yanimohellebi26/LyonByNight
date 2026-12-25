@@ -53,6 +53,7 @@ export default async function VisitPage({ searchParams }: VisitPageProps) {
     <TripPlanner
       places={places}
       initial={initial}
+      fresh={days === null && slugs.length === 0 && !params.has("d")}
       missing={missing + slugs.length - picked.length}
       today={lyonToday()}
       presets={presets}

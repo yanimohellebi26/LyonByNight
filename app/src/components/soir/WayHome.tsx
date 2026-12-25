@@ -12,7 +12,7 @@ export function WayHome({ retour, douteuse }: { readonly retour: Retour; readonl
   const { metroTard, departs } = retour;
 
   return (
-    <section className="mb-16 border-t border-border pt-5" data-testid="way-home">
+    <section id="rentrer" className="mb-16 scroll-mt-20 border-t border-border pt-5" data-testid="way-home">
       <h2 className="mb-3 text-4xl md:text-5xl">{t("home_title")}</h2>
       <div className="grid gap-x-12 gap-y-4 text-lg md:grid-cols-2">
         <div>

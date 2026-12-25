@@ -1,9 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { flushSync } from "react-dom";
 import { useLocale, useTranslations } from "next-intl";
-import { CalendarPlus, Check, Copy, MapPinned, Play, Plus, Printer, RefreshCw, Share2, Shuffle } from "lucide-react";
+import { CalendarPlus, Check, Copy, History, MapPinned, Play, Plus, Printer, RefreshCw, Share2, Shuffle } from "lucide-react";
 import { StreetPlan } from "@/components/map/StreetPlan";
 import { Button } from "@/components/ui/button";
 import { useWeekMinute } from "@/hooks/useWeekMinute";
@@ -12,6 +12,7 @@ import { boxOfVenues } from "@/lib/geo/plan-view";
 import { formatDistance } from "@/lib/geo/route";
 import { clock, euros } from "@/lib/guide/line";
 import { DEFAULTS, encodeTrip, type Trip } from "@/lib/visite/address";
+import { keepTrip, parseLast, readLast } from "@/lib/visite/last";
 import { addDays } from "@/lib/visite/calendar";
 import { dayCalendar, mapsRoute } from "@/lib/visite/export";
 import { alternatives, generateTrip, reorderDay } from "@/lib/visite/generate";
@@ -35,6 +36,8 @@ import { useReorder } from "./useReorder";
 interface TripPlannerProps {
   readonly places: readonly Place[];
   readonly initial: Trip;
+  /** The address asked for no trip: the last one can be offered. */
+  readonly fresh: boolean;
   /** Stops of the address the guide no longer has. */
   readonly missing: number;
   /** In Lyon, as YYYY-MM-DD. */
@@ -53,6 +56,8 @@ interface Live {
   readonly position: Coordonnees | null;
 }
 
+const never = () => () => {};
+
 const move = <X,>(list: readonly X[], from: number, to: number): X[] => {
   const next = [...list];
   next.splice(to, 0, ...next.splice(from, 1));
@@ -62,6 +67,7 @@ const move = <X,>(list: readonly X[], from: number, to: number): X[] => {
 export function TripPlanner({
   places,
   initial,
+  fresh,
   missing,
   today,
   presets,
@@ -87,6 +93,13 @@ export function TripPlanner({
   const [copied, setCopied] = useState(false);
   const [printing, setPrinting] = useState(false);
   const refocus = useRef<string | null>(null);
+  const [settings, setSettings] = useState(false);
+  /** On a phone the programme is below the questions: said after an answer, until it comes in sight. */
+  const [answered, setAnswered] = useState(false);
+  const stored = useSyncExternalStore(never, readLast, () => null);
+  // From the first change on, what is stored is this trip: the one before it stays on offer.
+  const [before, setBefore] = useState<{ readonly text: string | null } | null>(null);
+  const last = fresh ? parseLast(before ? before.text : stored, today) : null;
 
   const { choices, days, removed } = trip;
   const dayIndex = Math.min(shown, days.length - 1);
@@ -111,6 +124,10 @@ export function TripPlanner({
   const stops = timed[dayIndex];
   const lateStart = liveDay === dayIndex ? liveStart : null;
   const totals = totalsOf(stops, choices.student);
+  const whole = {
+    stops: timed.flat().length,
+    walkMeters: timed.reduce((sum, list) => sum + totalsOf(list, choices.student).walkMeters, 0),
+  };
 
   const dayName = useCallback(
     (i: number, long = false) => {
@@ -139,6 +156,8 @@ export function TripPlanner({
     setTrip(next);
     setMessage(said);
     setPicking(null);
+    setBefore((kept) => kept ?? { text: stored });
+    keepTrip(next);
     // The address follows the trip, without a new page in the history.
     window.history.replaceState(null, "", `${window.location.pathname}?${encodeTrip(next)}`);
   }
@@ -294,6 +313,7 @@ export function TripPlanner({
     const { date } = dayContext(choices, dayIndex);
     if (!date) {
       setMessage(t("calendar_needs_date"));
+      flushSync(() => setSettings(true));
       document.getElementById("visite-date")?.focus();
       return;
     }
@@ -308,6 +328,16 @@ export function TripPlanner({
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
+
+  useEffect(() => {
+    const programme = document.getElementById("programme");
+    if (!answered || !programme) return;
+    const watch = new IntersectionObserver(([entry]) => entry.isIntersecting && setAnswered(false), {
+      rootMargin: "0px 0px -25% 0px",
+    });
+    watch.observe(programme);
+    return () => watch.disconnect();
+  }, [answered]);
 
   // The sheets are drawn only for the printer, whichever way printing starts.
   useEffect(() => {
@@ -371,7 +401,30 @@ export function TripPlanner({
       </PhotoBand>
       <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)] lg:grid-rows-[auto_1fr]">
         <div className="px-4 pb-8 pt-7 md:px-8 md:pt-10 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10">
-          <TripChoices choices={choices} today={today} onChange={(next) => regenerate(next, t("updated"))} />
+          {last && (
+            // A whole page load: the planner starts from its address.
+            <a
+              href={`?${last.query}`}
+              data-testid="resume-trip"
+              className="mb-6 flex min-h-12 w-fit max-w-full items-center gap-2.5 rounded-sm border-2 border-primary px-4 py-2 font-semibold hover:bg-secondary"
+            >
+              <History className="size-5 shrink-0" aria-hidden="true" />
+              {t("resume", {
+                duration: t(`duration_${last.duration}`).toLowerCase(),
+                stops: t("sum_stops", { count: last.stops }),
+              })}
+            </a>
+          )}
+          <TripChoices
+            choices={choices}
+            today={today}
+            settings={settings}
+            onSettings={setSettings}
+            onChange={(next) => {
+              regenerate(next, t("updated"));
+              setAnswered(true);
+            }}
+          />
         </div>
 
         <aside className="night flex h-80 flex-col md:h-[28rem] lg:sticky lg:top-16 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:h-[calc(100dvh-4rem)]">
@@ -432,6 +485,7 @@ export function TripPlanner({
 
           <div
             id="programme"
+            className="scroll-mt-20"
             role={days.length > 1 ? "tabpanel" : undefined}
             aria-labelledby={days.length > 1 ? `jour-${dayIndex}` : undefined}
           >
@@ -664,6 +718,21 @@ export function TripPlanner({
           </div>
         </div>
       </div>
+
+      {answered && whole.stops > 0 && (
+        <div className="fixed inset-x-0 bottom-16 z-40 border-t border-border bg-background p-3 lg:hidden md:bottom-0">
+          <a
+            href="#programme"
+            data-testid="see-programme"
+            className="flex min-h-12 items-center justify-center rounded-full bg-primary px-4 text-center font-semibold text-primary-foreground"
+          >
+            {t("see_programme", {
+              stops: t("sum_stops", { count: whole.stops }),
+              distance: formatDistance(whole.walkMeters / 1000, locale),
+            })}
+          </a>
+        </div>
+      )}
 
       <PresetList
         presets={presets}

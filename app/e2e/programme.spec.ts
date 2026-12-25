@@ -76,13 +76,22 @@ test("a district of the drawn map opens its list", async ({ page, request }) => 
   await expect(page.getByTestId("result-count")).toHaveText(new RegExp(`^${meta.total} adresses`));
 });
 
-test("the plan beside the list filters by district, with the keyboard too", async ({ page }) => {
+test("the street map beside the list follows it", async ({ page }) => {
   await page.goto("/fr/explorer");
-  const district = page.getByTestId("city-plan").getByRole("button", { name: /4e/ });
-  await district.focus();
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(/arrondissement=4e/);
-  await expect(district).toHaveAttribute("aria-pressed", "true");
+  const map = page.getByTestId("explorer-map");
+  // Quarters on the street map, groups on the plan drawn where WebGL is missing
+  const marks = map.getByTestId("map-quarter").or(map.getByTestId("map-group"));
+  await expect(marks.first()).toBeVisible({ timeout: 20_000 });
+
+  const row = page.getByTestId("lieu-row").first();
+  const name = await row.locator("h3").innerText();
+  await row.hover();
+  await expect(map.getByText(name, { exact: true })).toBeVisible();
+
+  await page.goto("/fr/explorer?arrondissement=4e");
+  await expect(map).toContainText("Lyon 4e");
+  await map.getByRole("button", { name: "Revenir à tout Lyon" }).click();
+  await expect(page).not.toHaveURL(/arrondissement/);
 });
 
 test("without the street map, the drawn plan and the list still lead to a venue", async ({ page }) => {

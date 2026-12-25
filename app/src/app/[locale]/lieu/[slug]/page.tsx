@@ -17,9 +17,11 @@ import { StickyActionBar } from "@/components/shared/StickyActionBar";
 import { getLieu } from "@/lib/data/guide";
 import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
+import { inLanguage, listInLanguage } from "@/lib/guide/english";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
 import { duration, euros, latestSource, placeLine, zoneOf } from "@/lib/guide/line";
+import { placePhrase } from "@/lib/guide/phrase";
 import { directionsTo, reportUrl } from "@/lib/guide/links";
 import type { Lieu, Source } from "@/types/guide";
 
@@ -119,6 +121,8 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const t = await getTranslations("lieu");
   const lang = locale === "en" ? "en" : "fr";
   const kind = await kindOf(lieu);
+  const [tPhrase, tCuisine] = await Promise.all([getTranslations("phrase"), getTranslations("cuisine")]);
+  const phrase = placePhrase(lieu, tPhrase, (id) => tCuisine(id as "french"), locale);
   const place = placeLine(lieu);
   const directions = directionsTo(lieu);
   const { all, same, others } = around(lieu);
@@ -134,7 +138,16 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const visite = lieu.visite;
   const latest = dateText(latestSource(lieu), locale);
 
-  const french = (text: string | null | undefined) => text && <span lang="fr">{text}</span>;
+  /** Written in French in the record: in English where a translation exists. */
+  const noted = (text: string | null | undefined, className?: string) => {
+    if (!text) return null;
+    const said = inLanguage(text, locale);
+    return (
+      <span lang={said.lang} className={className}>
+        {said.text}
+      </span>
+    );
+  };
   const fee =
     visite && visite.tarif_plein_eur !== null
       ? visite.tarif_plein_eur === 0
@@ -156,11 +169,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
       (fee || visite?.note_tarif) && (
         <>
           {fee}
-          {visite?.note_tarif && (
-            <span lang="fr" className={`block font-normal ${fee ? "text-sm text-muted-foreground" : ""}`}>
-              {visite.note_tarif}
-            </span>
-          )}
+          {noted(visite?.note_tarif, `block font-normal ${fee ? "text-sm text-muted-foreground" : ""}`)}
         </>
       ),
     ],
@@ -175,19 +184,19 @@ export default async function LieuPage({ params }: LieuPageProps) {
       visite?.moments?.length && visite.moments.map((m) => t(`moment_${m}` as "moment_soir")).join(", "),
     ],
     [t("booking"), visite?.reservation && t(BOOKING[visite.reservation])],
-    [t("season"), french(visite?.saison)],
-    [t("closures"), french(visite?.fermetures)],
-    [t("transport"), french(visite?.transport)],
+    [t("season"), noted(visite?.saison)],
+    [t("closures"), noted(visite?.fermetures)],
+    [t("transport"), noted(visite?.transport)],
     [
       t("music"),
       lieu.musique.length > 0 && (
         <>
-          <span lang="fr">{lieu.musique.join(", ")}</span>
+          <span>{listInLanguage(lieu.musique, locale)}</span>
           {indicative("musique")}
         </>
       ),
     ],
-    [t("mood"), lieu.ambiance.length > 0 && <span lang="fr">{lieu.ambiance.join(", ")}</span>],
+    [t("mood"), lieu.ambiance.length > 0 && listInLanguage(lieu.ambiance, locale)],
     [t("terrace"), yesNo(lieu.terrasse)],
     [t("food"), yesNo(lieu.manger)],
     ["Wi-Fi", yesNo(lieu.wifi)],
@@ -199,7 +208,13 @@ export default async function LieuPage({ params }: LieuPageProps) {
           {lieu.horaires_texte}
         </span>
       ) : (
-        !lieu.ouvertures && <span className="font-normal text-muted-foreground">{t("hours_unknown")}</span>
+        !lieu.ouvertures && (
+          <span className="font-normal text-muted-foreground">
+            {lieu.horaires_a_verifier && lieu.horaires_source
+              ? t("hours_wrong", { source: lieu.horaires_source.nom })
+              : t("hours_unknown")}
+          </span>
+        )
       ),
     ],
     [
@@ -222,9 +237,9 @@ export default async function LieuPage({ params }: LieuPageProps) {
       <JsonLd data={lieuJsonLd(lieu)} />
 
       <header className="night">
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]">
           <div
-            className={`flex flex-col px-4 py-6 md:px-8 md:py-8 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10 ${lieu.ouvertures ? "lg:min-h-[34rem]" : "lg:min-h-[27rem]"}`}
+            className={`flex min-w-0 flex-col px-4 py-3 md:px-8 md:py-8 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10 ${lieu.ouvertures ? "lg:min-h-[34rem]" : "lg:min-h-[27rem]"}`}
           >
             <div className="flex items-center justify-between">
               <Link
@@ -238,14 +253,33 @@ export default async function LieuPage({ params }: LieuPageProps) {
                 <ShareButton title={lieu.nom} />
               </div>
             </div>
-            <div className="py-8 lg:my-auto">
+            <div className="pb-5 pt-3 md:py-8 lg:my-auto">
               <h1
                 className={`break-words leading-[0.9] ${lieu.nom.length > 26 ? "text-5xl md:text-7xl" : lieu.nom.length > 14 ? "text-5xl md:text-7xl" : "text-6xl md:text-8xl"}`}
               >
                 {lieu.nom}
               </h1>
-              <p className="mt-4 text-lg">{kind}</p>
-              {place && <p className="text-lg text-muted-foreground">{place}</p>}
+              {phrase ? (
+                <>
+                  <p className="mt-4 max-w-[56ch] text-lg" data-testid="phrase">
+                    {phrase}
+                  </p>
+                  <p className="mt-2 text-muted-foreground">
+                    {kind}
+                    {place && (
+                      <>
+                        <br />
+                        {place}
+                      </>
+                    )}
+                  </p>
+                </>
+              ) : (
+                <>
+                  <p className="mt-4 text-lg">{kind}</p>
+                  {place && <p className="text-lg text-muted-foreground">{place}</p>}
+                </>
+              )}
               <p className="mt-1 text-lg">
                 <OpenState lieu={lieu} />
               </p>
@@ -257,7 +291,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
             )}
           </div>
           {photo ? (
-            <figure className="relative h-72 w-full max-lg:order-first md:h-96 lg:h-auto">
+            <figure className="relative h-60 w-full max-lg:order-first md:h-96 lg:h-auto">
               <Image
                 src={photo.fichier}
                 alt={lang === "en" ? photo.alt_en : photo.alt_fr}

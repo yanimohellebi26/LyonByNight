@@ -15,6 +15,7 @@ import { distanceBetween, formatDistance } from "@/lib/geo/route";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useGuidePoints } from "@/hooks/useGuidePoints";
 import { formatDay } from "@/lib/calendar/paris";
+import { listInLanguage } from "@/lib/guide/english";
 import { euros, placeLine } from "@/lib/guide/line";
 import type { Lieu, LieuListe } from "@/types/guide";
 
@@ -145,8 +146,8 @@ export default function ComparerPage() {
     { label: tLieu("food"), value: (l) => yesNo(l.manger) },
     { label: tGuide("filter_wifi"), value: (l) => yesNo(l.wifi) },
     { label: tLieu("wheelchair"), value: (l) => yesNo(l.acces_fauteuil) },
-    { label: tLieu("music"), value: (l) => l.musique.join(", ") },
-    { label: tLieu("mood"), value: (l) => l.ambiance.join(", ") },
+    { label: tLieu("music"), value: (l) => listInLanguage(l.musique, locale) },
+    { label: tLieu("mood"), value: (l) => listInLanguage(l.ambiance, locale) },
     { label: tLieu("address"), value: (l) => placeLine(l) },
   ];
   const filled = rows.filter((row) => selected.some((l) => row.value(l) || row.drawing?.(l)));
@@ -265,9 +266,17 @@ export default function ComparerPage() {
 
   return (
     <div className="pb-24" style={{ "--n": selected.length } as React.CSSProperties}>
-      <div className="mx-auto flex max-w-[84rem] items-end justify-between gap-4 px-4 pb-6 pt-8 md:px-8 md:pt-10">
+      <div className="mx-auto flex max-w-[84rem] flex-wrap items-end justify-between gap-x-4 gap-y-3 px-4 pb-6 pt-8 md:px-8 md:pt-10">
         <h1 className="text-5xl md:text-6xl">{t("title")}</h1>
-        <ShareButton title={t("title")} />
+        <div className="flex items-center gap-5">
+          <Link
+            href={`/sortie?lieux=${selected.map((l) => l.id).join(",")}`}
+            className="flex min-h-11 items-center rounded-full bg-primary px-5 font-semibold text-primary-foreground"
+          >
+            {tGuide("vote")}
+          </Link>
+          <ShareButton title={t("title")} />
+        </div>
       </div>
 
       <div className="overflow-x-auto">

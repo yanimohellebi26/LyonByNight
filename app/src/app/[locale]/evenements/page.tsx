@@ -74,14 +74,24 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
     </ul>
   );
 
+  const pourEnfants = enfants > 0 && (
+    <>
+      {t("children_hidden", { count: enfants })}{" "}
+      <Link href={vers({ categories: [...filtres.categories, "famille"] })} scroll={false} className={LIEN}>
+        {t("children_show")}
+      </Link>
+    </>
+  );
+
   return (
     <div className="pb-24">
-      <PhotoBand photo={ambiance("culture", "presquile")}>
-        <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-          <h1 className="text-5xl md:text-6xl">{tEvents("page_title")}</h1>
+      <PhotoBand photo={ambiance("culture", "presquile")} low>
+        <div className="mb-3 flex flex-wrap items-end justify-between gap-3 md:mb-6 md:gap-4">
+          <h1 className="text-4xl md:text-6xl">{tEvents("page_title")}</h1>
           <PeriodPicker />
         </div>
-        <p className="-mt-3 mb-5 flex flex-wrap gap-x-5">
+        {/* On a phone, both are after the list. */}
+        <p className="-mt-3 mb-5 hidden flex-wrap gap-x-5 md:flex">
           <Link href="/vie-etudiante" className={`${LIEN} inline-flex min-h-11 items-center`}>
             {t("find_group")}
           </Link>
@@ -92,32 +102,29 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
         {jours > 1 && <NightStrip from={du} days={jours} counts={parJour} today={today} />}
       </PhotoBand>
 
-      <div className="mx-auto max-w-[84rem] px-4 pt-6 md:px-8">
+      <div className="mx-auto max-w-[84rem] px-4 pt-3 md:px-8 md:pt-6">
         <AgendaFilters />
 
-        <div className="mb-8 mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-1">
-          <p className="text-xl font-semibold" aria-live="polite">
+        <div className="flex flex-wrap items-baseline gap-x-5 gap-y-1 md:mb-8 md:mt-5">
+          <p className="py-1 font-semibold md:py-0 md:text-xl" aria-live="polite">
             {tEvents("event_count", { count: dates.length })}
           </p>
           {enCours.length > 0 && (
-            <a href="#en-cours" className={`${LIEN} inline-flex min-h-11 items-center`}>
+            <a
+              href="#en-cours"
+              // One line on a phone: with filters, the link that clears them comes first.
+              className={`${LIEN} min-h-9 items-center md:inline-flex md:min-h-11 ${choix.length > 0 ? "hidden" : "inline-flex"}`}
+            >
               {t("ongoing_link", { count: enCours.length })}
             </a>
           )}
-          {enfants > 0 && (
-            <p className="text-muted-foreground">
-              {t("children_hidden", { count: enfants })}{" "}
-              <Link href={vers({ categories: [...filtres.categories, "famille"] })} scroll={false} className={LIEN}>
-                {t("children_show")}
-              </Link>
-            </p>
-          )}
+          {pourEnfants && <p className="hidden text-muted-foreground md:block">{pourEnfants}</p>}
           {filtres.source && <p>{choix.at(-1)}</p>}
           {choix.length > 0 && (
             <Link
               href={vers({ categories: [], gratuit: false, zone: null, q: "", source: null })}
               scroll={false}
-              className={`${LIEN} inline-flex min-h-11 items-center`}
+              className={`${LIEN} inline-flex min-h-9 items-center md:min-h-11`}
             >
               {t("clear")}
             </Link>
@@ -164,6 +171,7 @@ export default async function EvenementsPage({ searchParams }: PageProps) {
             near={day.date === today ? tEvents("today") : day.date === addDays(today, 1) ? tEvents("tomorrow") : null}
           />
         ))}
+        {pourEnfants && <p className="border-t border-border py-4 text-muted-foreground md:hidden">{pourEnfants}</p>}
 
         {enCours.length > 0 && (
           <section id="en-cours" className="mt-6 scroll-mt-20 border-t border-border pt-6">

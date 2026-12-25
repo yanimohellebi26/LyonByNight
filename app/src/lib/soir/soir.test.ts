@@ -5,6 +5,7 @@ import type { Evenement } from "@/types";
 import type { Ouverture } from "@/types/guide";
 import { evenementsDuSoir } from "./evenements";
 import { estBar, estRestaurant, estSortie, interet } from "./lieux";
+import { A_PIED, choisirPres, kmDe, ouDe, PROPOSES } from "./ou";
 import { choisir, classer, plages, soireeDe, soireeDouteuse, type Soiree } from "./soiree";
 import { retour } from "./transport";
 
@@ -160,5 +161,29 @@ describe("the way home", () => {
     expect(retour({ date: "2027-01-16", minute: 1600 })).toEqual({ metroTard: true, departs: [1660, 1730] });
     expect(retour({ date: "2027-01-17", minute: 1200 }).departs).toEqual([]);
     expect(retour({ date: "2027-07-16", minute: 1200 })).toEqual({ metroTard: true, departs: [] });
+  });
+});
+
+describe("an evening somewhere", () => {
+  const bars = () => classer(getGuide().filter(estBar), a(21)).ouverts;
+
+  it("reads a quarter or a point, and nothing else", () => {
+    expect(ouDe({ quartier: "guillotiere" })?.quartier?.nom).toBe("Guillotière");
+    expect(ouDe({ pres: "45.757,4.832" })).toEqual({ quartier: null, point: { lat: 45.757, lng: 4.832 } });
+    for (const bad of [{}, { quartier: "paris" }, { pres: "ici" }, { pres: ["1,2"] }]) expect(ouDe(bad)).toBeNull();
+  });
+
+  it("every quarter offered has open bars on foot, the nearest first", () => {
+    for (const { nom, lat, lng } of PROPOSES) {
+      const choix = choisirPres(bars(), { lat, lng }, JEUDI, 4, interet);
+      const km = choix.map((l) => kmDe(l, { lat, lng }));
+      expect(km, nom).toHaveLength(4);
+      expect(km[0], nom).toBeLessThanOrEqual(A_PIED);
+      expect([...km].sort((x, y) => x - y), nom).toEqual(km);
+    }
+  });
+
+  it("gives no place across the town", () => {
+    expect(choisirPres(bars(), { lat: 45.9, lng: 4.6 }, JEUDI, 4, interet)).toEqual([]);
   });
 });

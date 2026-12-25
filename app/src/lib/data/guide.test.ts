@@ -3,6 +3,7 @@ import { join } from "path";
 import { describe, expect, it } from "vitest";
 import { toListe } from "@/lib/guide/filters";
 import { universOf } from "@/lib/guide/genres";
+import { implausible } from "@/lib/guide/hours";
 import { streetOf } from "@/lib/guide/line";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { UNIVERS } from "@/types/guide";
@@ -38,6 +39,16 @@ describe("the guide", () => {
   it("reads hours as ranges of a week", () => {
     const wrong = guide.filter((l) => l.ouvertures?.some(([from, to]) => !(from >= 0 && from < 10080 && to > from)));
     expect(wrong.map((l) => l.slug)).toEqual([]);
+  });
+
+  it("leaves out hours that cannot be right, and says they are to be checked", () => {
+    expect(guide.filter((l) => implausible(l.univers, l.ouvertures)).map((l) => l.slug)).toEqual([]);
+    for (const slug of ["l-antr-opotes-bouchon-lyonnais", "chez-carlo-gerland"]) {
+      const lieu = getLieu(slug)!;
+      // Once the source is right again, its hours come back.
+      const { ouvertures } = (JSON.parse(raw("adresses.json")) as typeof guide).find((l) => l.slug === slug)!;
+      if (implausible(lieu.univers, ouvertures)) expect(lieu).toMatchObject({ ouvertures: null, horaires_a_verifier: true });
+    }
   });
 
   it("says who gives the hours, and when they were read", () => {

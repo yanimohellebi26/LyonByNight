@@ -90,10 +90,11 @@ export function MapView(props: MapViewProps) {
   const framed = useRef<string | null>(null);
   useEffect(() => {
     if (!ready || places.length === 0 || framed.current === district) return;
+    const inside = places.filter((p) => p.zone === district);
+    // From one district to another, the places of the new one come a moment later.
+    if (district && inside.length === 0) return;
     framed.current = district;
     if (!district) return;
-    const inside = places.filter((p) => p.zone === district);
-    if (inside.length === 0) return;
     const lats = inside.map((p) => p.coordonnees.lat);
     const lngs = inside.map((p) => p.coordonnees.lng);
     mapRef.current?.fitBounds(

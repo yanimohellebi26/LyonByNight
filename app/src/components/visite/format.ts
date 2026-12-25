@@ -20,7 +20,7 @@ export function dayLabel(date: string, locale: string, options: Intl.DateTimeFor
 /** What it costs, with the student rate when it differs. */
 export function priceText(place: Place, stop: Pick<TimedStop, "meal">, t: T, locale: string): string {
   if (stop.meal || place.roles[0] === "meal") {
-    if (place.priceNote && locale === "fr") return place.priceNote;
+    if (place.priceNote) return place.priceNote;
     if (place.price !== null) return t("price_meal_from", { price: euros(place.price, locale) });
     if (!place.priceRange) return t("price_meal_unknown");
     const [low, high] = place.priceRange;

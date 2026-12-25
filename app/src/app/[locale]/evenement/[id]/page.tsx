@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { Navigation } from "lucide-react";
 import { AddToCalendar } from "@/components/events/AddToCalendar";
 import { EventLine } from "@/components/events/Agenda";
 import { StreetPlan } from "@/components/map/StreetPlan";
@@ -8,6 +9,7 @@ import { JsonLd } from "@/components/shared/JsonLd";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { ACTION_SECOND, LEFT_EDGE, LINK } from "@/components/sorties/styles";
 import { Link } from "@/i18n/navigation";
+import { addressOfEvent, alsoThatDay, directionsToEvent } from "@/lib/agenda/lieu";
 import { formatDay, longDay } from "@/lib/calendar/paris";
 import { getEventById, getEvents } from "@/lib/data/events";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
@@ -47,11 +49,14 @@ export default async function EvenementPage({ params }: PageProps) {
 
   const t = await getTranslations("event_page");
   const tEvents = await getTranslations("events");
+  const tLieu = await getTranslations("lieu");
   const locale = await getLocale();
   const place = await placeOfEvent(event);
   const located = place && isOnPlan(place.coordonnees) ? [place] : [];
   const part = (options: Intl.DateTimeFormatOptions) => formatDay(event.date, locale, options);
-  const sameDay = (await getEvents({ date: event.date })).filter((e) => e.id !== event.id).slice(0, 5);
+  const sameDay = alsoThatDay(event, await getEvents({ date: event.date }));
+  const address = place?.adresse ?? addressOfEvent(event);
+  const directions = directionsToEvent(event, place);
   const text = sentences(event.description);
   const size = event.titre.length;
 
@@ -86,9 +91,9 @@ export default async function EvenementPage({ params }: PageProps) {
                 </span>
               </span>
             </p>
-            {place && (
+            {(place || address) && (
               <p className="mt-5 text-xl">
-                {place.slug ? (
+                {!place ? null : place.slug ? (
                   <Link
                     href={`/lieu/${place.slug}`}
                     className="block font-bold underline decoration-signal decoration-[3px] underline-offset-4"
@@ -98,7 +103,7 @@ export default async function EvenementPage({ params }: PageProps) {
                 ) : (
                   <span className="block font-bold">{place.nom}</span>
                 )}
-                {place.adresse}
+                {address}
               </p>
             )}
           </div>
@@ -119,6 +124,18 @@ export default async function EvenementPage({ params }: PageProps) {
       <div className="mx-auto grid max-w-[84rem] grid-cols-1 gap-x-16 gap-y-10 px-4 pt-8 md:px-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:pt-12">
         <div className="space-y-2 lg:order-2">
           <AddToCalendar event={event} lieu={place} />
+          {directions && (
+            <a
+              href={directions}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${ACTION_SECOND} w-full`}
+              data-testid="directions"
+            >
+              <Navigation className="size-5" aria-hidden="true" />
+              {tLieu("directions")}
+            </a>
+          )}
           <Link href={`/sortie?evenement=${encodeURIComponent(event.id)}`} className={`${ACTION_SECOND} w-full`}>
             {t("organise")}
           </Link>

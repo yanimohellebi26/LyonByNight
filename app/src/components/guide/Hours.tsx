@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { useWeekMinute } from "@/hooks/useWeekMinute";
 import { DAY, openParts, holidayAt, openStatus, rangesOfDay } from "@/lib/guide/hours";
@@ -87,7 +88,13 @@ export function HoursBar({
 }
 
 /** "Ouvert jusqu'à 2 h", "ferme à 19 h", "ouvre jeudi à 18 h". */
-export function OpenState({ lieu, className = "" }: { readonly lieu: Place; readonly className?: string }) {
+export function OpenState({
+  lieu,
+  className = "",
+}: {
+  readonly lieu: Place & Partial<Pick<Lieu, "horaires_a_verifier">>;
+  readonly className?: string;
+}) {
   const t = useTranslations("guide");
   const locale = useLocale();
   const now = useWeekMinute();
@@ -99,7 +106,7 @@ export function OpenState({ lieu, className = "" }: { readonly lieu: Place; read
     now.eve && status.state !== "unknown" && (status.state !== "closed" || Math.floor(status.from / DAY) === today);
 
   let text: string;
-  if (status.state === "unknown") text = t("state_unknown");
+  if (status.state === "unknown") text = t(lieu.horaires_a_verifier ? "state_check" : "state_unknown");
   else if (now.holiday) text = t("state_holiday");
   else if (status.state === "closed") {
     const sameDay = Math.floor(status.from / DAY) === Math.floor(now.minute / DAY) && status.from > now.minute;
@@ -129,8 +136,9 @@ export function OpenState({ lieu, className = "" }: { readonly lieu: Place; read
   );
 }
 
-/** The seven days of a place, one under the other. */
+/** The seven days of a place, one under the other; on a phone today alone, the rest on demand. */
 export function HoursWeek({ lieu }: { readonly lieu: Place }) {
+  const [whole, setWhole] = useState(false);
   const t = useTranslations("guide");
   const locale = useLocale();
   const now = useWeekMinute();
@@ -139,53 +147,67 @@ export function HoursWeek({ lieu }: { readonly lieu: Place }) {
   const marks = Array.from({ length: 5 }, (_, i) => from + ((to - from) * i) / 4);
 
   return (
-    <table className="w-full border-collapse" data-testid="hours-week">
-      <caption className="sr-only">{t("hours")}</caption>
-      <thead aria-hidden="true">
-        <tr className="text-sm text-muted-foreground">
-          <td className="w-12" />
-          <td className="pb-1.5">
-            <span className="flex justify-between">
-              {marks.map((m, i) => (
-                <span
-                  key={m}
-                  className={`w-0 whitespace-nowrap first:w-auto last:w-auto ${i % 2 ? "invisible sm:visible" : ""}`}
-                >
-                  <span className={m === from || m === to ? "" : "inline-block -translate-x-1/2"}>
-                    {clock(m, locale)}
+    <>
+      <table className="w-full border-collapse" data-testid="hours-week">
+        <caption className="sr-only">{t("hours")}</caption>
+        <thead aria-hidden="true">
+          <tr className="text-sm text-muted-foreground">
+            <td className="w-12" />
+            <td className="pb-1.5">
+              <span className="flex justify-between">
+                {marks.map((m, i) => (
+                  <span
+                    key={m}
+                    className={`w-0 whitespace-nowrap first:w-auto last:w-auto ${i % 2 ? "invisible sm:visible" : ""}`}
+                  >
+                    <span className={m === from || m === to ? "" : "inline-block -translate-x-1/2"}>
+                      {clock(m, locale)}
+                    </span>
                   </span>
-                </span>
-              ))}
-            </span>
-          </td>
-          <td className="w-28 sm:w-36" />
-        </tr>
-      </thead>
-      <tbody>
-        {Array.from({ length: 7 }, (_, day) => {
-          const ranges = rangesOfDay(lieu.ouvertures ?? [], day);
-          const today = now !== null && dayOf(now.minute) === day;
-          return (
-            <tr
-              key={day}
-              aria-current={today ? "date" : undefined}
-              className={today ? "font-bold" : "text-muted-foreground"}
-            >
-              <th scope="row" className="py-1 text-left font-[inherit] first-letter:uppercase">
-                <abbr title={weekday(day, locale)} className="no-underline">
-                  {weekday(day, locale, "short").replace(".", "")}
-                </abbr>
-              </th>
-              <td className="py-1">
-                <Track lieu={lieu} day={day} now={today ? now.minute : null} className="h-4" />
-              </td>
-              <td className="py-1 pl-3 text-right text-[0.95rem] tabular-nums">
-                {ranges.length > 0 ? text(ranges) : t("closed")}
-              </td>
-            </tr>
-          );
-        })}
-      </tbody>
-    </table>
+                ))}
+              </span>
+            </td>
+            <td className="w-28 sm:w-36" />
+          </tr>
+        </thead>
+        <tbody>
+          {Array.from({ length: 7 }, (_, day) => {
+            const ranges = rangesOfDay(lieu.ouvertures ?? [], day);
+            const today = now !== null && dayOf(now.minute) === day;
+            return (
+              <tr
+                key={day}
+                aria-current={today ? "date" : undefined}
+                // Until the visitor's clock is read, one empty line holds the place of today's.
+                className={`${today ? "font-bold" : "text-muted-foreground"} ${
+                  whole || today ? "" : now === null && day === 0 ? "max-md:invisible" : "max-md:hidden"
+                }`}
+              >
+                <th scope="row" className="py-1 text-left font-[inherit] first-letter:uppercase">
+                  <abbr title={weekday(day, locale)} className="no-underline">
+                    {weekday(day, locale, "short").replace(".", "")}
+                  </abbr>
+                </th>
+                <td className="py-1">
+                  <Track lieu={lieu} day={day} now={today ? now.minute : null} className="h-4" />
+                </td>
+                <td className="py-1 pl-3 text-right text-[0.95rem] tabular-nums">
+                  {ranges.length > 0 ? text(ranges) : t("closed")}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {!whole && (
+        <button
+          type="button"
+          onClick={() => setWhole(true)}
+          className="min-h-11 font-semibold underline decoration-signal decoration-[3px] underline-offset-4 md:hidden"
+        >
+          {t("whole_week")}
+        </button>
+      )}
+    </>
   );
 }

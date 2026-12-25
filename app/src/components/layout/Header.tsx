@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { MessageCircleQuestion, Search } from "lucide-react";
 import { useAssistant } from "@/components/chat/ChatProvider";
@@ -9,6 +9,7 @@ import { Link, usePathname } from "@/i18n/navigation";
 import { HeaderButton } from "./HeaderButton";
 import { NAV } from "./nav";
 import { LanguageSwitcher } from "./LanguageSwitcher";
+import { Opening } from "./Opening";
 import { ThemeToggle } from "./ThemeToggle";
 
 export function Header() {
@@ -34,6 +35,9 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 h-16 border-b bg-background">
+      <Suspense>
+        <Opening />
+      </Suspense>
       <div className="mx-auto flex h-full max-w-[84rem] items-center justify-between gap-2 px-4 md:px-8 lg:gap-4">
         <Link
           href="/"

@@ -1,5 +1,8 @@
 import { existsSync, readFileSync } from "fs";
+import { photoForList } from "@/lib/data/photos";
+import { implausible } from "@/lib/guide/hours";
 import { getDataFilePath } from "@/lib/utils/data-path";
+import type { Univers } from "@/types/guide";
 import type { Highlight } from "./highlights";
 import { belongs, toPlace, type GuideRecord, type LineWorks } from "./places";
 import { codeOf } from "./address";
@@ -33,7 +36,13 @@ let highlights: readonly Highlight[] | null = null;
 export const loadHighlights = () => (highlights ??= read<Highlight>("temps-forts.json"));
 
 let records: readonly GuideRecord[] | null = null;
-const loadRecords = () => (records ??= [...read<GuideRecord>("adresses.json"), ...read<GuideRecord>("lieux.json")]);
+/** The photographs are in a file of their own (data/photos.json); hours that cannot be right are left out. */
+const loadRecords = () =>
+  (records ??= [...read<GuideRecord>("adresses.json"), ...read<GuideRecord>("lieux.json")].map((r) => {
+    const photo = photoForList(r.slug);
+    const wrong = implausible((r.univers as Univers | undefined) ?? "sortir", r.ouvertures);
+    return { ...r, ...(photo && { photo }), ...(wrong && { ouvertures: null }) };
+  }));
 const loadWorks = () => loadPractical().flatMap((p) => p.fermetures ?? []);
 
 const cache = new Map<string, readonly Place[]>();
