@@ -6,13 +6,22 @@
  *   npm run eval:rag -- --all   dev and held-out test questions
  *   npm run eval:rag -- --detail   one line per question for the current search
  */
-import { byWords, evaluate, mostCited, questions, type Search } from "@/lib/rag/eval/evaluate";
-import { retrieveLieux } from "@/lib/rag/retriever";
+import {
+  assistant,
+  assistantTimed,
+  byWords,
+  evaluate,
+  evaluateTimed,
+  mostCited,
+  questions,
+  timedQuestions,
+  type Search,
+} from "@/lib/rag/eval/evaluate";
 
 const searches: Record<string, Search> = {
   "Lieux les plus cités (référence)": mostCited,
   "Champ de recherche d'Explorer (référence)": byWords,
-  Assistant: async (turns) => (await retrieveLieux(turns)).results.map((r) => r.lieu),
+  Assistant: assistant,
 };
 
 const pct = (x: number) => `${(100 * x).toFixed(0)} %`.padStart(6);
@@ -32,6 +41,17 @@ async function main() {
             `   ${r.id}  respect ${pct(r.respect)}  rappel ${pct(r.recall)}  (${r.relevant} lieux pertinents)`
           );
         }
+      }
+    }
+
+    const timedSet = timedQuestions.filter((q) => q.split === split);
+    const t = await evaluateTimed(assistantTimed, timedSet);
+    console.log(`\n${split}, avec un jour ou une heure (${timedSet.length} questions)`);
+    console.log(`  lieux proposés : ${t.given}, dont fermés à ce moment : ${t.closed}, sans horaires et sans le dire : ${t.unsaid}`);
+    console.log(`  rappel à 10 : ${pct(t.recall).trim()}`);
+    if (process.argv.includes("--detail")) {
+      for (const r of t.perQuestion) {
+        console.log(`   ${r.id}  proposés ${r.given}  fermés ${r.closed}  rappel ${r.recall === null ? "-" : pct(r.recall)}`);
       }
     }
   }

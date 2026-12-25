@@ -1,4 +1,5 @@
 import type { Univers } from "@/types/guide";
+import { mergeWhen, nowInLyon, readWhen, type Now, type When } from "@/lib/rag/when";
 import { normalizeText } from "@/lib/search/keywords";
 
 export type NightType = "bar" | "club";
@@ -20,8 +21,8 @@ export interface PlaceQuery {
   readonly words: readonly string[];
   /** A preference, not a filter: few places give their prices */
   readonly cheap: boolean;
-  /** Also a preference: many places do not give their hours */
-  readonly open?: "maintenant" | "tard";
+  /** Day and time asked for: a place known to be closed then is a miss, one without hours is said to be so */
+  readonly when?: When;
 }
 
 interface Theme {
@@ -207,7 +208,7 @@ const STOP_WORDS = new Set(
   peut peux pouvoir as ai avez soiree soir nuit tonight evening night ce-soir week-end weekend samedi vendredi jeudi demain
   lieu lieux endroit endroits coin truc quelque chose autre autres quartier arrondissement district lyon ville
   bonjour salut hello hi merci svp stp please oui non no yes plutot sinon instead mais aussi and or but also
-  lequel laquelle lesquels mieux note notee comment what's who's ouvert ouverte heure heures loin pres proche
+  lequel laquelle lesquels mieux note notee comment what's who's ouvert ouverte ouverts ouvertes ouvre sont heure heures loin pres proche
   entre amis ambiance sympa cool rendez-vous verre fete style genre type avoir etre c'est qu'il l'on
   visiter jouer acheter dimanche lundi mardi mercredi sunday monday tuesday wednesday thursday friday saturday deux trois jour jours days suis journee matin midi apres-midi salle terrain wifi wi-fi open now late maintenant tard minuit`.split(
     /\s+/
@@ -218,8 +219,6 @@ export const CLUB = /\b(clubs?|boites?( de nuit)?|boites? a danser|discotheques?
 const BAR = /\b(bars?|pubs?|bistrots?|tavernes?)\b/;
 export const CHEAP =
   /\b(?:pas|not) (?:trop |too )?(?:chere?s?|expensive)\b|\bbon marche\b|\bmoins chere?s?\b|\btrop chere?s?\b|\bcheap(?:er)?\b|\btoo expensive\b|\babordables?\b|\baffordable\b|\bpetits? (?:budgets?|prix)\b|\beconomiques?\b|\bfauches?\b|\bbudget (?:serre|etudiant)\b|\bgratuite?s?\b|\bfree\b/g;
-const LATE = /\b(?:tard|apres minuit|toute la nuit|late|after midnight|all night)\b/;
-const NOW = /\b(?:maintenant|en ce moment|tout de suite|open now|right now|ouverte?s? (?:maintenant|actuellement))\b/;
 
 function readArrondissements(text: string): readonly string[] | undefined {
   const found = new Set<string>();
@@ -286,6 +285,12 @@ const kindWords = (text: string): string[] =>
     m.split(/[^a-z0-9]+/).filter((w) => w.length > 3 && !STOP_WORDS.has(w))
   );
 
+/** "What about Sunday lunch?" after a vegetarian restaurant: a time for the same table, not a new kind of place. */
+const MEALS = /\b(?:dejeuner|lunch|diner|dinner)\b/g;
+const TABLES = new Set(["bouchon", "vegetarien", "restauration-rapide"]);
+const isAboutEating = ({ univers, cuisine, genres }: PlaceQuery): boolean =>
+  Boolean(univers?.includes("manger") || cuisine || genres?.some((g) => TABLES.has(g)));
+
 /** Starts like a reply to the previous answer: "et…", "plutôt…", "avec…" */
 const FOLLOW_UP = /^(et|avec|plutot|non|mais|aussi|sinon|ou alors|and|with|but|also|instead)\b/;
 const REPLACES_THEME = /\b(plutot|sinon|instead)\b/;
@@ -297,12 +302,12 @@ const REPLACES_THEME = /\b(plutot|sinon|instead)\b/;
  * search, unless it reads like a reply. Unknown words alone ("lequel est le
  * plus calme ?") do not drop the theme.
  */
-export function parseConversation(messages: readonly string[]): PlaceQuery {
+export function parseConversation(messages: readonly string[], now: Now = nowInLyon()): PlaceQuery {
   const blank: PlaceQuery = { themes: [], words: [], cheap: false };
   let query = blank;
 
   for (const message of messages) {
-    const text = normalizeText(message).replace(/\s+/g, " ");
+    const { when, rest: text } = readWhen(normalizeText(message).replace(/\s+/g, " "), now);
     const followUp = FOLLOW_UP.test(text);
     const type = readType(text);
     const plain = text.replace(CHEAP, " ");
@@ -310,7 +315,8 @@ export function parseConversation(messages: readonly string[]): PlaceQuery {
     // In "un bar à pétanque", the bar is the kind of place and the rest describes it.
     const kinds = type ? { found: undefined, rest: plain } : take(plain, KINDS);
     const dishes = type ? { found: undefined, rest: kinds.rest } : take(kinds.rest, CUISINES);
-    const parts = type || kinds.found ? { found: undefined, rest: dishes.rest } : take(dishes.rest, PARTS);
+    const askable = isAboutEating(query) ? dishes.rest.replace(MEALS, " ") : dishes.rest;
+    const parts = type || kinds.found ? { found: undefined, rest: dishes.rest } : take(askable, PARTS);
     const asked = Object.keys(THEMES).filter((name) => THEMES[name].ask.test(parts.rest));
     // "Où danser la salsa ?" is about salsa: any club would do for the rest.
     const themes = asked.length > 1 ? asked.filter((name) => name !== "danse") : asked;
@@ -318,7 +324,8 @@ export function parseConversation(messages: readonly string[]): PlaceQuery {
 
     const univers = parts.found ?? (dishes.found && !kinds.found ? (["manger"] as const) : undefined);
     const kind = Boolean(type || kinds.found || univers);
-    if (kind && themes.length > 0 && !followUp) query = blank;
+    // A new search, but still for the evening they are planning.
+    if (kind && themes.length > 0 && !followUp) query = { ...blank, when: query.when };
 
     const addsTheme = followUp && !REPLACES_THEME.test(text);
     // "Plutôt du jazz" after a museum: the museum does not hold any more.
@@ -339,7 +346,7 @@ export function parseConversation(messages: readonly string[]): PlaceQuery {
             : query.themes,
       words: kind || themes.length > 0 || words.length > 0 ? words : query.words,
       cheap: query.cheap || plain !== text,
-      open: LATE.test(text) ? "tard" : NOW.test(text) ? "maintenant" : query.open,
+      when: mergeWhen(query.when, when),
     };
   }
   return query;

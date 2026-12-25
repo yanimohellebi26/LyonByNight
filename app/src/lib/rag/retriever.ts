@@ -1,22 +1,28 @@
 import fr from "../../../messages/fr.json";
 import { getGuide } from "@/lib/data/guide";
-import { isOpenAt, isOpenLate, rangesOfDay, weekMinute, DAY } from "@/lib/guide/hours";
-import { clock, euros, placeLine, zoneName, zoneOf } from "@/lib/guide/line";
+import { rangesOfDay } from "@/lib/guide/hours";
+import { clock, euros, placeLine, weekday, zoneName, zoneOf } from "@/lib/guide/line";
 import { THEMES, parseConversation, readWords, withoutKinds, type PlaceQuery } from "@/lib/rag/query";
+import { dayName, describeWhen, nowInLyon, readWhen, stateOf, stateOn, type Now, type State, type When } from "@/lib/rag/when";
 import { keywordPattern, normalizeText } from "@/lib/search/keywords";
-import type { Lieu } from "@/types/guide";
+import { addDays } from "@/lib/calendar/paris";
+import { weekdayOf } from "@/lib/visite/calendar";
+import type { Lieu, Ouverture } from "@/types/guide";
 
 /** A constraint that had to be dropped to offer enough places */
-export type Relaxed = "secteur" | "type de lieu" | "thème";
+export type Relaxed = "secteur" | "type de lieu" | "thème" | "horaire";
 
 export interface RetrievedLieu {
   readonly lieu: Lieu;
   /** Constraints this place does not meet; empty when it meets them all */
   readonly misses: readonly Relaxed[];
+  /** Whether it is open when asked for; absent when no day and no time was named */
+  readonly state?: State;
 }
 
 export interface Retrieval {
   readonly query: PlaceQuery;
+  readonly now: Now;
   /** Places meeting every constraint first, then the near misses */
   readonly results: readonly RetrievedLieu[];
 }
@@ -124,10 +130,12 @@ function missesOf(lieu: Lieu, query: PlaceQuery, theme: number): Relaxed[] {
 }
 
 /** What is given up first when too few places match */
-const COST: Record<Relaxed, number> = { secteur: 1, "type de lieu": 2, thème: 4 };
+const COST: Record<Relaxed, number> = { secteur: 1, horaire: 1.5, "type de lieu": 2, thème: 4 };
+/** A place without hours comes after those known to be open, and before any that misses something. */
+const COST_UNKNOWN = 0.5;
 
-/** Preferences, where the guide knows: a low price, being open. Unknown changes nothing. */
-function preference(lieu: Lieu, query: PlaceQuery, minute: number): number {
+/** A preference, where the guide knows: a low price. Unknown changes nothing. */
+function preference(lieu: Lieu, query: PlaceQuery): number {
   let score = 0;
   if (query.cheap) {
     const { pinte } = lieu.prix;
@@ -135,28 +143,25 @@ function preference(lieu: Lieu, query: PlaceQuery, minute: number): number {
     else if (pinte !== null) score += pinte <= 6 ? 2 : -1;
     else if (lieu.tarif_min !== null) score += lieu.tarif_min <= 15 ? 1.5 : -1;
   }
-  if (query.open) {
-    const open = (query.open === "tard" ? isOpenLate : isOpenAt)(lieu.ouvertures, minute);
-    if (open !== null) score += open ? 4 : -6;
-  }
   return score;
 }
 
 /**
  * Places for the conversation so far (user messages, oldest first), over the
- * whole guide. Kind, zone and theme are filters. When fewer than 3 places meet
- * them all, the nearest misses complete the list, each with what it misses.
+ * whole guide. Kind, zone, theme and time are filters. When fewer than 3 places
+ * meet them all, the nearest misses complete the list, each with what it misses.
  */
 export async function retrieveLieux(
   messages: readonly string[],
-  { limit = 10, minute = weekMinute() }: { limit?: number; minute?: number } = {}
+  { limit = 10, now = nowInLyon() }: { limit?: number; now?: Now } = {}
 ): Promise<Retrieval> {
-  const query = parseConversation(messages);
+  const query = parseConversation(messages, now);
+  const { when } = query;
   const constrained = Boolean(
     query.type || query.genres || query.univers || query.cuisine || query.arrondissements || query.themes.length
   );
   const last = normalizeText(messages[messages.length - 1] ?? "");
-  const lastWords = readWords(last);
+  const lastWords = readWords(readWhen(last, now).rest);
   const words = query.words.map((word) => ({ pattern: keywordPattern(word) }));
 
   const scored = getGuide()
@@ -168,31 +173,42 @@ export async function retrieveLieux(
       const misses = named ? [] : missesOf(lieu, query, theme);
       // Only unknown words to go by: a place without them is a miss.
       if (!constrained && words.length > 0 && found === 0) misses.push("thème");
+      const state = when && stateOf(lieu, when, now);
+      if (state === "closed") misses.push("horaire");
       return {
         lieu,
         misses,
-        cost: misses.reduce((sum, m) => sum + COST[m], 0),
+        state,
+        named,
+        // The place they ask about stays first, even closed: that is the answer.
+        cost: named ? 0 : misses.reduce((sum, m) => sum + COST[m], state === "unknown" ? COST_UNKNOWN : 0),
         score:
           (named ? 100 : 0) +
           theme * 3 +
           found +
           Math.min(lieu.guides.length, 5) * 0.6 +
           (lieu.visite ? 4 - lieu.visite.priorite : 0) +
-          preference(lieu, query, minute),
+          preference(lieu, query),
       };
     })
     .sort((a, b) => a.cost - b.cost || b.score - a.score);
 
+  const answer = (found: typeof scored): Retrieval => ({
+    query,
+    now,
+    results: found.map(({ lieu, misses, state }) => ({ lieu, misses, ...(state && { state }) })),
+  });
   const exact = scored.filter((s) => s.cost === 0);
   if (!constrained && (exact.length === 0 || words.length === 0)) {
     // Nothing understood. "Je veux sortir ce soir" is a request for the evening all the same.
     const evening = /\b(sortir|soiree|soir|tonight|verre|boire|drink|go out)\b/.test(last);
-    if (exact.length === 0 || !evening) return { query, results: [] };
-    const out = exact.filter((s) => s.lieu.univers === "sortir").slice(0, limit);
-    return { query, results: out.map(({ lieu, misses }) => ({ lieu, misses })) };
+    if (exact.length === 0 || !(evening || when)) return answer([]);
+    return answer(exact.filter((s) => !evening || s.lieu.univers === "sortir").slice(0, limit));
   }
   const kept = exact.length >= ENOUGH ? exact.slice(0, limit) : scored.slice(0, ENOUGH);
-  return { query, results: kept.map(({ lieu, misses }) => ({ lieu, misses })) };
+  // A closed place is only worth naming when nothing else is left, or when they asked about it.
+  const useful = kept.filter((s) => s.named || s.state !== "closed");
+  return answer(useful.length > 0 ? useful : kept);
 }
 
 /** One line telling the model which filters were read from the conversation */
@@ -206,7 +222,7 @@ export function describeQuery(query: PlaceQuery): string {
     query.arrondissements && `secteur : ${query.arrondissements.map(zoneName).join(" ou ")}`,
     query.themes.length > 0 && `thème : ${query.themes.join(", ")}`,
     query.cheap && "petit prix (préférence : peu de fiches donnent un prix, dis-le)",
-    query.open && `ouvert ${query.open === "tard" ? "après minuit" : "maintenant"} (préférence, horaires à vérifier)`,
+    query.when && `quand : ${describeWhen(query.when)}`,
   ].filter(Boolean);
   return parts.length > 0 ? parts.join(" ; ") : "aucun";
 }
@@ -218,15 +234,42 @@ function priceText({ tarif, gratuit, tarif_min, tarif_max }: Lieu): string | nul
   return fees.length > 0 ? `tarif ${[...new Set(fees)].map((n) => euros(n, "fr")).join(" à ")}` : null;
 }
 
-function hoursText(lieu: Lieu, minute: number): string {
-  if (!lieu.ouvertures) return "non connus";
-  const ranges = rangesOfDay(lieu.ouvertures, Math.floor(minute / DAY));
-  return ranges.length > 0
-    ? `aujourd'hui ${ranges.map(([a, b]) => `${clock(a, "fr")} à ${clock(b, "fr")}`).join(", ")}`
-    : "fermé aujourd'hui";
+const ranges = (hours: readonly Ouverture[]): string =>
+  hours.map(([a, b]) => (b - a >= 1440 ? "toute la journée" : `${clock(a, "fr")} à ${clock(b, "fr")}`)).join(", ");
+
+/** "lundi fermé, mardi 12 h à 14 h…" */
+const weekText = (hours: readonly Ouverture[]): string =>
+  [0, 1, 2, 3, 4, 5, 6].map((d) => `${weekday(d, "fr")} ${ranges(rangesOfDay(hours, d)) || "fermé"}`).join(" ; ");
+
+/** The hours that answer the question, with a word that says open, closed or not known. */
+function hoursText(lieu: Lieu, { when }: PlaceQuery, now: Now): string {
+  const { ouvertures } = lieu;
+  // No day named: today, and the week in case the question is about the hours themselves.
+  if (!when) {
+    if (!ouvertures) return "NON CONNUS";
+    const today = ranges(rangesOfDay(ouvertures, weekdayOf(now.date)));
+    return `aujourd'hui ${today || "fermé"} (semaine ordinaire : ${weekText(ouvertures)})`;
+  }
+  if (!when.dates) return ouvertures ? `semaine ordinaire : ${weekText(ouvertures)}` : "NON CONNUS";
+  return when.dates.map((date) => dayText(lieu, when, date, now)).join(" ; ");
 }
 
-function formatLieu(l: Lieu, minute: number): string {
+function dayText(lieu: Lieu, when: When, date: string, now: Now): string {
+  const day = when.weekly ? `le ${weekday(weekdayOf(date), "fr")}` : dayName(date);
+  const hours = lieu.ouvertures ? ranges(rangesOfDay(lieu.ouvertures, weekdayOf(date))) : "";
+  switch (stateOn(lieu, when, date, now)) {
+    case "open":
+      return `OUVERT ${day}, ${hours || "depuis la veille"}`;
+    case "check":
+      return `À VÉRIFIER ${day}, horaires habituels ${hours}`;
+    case "closed":
+      return `FERMÉ ${day}${when.moment && hours ? ` à ce moment-là (${hours})` : ""}`;
+    case "unknown":
+      return `NON CONNUS ${day}`;
+  }
+}
+
+function formatLieu(l: Lieu, query: PlaceQuery, now: Now): string {
   const price = priceText(l);
   const parts = [
     [...genreNames(l), ...cuisineNames(l)].join(", "),
@@ -237,27 +280,44 @@ function formatLieu(l: Lieu, minute: number): string {
     l.ambiance.length > 0 && `Ambiance : ${l.ambiance.join(", ")}`,
     [l.terrasse && "terrasse", l.wifi && "Wi-Fi", l.acces_fauteuil && "accès fauteuil"].filter(Boolean).join(", "),
     l.guides.length > 0 && `Cité par : ${l.guides.map((g) => g.nom).join(", ")}`,
-    `Horaires : ${hoursText(l, minute)}`,
+    `Horaires : ${hoursText(l, query, now)}`,
     l.visite?.pourquoi.fr ?? l.description?.slice(0, 200),
   ].filter(Boolean);
   return `• [id:${l.id}] **${l.nom}** | ${parts.join(" | ")}`;
 }
 
-/** Context text for the LLM prompt: filters read, exact matches, labelled near misses */
-export function formatRetrievalForContext({ query, results }: Retrieval, minute = weekMinute()): string {
-  const exact = results.filter((r) => r.misses.length === 0);
-  const near = results.filter((r) => r.misses.length > 0);
-  const lines = [`Critères compris dans la conversation : ${describeQuery(query)}`];
+/** The hours are those of the week they were read: further away, they may have changed. */
+const FAR_DAYS = 30;
 
-  if (exact.length > 0) {
-    lines.push("Lieux qui respectent tous les critères :", ...exact.map((r) => formatLieu(r.lieu, minute)));
+/** Context text for the LLM prompt: the date, the filters read, exact matches, then what is uncertain or misses */
+export function formatRetrievalForContext({ query, results, now }: Retrieval): string {
+  const exact = results.filter((r) => r.misses.length === 0 && r.state !== "unknown");
+  const unknown = results.filter((r) => r.misses.length === 0 && r.state === "unknown");
+  const near = results.filter((r) => r.misses.length > 0);
+  const line = (r: RetrievedLieu) => formatLieu(r.lieu, query, now);
+  const lines = [
+    `Date et heure à Lyon : ${dayName(now.date)}, ${clock(now.minute, "fr")}`,
+    `Critères compris dans la conversation : ${describeQuery(query)}`,
+  ];
+  if (query.when?.dates?.some((d) => d > addDays(now.date, FAR_DAYS)))
+    lines.push("⚠ Date lointaine : les horaires connus sont ceux du moment, dis qu'ils peuvent changer d'ici là.");
+
+  if (exact.length > 0) lines.push("Lieux qui respectent tous les critères :", ...exact.map(line));
+  if (unknown.length > 0) {
+    lines.push(
+      "⚠ Le guide ne connaît pas les horaires des lieux suivants. Si tu en cites un, dis dans sa phrase que ses horaires sont à vérifier :",
+      ...unknown.map(line)
+    );
   }
   if (near.length > 0) {
+    const fit = exact.length + unknown.length;
     lines.push(
-      exact.length === 0
+      fit === 0
         ? "⚠ AUCUN lieu ne respecte tous les critères. Dis-le clairement, puis propose ces lieux proches en précisant le critère non respecté :"
-        : `⚠ Seulement ${exact.length} lieu(x) respecte(nt) tous les critères. Dis-le clairement. Lieux proches, à présenter comme tels en précisant le critère non respecté :`,
-      ...near.map((r) => `${formatLieu(r.lieu, minute)} | NE RESPECTE PAS : ${r.misses.join(", ")}`)
+        : fit < ENOUGH
+          ? `⚠ Seulement ${fit} lieu(x) respecte(nt) tous les critères. Dis-le clairement. Lieux proches, à présenter comme tels en précisant le critère non respecté :`
+          : "⚠ Lieu nommé dans la question, qui ne convient pas. Dis pourquoi :",
+      ...near.map((r) => `${line(r)} | NE RESPECTE PAS : ${r.misses.join(", ")}`)
     );
   }
   return lines.join("\n");

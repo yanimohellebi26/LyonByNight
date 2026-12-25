@@ -3,6 +3,7 @@ import { getGuide, getLieu } from "@/lib/data/guide";
 import { GENRES } from "@/lib/guide/genres";
 import { formatRetrievalForContext, retrieveLieux } from "@/lib/rag/retriever";
 import { parseConversation } from "@/lib/rag/query";
+import type { Lieu } from "@/types/guide";
 
 const read = (...messages: string[]) => parseConversation(messages);
 
@@ -43,12 +44,24 @@ describe("parseConversation", () => {
     for (const text of asked) for (const genre of read(text).genres ?? []) expect(known).toContain(genre);
   });
 
-  it("takes a low price and the hour as preferences", () => {
+  it("takes a low price as a preference, and the time as asked", () => {
     for (const text of ["bar pas cher", "un truc abordable", "a cheap bar", "petit budget"])
       expect(read(text).cheap, text).toBe(true);
     expect(read("un bar").cheap).toBe(false);
-    expect(read("un club ouvert tard").open).toBe("tard");
-    expect(read("un café ouvert maintenant").open).toBe("maintenant");
+    expect(read("un club ouvert tard").when?.moment?.name).toBe("après minuit");
+    expect(read("un café ouvert maintenant").when?.moment?.name).toBe("maintenant");
+    expect(read("un café").when).toBeUndefined();
+  });
+
+  it("does not take a date for a district, nor a month for a name", () => {
+    for (const text of ["un musée ouvert le 1er janvier", "a museum open on January 2nd", "un musée le 3 mars"])
+      expect(read(text), text).toMatchObject({ genres: ["musee"], arrondissements: undefined, words: [] });
+    expect(read("un bar dans le 2e le 1er février").arrondissements).toEqual(["2e"]);
+  });
+
+  it("keeps the evening they are planning when the search changes", () => {
+    expect(read("un restaurant samedi soir", "puis un bar jazz").when?.moment?.name).toBe("soir");
+    expect(read("un restaurant samedi midi", "et dimanche ?")).toMatchObject({ univers: ["manger"] });
   });
 
   it("keeps earlier constraints in a follow-up", () => {
@@ -66,6 +79,12 @@ describe("parseConversation", () => {
     expect(read("un bar jazz", "plutôt du rock").themes).toEqual(["rock"]);
     expect(read("un bar jazz", "plutôt un musée")).toMatchObject({ type: undefined, genres: ["musee"], themes: [] });
     expect(read("un restaurant", "plutôt libanais")).toMatchObject({ univers: ["manger"], cuisine: ["lebanese"] });
+  });
+
+  it("reads a meal as a time once they are choosing a table, and as a request for one otherwise", () => {
+    expect(read("a vegetarian restaurant", "what about Sunday lunch?").genres).toEqual(["vegetarien"]);
+    expect(read("un restaurant italien", "pour dîner samedi")).toMatchObject({ cuisine: ["italian"], univers: ["manger"] });
+    expect(read("un musée", "où déjeuner dimanche ?")).toMatchObject({ genres: undefined, univers: ["manger"] });
   });
 
   it("starts over when a message names another kind of place and theme", () => {
@@ -112,7 +131,8 @@ describe("retrieveLieux", () => {
 
   it("puts what is known to be open first when asked", async () => {
     const minute = 5 * 1440 + 14 * 60; // Saturday, 2 pm
-    const { results } = await retrieveLieux(["un musée ouvert maintenant"], { minute });
+    const now = { date: "2027-01-16", minute: 14 * 60 };
+    const { results } = await retrieveLieux(["un musée ouvert maintenant"], { now });
     const [first] = results;
     expect(first.lieu.ouvertures?.some(([a, b]) => a <= minute && minute < b)).toBe(true);
   });
@@ -151,5 +171,72 @@ describe("retrieveLieux", () => {
     expect(context).not.toMatch(/★|€€|note|undefined|null|NaN/i);
     expect(getLieu("les-muses-de-l-opera")!.non_verifie).toContain("musique");
     expect(formatRetrievalForContext(await retrieveLieux(["Les Muses de l'Opéra"]))).toMatch(/\(indicatif\)/);
+  });
+
+  describe("on a given day", () => {
+    const now = { date: "2027-01-13", minute: 15 * 60 }; // a Wednesday
+    const ask = (...messages: string[]) => retrieveLieux(messages, { now });
+    const opensOn = (hours: Lieu["ouvertures"], day: number) =>
+      hours!.some(([a, b]) => a < (day + 1) * 1440 && b > day * 1440);
+
+    it("leaves out the places closed that day", async () => {
+      for (const [text, day] of [
+        ["un restaurant ouvert lundi midi", 0],
+        ["a museum open on Tuesday", 1],
+        ["un bouchon dimanche soir", 6],
+      ] as const) {
+        const { results } = await ask(text);
+        expect(results.length, text).toBeGreaterThanOrEqual(3);
+        for (const { lieu, state } of results) {
+          expect(state, lieu.nom).toBe("open");
+          expect(opensOn(lieu.ouvertures, day), `${text}: ${lieu.nom}`).toBe(true);
+        }
+      }
+    });
+
+    it("gives the hours of that day with its date, not today's", async () => {
+      const context = formatRetrievalForContext(await ask("un restaurant ouvert lundi midi"));
+      expect(context).toContain("Date et heure à Lyon : mercredi 13 janvier 2027, 15\u00a0h");
+      expect(context).toContain("quand : lundi 18 janvier 2027, midi");
+      expect(context).toContain("Horaires : OUVERT lundi 18 janvier 2027");
+      expect(context).not.toMatch(/aujourd'hui|FERMÉ/);
+    });
+
+    it("sets apart the places whose hours are not known", async () => {
+      const retrieval = await ask("un club dans le 1er lundi soir");
+      expect(retrieval.results.some((r) => r.state === "unknown")).toBe(true);
+      expect(retrieval.results.filter((r) => r.state === "unknown").every((r) => r.lieu.ouvertures === null)).toBe(true);
+      const context = formatRetrievalForContext(retrieval);
+      const [fit, unknown] = context.split("Le guide ne connaît pas les horaires");
+      expect(unknown).toContain("NON CONNUS lundi 18 janvier 2027");
+      expect(fit).not.toContain("NON CONNUS");
+    });
+
+    it("says that a place asked about by name is closed", async () => {
+      const closed = getGuide().find((l) => l.nom === "Musée des Confluences")!;
+      expect(opensOn(closed.ouvertures, 0)).toBe(false);
+      const retrieval = await ask("le Musée des Confluences est ouvert lundi ?");
+      expect(retrieval.results[0]).toMatchObject({ lieu: { nom: closed.nom }, misses: ["horaire"], state: "closed" });
+      expect(formatRetrievalForContext(retrieval)).toContain("Horaires : FERMÉ lundi 18 janvier 2027");
+    });
+
+    it("warns on a public holiday, and about a day far away", async () => {
+      const context = formatRetrievalForContext(await ask("un restaurant ouvert le 14 juillet"));
+      expect(context).toContain("À VÉRIFIER mercredi 14 juillet 2027 (jour férié)");
+      expect(context).toContain("Date lointaine");
+    });
+
+    it("answers a request that only gives the time", async () => {
+      const out = (await ask("je veux sortir ce soir")).results;
+      expect(out).toHaveLength(10);
+      expect(out.every((r) => r.lieu.univers === "sortir" && r.state === "open")).toBe(true);
+      expect((await ask("que faire dimanche ?")).results.every((r) => r.state === "open")).toBe(true);
+      expect((await ask("que faire dimanche ?")).results.length).toBeGreaterThan(0);
+    });
+
+    it("gives the whole week when no day is named", async () => {
+      const context = formatRetrievalForContext(await ask("quels sont les horaires du Musée des Confluences ?"));
+      expect(context).toMatch(/aujourd'hui 10.*semaine ordinaire : lundi fermé ; mardi/);
+    });
   });
 });

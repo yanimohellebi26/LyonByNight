@@ -2,6 +2,8 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { getGuide } from "@/lib/data/guide";
 import { searchScore } from "@/lib/guide/search";
+import { retrieveLieux } from "@/lib/rag/retriever";
+import type { Now } from "@/lib/rag/when";
 import type { Lieu } from "@/types/guide";
 
 /** One annotated question. Every field that is present is a constraint. */
@@ -23,6 +25,19 @@ interface QuestionFile {
   readonly questions: readonly Question[];
 }
 
+/** A question that names a day or a time (horaires.json) */
+export interface TimedQuestion extends Question {
+  readonly lang: "fr" | "en";
+  /** Clock in Lyon when it is asked, "2027-01-13T15:00" */
+  readonly now: string;
+  /** Days meant, YYYY-MM-DD: any of them will do */
+  readonly dates: readonly string[];
+  /** Stretch of the day, in minutes from midnight, and how many of them the place has to be open */
+  readonly from: number;
+  readonly to: number;
+  readonly need: number;
+}
+
 /** A search under test: user messages in, places out (best first) */
 export type Search = (turns: readonly string[]) => Promise<readonly Lieu[]>;
 
@@ -40,6 +55,12 @@ const file = JSON.parse(readFileSync(join(process.cwd(), "src/lib/rag/eval/quest
 
 export const questions = file.questions;
 export const venues = getGuide();
+
+const timed = JSON.parse(readFileSync(join(process.cwd(), "src/lib/rag/eval/horaires.json"), "utf-8")) as {
+  readonly now: string;
+  readonly questions: readonly (Omit<TimedQuestion, "now"> & { readonly now?: string })[];
+};
+export const timedQuestions: readonly TimedQuestion[] = timed.questions.map((q) => ({ now: timed.now, ...q }));
 
 const plain = (text: string) =>
   text
@@ -62,6 +83,83 @@ export function isRelevant(l: Lieu, q: Question): boolean {
   if (q.arrondissement && !q.arrondissement.includes(zone)) return false;
   if (q.theme && !new RegExp(file.themes[q.theme]).test(textOf(l))) return false;
   return true;
+}
+
+/** "2027-01-13T15:00" → that day, at minute 900 */
+export const clockOf = (now: string): Now => ({
+  date: now.slice(0, 10),
+  minute: Number(now.slice(11, 13)) * 60 + Number(now.slice(14)),
+});
+
+/** The search of the assistant, asked on an ordinary Wednesday: the scores must not depend on the day they are run. */
+export const assistant: Search = async (turns) =>
+  (await retrieveLieux(turns, { now: clockOf(timed.now) })).results.map((r) => r.lieu);
+
+export const assistantTimed: TimedSearch = async (q) => {
+  const { results } = await retrieveLieux(q.turns, { now: clockOf(q.now) });
+  const fit = results.filter((r) => r.misses.length === 0);
+  return { fit: fit.map((r) => r.lieu), unknown: fit.filter((r) => r.state === "unknown").map((r) => r.lieu) };
+};
+
+const WEEK = 7 * 1440;
+
+/**
+ * Is it open then, by the hours of its record? Counted minute by minute, on
+ * purpose without the code of the search. Null when the record gives no hours.
+ */
+export function isOpenThen(l: Lieu, q: Pick<TimedQuestion, "dates" | "from" | "to" | "need">): boolean | null {
+  const { ouvertures } = l;
+  if (!ouvertures) return null;
+  return q.dates.some((date) => {
+    const midnight = ((new Date(`${date}T12:00:00Z`).getUTCDay() + 6) % 7) * 1440;
+    let open = 0;
+    for (let m = midnight + q.from; m < midnight + q.to; m++) {
+      if (ouvertures.some(([a, b]) => [m - WEEK, m, m + WEEK].some((x) => x >= a && x < b))) open++;
+    }
+    return open >= q.need;
+  });
+}
+
+/** What a search answers: the places it says fit, and among them those whose hours it says it does not know */
+export type TimedSearch = (
+  q: TimedQuestion
+) => Promise<{ readonly fit: readonly Lieu[]; readonly unknown: readonly Lieu[] }>;
+
+export interface TimedScores {
+  /** Places given as fitting the request */
+  readonly given: number;
+  /** Among them, closed at that time by their own hours */
+  readonly closed: number;
+  /** Among them, without known hours and not said to be so */
+  readonly unsaid: number;
+  /** Mean of the places given that are open and relevant / min(10, those that exist), where some exist */
+  readonly recall: number;
+  readonly perQuestion: readonly { id: string; given: number; closed: number; unsaid: number; recall: number | null }[];
+}
+
+export async function evaluateTimed(search: TimedSearch, set: readonly TimedQuestion[]): Promise<TimedScores> {
+  const perQuestion: { id: string; given: number; closed: number; unsaid: number; recall: number | null }[] = [];
+  for (const q of set) {
+    const { fit, unknown } = await search(q);
+    const good = (l: Lieu) => isRelevant(l, q) && isOpenThen(l, q) === true;
+    const exist = venues.filter(good).length;
+    perQuestion.push({
+      id: q.id,
+      given: fit.length,
+      closed: fit.filter((l) => isOpenThen(l, q) === false).length,
+      unsaid: fit.filter((l) => isOpenThen(l, q) === null && !unknown.includes(l)).length,
+      recall: exist > 0 ? fit.filter(good).length / Math.min(K, exist) : null,
+    });
+  }
+  const sum = (key: "given" | "closed" | "unsaid") => perQuestion.reduce((n, r) => n + r[key], 0);
+  const recalls = perQuestion.flatMap((r) => (r.recall === null ? [] : [r.recall]));
+  return {
+    given: sum("given"),
+    closed: sum("closed"),
+    unsaid: sum("unsaid"),
+    recall: recalls.reduce((n, r) => n + r, 0) / recalls.length,
+    perQuestion,
+  };
 }
 
 export async function evaluate(search: Search, set: readonly Question[]): Promise<Scores> {
