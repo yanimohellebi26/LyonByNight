@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { identityOf } from "@/hooks/useMesSorties";
 import { addDays, parisToday } from "@/lib/calendar/paris";
 import { toIcs } from "@/lib/calendar/ics";
 import { sortieEntries } from "./calendrier";
@@ -15,6 +16,8 @@ import {
   readSortie,
   removeAnswer,
   removeMessage,
+  renewKey,
+  whoHolds,
   writeMessage,
 } from "./service";
 import type { SortieStore } from "./store";
@@ -165,6 +168,39 @@ describe("answering", () => {
     await removeAnswer(store, code, lea.id, cle);
     await refused(removeAnswer(store, code, organisateurId, cle), "invalide");
     expect((await readSortie(store, code)).participants).toHaveLength(1);
+  });
+});
+
+describe("finding one's answer again on another device", () => {
+  it("takes the personal key; a first name opens nothing", async () => {
+    const { code, cle } = await create();
+    const tom = (await answer(store, code, { prenom: "Tom", reponse: "oui" })).participant;
+    expect((await whoHolds(store, code, tom.cle)).id).toBe(tom.id);
+    expect((await whoHolds(store, code, cle)).id).toBe((await readSortie(store, code)).organisateurId);
+    for (const key of [null, "Tom", newKey()]) await refused(whoHolds(store, code, key), "cle");
+    await refused(answer(store, code, { prenom: "tom", reponse: "non" }), "prenom_pris");
+  });
+
+  it("only the organiser makes a new key, and the old one stops", async () => {
+    const { code, cle } = await create();
+    const tom = (await answer(store, code, { prenom: "Tom", reponse: "oui" })).participant;
+    const lea = (await answer(store, code, { prenom: "Léa", reponse: "oui" })).participant;
+    for (const key of [null, tom.cle, lea.cle]) await refused(renewKey(store, code, tom.id, key), "cle");
+    const { organisateurId } = await readSortie(store, code);
+    await refused(renewKey(store, code, organisateurId, cle), "invalide");
+    const fresh = await renewKey(store, code, tom.id, cle);
+    await refused(changeAnswer(store, code, tom.id, tom.cle, { reponse: "non" }), "cle");
+    const sortie = await changeAnswer(store, code, tom.id, fresh.cle, { reponse: "non" });
+    expect(sortie.participants.map((p) => p.prenom)).toEqual(["Inès", "Tom", "Léa"]);
+  });
+
+  it("whoever manages by a link keeps their own name", () => {
+    const base = { code: "x", titre: "", organisateur: "", date: null, heure: null, premiere: "", expireLe: "" };
+    const participant = { id: "lea", cle: "k" };
+    expect(identityOf({ ...base, cle: "c" }, "ines")).toEqual({ id: "ines", cle: "c" });
+    expect(identityOf({ ...base, cle: "c", participant }, "ines")).toEqual(participant);
+    expect(identityOf({ ...base, cle: "c", parLien: true }, "ines")).toBeNull();
+    expect(identityOf({ ...base, cle: "c", parLien: true, participant }, "ines")).toEqual(participant);
   });
 });
 

@@ -18,10 +18,12 @@ interface WhoComesProps {
   readonly meId: string | null;
   /** The organiser can take an answer away */
   readonly onRemove?: (id: string) => void;
+  /** What else the organiser can do about the people */
+  readonly children?: React.ReactNode;
 }
 
 /** The names, by answer; the days that suit each one while the day is open. */
-export function WhoComes({ sortie, meId, onRemove }: WhoComesProps) {
+export function WhoComes({ sortie, meId, onRemove, children }: WhoComesProps) {
   const t = useTranslations("sortie");
   const locale = useLocale();
   const [asked, setAsked] = useState<string | null>(null);
@@ -96,6 +98,7 @@ export function WhoComes({ sortie, meId, onRemove }: WhoComesProps) {
           );
         })}
       </div>
+      {children}
     </section>
   );
 }

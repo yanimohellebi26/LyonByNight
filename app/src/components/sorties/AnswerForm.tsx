@@ -2,19 +2,23 @@
 
 import { useId, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Check } from "lucide-react";
+import { Check, Copy } from "lucide-react";
 import { forgetSortie, lastName, rememberName, rememberSortie, useInBrowser } from "@/hooks/useMesSorties";
 import { formatDay, longDay } from "@/lib/calendar/paris";
 import { sortiesApi, type Keys } from "@/lib/sorties/client";
 import type { Erreur } from "@/lib/sorties/erreurs";
 import { hasContact, hasLink } from "@/lib/sorties/texte";
 import { decided, LIMITS, REPONSES, type Reponse, type SortiePublique } from "@/lib/sorties/types";
-import { CHOSEN, FIELD, LABEL, UNCHOSEN } from "./styles";
+import { personalLink } from "./HostTools";
+import { useCopy } from "./SharePanel";
+import { CHOSEN, FIELD, LABEL, LINK, UNCHOSEN } from "./styles";
 
 interface AnswerFormProps {
   readonly sortie: SortiePublique;
   /** This browser's own answer, when it gave one */
   readonly mine: Keys | null;
+  /** Address of the page, for the personal link */
+  readonly url: string;
   readonly onChange: (sortie: SortiePublique) => void;
 }
 
@@ -27,7 +31,7 @@ const toggled = (list: readonly string[], item: string) =>
  * Name, then one of three answers: the answer is the button that sends, so it
  * comes before the votes. Afterwards every tap is saved on its own.
  */
-export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
+export function AnswerForm({ sortie, mine, url, onChange }: AnswerFormProps) {
   const t = useTranslations("sortie");
   const locale = useLocale();
   const id = useId();
@@ -39,6 +43,9 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
   /* Votes made before the first answer, or on their way to the server */
   const [draft, setDraft] = useState<{ reponse?: Reponse; dates?: readonly string[]; lieux?: readonly string[] }>({});
   const [error, setError] = useState<string | null>(null);
+  /* The name is already on the page: it may be the same person on another phone */
+  const [taken, setTaken] = useState(false);
+  const [copied, copy] = useCopy();
   const [state, setState] = useState<"idle" | "saving" | "saved">("idle");
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const pending = useRef(0);
@@ -54,6 +61,7 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
 
   const fail = (code: Erreur | "reseau") => {
     setError(t(`erreurs.${code}`));
+    setTaken(code === "prenom_pris" && !saved);
     setState("idle");
     if (code === "prenom_pris" || code === "contact") nameRef.current?.focus();
     if (code === "introuvable") forgetSortie(sortie.code);
@@ -184,6 +192,7 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
           onChange={(e) => {
             setTypedName(e.target.value);
             setError(null);
+            setTaken(false);
           }}
           onBlur={saveName}
           maxLength={LIMITS.prenom}
@@ -212,7 +221,17 @@ export function AnswerForm({ sortie, mine, onChange }: AnswerFormProps) {
         </div>
         <div id={`${id}-status`} aria-live="polite" className="mt-2 min-h-6">
           {error ? <p className="font-semibold text-destructive">{error}</p> : <p className="text-muted-foreground">{status}</p>}
+          {taken && <p className="mt-2 border-l-4 border-signal pl-4">{t("me_elsewhere", { name: sortie.organisateur })}</p>}
         </div>
+        {mine && saved && mine.id !== sortie.organisateurId && (
+          <div className="mt-1">
+            <button type="button" onClick={() => copy(personalLink(url, mine.cle))} className={`${LINK} gap-2`} data-testid="my-link">
+              {copied ? <Check className="size-4" aria-hidden="true" /> : <Copy className="size-4" aria-hidden="true" />}
+              <span aria-live="polite">{copied ? t("copied") : t("my_link")}</span>
+            </button>
+            <p className="text-muted-foreground">{t("my_link_text")}</p>
+          </div>
+        )}
       </div>
 
       {openDays && (

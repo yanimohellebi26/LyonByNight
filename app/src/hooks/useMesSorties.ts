@@ -19,6 +19,8 @@ export interface SortieLocale {
   /** Organiser's key */
   readonly cle?: string;
   readonly participant?: Keys;
+  /** The organiser's key came by a link: the person here may be someone who helps, with their own answer */
+  readonly parLien?: boolean;
 }
 
 const STORAGE_KEY = "lyon-night-sorties";
@@ -68,6 +70,9 @@ function subscribe(notify: () => void) {
   };
 }
 
+/** What this browser holds for an outing, outside of a render. */
+export const sortieLocale = (code: string): SortieLocale | undefined => read().find((s) => s.code === code);
+
 export function useMesSorties(): readonly SortieLocale[] {
   return useSyncExternalStore(subscribe, read, () => NONE);
 }
@@ -95,12 +100,18 @@ const summary = (sortie: SortiePublique) => ({
 /** Adds the outing, or brings it up to date with the keys it already had. */
 export function rememberSortie(
   sortie: SortiePublique,
-  keys: Partial<Pick<SortieLocale, "cle" | "participant">> = {}
+  keys: Partial<Pick<SortieLocale, "cle" | "participant" | "parLien">> = {}
 ): void {
   const known = read().find((s) => s.code === sortie.code);
   const next: SortieLocale = { ...known, ...summary(sortie), ...keys };
   if (known && JSON.stringify(known) === JSON.stringify(next)) return;
   write([next, ...read().filter((s) => s.code !== sortie.code)].slice(0, MAX));
+}
+
+/** Whose answer this browser gives: its own, else the organiser's on the device where the outing was made. */
+export function identityOf(local: SortieLocale | undefined, organisateurId: string): Keys | null {
+  if (local?.participant) return local.participant;
+  return local?.cle && !local.parLien ? { id: organisateurId, cle: local.cle } : null;
 }
 
 export function forgetSortie(code: string): void {

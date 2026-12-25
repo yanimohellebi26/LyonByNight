@@ -38,6 +38,8 @@ export const sortiesApi = {
   /** With the organiser's key: for someone who cannot answer themselves */
   answer: (code: string, body: ReponseInput, key?: string) =>
     call<{ participant: Keys; sortie: SortiePublique }>("POST", `/${code}/reponses`, { body, key }),
+  whoHolds: (code: string, key: string) => call<{ id: string; sortie: SortiePublique }>("GET", `/${code}/reponses`, { key }),
+  renewKey: (code: string, id: string, key: string) => call<Keys>("POST", `/${code}/reponses/${id}/cle`, { key }),
   change: (code: string, { id, cle }: Keys, body: Modification) =>
     call<SortiePublique>("PATCH", `/${code}/reponses/${id}`, { body, key: cle }),
   write: (code: string, { id, cle }: Keys, texte: string) =>

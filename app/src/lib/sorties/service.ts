@@ -274,6 +274,29 @@ export async function changeAnswer(store: SortieStore, code: string, id: string,
   return readSortie(store, code);
 }
 
+/** Whose key it is, for a personal link opened on another device. A name alone opens nothing. */
+export async function whoHolds(store: SortieStore, code: string, key: string | null) {
+  const { participants } = await load(store, code);
+  const participant = participants.find((p) => keyMatches(key, p.cleHash));
+  if (!participant) throw new SortieError("cle");
+  return { id: participant.id, sortie: await readSortie(store, code) };
+}
+
+/**
+ * A new key for someone who lost theirs, asked by the organiser, who knows whom
+ * they send it to. The old one stops working, so that the person would notice.
+ */
+export async function renewKey(store: SortieStore, code: string, id: string, key: string | null) {
+  const { sortie, participants } = await load(store, code);
+  requireOrganiser(sortie, key);
+  findParticipant(participants, id);
+  // The organiser's own key also manages the outing: it is stored twice.
+  if (id === sortie.organisateurId) throw new SortieError("invalide");
+  const cle = newKey();
+  await store.updateParticipant(code, id, { cleHash: hashKey(cle) });
+  return { id, cle };
+}
+
 /** By the person, at any time, or by the organiser. The organiser's own answer stays with the outing. */
 export async function removeAnswer(store: SortieStore, code: string, id: string, key: string | null) {
   const { sortie, participants, depenses } = await load(store, code);

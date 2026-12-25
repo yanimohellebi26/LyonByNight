@@ -162,7 +162,7 @@ export function SortieForm({ today, cover, from }: SortieFormProps) {
     const sortie = await sortiesApi.read(code);
     if (sortie.ok) rememberSortie(sortie.data, { cle });
     // Without the copy just above, the key still travels in the address, which the page then hides.
-    router.push(sortie.ok ? `/sortie/${code}` : `/sortie/${code}#gestion=${cle}`);
+    router.push(sortie.ok ? `/sortie/${code}` : `/sortie/${code}#moi=${cle}`);
   }
 
   const located = useMemo(

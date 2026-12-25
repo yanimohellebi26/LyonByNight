@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { StreetPlan } from "@/components/map/StreetPlan";
-import { forgetSortie, rememberSortie, useMesSorties } from "@/hooks/useMesSorties";
+import { forgetSortie, identityOf, rememberSortie, sortieLocale, useMesSorties } from "@/hooks/useMesSorties";
 import { Link, useRouter } from "@/i18n/navigation";
 import { longDay } from "@/lib/calendar/paris";
 import { isOnPlan } from "@/lib/geo/lyon-plan";
@@ -17,6 +17,7 @@ import { AnswerForm } from "./AnswerForm";
 import { BringList } from "./BringList";
 import { ClosedNote } from "./ClosedNote";
 import { Expenses } from "./Expenses";
+import { HostTools } from "./HostTools";
 import { Invitation } from "./Invitation";
 import { Discussion } from "./Discussion";
 import { DecidePanel, ManagePanel } from "./OrganiserPanel";
@@ -43,11 +44,7 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
   const [notice, setNotice] = useState<string | null>(null);
   const local = useMesSorties().find((s) => s.code === initial.code);
   const cle = local?.cle ?? null;
-  /* The organiser's key opens their own answer too. */
-  const mine = useMemo(
-    () => (local?.cle ? { id: initial.organisateurId, cle: local.cle } : (local?.participant ?? null)),
-    [local, initial.organisateurId]
-  );
+  const mine = useMemo(() => identityOf(local, initial.organisateurId), [local, initial.organisateurId]);
   /* A reading that started before a change must not undo it on screen. */
   const version = useRef(0);
 
@@ -60,16 +57,34 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
     if (local) rememberSortie(sortie);
   }, [local, sortie]);
 
-  /* The management link carries the key after "#", which browsers never send. It leaves the address at once. */
+  /* Management and personal links carry a key after "#", which browsers never send. It leaves the address at once. */
   useEffect(() => {
-    const key = window.location.hash.match(/^#gestion=([\w-]{20,64})$/)?.[1];
-    if (!key) return;
-    window.history.replaceState(window.history.state, "", window.location.pathname);
-    void sortiesApi.read(initial.code, key).then((result) => {
-      if (!result.ok) return setNotice(t(result.error === "cle" ? "bad_manage_link" : `erreurs.${result.error}`));
-      rememberSortie(result.data, { cle: key });
-      change(result.data);
-    });
+    async function open() {
+      const [, kind, key] = window.location.hash.match(/^#(gestion|moi)=([\w-]{20,64})$/) ?? [];
+      if (!key) return;
+      window.history.replaceState(window.history.state, "", window.location.pathname);
+      const known = sortieLocale(initial.code);
+      const host = Boolean(known?.cle && !known.parLien);
+      if (kind === "gestion") {
+        const result = await sortiesApi.read(initial.code, key);
+        if (!result.ok) return setNotice(t(result.error === "cle" ? "bad_manage_link" : `erreurs.${result.error}`));
+        // Whoever helps to organise keeps their own name.
+        rememberSortie(result.data, { cle: key, ...(!host && { parLien: true }) });
+        return change(result.data);
+      }
+      const result = await sortiesApi.whoHolds(initial.code, key);
+      if (!result.ok) return setNotice(t(result.error === "cle" ? "bad_my_link" : `erreurs.${result.error}`));
+      const { id, sortie: read } = result.data;
+      if (id === read.organisateurId) rememberSortie(read, { cle: key, parLien: undefined, participant: undefined });
+      else if (host) setNotice(t("my_link_of", { name: read.participants.find((p) => p.id === id)?.prenom ?? "" }));
+      else rememberSortie(read, { participant: { id, cle: key } });
+      change(read);
+    }
+    void open();
+    // The link pasted while the page is already open changes nothing but the end of the address.
+    const again = () => void open();
+    window.addEventListener("hashchange", again);
+    return () => window.removeEventListener("hashchange", again);
   }, [initial.code, change, t]);
 
   /* The others' answers, while the page is in view. */
@@ -126,7 +141,8 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
     const result = await sortiesApi.withdraw(sortie.code, mine.id, mine.cle);
     if (!result.ok) return setNotice(t(`erreurs.${result.error}`));
     change(result.data);
-    forgetSortie(sortie.code);
+    if (cle) rememberSortie(result.data, { participant: undefined });
+    else forgetSortie(sortie.code);
   }
 
   const answer = (
@@ -134,7 +150,15 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
       <h2 id="answer" className={sortie.close ? "sr-only" : "mb-4 text-3xl md:text-4xl"}>
         {mine ? t("your_answer") : t("are_you_coming")}
       </h2>
-      <AnswerForm sortie={sortie} mine={mine} onChange={change} />
+      {cle && !mine && (
+        <p className="mb-4 border-l-4 border-signal pl-4 text-lg" data-testid="who-are-you">
+          {t("helping", { name: sortie.organisateur })}{" "}
+          <button type="button" onClick={() => rememberSortie(sortie, { parLien: undefined })} className={LINK}>
+            {t("i_am", { name: sortie.organisateur })}
+          </button>
+        </p>
+      )}
+      <AnswerForm sortie={sortie} mine={mine} url={url} onChange={change} />
     </section>
   );
   const group = { sortie, mine, cle, onChange: change };
@@ -245,7 +269,9 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
             {calendar}
           </div>
           <div className="space-y-12">
-            <WhoComes sortie={sortie} meId={mine?.id ?? null} onRemove={cle ? removePerson : undefined} />
+            <WhoComes sortie={sortie} meId={mine?.id ?? null} onRemove={cle ? removePerson : undefined}>
+              {cle && <HostTools sortie={sortie} cle={cle} url={url} onChange={change} />}
+            </WhoComes>
             {cle ? (
               <ManagePanel
                 sortie={sortie}
@@ -269,7 +295,7 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
                 </Link>
               </p>
               <p className="flex flex-wrap gap-x-6">
-                {mine && !cle && (
+                {mine && mine.id !== sortie.organisateurId && (
                   <button type="button" onClick={() => void withdraw()} className="min-h-11 underline underline-offset-4">
                     {t("withdraw")}
                   </button>
