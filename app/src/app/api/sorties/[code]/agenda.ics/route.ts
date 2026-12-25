@@ -18,7 +18,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ code
   const follow = query.has("suivi");
   const locale = query.get("lang") === "en" ? "en" : "fr";
   try {
-    limit(request, "read");
+    limit(request, "read", code);
     const sortie = await readSortie(getStore(), code);
     if (!follow && !decided(sortie).date) throw new SortieError("introuvable");
     const entries = sortieEntries(sortie, `${siteOrigin(request)}/sortie/${code}`, locale);

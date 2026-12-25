@@ -10,7 +10,7 @@ interface Context {
 export async function GET(request: Request, { params }: Context) {
   const { code } = await params;
   return respond(async () => {
-    limit(request, "read");
+    limit(request, "read", code);
     if (request.headers.has("authorization")) await checkOrganiser(getStore(), code, readKey(request));
     return readSortie(getStore(), code);
   });

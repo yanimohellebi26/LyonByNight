@@ -12,6 +12,7 @@ import { boxOfVenues } from "@/lib/geo/plan-view";
 import { sortiesApi } from "@/lib/sorties/client";
 import { isSettled, messageOf, publicTitle } from "@/lib/sorties/apercu";
 import { destination, directionsUrl } from "@/lib/sorties/itineraire";
+import { nextReading } from "@/lib/sorties/rythme";
 import { decided, type SortieLieu, type SortiePublique } from "@/lib/sorties/types";
 import { formatHour } from "@/lib/utils/event-time";
 import { AnswerForm } from "./AnswerForm";
@@ -27,9 +28,6 @@ import { SharePanel, TellGroup } from "./SharePanel";
 import { SortieCalendar } from "./SortieCalendar";
 import { LEFT_EDGE, LINK } from "./styles";
 import { WhoComes } from "./WhoComes";
-
-/** Short enough for a discussion; nothing is read while the page is hidden. */
-const REFRESH_MS = 10_000;
 
 interface SortieViewProps {
   readonly initial: SortiePublique;
@@ -49,9 +47,11 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
   const mine = useMemo(() => identityOf(local, initial.organisateurId), [local, initial.organisateurId]);
   /* A reading that started before a change must not undo it on screen. */
   const version = useRef(0);
+  const shown = useRef({ text: JSON.stringify(initial), at: 0 });
 
   const change = useCallback((next: SortiePublique) => {
     version.current++;
+    shown.current = { text: JSON.stringify(next), at: Date.now() };
     setSortie(next);
   }, []);
 
@@ -89,14 +89,27 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
     return () => window.removeEventListener("hashchange", again);
   }, [initial.code, change, t]);
 
-  /* The others' answers, while the page is in view. */
+  /* The others' answers, while the page is in view: nothing is read when it is hidden. */
   const myId = mine?.id;
   useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const wait = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => void refresh().finally(wait), nextReading(shown.current.at));
+    };
+    // Back on the page: read at once, then at the pace of a conversation.
+    const back = () => {
+      if (document.hidden) return clearTimeout(timer);
+      shown.current.at = Date.now();
+      void refresh().finally(wait);
+    };
     async function refresh() {
       if (document.hidden) return;
       const before = version.current;
       const result = await sortiesApi.read(initial.code);
       if (result.ok && version.current === before) {
+        const text = JSON.stringify(result.data);
+        if (text !== shown.current.text) shown.current = { text, at: Date.now() };
         setSortie(result.data);
         // My answer was taken away, by the organiser or from another tab: I may answer again.
         if (myId && !result.data.participants.some((p) => p.id === myId)) {
@@ -108,11 +121,12 @@ export function SortieView({ initial, today, origin }: SortieViewProps) {
         router.refresh(); // the server says it is gone
       }
     }
-    const interval = setInterval(refresh, REFRESH_MS);
-    document.addEventListener("visibilitychange", refresh);
+    shown.current.at = Date.now();
+    wait();
+    document.addEventListener("visibilitychange", back);
     return () => {
-      clearInterval(interval);
-      document.removeEventListener("visibilitychange", refresh);
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", back);
     };
   }, [initial.code, myId, router]);
 

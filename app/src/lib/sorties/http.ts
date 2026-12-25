@@ -16,13 +16,18 @@ const limiters = {
   write: createRateLimiter([{ max: 60, windowMs: 5 * MINUTE }, { max: 600, windowMs: DAY }], [{ max: 5_000, windowMs: DAY }]),
   /** Each one costs a call to the model: TICKETS_MAX_PAR_JOUR for all visitors, on one instance */
   scan: createRateLimiter([{ max: 6, windowMs: 10 * MINUTE }, { max: 20, windowMs: DAY }], dailyMax(process.env.TICKETS_MAX_PAR_JOUR, 40)),
-  read: createRateLimiter([{ max: 300, windowMs: 5 * MINUTE }], [{ max: 5_000, windowMs: 5 * MINUTE }]),
+  /** All the outings read from one address, then all visitors on one instance */
+  read: createRateLimiter([{ max: 3_000, windowMs: 5 * MINUTE }], [{ max: 20_000, windowMs: 5 * MINUTE }]),
 };
+/** One outing read from one address: a party of LIMITS.participants on the same wifi, a page open each */
+const oneOuting = createRateLimiter([{ max: 1_800, windowMs: 5 * MINUTE }], [{ max: 20_000, windowMs: 5 * MINUTE }]);
 
-export function limit(request: Request, kind: keyof typeof limiters): void {
+/** With `code`, the readings of that outing are counted apart. */
+export function limit(request: Request, kind: keyof typeof limiters, code?: string): void {
   // The end-to-end tests all come from one address.
   if (process.env.SORTIES_STOCKAGE === "memoire" && process.env.SORTIES_SANS_LIMITE === "1") return;
-  const wait = limiters[kind].hit(clientIp(request.headers));
+  const ip = clientIp(request.headers);
+  const wait = (code && oneOuting.hit(`${code} ${ip}`)) || limiters[kind].hit(ip);
   if (wait > 0) throw new SortieError("trop", wait);
 }
 
