@@ -689,7 +689,8 @@
     "state_eve": "{state} (holiday eve, check first)",
     "corrected": "Nothing for “{typed}”. Here are the places for “{used}”.",
     "near_kinds": "Or see every place of one kind:",
-    "state_check": "hours to be checked"
+    "state_check": "hours to be checked",
+    "whole_week": "Whole week"
   },
   "visiter": {
     "title": "Visit Lyon",

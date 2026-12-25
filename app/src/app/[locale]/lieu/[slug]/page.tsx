@@ -227,9 +227,9 @@ export default async function LieuPage({ params }: LieuPageProps) {
       <JsonLd data={lieuJsonLd(lieu)} />
 
       <header className="night">
-        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(24rem,44vw)]">
           <div
-            className={`flex flex-col px-4 py-6 md:px-8 md:py-8 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10 ${lieu.ouvertures ? "lg:min-h-[34rem]" : "lg:min-h-[27rem]"}`}
+            className={`flex min-w-0 flex-col px-4 py-3 md:px-8 md:py-8 lg:pl-[max(2rem,calc((100vw-84rem)/2+2rem))] lg:pr-10 ${lieu.ouvertures ? "lg:min-h-[34rem]" : "lg:min-h-[27rem]"}`}
           >
             <div className="flex items-center justify-between">
               <Link
@@ -243,7 +243,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
                 <ShareButton title={lieu.nom} />
               </div>
             </div>
-            <div className="py-8 lg:my-auto">
+            <div className="pb-5 pt-3 md:py-8 lg:my-auto">
               <h1
                 className={`break-words leading-[0.9] ${lieu.nom.length > 26 ? "text-5xl md:text-7xl" : lieu.nom.length > 14 ? "text-5xl md:text-7xl" : "text-6xl md:text-8xl"}`}
               >
@@ -262,7 +262,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
             )}
           </div>
           {photo ? (
-            <figure className="relative h-72 w-full max-lg:order-first md:h-96 lg:h-auto">
+            <figure className="relative h-60 w-full max-lg:order-first md:h-96 lg:h-auto">
               <Image
                 src={photo.fichier}
                 alt={lang === "en" ? photo.alt_en : photo.alt_fr}
