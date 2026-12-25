@@ -3,6 +3,7 @@ import { Search } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
 import { Agenda } from "@/components/events/Agenda";
 import { PlacePicture } from "@/components/guide/PlacePicture";
+import { KindLinks } from "@/components/guide/KindLinks";
 import { PlaceTile } from "@/components/guide/PlaceTile";
 import { AskBox } from "@/components/home/AskBox";
 import { DistrictPhotos } from "@/components/home/DistrictPhotos";
@@ -245,6 +246,7 @@ export default async function HomePage() {
         <section className="pb-20">
           <h2 className="mb-6 text-4xl md:text-5xl">{t("neighborhoods")}</h2>
           <DistrictPhotos />
+          <KindLinks heading="h3" />
         </section>
       </div>
     </div>

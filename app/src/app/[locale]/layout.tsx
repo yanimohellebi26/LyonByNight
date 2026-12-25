@@ -43,7 +43,8 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  const messages = (await import(`../../../messages/${locale}.json`)).default;
+  // The names of the lists by kind are only read on the server.
+  const messages = { ...(await import(`../../../messages/${locale}.json`)).default, listing: undefined };
   const t = await getTranslations("common");
 
   return (

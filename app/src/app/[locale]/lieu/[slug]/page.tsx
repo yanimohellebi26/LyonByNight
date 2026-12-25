@@ -7,6 +7,7 @@ import { LieuEvents } from "@/components/cards/LieuEvents";
 import { GoogleRating } from "@/components/guide/GoogleRating";
 import { DrinkFacts } from "@/components/guide/DrinkFacts";
 import { HoursWeek, OpenState } from "@/components/guide/Hours";
+import { KindsOf } from "@/components/guide/KindLinks";
 import { PlaceRow } from "@/components/guide/PlaceRow";
 import { LieuMapSection } from "@/components/map/LieuMapSection";
 import { VenuePlan } from "@/components/plan/VenuePlan";
@@ -403,6 +404,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
               ),
           )}
         </div>
+        <KindsOf lieu={lieu} />
       </div>
 
       <StickyActionBar lieuId={lieu.id} lieuNom={lieu.nom} directions={directions} />
