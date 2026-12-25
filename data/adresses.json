@@ -3416,8 +3416,8 @@
   "arrondissement": "6e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.766953,
-   "lng": 4.863551
+   "lat": 45.769656,
+   "lng": 4.863117
   },
   "horaires_osm": "Tu-Fr 12:00-14:30,19:00-23:45; Sa 19:00-23:45",
   "horaires_texte": "Toute l'année le mardi, mercredi, jeudi et vendredi de 12h à 14h30 et de 19h à 23h45. Le samedi de 19h à 23h45.",
@@ -4481,8 +4481,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.762549,
+   "lng": 4.827685
   },
   "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Toute l'année tous les jours de 7h à 19h.",
@@ -5013,8 +5013,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.763558,
+   "lng": 4.828045
   },
   "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Toute l'année tous les jours de 7h à 19h.",
@@ -5306,8 +5306,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.761932,
+   "lng": 4.827337
   },
   "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Toute l'année tous les jours de 7h à 19h.",
@@ -5953,8 +5953,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.763115,
+   "lng": 4.827903
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -9858,8 +9858,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.762416,
+   "lng": 4.82753
   },
   "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Toute l'année tous les jours de 7h à 19h.",
@@ -10130,8 +10130,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.762614,
+   "lng": 4.827657
   },
   "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Toute l'année tous les jours de 7h à 19h.",
@@ -11412,8 +11412,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.762174,
+   "lng": 4.827473
   },
   "horaires_osm": "Mo-Su 07:00-19:00",
   "horaires_texte": "Toute l'année tous les jours de 7h à 19h.",
@@ -18592,8 +18592,8 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.76255,
-   "lng": 4.827628
+   "lat": 45.761536,
+   "lng": 4.827254
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -20433,8 +20433,8 @@
   "arrondissement": "2e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.760681,
-   "lng": 4.83581
+   "lat": 45.758571,
+   "lng": 4.832587
   },
   "horaires_osm": null,
   "horaires_texte": "Toute l'année du lundi au samedi de 12h à 14h30. Fermetures exceptionnelles les 1er janvier, Lundi de Pâques, Jeudi de l'Ascension, Lundi de Pentecôte, 1er mai, 8 mai, 14 juillet, 15 août, 1er novembre et 25 décembre. Fermé les lundis en août.",
@@ -29048,8 +29048,8 @@
   "arrondissement": "4e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.780952,
-   "lng": 4.824349
+   "lat": 45.7802,
+   "lng": 4.835379
   },
   "horaires_osm": null,
   "horaires_texte": "Visite uniquement sur rendez-vous de 9h à 17h. Fermé en août.",
@@ -40584,7 +40584,7 @@
   "slug": "game-spirit",
   "univers": "loisirs",
   "genre": "salle-de-jeux",
-  "adresse": "23 Quai Jean moulin, 69002 Lyon",
+  "adresse": "8 rue Lanterne, 69001 Lyon",
   "arrondissement": "1er",
   "commune": "Lyon",
   "coordonnees": {
@@ -40596,7 +40596,7 @@
   "site_web": "https://www.gamespirit.fr/",
   "instagram": null,
   "telephone": "+33 4 58 28 14 88",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Game+Spirit+23+Quai+Jean+moulin%2C+69002+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Game+Spirit+8+rue+Lanterne%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": null,
   "gratuit": null,
@@ -64155,8 +64155,8 @@
   "arrondissement": "3e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.753414,
-   "lng": 4.856518
+   "lat": 45.756747,
+   "lng": 4.87456
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -119047,19 +119047,19 @@
   "slug": "la-pure",
   "univers": "shopping",
   "genre": "friperie",
-  "adresse": "31 Rue Sébastien Gryphe, 69007 Lyon",
+  "adresse": "59-61 rue Montesquieu, 69007 Lyon",
   "arrondissement": "7e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.752015,
-   "lng": 4.843996
+   "lat": 45.75181,
+   "lng": 4.844232
   },
   "horaires_osm": "Tu-Sa 11:00-19:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Pure+31+Rue+S%C3%A9bastien+Gryphe%2C+69007+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Pure+59-61+rue+Montesquieu%2C+69007+Lyon",
   "acces_fauteuil": true,
   "description": null,
   "gratuit": null,
@@ -156317,8 +156317,8 @@
   "arrondissement": null,
   "commune": "Villeurbanne",
   "coordonnees": {
-   "lat": 45.778935,
-   "lng": 4.867089
+   "lat": 45.783486,
+   "lng": 4.870677
   },
   "horaires_osm": null,
   "horaires_texte": null,
@@ -156461,9 +156461,9 @@
   "slug": "barrage-de-jons",
   "univers": "patrimoine",
   "genre": "monument",
-  "adresse": "82 rue Pierrefite, 69100 Villeurbanne",
+  "adresse": null,
   "arrondissement": null,
-  "commune": "Villeurbanne",
+  "commune": null,
   "coordonnees": {
    "lat": 45.812829,
    "lng": 5.085118
@@ -156473,7 +156473,7 @@
   "site_web": null,
   "instagram": null,
   "telephone": "04 72 93 09 00",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Barrage+de+Jons+82+rue+Pierrefite%2C+69100+Villeurbanne",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Barrage+de+Jons+Lyon",
   "acces_fauteuil": null,
   "description": "Le barrage de Jons est un barrage sur le Rhône, situé à l'orée du canal de Miribel, à l'emplacement de la division du fleuve en canal de Miribel et en canal de Jonage.",
   "gratuit": null,
