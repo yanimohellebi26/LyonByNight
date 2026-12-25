@@ -155,3 +155,14 @@ test.describe("in the street", () => {
     });
   }
 });
+
+test("on a phone, the map library waits until the map is near", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/fr/sortie");
+  await page.waitForLoadState("networkidle");
+  await expect(page.locator(".maplibregl-map")).toHaveCount(0);
+
+  await page.goto("/fr/visiter");
+  await page.getByTestId("trip-plan").evaluate((map) => map.scrollIntoView());
+  await expect(page.locator(".maplibregl-map")).toBeVisible();
+});
