@@ -77,6 +77,10 @@ describe("closing days", () => {
     expect(closed(text, "2027-03-28")).toBe(true);
     expect(closed(text, "2027-05-16")).toBe(true);
     expect(closed(text, "2027-05-23")).toBe(false);
+    // The hours know which Mondays are school holidays.
+    const mondays = "Lundi hors vacances scolaires, et en été ; 1er janvier";
+    expect(readClosures(mondays, true)).toMatchObject({ weekdays: [], dates: ["01-01"] });
+    expect(readClosures(mondays)).toMatchObject({ weekdays: [0], dates: ["01-01"] });
     expect(readClosures("1er janvier, dimanche de Pâques").weekdays).toEqual([]);
   });
   it("reads periods, over a year's end and every year", () => {

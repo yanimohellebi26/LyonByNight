@@ -8256,7 +8256,7 @@
    "lat": 45.768672,
    "lng": 4.8362
   },
-  "horaires_osm": "Mo 18:00-00:00; Tu 18:00-01:00; We 18:00-02:00; Th-Fr 18:00-03:30; Sa 17:30-03:30; Su 16:00-01:00",
+  "horaires_osm": "Tu 18:00-01:00; We-Sa 18:00-04:00",
   "horaires_texte": null,
   "site_web": "https://flanruinpub.fr/",
   "instagram": null,
@@ -8289,48 +8289,41 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/75637333",
     "date": "2025-12-12"
+   },
+   {
+    "nom": "flanruinpub.fr",
+    "url": "https://flanruinpub.fr/",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2025-12-12",
+  "date_maj": "2026-12-25",
   "ouvertures": [
    [
-    0,
-    60
-   ],
-   [
-    1080,
-    1440
-   ],
-   [
     2520,
-    2880
+    2940
    ],
    [
     3960,
-    4320
+    4560
    ],
    [
     5400,
-    5970
+    6000
    ],
    [
     6840,
-    7200
+    7440
    ],
    [
-    8250,
-    8640
-   ],
-   [
-    9600,
-    10080
+    8280,
+    8880
    ]
   ],
   "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/75637333",
-   "date": "2025-12-12",
-   "lu_le": "2026-12-24"
+   "nom": "flanruinpub.fr",
+   "url": "https://flanruinpub.fr/",
+   "date": "2026-12-25",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -17871,7 +17864,7 @@
    "lat": 45.751012,
    "lng": 4.848466
   },
-  "horaires_osm": "Mo-Fr 12:00-14:30, Mo,Tu 18:00-24:00, We-Sa 17:30-01:00",
+  "horaires_osm": "Mo,Tu 17:00-24:00; We-Sa 17:00-01:00",
   "horaires_texte": null,
   "site_web": "https://www.octopuslyon.fr",
   "instagram": null,
@@ -17898,60 +17891,45 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/471790626",
     "date": null
+   },
+   {
+    "nom": "octopuslyon.fr",
+    "url": "https://www.octopuslyon.fr/",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2026-09-22",
+  "date_maj": "2026-12-25",
   "ouvertures": [
    [
-    720,
-    870
-   ],
-   [
-    1080,
+    1020,
     1440
    ],
    [
-    2160,
-    2310
-   ],
-   [
-    2520,
+    2460,
     2880
    ],
    [
-    3600,
-    3750
-   ],
-   [
-    3930,
+    3900,
     4380
    ],
    [
-    5040,
-    5190
-   ],
-   [
-    5370,
+    5340,
     5820
    ],
    [
-    6480,
-    6630
-   ],
-   [
-    6810,
+    6780,
     7260
    ],
    [
-    8250,
+    8220,
     8700
    ]
   ],
   "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/471790626",
-   "date": null,
-   "lu_le": "2026-12-24"
+   "nom": "octopuslyon.fr",
+   "url": "https://www.octopuslyon.fr/",
+   "date": "2026-12-25",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -26661,7 +26639,7 @@
    "lat": 45.775597,
    "lng": 4.835131
   },
-  "horaires_osm": "Sa 12:00-01:00, Su 12:00-12:00; Sa off",
+  "horaires_osm": null,
   "horaires_texte": null,
   "site_web": "https://www.bistrotorcia.fr",
   "instagram": null,
@@ -26691,26 +26669,8 @@
    }
   ],
   "date_maj": "2026-04-09",
-  "ouvertures": [
-   [
-    0,
-    720
-   ],
-   [
-    8640,
-    8700
-   ],
-   [
-    9360,
-    10080
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/3963755348",
-   "date": null,
-   "lu_le": "2026-12-24"
-  }
+  "ouvertures": null,
+  "horaires_source": null
  },
  {
   "id": "osm-node-4121087424",
@@ -35979,7 +35939,7 @@
    "lat": 45.774899,
    "lng": 4.830971
   },
-  "horaires_osm": "Mo-Tu; Th-Sa 18:00-24:00",
+  "horaires_osm": null,
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -36009,29 +35969,11 @@
    }
   ],
   "date_maj": "2026-03-29",
-  "ouvertures": [
-   [
-    0,
-    2880
-   ],
-   [
-    5400,
-    5760
-   ],
-   [
-    6840,
-    7200
-   ],
-   [
-    8280,
-    8640
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/8653047557",
-   "date": null,
-   "lu_le": "2026-12-24"
+  "ouvertures": null,
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2026-04-13",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89403709200026"
   }
  },
  {

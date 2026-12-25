@@ -356,12 +356,12 @@ function openMinutes(hours: readonly Ouverture[], day: number, { from, to }: Mom
 /** `check`: open on an ordinary week, but that day is a public holiday or the eve of one, or the hours are disputed. */
 export type State = "open" | "check" | "closed" | "unknown";
 
-type Sheet = Pick<Lieu, "visite" | "horaires_osm" | "horaires_texte">;
+type Sheet = Pick<Lieu, "ouvertures" | "visite" | "horaires_osm" | "horaires_texte">;
 const closures = new WeakMap<Sheet, readonly Closures[]>();
 function closuresOf(lieu: Sheet): readonly Closures[] {
   let found = closures.get(lieu);
   if (!found) {
-    found = [readClosures(lieu.visite?.fermetures ?? null), ...closuresInHours(lieu.horaires_osm, lieu.horaires_texte)];
+    found = [readClosures(lieu.visite?.fermetures ?? null, lieu.ouvertures !== null), ...closuresInHours(lieu.horaires_osm, lieu.horaires_texte)];
     closures.set(lieu, found);
   }
   return found;

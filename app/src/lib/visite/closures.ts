@@ -58,7 +58,7 @@ const shift = (day: string, n: number) => addDays(`2028-${day}`, n).slice(5);
  * Reads what can be read. Half days ("lundi matin") are left to the opening
  * hours, and the sentence itself is always shown to the visitor.
  */
-export function readClosures(text: string | null): Closures {
+export function readClosures(text: string | null, hoursKnown = false): Closures {
   if (!text) return NO_CLOSURES;
   const weekdays = new Set<number>();
   const dates: string[] = [];
@@ -102,7 +102,8 @@ export function readClosures(text: string | null): Closures {
     const days = weekdaysIn(t);
     if (spans.length) ranges.push(...spans.map((r) => (days.length ? { ...r, weekdays: days } : r)));
     else {
-      days.forEach((d) => weekdays.add(d));
+      // "Lundi hors vacances scolaires": the hours, when there are any, know which Mondays.
+      if (!hoursKnown || !rest.some((r) => /vacances scolaires/.test(r))) days.forEach((d) => weekdays.add(d));
       dates.push(...datesIn(t));
     }
   }

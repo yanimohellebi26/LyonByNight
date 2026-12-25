@@ -187,7 +187,7 @@ export function toPlace(r: GuideRecord, locale: string, works: readonly LineWork
       ? "parc"
       : (r.genre ?? "");
   const closures = Array.isArray(v?.fermetures) ? v.fermetures.join(", ") : ((v?.fermetures as string | null) ?? null);
-  const read = readClosures(closures);
+  const read = readClosures(closures, r.ouvertures !== null);
   const noted = (text: string | null | undefined) => (text ? inLanguage(text, lang).text : null);
   const usual = USUAL_MINUTES[r.type ?? genre] ?? 60;
   const [low, high] = [r.tarif_min ?? null, r.tarif_max ?? null];

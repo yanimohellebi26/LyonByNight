@@ -255,8 +255,8 @@ const TEXTS: Record<string, string> = {
   "Dimanche, lundi et mardi": "Sunday, Monday and Tuesday",
   "La nuit": "At night",
   "Lundi ; 1er janvier, 1er mai, 25 décembre": "Monday; 1 January, 1 May, 25 December",
-  "Lundi hors vacances scolaires ; 1er janvier et 25 décembre":
-    "Monday outside school holidays; 1 January and 25 December",
+  "Lundi hors vacances scolaires, et en été ; 1er janvier, 1er mai et 25 décembre":
+    "Monday outside school holidays, and in summer; 1 January, 1 May and 25 December",
   "1er janvier, 1er mai, 25 décembre ; ferme à 17h les 24 et 31 décembre":
     "1 January, 1 May, 25 December; closes at 17:00 on 24 and 31 December",
   "Site fermé à la visite": "Not open to visitors",
