@@ -3106,6 +3106,798 @@
    },
    "alt_fr": "La passerelle de la Barge, panneau rouillé au bord du Rhône",
    "alt_en": "The gangway of La Barge, with its rusted sign beside the Rhône"
+  },
+  "bistrot-des-voraces": {
+   "panoramax": {
+    "id": "67ee9f17-3d80-4cfd-93df-45642db7a7c5",
+    "date": "2026-06-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/67/ee/9f/17/3d80-4cfd-93df-45642db7a7c5.jpg",
+    "source": "https://api.panoramax.xyz/?pic=67ee9f17-3d80-4cfd-93df-45642db7a7c5&focus=pic",
+    "azimut": 108,
+    "cible": 5.3,
+    "champ": 85.0,
+    "haut": -2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Grand store rouge du Bistrot des Voraces",
+   "alt_en": "Large red awning of the Bistrot des Voraces"
+  },
+  "bistrot-de-lyon": {
+   "panoramax": {
+    "id": "f1dd8336-5ba6-4ee6-a2e9-0a61fe660352",
+    "date": "2026-03-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/f1/dd/83/36/5ba6-4ee6-a2e9-0a61fe660352.jpg",
+    "source": "https://api.panoramax.xyz/?pic=f1dd8336-5ba6-4ee6-a2e9-0a61fe660352&focus=pic",
+    "azimut": 341,
+    "cible": 274.5,
+    "champ": 75.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade rouge et tables en terrasse du Bistrot de Lyon",
+   "alt_en": "Red front and pavement tables of the Bistrot de Lyon"
+  },
+  "brasserie-des-deux-rives": {
+   "panoramax": {
+    "id": "3a13e6e7-fb5f-4e7c-b964-ad451506b7c1",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/3a/13/e6/e7/fb5f-4e7c-b964-ad451506b7c1.jpg",
+    "source": "https://api.panoramax.xyz/?pic=3a13e6e7-fb5f-4e7c-b964-ad451506b7c1&focus=pic",
+    "azimut": 357,
+    "cible": 182.0,
+    "champ": 78.0,
+    "haut": 11.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Brasserie des Deux Rives, à l'angle d'un immeuble rose à fenêtres Renaissance",
+   "alt_en": "Brasserie des Deux Rives, on the corner of a pink building with Renaissance windows"
+  },
+  "breizh-cafe-lyon-albon": {
+   "panoramax": {
+    "id": "f16b2ead-ecf1-473a-857c-9f0849ca61f9",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/f1/6b/2e/ad/ecf1-473a-857c-9f0849ca61f9.jpg",
+    "source": "https://api.panoramax.xyz/?pic=f16b2ead-ecf1-473a-857c-9f0849ca61f9&focus=pic",
+    "azimut": 172,
+    "cible": 267.9,
+    "champ": 70.0,
+    "haut": 3.0,
+    "roulis": -15.0
+   },
+   "alt_fr": "Store bleu et terrasse du Breizh Café",
+   "alt_en": "Blue awning and terrace of the Breizh Café"
+  },
+  "chez-banoi-lyon": {
+   "panoramax": {
+    "id": "8a6e1be2-3abc-438f-99a5-10f1b5f512f1",
+    "date": "2023-12-05",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/8a6e1be2-3abc-438f-99a5-10f1b5f512f1/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=8a6e1be2-3abc-438f-99a5-10f1b5f512f1&focus=pic",
+    "azimut": 40,
+    "cible": 129.4,
+    "champ": 60.0,
+    "haut": 3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture bleue du restaurant vietnamien Chez Bànôi",
+   "alt_en": "Blue front of the Vietnamese restaurant Chez Bànôi"
+  },
+  "le-layon": {
+   "panoramax": {
+    "id": "26f9fbcc-9d0e-4be0-9155-bac4078c286f",
+    "date": "2026-03-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/26/f9/fb/cc/9d0e-4be0-9155-bac4078c286f.jpg",
+    "source": "https://api.panoramax.xyz/?pic=26f9fbcc-9d0e-4be0-9155-bac4078c286f&focus=pic",
+    "azimut": 42,
+    "cible": 283.7,
+    "champ": 75.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Arches de pierre et terrasse du restaurant Le Layon",
+   "alt_en": "Stone arches and terrace of the restaurant Le Layon"
+  },
+  "akle": {
+   "panoramax": {
+    "id": "5a35e764-9932-4657-ad59-d6bc88e21fe2",
+    "date": "2026-04-15",
+    "auteur": "ign_ddc_dtce_np",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/5a35e764-9932-4657-ad59-d6bc88e21fe2/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=5a35e764-9932-4657-ad59-d6bc88e21fe2&focus=pic",
+    "azimut": 81,
+    "cible": 324.2,
+    "champ": 50.0,
+    "haut": -2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Vitrines et enseigne carrée du restaurant Akle",
+   "alt_en": "Windows and square sign of the restaurant Akle"
+  },
+  "cosy-coffee": {
+   "panoramax": {
+    "id": "cd09e9d0-f3c1-4e8a-b761-9ece20d9e0ea",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/cd/09/e9/d0/f3c1-4e8a-b761-9ece20d9e0ea.jpg",
+    "source": "https://api.panoramax.xyz/?pic=cd09e9d0-f3c1-4e8a-b761-9ece20d9e0ea&focus=pic",
+    "azimut": 25,
+    "cible": 95.5,
+    "champ": 60.0,
+    "haut": 1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Enseigne lumineuse et terrasse de Cosy Coffee",
+   "alt_en": "Lit sign and terrace of Cosy Coffee"
+  },
+  "enracines": {
+   "panoramax": {
+    "id": "b35b1650-e1e2-4568-961f-e5458fc40865",
+    "date": "2026-06-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/b3/5b/16/50/e1e2-4568-961f-e5458fc40865.jpg",
+    "source": "https://api.panoramax.xyz/?pic=b35b1650-e1e2-4568-961f-e5458fc40865&focus=pic",
+    "azimut": 357,
+    "cible": 247.0,
+    "champ": 65.0,
+    "haut": 4.0,
+    "roulis": 3.0
+   },
+   "alt_fr": "Façade claire et store brun du restaurant Enracinés",
+   "alt_en": "Pale front and brown awning of the restaurant Enracinés"
+  },
+  "fenotte-traiteur": {
+   "panoramax": {
+    "id": "51782955-141c-4d74-b4b7-6fb47bb4e718",
+    "date": "2025-06-30",
+    "auteur": "veloroutelavoiebleue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/51/78/29/55/141c-4d74-b4b7-6fb47bb4e718.jpg",
+    "source": "https://api.panoramax.xyz/?pic=51782955-141c-4d74-b4b7-6fb47bb4e718&focus=pic",
+    "azimut": 160,
+    "cible": 220.5,
+    "champ": 62.0,
+    "haut": 3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade crème du traiteur Fenotte, avec son enseigne en forme de sourire",
+   "alt_en": "Cream front of the caterer Fenotte, with its smile-shaped sign"
+  },
+  "fratelli-parisi": {
+   "panoramax": {
+    "id": "934ffd11-b074-4a5c-b555-13d8270635cd",
+    "date": "2026-01-20",
+    "auteur": "ign_ddc_dtce_np",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/934ffd11-b074-4a5c-b555-13d8270635cd/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=934ffd11-b074-4a5c-b555-13d8270635cd&focus=pic",
+    "azimut": 269,
+    "cible": 11.0,
+    "champ": 55.0,
+    "haut": 1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Brasserie italienne Fratelli Parisi, au pied d'un immeuble à balcons",
+   "alt_en": "Italian brasserie Fratelli Parisi, below a building with balconies"
+  },
+  "casa-morreale-da-antonio-e-marco": {
+   "panoramax": {
+    "id": "0265663e-4b6d-4f11-95bd-d65ab251f29a",
+    "date": "2026-03-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/02/65/66/3e/4b6d-4f11-95bd-d65ab251f29a.jpg",
+    "source": "https://api.panoramax.xyz/?pic=0265663e-4b6d-4f11-95bd-d65ab251f29a&focus=pic",
+    "azimut": 289,
+    "cible": 47.2,
+    "champ": 65.0,
+    "haut": 4.0,
+    "roulis": -10.0
+   },
+   "alt_fr": "Terrasse et nappes à carreaux de Casa Morreale",
+   "alt_en": "Terrace and checked tablecloths of Casa Morreale"
+  },
+  "chez-grand-pere": {
+   "panoramax": {
+    "id": "10440ea4-a577-4b4a-bb4a-38174241943b",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/10/44/0e/a4/a577-4b4a-bb4a-38174241943b.jpg",
+    "source": "https://api.panoramax.xyz/?pic=10440ea4-a577-4b4a-bb4a-38174241943b&focus=pic",
+    "azimut": 193,
+    "cible": 117.1,
+    "champ": 65.0,
+    "haut": -1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade orange et tables dressées en terrasse de Chez Grand-Père",
+   "alt_en": "Orange front and laid tables outside Chez Grand-Père"
+  },
+  "le-comptoir-cecil": {
+   "panoramax": {
+    "id": "289a6f5c-4a3d-42fa-9453-c5c353e6268e",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/28/9a/6f/5c/4a3d-42fa-9453-c5c353e6268e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=289a6f5c-4a3d-42fa-9453-c5c353e6268e&focus=pic",
+    "azimut": 98,
+    "cible": 23.6,
+    "champ": 65.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade de pierre et entrée du Comptoir Cecil",
+   "alt_en": "Stone front and entrance of the Comptoir Cecil"
+  },
+  "artimbale": {
+   "panoramax": {
+    "id": "57f4e36c-8a59-4681-86e4-c57baebe8e43",
+    "date": "2025-04-23",
+    "auteur": "ign_ddc_dtce_vv",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/57f4e36c-8a59-4681-86e4-c57baebe8e43/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=57f4e36c-8a59-4681-86e4-c57baebe8e43&focus=pic",
+    "azimut": 266,
+    "cible": 17.0,
+    "champ": 55.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture verte et stores jaunes d'Artimbale",
+   "alt_en": "Green front and yellow awnings of Artimbale"
+  },
+  "b-l-o-restaurant": {
+   "panoramax": {
+    "id": "70bdf397-e5ba-4984-acb2-e993770f7699",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/70/bd/f3/97/e5ba-4984-acb2-e993770f7699.jpg",
+    "source": "https://api.panoramax.xyz/?pic=70bdf397-e5ba-4984-acb2-e993770f7699&focus=pic",
+    "azimut": 202,
+    "cible": 68.6,
+    "champ": 70.0,
+    "haut": -2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Stores gris et terrasse du restaurant B.L.O",
+   "alt_en": "Grey awnings and terrace of the restaurant B.L.O"
+  },
+  "bouchon-lea": {
+   "panoramax": {
+    "id": "a2ea75ae-1704-4b2f-9703-73364f28cc21",
+    "date": "2026-03-03",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/a2/ea/75/ae/1704-4b2f-9703-73364f28cc21.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a2ea75ae-1704-4b2f-9703-73364f28cc21&focus=pic",
+    "azimut": 271,
+    "cible": 38.6,
+    "champ": 65.0,
+    "haut": 3.0,
+    "roulis": -6.0
+   },
+   "alt_fr": "Enseigne rouge et porte vitrée du Bouchon Léa",
+   "alt_en": "Red sign and glass door of the Bouchon Léa"
+  },
+  "cafe-des-federations": {
+   "panoramax": {
+    "id": "9a25e3f8-de4f-4e36-862c-f738143d1ac1",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/9a/25/e3/f8/de4f-4e36-862c-f738143d1ac1.jpg",
+    "source": "https://api.panoramax.xyz/?pic=9a25e3f8-de4f-4e36-862c-f738143d1ac1&focus=pic",
+    "azimut": 193,
+    "cible": 75.0,
+    "champ": 80.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Longue façade en bois et drapeaux du Café des Fédérations",
+   "alt_en": "Long wooden front and flags of the Café des Fédérations"
+  },
+  "boleh-lah": {
+   "panoramax": {
+    "id": "474b0782-c5f6-43f9-8d44-9c9a10d5a0e9",
+    "date": "2021-06-03",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/47/4b/07/82/c5f6-43f9-8d44-9c9a10d5a0e9.jpg",
+    "source": "https://api.panoramax.xyz/?pic=474b0782-c5f6-43f9-8d44-9c9a10d5a0e9&focus=pic",
+    "azimut": 301,
+    "cible": 75.6,
+    "champ": 60.0,
+    "haut": -3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Porte vitrée et tabourets jaunes du restaurant Boleh Lah",
+   "alt_en": "Glass door and yellow stools of the restaurant Boleh Lah"
+  },
+  "haiku": {
+   "panoramax": {
+    "id": "9e3fc8d6-733b-4c4e-96f5-12731edd589d",
+    "date": "2023-04-12",
+    "auteur": "grand-lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/9e/3f/c8/d6/733b-4c4e-96f5-12731edd589d.jpg",
+    "source": "https://api.panoramax.xyz/?pic=9e3fc8d6-733b-4c4e-96f5-12731edd589d&focus=pic",
+    "azimut": 258,
+    "cible": 167.4,
+    "champ": 55.0,
+    "haut": 3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade blanche du restaurant japonais Haiku",
+   "alt_en": "White front of the Japanese restaurant Haiku"
+  },
+  "l-epick": {
+   "panoramax": {
+    "id": "2411282e-29a8-4b35-9a0e-72ffb32ca849",
+    "date": "2026-01-14",
+    "auteur": "bpeel",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/24/11/28/2e/29a8-4b35-9a0e-72ffb32ca849.jpg",
+    "source": "https://api.panoramax.xyz/?pic=2411282e-29a8-4b35-9a0e-72ffb32ca849&focus=pic",
+    "azimut": 35,
+    "cible": 147.5,
+    "champ": 60.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Petite maison et stores sombres du restaurant L'Épick",
+   "alt_en": "Small house and dark awnings of the restaurant L'Épick"
+  },
+  "le-bistrot-d-abel": {
+   "panoramax": {
+    "id": "814d10ca-93e2-4da4-a8bf-ae7ef8d2b83d",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/81/4d/10/ca/93e2-4da4-a8bf-ae7ef8d2b83d.jpg",
+    "source": "https://api.panoramax.xyz/?pic=814d10ca-93e2-4da4-a8bf-ae7ef8d2b83d&focus=pic",
+    "azimut": 4,
+    "cible": 48.7,
+    "champ": 65.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade sombre et rideaux rouges du Bistrot d'Abel",
+   "alt_en": "Dark front and red curtains of the Bistrot d'Abel"
+  },
+  "le-bouchon-des-artistes": {
+   "panoramax": {
+    "id": "ce23d187-3952-44a2-a631-e6357e89c207",
+    "date": "2026-08-03",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/ce/23/d1/87/3952-44a2-a631-e6357e89c207.jpg",
+    "source": "https://api.panoramax.xyz/?pic=ce23d187-3952-44a2-a631-e6357e89c207&focus=pic",
+    "azimut": 270,
+    "cible": 160.8,
+    "champ": 68.0,
+    "haut": 3.0,
+    "roulis": 7.0
+   },
+   "alt_fr": "Le Bouchon des Artistes, à l'angle de la rue Mazenod",
+   "alt_en": "Le Bouchon des Artistes, on the corner of Rue Mazenod"
+  },
+  "le-casse-museau": {
+   "panoramax": {
+    "id": "fcffecb8-27f0-40e7-953d-77fd400d0a84",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/fc/ff/ec/b8/27f0-40e7-953d-77fd400d0a84.jpg",
+    "source": "https://api.panoramax.xyz/?pic=fcffecb8-27f0-40e7-953d-77fd400d0a84&focus=pic",
+    "azimut": 68,
+    "cible": 332.9,
+    "champ": 75.0,
+    "haut": 3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Volets de bois brun du restaurant Le Casse Museau",
+   "alt_en": "Brown wooden shutters of the restaurant Le Casse Museau"
+  },
+  "le-garage": {
+   "panoramax": {
+    "id": "d73ef3ba-c509-4564-a0b7-d3c7a13cc2b7",
+    "date": "2023-11-26",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/d73ef3ba-c509-4564-a0b7-d3c7a13cc2b7/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=d73ef3ba-c509-4564-a0b7-d3c7a13cc2b7&focus=pic",
+    "azimut": 352,
+    "cible": 96.5,
+    "champ": 70.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée du restaurant Le Garage, entre deux colonnes",
+   "alt_en": "Entrance of the restaurant Le Garage, between two columns"
+  },
+  "le-moulin-boutique-livraison-traiteur": {
+   "panoramax": {
+    "id": "bce7e74a-4861-4567-8617-985f40174407",
+    "date": "2022-11-24",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/bc/e7/e7/4a/4861-4567-8617-985f40174407.jpg",
+    "source": "https://api.panoramax.xyz/?pic=bce7e74a-4861-4567-8617-985f40174407&focus=pic",
+    "azimut": 289,
+    "cible": 71.5,
+    "champ": 50.0,
+    "haut": 1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Store noir et enseigne du Moulin, avenue des Frères-Lumière",
+   "alt_en": "Black awning and sign of Le Moulin, Avenue des Frères-Lumière"
+  },
+  "le-moulin-boutique-livraison-traiteur-2": {
+   "panoramax": {
+    "id": "03309103-8bdd-49f6-ad5e-6d62d3bf1574",
+    "date": "2026-01-02",
+    "auteur": "bpeel",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/03/30/91/03/8bdd-49f6-ad5e-6d62d3bf1574.jpg",
+    "source": "https://api.panoramax.xyz/?pic=03309103-8bdd-49f6-ad5e-6d62d3bf1574&focus=pic",
+    "azimut": 95,
+    "cible": 315.6,
+    "champ": 55.0,
+    "haut": 9.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le Moulin, au rez-de-chaussée d'un immeuble blanc et vert",
+   "alt_en": "Le Moulin, on the ground floor of a white and green building"
+  },
+  "les-culottes-longues": {
+   "panoramax": {
+    "id": "af1b2588-9a1e-4a38-8b74-3bd6c5de8e02",
+    "date": "2026-03-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/af/1b/25/88/9a1e-4a38-8b74-3bd6c5de8e02.jpg",
+    "source": "https://api.panoramax.xyz/?pic=af1b2588-9a1e-4a38-8b74-3bd6c5de8e02&focus=pic",
+    "azimut": 295,
+    "cible": 198.3,
+    "champ": 75.0,
+    "haut": 3.0,
+    "roulis": 15.0
+   },
+   "alt_fr": "Enseignes orange et façade de pierre des Culottes Longues",
+   "alt_en": "Orange signs and stone front of Les Culottes Longues"
+  },
+  "les-petits-crus": {
+   "panoramax": {
+    "id": "33439014-f083-4767-892f-e809266520ca",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/33/43/90/14/f083-4767-892f-e809266520ca.jpg",
+    "source": "https://api.panoramax.xyz/?pic=33439014-f083-4767-892f-e809266520ca&focus=pic",
+    "azimut": 299,
+    "cible": 358.6,
+    "champ": 66.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture ancienne gris-bleu des Petits Crus",
+   "alt_en": "Old grey-blue shopfront of Les Petits Crus"
+  },
+  "matsuri-2": {
+   "panoramax": {
+    "id": "de5fcc36-72fb-4127-9817-ebb6113d0de0",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/de/5f/cc/36/72fb-4127-9817-ebb6113d0de0.jpg",
+    "source": "https://api.panoramax.xyz/?pic=de5fcc36-72fb-4127-9817-ebb6113d0de0&focus=pic",
+    "azimut": 60,
+    "cible": 349.6,
+    "champ": 70.0,
+    "haut": 9.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Arche de pierre et enseigne lumineuse du restaurant Matsuri",
+   "alt_en": "Stone arch and lit sign of the restaurant Matsuri"
+  },
+  "momento": {
+   "panoramax": {
+    "id": "15af124f-2b74-493c-9610-3affcfe7de7e",
+    "date": "2026-09-17",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/15/af/12/4f/2b74-493c-9610-3affcfe7de7e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=15af124f-2b74-493c-9610-3affcfe7de7e&focus=pic",
+    "azimut": 34,
+    "cible": 346.7,
+    "champ": 68.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade de pierre du café Momento",
+   "alt_en": "Stone front of the café Momento"
+  },
+  "no-900-lyon-vitton": {
+   "panoramax": {
+    "id": "cbb28ed1-d131-4503-a54e-67ca4aba8e3e",
+    "date": "2026-01-20",
+    "auteur": "ign_ddc_dtce_np",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/cbb28ed1-d131-4503-a54e-67ca4aba8e3e/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=cbb28ed1-d131-4503-a54e-67ca4aba8e3e&focus=pic",
+    "azimut": 259,
+    "cible": 308.4,
+    "champ": 40.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Enseigne jaune de la pizzeria N° 900",
+   "alt_en": "Yellow sign of the pizzeria N° 900"
+  },
+  "pasta-luna": {
+   "panoramax": {
+    "id": "fd95fb36-5f48-4ed8-a012-9e76a2ce27cb",
+    "date": "2026-06-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/fd/95/fb/36/5f48-4ed8-a012-9e76a2ce27cb.jpg",
+    "source": "https://api.panoramax.xyz/?pic=fd95fb36-5f48-4ed8-a012-9e76a2ce27cb&focus=pic",
+    "azimut": 161,
+    "cible": 2.5,
+    "champ": 50.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Boutique d'angle vert sombre de Pasta Luna",
+   "alt_en": "Dark green corner shop of Pasta Luna"
+  },
+  "petit-bouclard": {
+   "panoramax": {
+    "id": "c64628a7-19da-4b2f-a384-b0ffe299f4a0",
+    "date": "2021-06-03",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/c6/46/28/a7/19da-4b2f-a384-b0ffe299f4a0.jpg",
+    "source": "https://api.panoramax.xyz/?pic=c64628a7-19da-4b2f-a384-b0ffe299f4a0&focus=pic",
+    "azimut": 311,
+    "cible": 70.7,
+    "champ": 65.0,
+    "haut": -2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le Petit Bouclard, à l'angle de la rue, rideau peint baissé",
+   "alt_en": "Le Petit Bouclard, on the street corner, its painted shutter down"
+  },
+  "le-comptoir-des-cousins": {
+   "panoramax": {
+    "id": "d4aed7d0-0d73-4f6b-bbf7-801401bbf5e6",
+    "date": "2023-11-26",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/d4aed7d0-0d73-4f6b-bbf7-801401bbf5e6/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=d4aed7d0-0d73-4f6b-bbf7-801401bbf5e6&focus=pic",
+    "azimut": 353,
+    "cible": 39.4,
+    "champ": 60.0,
+    "haut": 1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Hautes vitres et stores noirs du Comptoir des Cousins",
+   "alt_en": "Tall windows and black awnings of the Comptoir des Cousins"
+  },
+  "art-restaurant": {
+   "panoramax": {
+    "id": "4805ec88-7003-431e-ae2f-c74e910bfdb6",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/48/05/ec/88/7003-431e-ae2f-c74e910bfdb6.jpg",
+    "source": "https://api.panoramax.xyz/?pic=4805ec88-7003-431e-ae2f-c74e910bfdb6&focus=pic",
+    "azimut": 300,
+    "cible": 36.4,
+    "champ": 55.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Deux arches et lierre sur la façade du restaurant Art",
+   "alt_en": "Two arches and ivy on the front of the restaurant Art"
+  },
+  "equilibres-cafe": {
+   "panoramax": {
+    "id": "6fabe8ac-0b5c-4939-9cb2-62be7a4e36c7",
+    "date": "2026-01-03",
+    "auteur": "bpeel",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/6f/ab/e8/ac/0b5c-4939-9cb2-62be7a4e36c7.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6fabe8ac-0b5c-4939-9cb2-62be7a4e36c7&focus=pic",
+    "azimut": 51,
+    "cible": 202.6,
+    "champ": 50.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture turquoise d'Équilibres Café",
+   "alt_en": "Turquoise front of Équilibres Café"
+  },
+  "les-loges": {
+   "panoramax": {
+    "id": "9c8e8cd4-88a6-4a1c-8de9-7dbe0413a51e",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/9c/8e/8c/d4/88a6-4a1c-8de9-7dbe0413a51e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=9c8e8cd4-88a6-4a1c-8de9-7dbe0413a51e&focus=pic",
+    "azimut": 216,
+    "cible": 271.6,
+    "champ": 70.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée de l'hôtel Cour des Loges, où se trouve le restaurant Les Loges",
+   "alt_en": "Entrance of the Cour des Loges hotel, home of the restaurant Les Loges"
+  },
+  "le-comptoir-cour-des-loges": {
+   "panoramax": {
+    "id": "9c8e8cd4-88a6-4a1c-8de9-7dbe0413a51e",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/9c/8e/8c/d4/88a6-4a1c-8de9-7dbe0413a51e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=9c8e8cd4-88a6-4a1c-8de9-7dbe0413a51e&focus=pic",
+    "azimut": 216,
+    "cible": 14.0,
+    "champ": 65.0,
+    "haut": 8.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Arcades roses de l'hôtel Cour des Loges, où se trouve Le Comptoir",
+   "alt_en": "Pink arcades of the Cour des Loges hotel, home of Le Comptoir"
+  },
+  "le-comptoir-phenix": {
+   "panoramax": {
+    "id": "2d9668b8-212b-4ee2-b43c-b573b4ace532",
+    "date": "2025-05-15",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/2d/96/68/b8/212b-4ee2-b43c-b573b4ace532.jpg",
+    "source": "https://api.panoramax.xyz/?pic=2d9668b8-212b-4ee2-b43c-b573b4ace532&focus=pic",
+    "azimut": 308,
+    "cible": 287.5,
+    "champ": 50.0,
+    "haut": -1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le Comptoir Phénix et sa petite terrasse sur le quai",
+   "alt_en": "Le Comptoir Phénix and its small terrace on the quay"
+  },
+  "bartholome": {
+   "panoramax": {
+    "id": "b558a621-724b-4ae7-a340-555684581e42",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/b5/58/a6/21/724b-4ae7-a340-555684581e42.jpg",
+    "source": "https://api.panoramax.xyz/?pic=b558a621-724b-4ae7-a340-555684581e42&focus=pic",
+    "azimut": 92,
+    "cible": 230.0,
+    "champ": 55.0,
+    "haut": 2.0,
+    "roulis": -4.0
+   },
+   "alt_fr": "Vitrines et petites tables du restaurant Bartholomé",
+   "alt_en": "Windows and small tables of the restaurant Bartholomé"
+  },
+  "chocolats-voisin": {
+   "panoramax": {
+    "id": "8a2e0d16-4c2a-4d6f-824f-55577d2a6408",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/8a/2e/0d/16/4c2a-4d6f-824f-55577d2a6408.jpg",
+    "source": "https://api.panoramax.xyz/?pic=8a2e0d16-4c2a-4d6f-824f-55577d2a6408&focus=pic",
+    "azimut": 187,
+    "cible": 242.9,
+    "champ": 50.0,
+    "haut": -1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture vert pâle et stores rouges des chocolats Voisin",
+   "alt_en": "Pale green front and red blinds of the chocolate maker Voisin"
+  },
+  "pimprenelle-salon-de-the": {
+   "panoramax": {
+    "id": "6af4c69f-ed35-40ea-acea-c4934b6f7f90",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/6a/f4/c6/9f/ed35-40ea-acea-c4934b6f7f90.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6af4c69f-ed35-40ea-acea-c4934b6f7f90&focus=pic",
+    "azimut": 175,
+    "cible": 13.5,
+    "champ": 58.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Store beige et terrasse du salon de thé Pimprenelle",
+   "alt_en": "Beige awning and terrace of the tea room Pimprenelle"
+  },
+  "l-alsacien": {
+   "panoramax": {
+    "id": "b08729b7-def2-4473-ac86-d6f9fd632eac",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/b0/87/29/b7/def2-4473-ac86-d6f9fd632eac.jpg",
+    "source": "https://api.panoramax.xyz/?pic=b08729b7-def2-4473-ac86-d6f9fd632eac&focus=pic",
+    "azimut": 328,
+    "cible": 145.8,
+    "champ": 38.0,
+    "haut": 11.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée du restaurant L'Alsacien, dans un mur de pierre",
+   "alt_en": "Entrance of the restaurant L'Alsacien, in a stone wall"
   }
  },
  "ambiance": {
