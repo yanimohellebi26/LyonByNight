@@ -13,5 +13,5 @@
     "types": ["node"],
     "paths": { "@/*": ["../app/src/*"], "vitest": ["../app/node_modules/vitest"] }
   },
-  "include": ["scrape-events.ts", "scrape-lieux.ts", "surveillance.ts", "agenda", "lieux"]
+  "include": ["scrape-events.ts", "scrape-lieux.ts", "surveillance.ts", "surveillance.test.ts", "en-ligne.ts", "agenda", "lieux"]
 }

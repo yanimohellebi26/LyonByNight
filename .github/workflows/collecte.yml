@@ -2,12 +2,9 @@ name: Collecte
 
 # Reads the sources of the site, and publishes the data only.
 #
-#   main    the last code whose data were collected and tested. This workflow
-#           starts from it. Vercel only makes a preview of it.
-#   master  what is online: Vercel deploys it. It receives the same data at the
-#           end of the run, and that push updates the site.
-#
-# To publish code: git push origin HEAD:master HEAD:main
+# One branch, master: the code is read there, the data are pushed there, and
+# Vercel deploys it. Every push to another branch would build a preview, and the
+# builds of a day are counted.
 
 on:
   schedule:
@@ -48,7 +45,7 @@ jobs:
       # Actions are pinned to a commit: a tag can be moved.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: master
           persist-credentials: false
 
       - id: base
@@ -136,23 +133,46 @@ jobs:
           git add -- data
           git diff --cached --quiet && exit 0
           git commit -m "chore: update the data"
-          # Not forced: if main moved since the tests, this data was not tested with it.
-          git push origin HEAD:main
 
-      - name: Bring them to master, which is online
+      # Not forced. When master moved during the run, the two are merged: the code
+      # and the data were each tested, and the CI of the code tests them together next.
+      - name: Push to master, which is online
         run: |
-          donnees=$(git rev-parse HEAD)
-          git fetch origin master
-          git checkout -B master origin/master
-          if git merge --no-edit "$donnees"; then
-            git push origin master
-          else
-            git merge --abort
-            echo "::error::The data are not online: master edits the same lines. Merge main into master by hand."
-          fi
+          for essai in 1 2 3; do
+            git push origin HEAD:master && exit 0
+            git fetch origin master
+            if ! git merge --no-edit origin/master; then
+              git merge --abort
+              echo "::error::The data are not online: master edits the same lines. Run the workflow again."
+              exit 1
+            fi
+          done
+          exit 1
+
+  # A push is not a deployment.
+  verifier:
+    needs: publier
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: master
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.19.0"
+
+      # No install: Node reads this one TypeScript file by itself.
+      - name: Wait for the site to serve the data
+        run: node scripts/en-ligne.ts 20
 
   signaler:
-    needs: [collecter, publier]
+    needs: [collecter, publier, verifier]
     if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
@@ -163,7 +183,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          ref: main
+          ref: master
           persist-credentials: false
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -171,9 +191,11 @@ jobs:
           node-version: "22.19.0"
 
       # No install: Node reads this one TypeScript file by itself.
-      - name: Open, update or close the issue about broken sources
+      - name: Open, update or close the two issues, broken sources and places to read again
         env:
           GH_TOKEN: ${{ github.token }}
+          # What stopped, when the data of this run are not online.
+          ARRET: ${{ needs.collecter.result != 'success' && 'collecter' || needs.publier.result != 'success' && 'publier' || needs.verifier.result != 'success' && 'verifier' || '' }}
         run: node scripts/surveillance.ts
 
       - name: Say it when a collection refused its result

@@ -1,0 +1,15 @@
+[
+ { "nom": "Tickets, lignes et travaux TCL", "fichier": "pratique.json", "ids": ["tcl-tickets", "tcl-sans-contact", "funiculaires-2027", "navigone", "rhonexpress"], "chaque_annee": ["01-01", "09-01"], "source": "https://www.tcl.fr" },
+ { "nom": "Vélo'v", "fichier": "pratique.json", "ids": ["velov"], "chaque_annee": ["01-01"], "source": "https://velov.grandlyon.com" },
+ { "nom": "Lyon City Card et cartes des musées", "fichier": "pratique.json", "ids": ["lyon-city-card", "musees-municipaux"], "chaque_annee": ["01-01", "09-01"], "source": "https://www.visiterlyon.com" },
+ { "nom": "Baignade, piscines et jours de fermeture", "fichier": "pratique.json", "ids": ["baignade", "jours-de-fermeture", "traboules"], "chaque_annee": ["06-01"], "source": "https://www.lyon.fr" },
+ { "nom": "Lieux fermés pour longtemps", "fichier": "pratique.json", "ids": ["fermetures-longues"], "chaque_annee": ["03-01", "06-01", "09-01", "12-01"], "source": null },
+ { "nom": "Associations : rendez-vous, adhésion, accueil sans français", "fichier": "associations.json", "chaque_annee": ["10-01"], "source": null },
+ { "nom": "Prix des pintes et happy hours", "fichier": "tarifs-verifies.json", "chaque_annee": ["06-01"], "source": null },
+ { "nom": "Dates 2027 des Nuits de Fourvière (temps-forts.json)", "le": "2027-03-01", "source": "https://www.nuitsdefourviere.com" },
+ { "nom": "Dates 2027 de la Biennale de la danse (temps-forts.json)", "le": "2027-03-01", "source": "https://www.labiennaledelyon.com" },
+ { "nom": "Dates 2027 de Tout l'monde dehors (temps-forts.json)", "le": "2027-05-01", "source": "https://www.lyon.fr" },
+ { "nom": "Dates 2027 de la Fête des Lumières (temps-forts.json)", "le": "2027-09-01", "source": "https://www.fetedeslumieres.lyon.fr" },
+ { "nom": "Dates 2028 des autres temps forts, dont l'édition 2027 est passée (temps-forts.json)", "le": "2027-11-01", "source": null },
+ { "nom": "Vacances scolaires et jours fériés après juillet 2028 (app/src/lib/agenda/vacances.ts)", "le": "2028-03-01", "source": "https://data.education.gouv.fr" }
+]
