@@ -54,9 +54,13 @@ export default async function VisitPage({ searchParams }: VisitPageProps) {
     presetTrips.set(locale, presets);
   }
 
+  // What this page draws; the planner asks for the other places by itself.
+  const drawn = new Set([...initial.days, ...presets.flatMap((p) => p.days)].flat().map((s) => s.id));
+  const outings = choices.duration !== "jour";
+
   return (
     <TripPlanner
-      places={places}
+      places={places.filter((p) => drawn.has(p.id) || (outings && !p.auto))}
       initial={initial}
       missing={missing + slugs.length - picked.length}
       today={lyonToday()}

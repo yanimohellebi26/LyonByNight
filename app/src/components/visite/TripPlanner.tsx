@@ -31,8 +31,10 @@ import { PrintSheets } from "./PrintSheets";
 import { TripChoices } from "./TripChoices";
 import { TripStep } from "./TripStep";
 import { useReorder } from "./useReorder";
+import { useTripPlaces } from "./useTripPlaces";
 
 interface TripPlannerProps {
+  /** Those of the first trip and of the ready-made ones; the others follow. */
   readonly places: readonly Place[];
   readonly initial: Trip;
   /** Stops of the address the guide no longer has. */
@@ -60,7 +62,7 @@ const move = <X,>(list: readonly X[], from: number, to: number): X[] => {
 };
 
 export function TripPlanner({
-  places,
+  places: given,
   initial,
   missing,
   today,
@@ -75,6 +77,7 @@ export function TripPlanner({
   const week = useWeekMinute();
   // Minutes of the day in Lyon; before six in the morning, it is still the evening before.
   const now = week && (week.minute % 1440 < 360 ? (week.minute % 1440) + 1440 : week.minute % 1440);
+  const { places, withAll } = useTripPlaces(given, locale);
   const byId = useMemo(() => new Map(places.map((p) => [p.id, p])), [places]);
 
   const [trip, setTrip] = useState(initial);
@@ -147,7 +150,9 @@ export function TripPlanner({
     const next = { ...choices, ...partial };
     const locked = days.map((d) => d.filter((s) => s.locked).map((s) => s.id));
     setLive(null);
-    commit({ choices: next, days: generateTrip(places, next, { locked, removed }), removed }, said);
+    // The answer shows at once, even when the places are still on their way.
+    setTrip({ ...trip, choices: next });
+    withAll((all) => commit({ choices: next, days: generateTrip(all, next, { locked, removed }), removed }, said));
   }
 
   const setDay = (stopsOfDay: readonly Stop[]) => days.map((d, i) => (i === dayIndex ? stopsOfDay : d));
@@ -184,6 +189,9 @@ export function TripPlanner({
       true,
     );
   }
+
+  /** The list of other places opens once they are all here: usually at once. */
+  const openPicker = (at: number | "add") => withAll(() => setPicking(at));
 
   /** What the visitor picks is theirs: it stays when the answers change. */
   function pick(id: string) {
@@ -578,7 +586,7 @@ export function TripPlanner({
                   onLock={() =>
                     commit({ ...trip, days: setDay(day.map((s, j) => (j === i ? { ...s, locked: !s.locked } : s))) })
                   }
-                  onReplace={() => setPicking(picking === i ? null : i)}
+                  onReplace={() => (picking === i ? setPicking(null) : openPicker(i))}
                   onRemove={() => removeStop(i)}
                   onMove={(to) => moveStop(i, to)}
                   onDay={(d) => toOtherDay(i, d)}
@@ -604,7 +612,7 @@ export function TripPlanner({
             <div className="mt-6 flex flex-wrap gap-2 border-t border-border pt-4">
               <Button
                 variant="outline"
-                onClick={() => setPicking(picking === "add" ? null : "add")}
+                onClick={() => (picking === "add" ? setPicking(null) : openPicker("add"))}
                 aria-expanded={picking === "add"}
               >
                 <Plus aria-hidden="true" />
@@ -674,7 +682,7 @@ export function TripPlanner({
           showDay(0);
           // Date, starting point and student rate stay: they are the visitor's, not the preset's.
           const next = { ...DEFAULTS, ...preset.choices, date: choices.date, start: choices.start };
-          commit({ choices: next, days: generateTrip(places, next), removed: [] }, t("updated"));
+          withAll((all) => commit({ choices: next, days: generateTrip(all, next), removed: [] }, t("updated")));
           window.scrollTo({ top: 0, behavior: scrollBehavior() });
         }}
       />
