@@ -385,6 +385,8 @@
     "open_quarter": "{name}, {count} adresses : zoomer"
   },
   "footer": {
+    "author": "Un projet de",
+    "code": "code source",
     "disclaimer": "Horaires et prix donnés à titre indicatif : vérifiez auprès du lieu avant de vous déplacer.",
     "legal": "Mentions légales",
     "photo_credits": "Photos de quartiers recadrées, Wikimedia Commons :",

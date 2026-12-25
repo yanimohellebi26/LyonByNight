@@ -34,6 +34,16 @@ export function Footer() {
           <ThemeToggle className="text-foreground sm:hidden" />
         </div>
         <p>{t("disclaimer")}</p>
+        <p>
+          {t("author")}{" "}
+          <a href="https://www.yanimohellebi.tech" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground">
+            Yani Mohellebi
+          </a>
+          {", "}
+          <a href="https://github.com/yanimohellebi26/LyonByNight" className="inline-flex min-h-11 items-center underline underline-offset-2 hover:text-foreground">
+            {t("code")}
+          </a>
+        </p>
         <p data-testid="data-credits">{t("data_credits")}</p>
         <p data-testid="photo-credits">
           {t("photo_credits")}{" "}

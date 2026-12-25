@@ -385,6 +385,8 @@
     "open_quarter": "{name}, {count} places: zoom in"
   },
   "footer": {
+    "author": "A project by",
+    "code": "source code",
     "disclaimer": "Hours and prices are indicative: check with the place before you go.",
     "legal": "Legal notice",
     "photo_credits": "District photos, cropped, from Wikimedia Commons:",
