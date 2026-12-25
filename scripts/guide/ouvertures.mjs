@@ -37,12 +37,38 @@ export function semaineOrdinaire(date) {
   return lundi;
 }
 
+const JOURS = ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"];
+const REGLE = /^((?:Mo|Tu|We|Th|Fr|Sa|Su)(?: ?[-,] ?(?:Mo|Tu|We|Th|Fr|Sa|Su))*) (\d[\d:,\- ]*|off|closed)$/;
+function joursDe(selection) {
+  return selection.split(",").flatMap((partie) => {
+    const [de, a = de] = partie.split("-").map((j) => JOURS.indexOf(j.trim()));
+    return Array.from({ length: ((a - de + 7) % 7) + 1 }, (_, i) => (de + i) % 7);
+  });
+}
+
+/**
+ * « We 18:00-01:00; Th 18:00-03:00 » : pour la bibliothèque, la règle du jeudi efface tout le jeudi, y compris l'heure
+ * qui finit la nuit du mercredi. Quand les règles parlent de jours différents, la virgule les ajoute sans rien effacer.
+ */
+export function sansCoupure(texte) {
+  const regles = texte.split(";").map((r) => r.trim()).filter(Boolean);
+  const vus = new Set();
+  let n = 0;
+  for (; n < regles.length; n++) {
+    const jours = joursDe(regles[n].match(REGLE)?.[1] ?? "");
+    if (jours.includes(-1) || jours.some((j) => vus.has(j))) break;
+    for (const j of jours) vus.add(j);
+  }
+  const semaine = regles.slice(0, n).filter((r) => !/ (off|closed)$/.test(r));
+  return n < 2 || !semaine.length ? texte : [semaine.join(", "), ...regles.slice(n)].join("; ");
+}
+
 /** [[début, fin], …] en minutes depuis le lundi 0 h, ou null si les horaires sont absents ou illisibles. */
 export function plages(texte, lundi = LUNDI) {
   if (!texte) return null;
   try {
     const minutes = depuis(lundi);
-    const l = new OpeningHours(texte, LIEU, { locale: "fr" }).getOpenIntervals(lundi, plus(lundi, 7))
+    const l = new OpeningHours(sansCoupure(texte), LIEU, { locale: "fr" }).getOpenIntervals(lundi, plus(lundi, 7))
       .filter(([, , incertain]) => !incertain)
       .map(([a, b]) => [minutes(a), minutes(b)]);
     return l.length ? l : null;
