@@ -48,16 +48,18 @@ test("the search of the header leads to the event itself, and Enter to the list"
   await page.goto("/fr/explorer");
   const box = page.getByRole("dialog").getByRole("textbox");
   // The shortcut answers once the header is live.
-  await expect(async () => {
-    if (!(await box.isVisible())) await page.keyboard.press("Control+k");
-    await expect(box).toBeVisible({ timeout: 1_000 });
-  }).toPass();
+  const openSearch = () =>
+    expect(async () => {
+      if (!(await box.isVisible())) await page.keyboard.press("Control+k");
+      await expect(box).toBeVisible({ timeout: 1_000 });
+    }).toPass();
+  await openSearch();
   await box.fill("concert");
   await page.getByRole("dialog").locator(`a[href$="/evenement/${encodeURIComponent(data[0].id)}"]`).click();
   await expect(page.locator("h1")).toHaveText(data[0].titre);
 
   await page.goto("/fr/explorer");
-  await page.keyboard.press("Control+k");
+  await openSearch();
   await box.fill("karaoké");
   await box.press("Enter");
   await expect(page).toHaveURL(/explorer\?q=karaok/);
