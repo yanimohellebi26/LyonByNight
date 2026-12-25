@@ -25,7 +25,7 @@ function tarifDe(slug: string): Tarif | undefined {
 }
 
 /** The two files say the same things in slightly different ways; the site sees one kind of place. */
-function toLieu(stored: Raw): Lieu {
+export function toLieu(stored: Raw): Lieu {
   const raw = visible(stored);
   const evening = raw.univers === undefined;
   // "Vegetarian options" says something of a restaurant, it is not a kind of restaurant: it comes after the kind.

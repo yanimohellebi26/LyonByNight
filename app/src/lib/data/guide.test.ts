@@ -7,7 +7,7 @@ import { implausible } from "@/lib/guide/hours";
 import { streetOf } from "@/lib/guide/line";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { UNIVERS } from "@/types/guide";
-import { getGuide, getLieu } from "./guide";
+import { getGuide, getLieu, toLieu } from "./guide";
 
 const guide = getGuide();
 const raw = (file: string) => readFileSync(getDataFilePath(file), "utf-8");
@@ -43,12 +43,10 @@ describe("the guide", () => {
 
   it("leaves out hours that cannot be right, and says they are to be checked", () => {
     expect(guide.filter((l) => implausible(l.univers, l.ouvertures)).map((l) => l.slug)).toEqual([]);
-    for (const slug of ["l-antr-opotes-bouchon-lyonnais", "chez-carlo-gerland"]) {
-      const lieu = getLieu(slug)!;
-      // Once the source is right again, its hours come back.
-      const { ouvertures } = (JSON.parse(raw("adresses.json")) as typeof guide).find((l) => l.slug === slug)!;
-      if (implausible(lieu.univers, ouvertures)) expect(lieu).toMatchObject({ ouvertures: null, horaires_a_verifier: true });
-    }
+    // Open five whole days without closing: what OpenStreetMap said of a restaurant until December 2026.
+    const stored = (JSON.parse(raw("adresses.json")) as Parameters<typeof toLieu>[0][]).find((l) => l.slug === "l-antr-opotes-bouchon-lyonnais")!;
+    expect(toLieu({ ...stored, ouvertures: [[0, 7200]] })).toMatchObject({ ouvertures: null, horaires_a_verifier: true });
+    expect(toLieu({ ...stored, ouvertures: [[720, 840]] })).toMatchObject({ ouvertures: [[720, 840]], horaires_a_verifier: false });
   });
 
   it("says who gives the hours, and when they were read", () => {

@@ -22,9 +22,9 @@ test("the page of a place opens on its photograph, with today's hours", async ({
   await expect(days.filter({ visible: true })).toHaveCount(7);
 });
 
-test("hours that cannot be right are not drawn", async ({ page }) => {
+test("a place without hours says so, and draws no week", async ({ page }) => {
   await page.goto("/fr/lieu/l-antr-opotes-bouchon-lyonnais");
-  await expect(page.getByTestId("open-state").first()).toHaveText("horaires à vérifier");
+  await expect(page.getByTestId("open-state").first()).toHaveText("horaires non connus");
   await expect(page.getByTestId("hours-week")).toHaveCount(0);
 });
 

@@ -60,7 +60,8 @@ test("only places the guide knows something about are offered to search engines"
 
 test("the places around are drawn on the map, and read in the list", async ({ page }) => {
   await emptyStreets(page);
-  await page.goto("/fr/lieu/soda-bar");
+  // A place without a photo: the plan takes its room.
+  await page.goto("/fr/lieu/zucca");
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   const list = page.getByRole("link", { name: /adresses autour, en liste/ });
   await expect(list).toBeVisible();
