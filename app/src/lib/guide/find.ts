@@ -1,8 +1,10 @@
 import { DAY, rangesOfDay } from "./hours";
 import { EMPTY, searchScore, textOf, words } from "./search";
+import { STATION_RADIUS, STATIONS, stationIn, type Station } from "./stations";
 import { quarterOf } from "@/lib/map/quarters";
 import { CHEAP, CLUB, CUISINES, KINDS, THEMES } from "@/lib/rag/query";
 import { normalizeText } from "@/lib/search/keywords";
+import { haversineDistance } from "@/lib/utils/geo";
 import type { Lieu } from "@/types/guide";
 
 /**
@@ -16,6 +18,8 @@ interface Meaning {
   /** On the text without accents; `g` so that every match is taken out */
   readonly ask: RegExp;
   readonly test: Test;
+  /** A way of speaking: its words found in a description say nothing. */
+  readonly spoken?: boolean;
 }
 
 /** Euros: a pint or a cocktail at or under this is cheap in Lyon. */
@@ -78,6 +82,11 @@ const PARTS_OF_CITY: readonly (readonly [RegExp, readonly string[]])[] = [
 
 /** Read in this order: each takes its words out of the text before the next one. */
 const MEANINGS: readonly Meaning[] = [
+  {
+    ask: /\b(?:(?:boire|prendre) (?:un|des) (?:verres?|coups?|pots?)|(?:have|get|grab|go for) (?:a )?drinks?)\b/g,
+    test: kind("bar", "pub"),
+    spoken: true,
+  },
   { ask: /\bhappy.?hours?\b/g, test: (l) => l.happy_hours_osm !== null },
   { ask: /\b(?:jeux? de societe|board ?games?)\b/g, test: either(kind("jeux"), says(["jeux de société", "board game"])) },
   // A free entry is not a low price.
@@ -121,6 +130,7 @@ interface Reading {
   readonly meanings: readonly { readonly words: string; readonly test: Test }[];
   /** What no meaning explains: looked up as written */
   readonly rest: string;
+  readonly spoken: boolean;
 }
 
 /** Words that join two others once a meaning is read. */
@@ -129,18 +139,24 @@ const LINKS = /\b(?:avec|with|pour|for|ouverte?s?|open|sans|qui|est|is|are|near|
 function read(query: string): Reading {
   let rest = normalizeText(query).replace(/[^a-z0-9'-]+/g, " ");
   const meanings: { words: string; test: Test }[] = [];
-  for (const { ask, test } of MEANINGS) {
+  let bySpeech = false;
+  for (const { ask, test, spoken } of MEANINGS) {
     const found = rest.match(ask);
     if (!found) continue;
+    bySpeech ||= spoken ?? false;
     meanings.push({ words: found.join(" "), test });
     rest = rest.replace(ask, " ");
   }
   const left = meanings.length > 0 ? rest.replace(LINKS, " ") : rest;
-  return { meanings, rest: words(left).split(" ").filter((w) => w && !EMPTY.test(w)).join(" ") };
+  return { meanings, rest: words(left).split(" ").filter((w) => w && !EMPTY.test(w)).join(" "), spoken: bySpeech };
 }
 
-function score(lieu: Lieu, query: string, { meanings, rest }: Reading): number {
-  const literal = searchScore(lieu, query);
+/** Every word typed is in the name. */
+const inName = (lieu: Lieu, query: string) =>
+  searchScore(lieu, query) > 2 * words(query).split(" ").filter((w) => w && !EMPTY.test(w)).length;
+
+function score(lieu: Lieu, query: string, { meanings, rest, spoken }: Reading): number {
+  const literal = spoken && !inName(lieu, query) ? 0 : searchScore(lieu, query);
   // The words themselves come before what they may mean.
   if (literal > 0) return literal + 1;
   if (meanings.length === 0) return 0;
@@ -171,6 +187,8 @@ function vocabularyOf(all: readonly Lieu[]) {
       const { name, kinds } = textOf(lieu);
       for (const w of new Set(`${name} ${kinds}`.split(" "))) if (w.length > 3) counts.set(w, (counts.get(w) ?? 0) + 1);
     }
+    for (const { nom } of STATIONS)
+      for (const w of words(nom).split(" ")) if (w.length > 3) counts.set(w, (counts.get(w) ?? 0) + 1);
     for (const w of SPOKEN.split(" ")) counts.set(w, (counts.get(w) ?? 0) + 50);
     known = counts;
     vocabularies.set(all, known);
@@ -226,23 +244,45 @@ export interface Finder {
   readonly score: (lieu: Lieu) => number;
   /** What was searched instead of the words typed, when they gave nothing */
   readonly corrected: string | null;
+  /** The metro station the words name: the places are those around it, the nearest first */
+  readonly station: Station | null;
 }
 
 /** Longer than any sensible search: the rest is not read. */
 export const MAX_QUERY = 100;
 
+/** The places around the station named, and those whose own name has every word typed. */
+function aroundStation(query: string): Pick<Finder, "score" | "station"> | null {
+  const found = stationIn(query);
+  if (!found) return null;
+  const { station, rest } = found;
+  const others = words(rest).split(" ").filter((w) => w && !EMPTY.test(w)).join(" ");
+  const reading = read(others);
+  return {
+    station,
+    score: (lieu) => {
+      const { lat, lng } = lieu.coordonnees;
+      const near = haversineDistance(lat, lng, station.lat, station.lng) <= STATION_RADIUS;
+      if (others && inName(lieu, query)) return 2;
+      return near && (!others || score(lieu, others, reading) > 0) ? 1 : 0;
+    },
+  };
+}
+
 export function finder(all: readonly Lieu[], typed: string): Finder {
   const query = typed.trim().slice(0, MAX_QUERY);
-  const make = (q: string) => {
+  const make = (q: string): Pick<Finder, "score" | "station"> => {
+    const around = aroundStation(q);
+    if (around && all.some((l) => around.score(l) > 0)) return around;
     const reading = read(q);
-    return (lieu: Lieu) => score(lieu, q, reading);
+    return { station: null, score: (lieu) => score(lieu, q, reading) };
   };
   const exact = make(query);
-  if (all.some((l) => exact(l) > 0)) return { score: exact, corrected: null };
+  if (all.some((l) => exact.score(l) > 0)) return { ...exact, corrected: null };
   const corrected = correct(all, query);
   if (corrected) {
     const close = make(corrected);
-    if (all.some((l) => close(l) > 0)) return { score: close, corrected };
+    if (all.some((l) => close.score(l) > 0)) return { ...close, corrected };
   }
-  return { score: exact, corrected: null };
+  return { ...exact, corrected: null };
 }

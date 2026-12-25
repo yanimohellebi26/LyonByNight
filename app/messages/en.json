@@ -359,7 +359,12 @@
     "previous": "Previous",
     "next": "Next",
     "search_examples": "museum|jazz|swimming pool|bouchon",
-    "search_all": "See all places"
+    "search_all": "See all places",
+    "search_groups": "Groups",
+    "search_practical": "Practical",
+    "search_around": "Around {station} metro station",
+    "ask_assistant": "Ask the assistant: “{question}”",
+    "answers_elsewhere": "Elsewhere on the site"
   },
   "map": {
     "my_location": "My location",
@@ -693,7 +698,8 @@
     "whole_week": "Whole week",
     "see": "{count, plural, =0 {No places} one {See the place} other {See the # places}}",
     "close_filters": "Close the filters",
-    "without_filter": "Remove the filter {filter}"
+    "without_filter": "Remove the filter {filter}",
+    "around_station": "Around {station} metro station, within {distance}"
   },
   "visiter": {
     "title": "Visit Lyon",

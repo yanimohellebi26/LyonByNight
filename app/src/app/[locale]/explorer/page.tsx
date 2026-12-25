@@ -1,7 +1,7 @@
 "use client";
 
 import { Fragment, useCallback, useEffect, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Heart, Map as MapIcon, Search, SlidersHorizontal } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { FilterSheet } from "@/components/explorer/FilterSheet";
@@ -13,6 +13,8 @@ import { useCompare } from "@/hooks/useCompare";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useGuideFilters } from "@/hooks/useGuideFilters";
+import { formatDistance } from "@/lib/geo/route";
+import { STATION_RADIUS } from "@/lib/guide/stations";
 import type { GuideResults, Sort } from "@/lib/guide/filters";
 import type { LieuListe } from "@/types/guide";
 
@@ -38,6 +40,7 @@ export default function ExplorerPage() {
   const t = useTranslations("guide");
   const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
+  const locale = useLocale();
 
   const state = useGuideFilters();
   const { params, filters, set, clear, query, active: hasFilter, count } = state;
@@ -116,10 +119,12 @@ export default function ExplorerPage() {
   const total = meta?.total ?? 0;
   // With `inconnus`, the places that do not say come after the others.
   const known = meta && filters.inconnus ? total - meta.inconnus.total : total;
+  // Around a station the nearest come first, unless another order is asked for.
+  const usual: Sort | null = meta?.station ? "distance" : meta?.guides ? "guides" : null;
   const sorts: readonly Sort[] = [
-    ...(meta?.guides ? (["guides"] as const) : []),
+    ...(usual ? [usual] : []),
     ...(filters.univers === "sortir" || params.tri === "soir" ? (["soir"] as const) : []),
-    ...(filters.pres ? (["distance"] as const) : []),
+    ...(filters.pres && usual !== "distance" ? (["distance"] as const) : []),
     "nom",
   ];
 
@@ -152,9 +157,9 @@ export default function ExplorerPage() {
       onChange={(e) => set({ tri: e.target.value || null })}
       className={`${FIELD} pr-1 md:h-10`}
     >
-      {!meta?.guides && <option value="">{t("sort_default")}</option>}
+      {!usual && <option value="">{t("sort_default")}</option>}
       {sorts.map((key) => (
-        <option key={key} value={key === "guides" ? "" : key}>
+        <option key={key} value={key === usual ? "" : key}>
           {t(`sort_${key}`)}
         </option>
       ))}
@@ -235,6 +240,11 @@ export default function ExplorerPage() {
           <p className="mb-3" data-testid="corrected">
             {t("corrected", { typed: params.q ?? "", used: meta.corrige })}
           </p>
+        )}
+        {meta?.station && total > 0 && (
+          <h2 className="mb-3 text-2xl" data-testid="around-station">
+            {t("around_station", { station: meta.station, distance: formatDistance(STATION_RADIUS, locale) })}
+          </h2>
         )}
         {meta && !error && <UnknownNote state={state} results={meta} />}
 

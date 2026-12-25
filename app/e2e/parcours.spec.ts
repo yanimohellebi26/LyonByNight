@@ -70,3 +70,36 @@ test("in the agenda, the town and the search wait behind « Filtres »", async (
   await expect(page).toHaveURL(/zone=7e/);
   await expect(page.getByRole("button", { name: /^Filtres/ })).toHaveText(/1$/);
 });
+
+const openSearch = async (page: Page, text: string) => {
+  await page.goto("/fr");
+  await page.getByRole("button", { name: /^(Rechercher|Chercher)/ }).first().click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByRole("textbox").or(dialog.getByRole("combobox")).or(dialog.getByRole("searchbox")).first().fill(text);
+  return dialog;
+};
+
+test("the search finds the associations, a metro station and the tickets", async ({ page }) => {
+  const dialog = await openSearch(page, "échange de langues");
+  await expect(dialog.getByRole("link").first()).toHaveAttribute("href", /\/rencontrer#langues$/);
+
+  await openSearch(page, "Ampère");
+  await expect(dialog.getByRole("heading", { name: "Autour du métro Ampère - Victor Hugo" })).toBeVisible();
+
+  await openSearch(page, "ticket de métro");
+  await dialog.getByRole("link", { name: /Tickets TCL/ }).click();
+  await expect(page).toHaveURL(/\/visiter#tcl-tickets$/);
+  await expect(page.locator("#tcl-tickets")).toHaveAttribute("open", "");
+  await expect(page.locator("#tcl-tickets")).toBeInViewport();
+});
+
+test("a search without an answer can be asked to the assistant", async ({ page }) => {
+  let asked = "";
+  await page.route("**/api/chat", (route) => {
+    asked = route.request().postData() ?? "";
+    return route.abort();
+  });
+  await page.goto("/fr/explorer?q=xyzzqq");
+  await page.getByRole("button", { name: /Demander à l'assistant/ }).click();
+  await expect.poll(() => asked).toContain("xyzzqq");
+});

@@ -1,7 +1,10 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { AskAssistant } from "@/components/shared/AskAssistant";
 import type { GuideFiltersState } from "@/hooks/useGuideFilters";
+import { usePages } from "@/hooks/usePages";
+import { Link } from "@/i18n/navigation";
 import { zoneName } from "@/lib/guide/line";
 import type { Criterion, GuideResults } from "@/lib/guide/filters";
 
@@ -74,12 +77,30 @@ const NEAR_KINDS = [
 export function EmptyResults({ state, results: { elargir } }: Props) {
   const t = useTranslations("guide");
   const tGenres = useTranslations("genres");
+  const tCommon = useTranslations("common");
+  const { groups, practical } = usePages(state.filters.q);
+  const pages = [...groups, ...practical];
   const name = useCriterion(state);
   const ways = (Object.entries(elargir) as [Criterion, number][]).sort((a, b) => b[1] - a[1]);
 
   return (
     <div className="border-t border-border py-6" data-testid="empty-results">
       <p className="mb-2 text-lg">{t("no_match")}</p>
+      {pages.length > 0 && (
+        <section className="mb-5" data-testid="elsewhere">
+          <h2 className="mb-1 font-sans text-base font-normal text-muted-foreground">{tCommon("answers_elsewhere")}</h2>
+          <ul>
+            {pages.map((p) => (
+              <li key={p.id} className="border-b py-2">
+                <Link href={p.href} className={LINK}>
+                  {p.title}
+                </Link>
+                <span className="block text-[0.95rem] text-muted-foreground">{p.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       {ways.length > 0 ? (
         <ul>
           {ways.map(([key, count]) => (
@@ -97,6 +118,9 @@ export function EmptyResults({ state, results: { elargir } }: Props) {
       )}
       {state.filters.q && (
         <>
+          <div className="mt-3">
+            <AskAssistant question={state.filters.q} />
+          </div>
           <p className="mb-1 mt-5">{t("near_kinds")}</p>
           <ul className="flex flex-wrap gap-x-5">
             {NEAR_KINDS.map(([univers, genre]) => (

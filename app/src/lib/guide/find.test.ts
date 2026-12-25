@@ -56,6 +56,12 @@ describe("search of the guide, as people type", () => {
     expect(old.filter((l) => quarterOf(l.coordonnees).id === "vieux-lyon").length / old.length).toBeGreaterThan(0.8);
   });
 
+  it.each(["boire un verre", "have a drink"])("%s means a bar, not a word of a description", (q) => {
+    const { lieux } = search(q);
+    expect(lieux.length).toBeGreaterThan(100);
+    expect(lieux.filter((l) => !has("bar")(l) && !has("pub")(l)).map((l) => l.nom)).toEqual([]);
+  });
+
   it("reads a typing mistake, and says so", () => {
     expect(search("cocktial").corrected).toBe("cocktail");
     expect(search("ninkassi").lieux[0].nom).toMatch(/Ninkasi/);
