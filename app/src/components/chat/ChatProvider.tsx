@@ -1,17 +1,19 @@
 "use client";
 
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from "react";
-import { useLocale } from "next-intl";
-import { useChat } from "@ai-sdk/react";
+import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 
-type Chat = ReturnType<typeof useChat>;
-
-interface AssistantValue extends Pick<Chat, "messages" | "status" | "error"> {
+interface AssistantValue {
   readonly isOpen: boolean;
   readonly open: () => void;
   readonly close: () => void;
   /** Opens the panel and sends the question. */
   readonly ask: (question: string) => void;
+  /** Counts the questions asked from outside the panel */
+  readonly asked: number;
+  /** The question waiting to be sent, once */
+  readonly take: () => string;
+  /** Fetches the code of the conversation, before the click that needs it */
+  readonly preload: () => void;
 }
 
 const AssistantContext = createContext<AssistantValue | null>(null);
@@ -22,30 +24,41 @@ export function useAssistant(): AssistantValue {
   return value;
 }
 
-/** One conversation for the whole site, so any page can ask a question. */
-export function ChatProvider({ children }: { readonly children: ReactNode }) {
-  const locale = useLocale();
-  const [isOpen, setIsOpen] = useState(false);
-  const { messages, sendMessage, status, error } = useChat({
-    onError: (err) => console.error("Chat error:", err),
-  });
-  const busy = status === "submitted" || status === "streaming";
+/** The conversation and the AI SDK weigh more than the rest of a page: fetched when the panel is about to open. */
+export const loadConversation = () => import("./Conversation");
 
-  const open = useCallback(() => setIsOpen(true), []);
-  const close = useCallback(() => setIsOpen(false), []);
+/** One panel for the whole site, so any page can ask a question. */
+export function ChatProvider({ children }: { readonly children: ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false);
+  const [asked, setAsked] = useState(0);
+  const waiting = useRef("");
+  const opener = useRef<Element | null>(null);
+
+  const open = useCallback(() => {
+    opener.current = document.activeElement;
+    setIsOpen(true);
+  }, []);
+  const close = useCallback(() => {
+    setIsOpen(false);
+    if (opener.current instanceof HTMLElement && opener.current.isConnected) opener.current.focus({ preventScroll: true });
+    opener.current = null;
+  }, []);
   const ask = useCallback(
     (question: string) => {
-      const text = question.trim();
-      setIsOpen(true);
-      if (text && !busy) void sendMessage({ text }, { body: { locale } });
+      waiting.current = question.trim();
+      setAsked((n) => n + 1);
+      open();
     },
-    [busy, locale, sendMessage]
+    [open]
   );
+  const take = useCallback(() => {
+    const question = waiting.current;
+    waiting.current = "";
+    return question;
+  }, []);
+  const preload = useCallback(() => void loadConversation().catch(() => {}), []);
 
-  const value = useMemo(
-    () => ({ isOpen, open, close, ask, messages, status, error }),
-    [isOpen, open, close, ask, messages, status, error]
-  );
+  const value = useMemo(() => ({ isOpen, open, close, ask, asked, take, preload }), [isOpen, open, close, ask, asked, take, preload]);
 
   return <AssistantContext.Provider value={value}>{children}</AssistantContext.Provider>;
 }

@@ -136,7 +136,7 @@
     ],
     "thinking": "Je cherche dans les adresses de Lyon…",
     "close": "Fermer",
-    "welcome": "Posez une question sur Lyon : où sortir, manger, visiter, faire du sport ou travailler.",
+    "welcome": "Posez une question sur Lyon : où sortir, manger, visiter ou travailler, ce qui se passe cette semaine, comment rentrer la nuit.",
     "error_rate": "Trop de questions d'affilée. Réessayez dans quelques minutes.",
     "error_daily": "L'assistant a répondu à toutes les questions prévues pour aujourd'hui. Il revient demain ; la recherche et les filtres du guide marchent toujours.",
     "error_too_long": "Cette conversation est trop longue. Rechargez la page pour en commencer une autre.",

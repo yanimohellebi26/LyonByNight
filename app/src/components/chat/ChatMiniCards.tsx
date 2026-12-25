@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { MapPin } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -13,13 +13,18 @@ import { useLabels } from "@/components/guide/useLabels";
 import { placeLine } from "@/lib/guide/line";
 import type { LieuListe } from "@/types/guide";
 
+interface ChatMiniCardsProps {
+  readonly lieuIds: readonly string[];
+  /** They load after the text, and make the conversation longer */
+  readonly onShown: () => void;
+}
+
 /** The venues of an answer, each with its page and its place on the map. */
-export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[] }) {
+export function ChatMiniCards({ lieuIds, onShown }: ChatMiniCardsProps) {
   const [lieux, setLieux] = useState<LieuListe[]>([]);
   const labels = useLabels();
   const t = useTranslations("chat");
   const { close } = useAssistant();
-  const listRef = useRef<HTMLUListElement>(null);
   const ids = [...new Set(lieuIds)].slice(0, 4).join(",");
 
   useEffect(() => {
@@ -41,10 +46,9 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
     };
   }, [ids]);
 
-  // They load after the text: bring them into view
   useEffect(() => {
-    if (lieux.length > 0) listRef.current?.scrollIntoView({ block: "nearest" });
-  }, [lieux]);
+    if (lieux.length > 0) onShown();
+  }, [lieux, onShown]);
 
   const located = useMemo(() => lieux.filter((l) => isOnPlan(l.coordonnees)), [lieux]);
   const box = useMemo(() => boxOfVenues(located, { margin: 60, min: 200 }), [located]);
@@ -63,7 +67,7 @@ export function ChatMiniCards({ lieuIds }: { readonly lieuIds: readonly string[]
           className="night h-44 w-full"
         />
       )}
-      <ul ref={listRef} className={located.length > 1 ? "" : "border-t border-border"} data-testid="chat-venues">
+      <ul className={located.length > 1 ? "" : "border-t border-border"} data-testid="chat-venues">
         {lieux.map((lieu) => (
           <li key={lieu.id} className="flex items-center gap-3 border-b py-2">
             {located.length > 1 ? (

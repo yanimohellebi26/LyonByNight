@@ -136,7 +136,7 @@
     ],
     "thinking": "Looking through the places of Lyon…",
     "close": "Close",
-    "welcome": "Ask about Lyon: where to go out, eat, visit, play sport or work.",
+    "welcome": "Ask about Lyon: where to go out, eat, visit or work, what is on this week, how to get home at night.",
     "error_rate": "Too many questions in a row. Try again in a few minutes.",
     "error_daily": "The assistant has answered all the questions planned for today. It will be back tomorrow; the search and the filters of the guide still work.",
     "error_too_long": "This conversation is too long. Reload the page to start another one.",

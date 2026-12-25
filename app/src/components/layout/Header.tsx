@@ -15,7 +15,7 @@ export function Header() {
   const t = useTranslations("nav");
   const tCommon = useTranslations("common");
   const pathname = usePathname();
-  const { open: openAssistant } = useAssistant();
+  const { open: openAssistant, preload } = useAssistant();
   const [searchOpen, setSearchOpen] = useState(false);
 
   // Open search overlay with Cmd+K / Ctrl+K
@@ -61,12 +61,14 @@ export function Header() {
           <button
             type="button"
             onClick={openAssistant}
+            onPointerEnter={preload}
+            onFocus={preload}
             className="mr-1 hidden h-10 items-center gap-2 rounded-full bg-primary px-3 lg:mr-2 lg:px-4 font-semibold text-primary-foreground md:flex"
           >
             <MessageCircleQuestion className="hidden size-[1.1rem] lg:block" aria-hidden="true" />
             {t("chat")}
           </button>
-          <HeaderButton onClick={openAssistant} aria-label={t("chat")} className="md:hidden">
+          <HeaderButton onClick={openAssistant} onPointerEnter={preload} onFocus={preload} aria-label={t("chat")} className="md:hidden">
             <MessageCircleQuestion className="size-5" />
           </HeaderButton>
           <HeaderButton onClick={() => setSearchOpen(true)} aria-label={tCommon("search_placeholder")}>
