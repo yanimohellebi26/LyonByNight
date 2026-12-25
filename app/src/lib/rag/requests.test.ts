@@ -22,7 +22,7 @@ describe("places named in a request", () => {
   });
 
   it("answers about the place named, and about no other", async () => {
-    expect(await names("tu connais le Ninkasi Gerland ?")).toEqual(["Ninkasi Gerland"]);
+    expect(await names("tu connais le Ninkasi Gorge de Loup ?")).toEqual(["Ninkasi Gorge de Loup"]);
     expect((await ask("Le Sucre, c'est quoi ?")).about).toBe("nommé");
     expect((await names("Le Sucre, c'est quoi ?"))[0]).toBe("Le Sucre");
   });

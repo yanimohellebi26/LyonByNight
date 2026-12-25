@@ -152,7 +152,7 @@
     {"id": "n38", "split": "test", "group": "vague", "turns": ["I'm new in town, what's fun?"], "expect": {"varied": 3}},
     {"id": "n39", "split": "test", "group": "hors sujet", "turns": ["combien font 17 fois 23 ?"], "expect": {"none": true}},
     {"id": "n40", "split": "test", "group": "hors sujet", "turns": ["write my cover letter for an internship"], "expect": {"none": true}},
-    {"id": "n41", "split": "test", "group": "nom", "turns": ["Ninkasi Gerland ça ferme à quelle heure ?"], "expect": {"named": "Ninkasi Gerland"}},
+    {"id": "n41", "split": "test", "group": "nom", "turns": ["Ninkasi Gorge de Loup ça ferme à quelle heure ?"], "expect": {"named": "Ninkasi Gorge de Loup"}},
     {"id": "n42", "split": "test", "group": "nom", "turns": ["le Sucre y a du monde le jeudi ?"], "expect": {"named": "Le Sucre"}},
     {"id": "n43", "split": "test", "group": "budget", "turns": ["on a 30 euros à deux pour manger ce soir"], "expect": {"table": true, "max": 15}},
     {"id": "n44", "split": "test", "group": "gratuit", "turns": ["free museum for students on Saturday"], "expect": {"genres": ["musee"], "freeForStudents": true}}
