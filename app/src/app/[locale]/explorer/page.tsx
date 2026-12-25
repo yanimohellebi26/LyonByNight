@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Heart, Map as MapIcon, Search, SlidersHorizontal } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -61,7 +61,7 @@ export default function ExplorerPage() {
   const onlyFavorites = params.favoris === "1";
   const ids = onlyFavorites && isHydrated ? favoriteIds.join(",") : null;
   const listQuery = query();
-  const cityQuery = query(["arrondissement", "tri", "page"]);
+  const mapQuery = query(["tri", "page"]);
 
   // The search of the header can change the address while this page is open.
   const [seenQuery, setSeenQuery] = useState(params.q);
@@ -106,6 +106,10 @@ export default function ExplorerPage() {
     [isInCompare, removeFromCompare, addToCompare],
   );
 
+  const around = useMemo(
+    () => (filters.pres ? { ...filters.pres, radius: filters.rayon } : null),
+    [filters.pres, filters.rayon],
+  );
   const page = Math.max(1, Number(params.page) || 1);
   const goTo = (next: number) => {
     set({ page: next > 1 ? String(next) : null });
@@ -334,12 +338,12 @@ export default function ExplorerPage() {
       </div>
 
       <NightPanel
-        query={cityQuery}
+        query={mapQuery}
         ids={onlyFavorites ? (ids ?? "") : null}
+        around={around}
         district={filters.arrondissement}
         onDistrict={(arrondissement) => set({ arrondissement })}
         activeId={activeId}
-        onActive={setActiveId}
       />
 
       {compareIds.length > 0 && (

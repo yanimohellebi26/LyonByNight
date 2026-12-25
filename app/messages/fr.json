@@ -473,8 +473,8 @@
     "update_button": "Mettre à jour"
   },
   "explorer": {
-    "pick_district": "Choisissez un arrondissement sur le plan pour n'afficher que ses adresses.",
-    "whole_city": "Revenir à tout Lyon"
+    "whole_city": "Revenir à tout Lyon",
+    "map_label": "Carte des adresses de la liste"
   },
   "univers": {
     "sortir": "Sortir",

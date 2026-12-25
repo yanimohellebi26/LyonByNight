@@ -473,8 +473,8 @@
     "update_button": "Update"
   },
   "explorer": {
-    "pick_district": "Pick a district on the map to list only its venues.",
-    "whole_city": "Back to the whole city"
+    "whole_city": "Back to the whole city",
+    "map_label": "Map of the places in the list"
   },
   "univers": {
     "sortir": "Going out",
