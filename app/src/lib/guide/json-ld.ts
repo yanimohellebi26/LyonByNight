@@ -1,4 +1,5 @@
 import { addDays, parisOffset } from "@/lib/calendar/paris";
+import { descriptionIn } from "@/lib/data/descriptions";
 import { SITE } from "@/lib/site";
 import type { SortieLieu } from "@/lib/sorties/types";
 import type { Evenement } from "@/types";
@@ -50,7 +51,7 @@ export function lieuJsonLd(lieu: Lieu, locale = "fr"): Record<string, unknown> {
     "@type": BY_GENRE[lieu.genres[0]] ?? BY_UNIVERS[lieu.univers] ?? "Place",
     name: lieu.nom,
     url: `${SITE}/${locale}/lieu/${lieu.slug}`,
-    description: lieu.description ?? undefined,
+    description: lieu.description ? descriptionIn(lieu.description, locale).text : undefined,
     address: {
       "@type": "PostalAddress",
       streetAddress: streetOf(lieu.adresse) ?? undefined,

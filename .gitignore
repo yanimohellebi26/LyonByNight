@@ -35,6 +35,7 @@ data/*.json
 !data/photos.json
 !data/ambiance.json
 !data/tarifs-verifies.json
+!data/descriptions-en.json
 !data/etat-agenda.json
 
 # misc

@@ -15,6 +15,7 @@ import { FavoriteButton } from "@/components/shared/FavoriteButton";
 import { JsonLd } from "@/components/shared/JsonLd";
 import { ShareButton } from "@/components/shared/ShareButton";
 import { StickyActionBar } from "@/components/shared/StickyActionBar";
+import { descriptionIn } from "@/lib/data/descriptions";
 import { getLieu } from "@/lib/data/guide";
 import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
@@ -59,7 +60,8 @@ function siteName(url: string, all: readonly string[]): string {
 export async function generateMetadata({ params }: LieuPageProps): Promise<Metadata> {
   const lieu = getLieu((await params).slug);
   if (!lieu) return { title: (await getTranslations("lieu"))("not_found") };
-  const description = [await kindOf(lieu), placeLine(lieu), lieu.description].filter(Boolean).join(". ").slice(0, 160);
+  const text = lieu.description && descriptionIn(lieu.description, await getLocale()).text;
+  const description = [await kindOf(lieu), placeLine(lieu), text].filter(Boolean).join(". ").slice(0, 160);
   return {
     title: `${placeTitle(lieu, (await getTranslations("genres"))(lieu.genres[0] as "bar"))} | Lyon Night Guide`,
     description,
@@ -135,6 +137,7 @@ export default async function LieuPage({ params }: LieuPageProps) {
   const directions = directionsTo(lieu);
   const { all, same, others } = around(lieu);
   const photo = photoOf(lieu.slug);
+  const about = lieu.description ? descriptionIn(lieu.description, locale) : null;
 
   /* A field of the first version of the site, not checked since */
   const indicative = (field: string) =>
@@ -397,10 +400,13 @@ export default async function LieuPage({ params }: LieuPageProps) {
                 )}
               </section>
             )}
-            {lieu.description && !visite?.pourquoi[lang] && (
-              <p lang="fr" className="mb-6 max-w-[62ch] text-lg">
-                {lieu.description}
-              </p>
+            {about && !visite?.pourquoi[lang] && (
+              <div className="mb-6 max-w-[62ch]" data-testid="description">
+                <p lang={about.translated ? "en" : "fr"} className="text-lg">
+                  {about.text}
+                </p>
+                {about.translated && <p className="mt-1 text-sm text-muted-foreground">{t("translated")}</p>}
+              </div>
             )}
             <dl className="border-t">
               {facts.map(
