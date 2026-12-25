@@ -10,6 +10,7 @@ import { sansCoupure, semaineOrdinaire } from "../guide/ouvertures.mjs";
 import { champs, domainePerdu } from "./deriver";
 import { choisir, ecart, joursSpeciaux, normaliserOsm, semaine } from "./horaires";
 import { lireHoraires } from "./horaires-fr";
+import { FERMETURE } from "./liens";
 import { SANS_DECISION, mettreAJour, refus, type Guide, type Lectures } from "./maj";
 import { plusMontrees } from "./montrees";
 import { blocsHoraires, horairesDansPage, lireSite, lireSpecification, siteOfficiel } from "./sites";
@@ -287,6 +288,8 @@ describe("ce que le guide met en doute", () => {
     expect(mettreAJour(r, lectures(osm, { liens: bon }), "2027-04-07").soir[0].site_masque).toBeUndefined();
     const accepte = { ...r, decisions: { ...SANS_DECISION, liens: { "le-zinc": SITE } } };
     expect(mettreAJour(accepte, lectures(osm), JOUR).soir[0].site_masque).toBeUndefined();
+    const fini = new Map([["osm-node-1", { url: SITE, lu_le: JOUR, doute: FERMETURE }]]);
+    expect(mettreAJour(avecSite(), lectures(osm, { liens: fini }), JOUR).aRelire[0]).toMatchObject({ genre: "carte", motif: FERMETURE });
     const ailleurs = [element(1, { ...BAR, website: "https://zinc-lyon.fr/" })];
     expect(mettreAJour(r, lectures(ailleurs), JOUR).soir[0]).toMatchObject({ site_web: "https://zinc-lyon.fr/" });
     expect(mettreAJour(r, lectures(ailleurs), JOUR).soir[0].site_masque).toBeUndefined();

@@ -52,6 +52,8 @@ const VENTE =
 /** The page of a seller is empty until its script runs: the script gives it away. */
 const VENTE_SCRIPT = /parking-lander|sedoparking|parkingcrew|bodis\.com|parklogic|window\.location\.(?:href|replace)[=(]\s*["']\/lander/i;
 /** Nothing was put there, or nothing is left. */
+/** Not a matter of links: the place itself says it is over. */
+export const FERMETURE = "son site parle d'une fermeture définitive";
 const VIDE = /^\W*(?:welcome to nginx|index of \/|site en construction|under construction|site non installe|coming soon|apache2? .{0,20}default page|it works)/;
 const SUSPENDU = /cgi-sys\/suspendedpage|^(?:\W*)(?:account suspended|compte suspendu|site suspendu)\b|\bthis account has been suspended\b|\b(?:ce|votre) (?:compte|site) (?:a ete|est) suspendu\b/;
 
@@ -161,7 +163,7 @@ export function juger({ url, html }: Page, cible: CibleLien, acceptes: ReadonlyS
   // A place that moved is named on its new page. The street is not enough: whoever took over the walls has it too.
   if (!chezLui(cible, url, acceptes) && !titreNomme && !(telephone && ici)) return { motif: "ailleurs", detail: hostname };
   if (court && (VIDE.test(simple(titre)) || VIDE.test(texte))) return { motif: null, doute: `son site est vide : « ${extrait || hostname} »` };
-  if (FERME_POUR_DE_BON.test(texte)) return { motif: null, doute: "son site parle d'une fermeture définitive" };
+  if (FERME_POUR_DE_BON.test(texte)) return { motif: null, doute: FERMETURE };
   // The address of the site says nothing here: a sold domain keeps it.
   const mots = texte.split(/[^a-z0-9]+/);
   // The site of a chain names the chain, and not its shop in Lyon.

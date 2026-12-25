@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { Refus, type ClientPages } from "../agenda/client";
-import { aRelire, juger, lireLien, lisibleParRobot, suivre, type CibleLien } from "./liens";
+import { FERMETURE, aRelire, juger, lireLien, lisibleParRobot, suivre, type CibleLien } from "./liens";
 
 const ZINC: CibleLien = { nom: "Le Zinc", adresse: "12 rue Mercière, 69002 Lyon", telephone: "+33 4 78 00 00 01", genre: "bar", site: "https://www.lezinc-lyon.fr/" };
 const page = (url: string, titre: string, corps = "") => ({ url, html: `<html><head><title>${titre}</title></head><body><h1>${titre}</h1>${corps}</body></html>` });
@@ -47,6 +47,7 @@ describe("le lien d'un lieu", () => {
     const pirate = avis(ZINC.site, "Le Zinc", "12 rue Mercière. casino en ligne, free spins, gacor, blackjack, paris sportifs");
     expect([pirate.motif, pirate.doute]).toEqual([null, expect.stringContaining("jeux d'argent")]);
     expect(avis(ZINC.site, "Welcome to nginx!").doute).toMatch(/vide/);
+    expect(avis(ZINC.site, "Le Zinc", "12 rue Mercière. Le Zinc a définitivement fermé ses portes le 31 juillet").doute).toBe(FERMETURE);
     expect(avis(ZINC.site, "Le monde du cheval", long).doute).toMatch(/ne parle plus/);
     expect(avis(ZINC.site, "Zinc, 40 bars en France", long).doute).toBeUndefined();
   });

@@ -11,7 +11,7 @@ import { champs, garderOsm, garderTourisme, horaires } from "./deriver";
 import { joursEntre } from "./dates";
 import { signalRegistre, verdict } from "./fermetures";
 import { ECART_MIN, ecart, joursSpeciaux, normaliserOsm, semaine } from "./horaires";
-import { MOTIFS } from "./liens";
+import { FERMETURE, MOTIFS } from "./liens";
 import { plusMontrees } from "./montrees";
 import { creer, dejaLa, nomDe, rangNouveau, rangTourisme } from "./nouveaux";
 import type { Polygones } from "./sources";
@@ -220,7 +220,7 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
     if (masque) f.site_masque = masque;
     else delete f.site_masque;
     if (lien?.motif && masque) signaler(f, "lien", [MOTIFS[lien.motif], lien.motif === "ailleurs" && lien.detail].filter(Boolean).join(" "), f.site_web);
-    else if (lien?.doute) signaler(f, "lien", lien.doute, f.site_web);
+    else if (lien?.doute) signaler(f, lien.doute === FERMETURE ? "carte" : "lien", lien.doute, f.site_web);
 
     // Hours that a person checked are compared too: they were right that day.
     const officiel = s.site?.statut === "horaires" && !lien?.motif && lusParErreur[f.slug] !== s.site.horaires ? s.site : undefined;
