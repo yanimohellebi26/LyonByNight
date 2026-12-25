@@ -76,7 +76,7 @@ export function TripStep({
     if (issue === "some-days" || issue === "holiday") return [];
     if (issue === "works") return [worksText(place, t, locale)];
     if (issue === "unknown") return [place.interior === false ? t("issue_unknown_outdoor") : t("issue_unknown")];
-    return [t(`issue_${issue.replace("-", "_") as "closed" | "short" | "dark" | "season"}`)];
+    return [t(`issue_${issue.replace("-", "_") as "closed" | "short" | "disputed" | "dark" | "season"}`)];
   });
   const serious = stop.issues.some((i) => i === "closed" || i === "short" || i === "season");
 

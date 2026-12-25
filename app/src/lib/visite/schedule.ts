@@ -90,6 +90,7 @@ export function advance(clock: Clock, place: Place, day: DayContext): { stop: Ti
     issues.push("unknown");
   }
   if (answer.state !== "closed" && answer.someDays) issues.push("some-days");
+  if (place.disputed && answer.state === "open") issues.push("disputed");
   if (day.holiday && place.hours && answer.state !== "closed") issues.push("holiday");
   if (place.interior === false && !meal && !bar && start > day.sunset + 20 && !place.moments.some((m) => m === "soir" || m === "nuit")) {
     issues.push("dark");

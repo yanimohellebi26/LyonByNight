@@ -60,6 +60,8 @@ export interface Place {
   /** [start, end] in minutes since Monday midnight; null when no source gives them. */
   readonly hours: readonly (readonly [number, number])[] | null;
   readonly hoursText: string | null;
+  /** The hours above have to be confirmed with the place. */
+  readonly disputed?: boolean;
   readonly closed: Closures;
   /** The sentence of the source, in French. */
   readonly closures: string | null;
@@ -103,6 +105,7 @@ export type Issue =
   | "short" // closes before the end of the visit
   | "unknown" // no source gives its hours
   | "some-days" // no date: closed at that time on some days of the week
+  | "disputed" // two sources give other hours, or its own site does
   | "holiday" // public holiday: the usual hours may not apply
   | "dark" // outdoors, after sunset
   | "works" // the funicular that climbs there is stopped that day

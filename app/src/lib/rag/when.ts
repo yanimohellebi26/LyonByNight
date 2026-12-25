@@ -353,7 +353,7 @@ function openMinutes(hours: readonly Ouverture[], day: number, { from, to }: Mom
   return sum;
 }
 
-/** `check`: open on an ordinary week, but that day is a public holiday or the eve of one. */
+/** `check`: open on an ordinary week, but that day is a public holiday or the eve of one, or the hours are disputed. */
 export type State = "open" | "check" | "closed" | "unknown";
 
 type Sheet = Pick<Lieu, "visite" | "horaires_osm" | "horaires_texte">;
@@ -388,8 +388,8 @@ export function stateOn(lieu: Lieu, when: When, date: string, now: Now): State {
   if (!lieu.ouvertures) return "unknown";
   const stretch = stretchOf(when, date, now);
   if (openMinutes(lieu.ouvertures, weekdayOf(date), stretch) < stretch.need) return "closed";
-  if (when.weekly) return "open";
-  return isHoliday(date) || isEve(date) || lieu.horaires_a_verifier ? "check" : "open";
+  if (lieu.horaires_a_verifier) return "check";
+  return !when.weekly && (isHoliday(date) || isEve(date)) ? "check" : "open";
 }
 
 /** The best answer over the days asked for; over the whole week when none is. */
@@ -398,7 +398,9 @@ export function stateOf(lieu: Lieu, when: When, now: Now): State {
     if (isShut(lieu, now)) return "closed";
     if (!lieu.ouvertures) return "unknown";
     const { moment = WHOLE_DAY } = when;
-    return NEXT_DAYS.some((d) => openMinutes(lieu.ouvertures!, d, moment) >= moment.need) ? "open" : "closed";
+    return NEXT_DAYS.some((d) => openMinutes(lieu.ouvertures!, d, moment) >= moment.need)
+      ? lieu.horaires_a_verifier ? "check" : "open"
+      : "closed";
   }
   const states = when.dates.map((date) => stateOn(lieu, when, date, now));
   return (["open", "check", "unknown"] as const).find((s) => states.includes(s)) ?? "closed";

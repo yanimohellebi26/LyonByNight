@@ -18,11 +18,12 @@ import { StickyActionBar } from "@/components/shared/StickyActionBar";
 import { getLieu } from "@/lib/data/guide";
 import { photoOf } from "@/lib/data/photos";
 import { around, type Neighbour } from "@/lib/guide/around";
+import { lyonDate } from "@/lib/guide/hours";
 import { inLanguage, listInLanguage } from "@/lib/guide/english";
 import { toListe } from "@/lib/guide/filters";
 import { lieuJsonLd } from "@/lib/guide/json-ld";
 import { isBare } from "@/lib/guide/kinds";
-import { duration, euros, latestSource, placeLine, zoneOf } from "@/lib/guide/line";
+import { duration, euros, latestSource, placeLine, unconfirmedSince, zoneOf } from "@/lib/guide/line";
 import { placePhrase } from "@/lib/guide/phrase";
 import { directionsTo, reportUrl } from "@/lib/guide/links";
 import { placeTitle } from "@/lib/guide/title";
@@ -234,6 +235,24 @@ export default async function LieuPage({ params }: LieuPageProps) {
     ],
   ];
 
+  /** What a visitor has to know before going: said once, under the name. */
+  const outside = (href: string) =>
+    function OutsideLink(text: React.ReactNode) {
+      return (
+        <a href={href} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:no-underline">
+          {text}
+        </a>
+      );
+    };
+  const { fermeture_signalee: closure, horaires_site: ownSite } = lieu;
+  const since = unconfirmedSince(lieu, lyonDate());
+  const notices = [
+    closure && t.rich("closure_notice", { date: dateText(closure.date, locale)!, link: outside(closure.url) }),
+    ownSite && t.rich("disputed_site", { date: dateText(ownSite.lu_le, locale)!, link: outside(ownSite.url) }),
+    lieu.horaires_a_verifier && !ownSite && lieu.ouvertures && t("disputed"),
+    since && t("unconfirmed", { year: since }),
+  ].filter(Boolean);
+
   const lists: readonly (readonly [string, readonly Neighbour[]])[] = [
     [t("nearby_same"), same],
     [t("nearby_other"), others],
@@ -290,6 +309,13 @@ export default async function LieuPage({ params }: LieuPageProps) {
               <p className="mt-1 text-lg">
                 <OpenState lieu={lieu} />
               </p>
+              {notices.length > 0 && (
+                <div className="mt-3 max-w-[56ch] space-y-1 text-[0.95rem] text-muted-foreground" data-testid="notices">
+                  {notices.map((notice, i) => (
+                    <p key={i}>{notice}</p>
+                  ))}
+                </div>
+              )}
             </div>
             {lieu.ouvertures && (
               <div className="max-w-xl">

@@ -59,5 +59,14 @@ export const weekday = (day: number, locale: string, style: "long" | "short" = "
 export const isEvening = (lieu: Pick<Lieu, "univers">) => lieu.univers === "sortir";
 
 /** The day of the most recent source that gives one, YYYY-MM-DD; null when none does. */
+/** Year of the last date the record holds, when it is more than two years old: nobody has confirmed the place since. */
+export function unconfirmedSince(lieu: Pick<Lieu, "sources" | "guides" | "date_maj" | "horaires_source">, today: string): string | null {
+  const dates = [lieu.date_maj, lieu.horaires_source?.date, ...[...lieu.sources, ...lieu.guides].map((s) => s.date)];
+  const last = dates.reduce<string | null>((max, d) => (d && (!max || d > max) ? d : max), null);
+  // "2024" or "2024-12" may be the last day of that year or month.
+  const limit = `${Number(today.slice(0, 4)) - 2}${today.slice(4)}`;
+  return last && last < limit.slice(0, last.length) ? last.slice(0, 4) : null;
+}
+
 export const latestSource = (lieu: Pick<Lieu, "sources">): string | null =>
   lieu.sources.reduce<string | null>((last, { date }) => (date && (!last || date > last) ? date : last), null);

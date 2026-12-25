@@ -112,6 +112,10 @@
     "photo_credit": "Photo : {author}, {licence}",
     "latest_source": "Source la plus récente : {date}.",
     "latest_source_unknown": "Date des sources inconnue.",
+    "disputed_site": "Horaires <link>à confirmer sur le site du lieu</link> : il en donne d'autres (lu le {date}).",
+    "disputed": "Horaires à confirmer auprès du lieu : deux sources se contredisent.",
+    "closure_notice": "Le <link>registre des entreprises</link> indique une fermeture le {date}. C'est un signal, pas une certitude : l'exploitant a pu changer. Appelez avant de vous déplacer.",
+    "unconfirmed": "Informations non confirmées depuis {year}.",
     "hours_wrong": "à vérifier : ceux que donne {source} ne sont pas vraisemblables"
   },
   "compare": {
@@ -465,6 +469,7 @@
     "around": "vers {time}",
     "closed_then": "fermé à cette heure, d'après nos horaires",
     "hours_unknown": "horaires non connus, à vérifier",
+    "hours_disputed": "horaires à confirmer",
     "date_doubt": "Jour férié ou veille de fête : vérifiez les horaires auprès de chaque lieu."
   },
   "pwa": {
@@ -784,6 +789,7 @@
     "sort_soir": "Ouverts ce soir d'abord",
     "eve": "Veille de fête : beaucoup de lieux changent leurs horaires aujourd'hui. Vérifiez avant de partir.",
     "state_eve": "{state} (veille de fête, à vérifier)",
+    "state_disputed": "{state} (horaires à confirmer)",
     "corrected": "Rien pour « {typed} ». Voici les adresses pour « {used} ».",
     "near_kinds": "Ou voyez toutes les adresses de ce type :",
     "state_check": "horaires à vérifier",
@@ -936,6 +942,7 @@
     "issue_closed": "Fermé à cette heure-là.",
     "issue_short": "Ferme avant la fin de la visite.",
     "issue_unknown": "Horaires non trouvés : à vérifier avant d'y aller.",
+    "issue_disputed": "Horaires à confirmer auprès du lieu avant d'y aller.",
     "issue_unknown_outdoor": "En plein air, sans horaires connus.",
     "issue_dark": "Il fera nuit.",
     "issue_season": "Hors saison à cette date.",

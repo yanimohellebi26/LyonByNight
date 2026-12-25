@@ -25,6 +25,7 @@ export interface GuideRecord {
   readonly coordonnees: Coordonnees;
   readonly horaires_osm: string | null;
   readonly horaires_texte?: string | null;
+  readonly horaires_a_verifier?: boolean;
   readonly ouvertures: readonly (readonly [number, number])[] | null;
   readonly site_web: string | null;
   readonly description: string | null;
@@ -211,6 +212,7 @@ export function toPlace(r: GuideRecord, locale: string, works: readonly LineWork
       v?.interieur ?? (genre === "marche" ? false : ["musee", "escalade", "piscine"].includes(genre) ? true : null),
     hours: r.ouvertures,
     hoursText: r.horaires_texte ?? null,
+    ...(r.horaires_a_verifier && { disputed: true }),
     closed: {
       ...read,
       weekdays: [...new Set([...(r.ouvertures ? closedDays(r.ouvertures) : []), ...read.weekdays])].sort(),

@@ -251,6 +251,7 @@ export function toListe(lieu: Lieu, distance?: number, withVisit = false): LieuL
     commune: lieu.commune,
     coordonnees: lieu.coordonnees,
     ouvertures: lieu.ouvertures,
+    ...(lieu.horaires_a_verifier && { horaires_a_verifier: true as const }),
     prix: lieu.prix,
     ...(lieu.tarif && estRecent(lieu.tarif, lyonDate()) && { tarif: lieu.tarif }),
     gratuit: lieu.gratuit,

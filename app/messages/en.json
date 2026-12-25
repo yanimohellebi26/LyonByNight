@@ -112,6 +112,10 @@
     "photo_credit": "Photo: {author}, {licence}",
     "latest_source": "Most recent source: {date}.",
     "latest_source_unknown": "The sources give no date.",
+    "disputed_site": "Hours <link>to be confirmed on the place's own site</link>, which gives others (read on {date}).",
+    "disputed": "Hours to be confirmed with the place: two sources disagree.",
+    "closure_notice": "The French <link>register of companies</link> gives a closure on {date}. It is a sign, not a certainty: someone else may have taken over. Call before you go.",
+    "unconfirmed": "Not confirmed since {year}.",
     "hours_wrong": "to be checked: those given by {source} cannot be right"
   },
   "compare": {
@@ -465,6 +469,7 @@
     "around": "around {time}",
     "closed_then": "closed at that time, according to our hours",
     "hours_unknown": "hours not known, check first",
+    "hours_disputed": "hours to be confirmed",
     "date_doubt": "Public holiday or holiday eve: check the hours with each place."
   },
   "pwa": {
@@ -784,6 +789,7 @@
     "sort_soir": "Open tonight first",
     "eve": "Holiday eve: many places change their hours today. Check before you go.",
     "state_eve": "{state} (holiday eve, check first)",
+    "state_disputed": "{state} (hours to be confirmed)",
     "corrected": "Nothing for “{typed}”. Here are the places for “{used}”.",
     "near_kinds": "Or see every place of one kind:",
     "state_check": "hours to be checked",
@@ -936,6 +942,7 @@
     "issue_closed": "Closed at that time.",
     "issue_short": "Closes before the end of the visit.",
     "issue_unknown": "Opening hours not found: check before you go.",
+    "issue_disputed": "Hours to be confirmed with the place before you go.",
     "issue_unknown_outdoor": "Outdoors, no opening hours known.",
     "issue_dark": "It will be dark.",
     "issue_season": "Out of season on that date.",

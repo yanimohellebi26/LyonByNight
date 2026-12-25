@@ -49,7 +49,7 @@ export function PrintSheets({ sheets, printedOn }: { readonly sheets: readonly S
                     {[
                       s.place.adresse?.replace(/, 69\d{3} Lyon.*$/, ""),
                       priceText(s.place, s, t, locale),
-                      s.issues.includes("unknown") && t("print_unknown"),
+                      (s.issues.includes("unknown") || s.issues.includes("disputed")) && t("print_unknown"),
                       s.issues.includes("closed") && t("issue_closed"),
                     ]
                       .filter(Boolean)

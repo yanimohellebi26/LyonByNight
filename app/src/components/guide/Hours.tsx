@@ -123,9 +123,11 @@ export function OpenState({
   } else if (status.until === null) text = t("state_always");
   else text = t(status.state === "open" ? "state_open" : "state_closing", { time: clock(status.until, locale) });
 
+  const disputed = lieu.horaires_a_verifier && status.state !== "unknown";
   if (doubtful) text = t("state_eve", { state: text });
+  else if (disputed && !now.holiday) text = t("state_disputed", { state: text });
 
-  const lit = !now.holiday && !doubtful && (status.state === "open" || status.state === "closing");
+  const lit = !now.holiday && !doubtful && !disputed && (status.state === "open" || status.state === "closing");
   return (
     <span
       data-testid="open-state"

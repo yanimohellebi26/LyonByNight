@@ -167,7 +167,7 @@ export function StepSuggestions({
                 key={l.id}
                 testId="venue-suggestion"
                 name={l.nom}
-                detail={[when(l), labels.kind(l), placeLine(l), labels.price(l), !l.ouvertures && t("hours_unknown")]
+                detail={[when(l), labels.kind(l), placeLine(l), labels.price(l), !l.ouvertures ? t("hours_unknown") : l.horaires_a_verifier && t("hours_disputed")]
                   .filter(Boolean)
                   .join(", ")}
                 picked={selectedVenues.some((v) => v.id === l.id)}

@@ -222,6 +222,9 @@ const COST_UNKNOWN = 0.5;
 /** Hours to check come after hours that are sure. */
 const COST_CHECK = 0.2;
 
+/** Nor does one recommend first a place whose company is given as closed. */
+const COST_CLOSURE = 0.5;
+
 /** Requests for ideas, that name nothing */
 const VAGUE =
   /\b(?:ennui\w*|surpren\w*|surprises?|bored|(?:que|quoi|on) (?:faire|fait|visiter|voir)|fait quoi|quoi de (?:beau|neuf|prevu)|les bails|(?:une|des|any|some) (?:idees?|ideas?)|what(?:'s| is)? (?:to do|fun|good|on|up)|things to do|conseill\w*|recommand\w*|recommend\w*|suggest\w*|propose\w*|n'importe quoi|au hasard|endroits?|sympa|cool|fun|spots?|sorties?)\b/;
@@ -256,7 +259,7 @@ function rank(query: PlaceQuery, near: Near | undefined, isMeant: (lieu: Lieu) =
       const unknown = named ? [] : [...themes.unknown, ...known.unknown];
       const state = when ? stateOf(lieu, when, now) : isShut(lieu, now) ? "closed" : undefined;
       if (state === "closed") misses.push("horaire");
-      const doubt = state === "unknown" ? COST_UNKNOWN : state === "check" ? COST_CHECK : 0;
+      const doubt = (state === "unknown" ? COST_UNKNOWN : state === "check" ? COST_CHECK : 0) + (lieu.fermeture_signalee ? COST_CLOSURE : 0);
       return {
         lieu,
         misses,
@@ -473,16 +476,16 @@ function hoursText(lieu: Lieu, { when }: PlaceQuery, now: Now): string {
     if (!ouvertures) return state === "closed" ? `FERMÉ ${dayName(now.date)}` : "NON CONNUS";
     const hours = ranges(rangesOfDay(ouvertures, weekdayOf(now.date)));
     const today =
-      state === "closed" ? "FERMÉ" : state === "check" ? `À VÉRIFIER${doubt(now.date)}, horaires habituels ${hours}` : hours;
+      state === "closed" ? "FERMÉ" : state === "check" ? `À VÉRIFIER${doubt(lieu, now.date)}, horaires habituels ${hours}` : hours;
     return `aujourd'hui ${today} (semaine ordinaire : ${weekText(ouvertures)})`;
   }
-  if (!when.dates) return ouvertures ? `semaine ordinaire : ${weekText(ouvertures)}` : "NON CONNUS";
+  if (!when.dates) return ouvertures ? `${lieu.horaires_a_verifier ? `À VÉRIFIER${disputed(lieu)}, ` : ""}semaine ordinaire : ${weekText(ouvertures)}` : "NON CONNUS";
   return when.dates.map((date) => dayText(lieu, when, date, now)).join(" ; ");
 }
 
 /** Why hours have to be checked, when the name of the day does not say it */
-const doubt = (date: string): string =>
-  isHoliday(date) ? " (jour férié)" : isEve(date) ? " (veille de fête)" : " (sources qui se contredisent)";
+const disputed = (lieu: Lieu): string => (lieu.horaires_site ? " (le site du lieu donne d'autres horaires)" : " (sources qui se contredisent)");
+const doubt = (lieu: Lieu, date: string): string => (isHoliday(date) ? " (jour férié)" : isEve(date) ? " (veille de fête)" : disputed(lieu));
 
 function dayText(lieu: Lieu, when: When, date: string, now: Now): string {
   const day = when.weekly ? `le ${weekday(weekdayOf(date), "fr")}` : dayName(date);
@@ -492,7 +495,7 @@ function dayText(lieu: Lieu, when: When, date: string, now: Now): string {
     case "open":
       return `OUVERT ${day}, ${hours || "depuis la veille"}`;
     case "check":
-      return `À VÉRIFIER ${isHoliday(date) || isEve(date) ? day : day + doubt(date)}, horaires habituels ${hours || "depuis la veille"}`;
+      return `À VÉRIFIER ${isHoliday(date) || isEve(date) ? day : day + doubt(lieu, date)}, horaires habituels ${hours || "depuis la veille"}`;
     case "closed":
       return `FERMÉ ${day}${hours && !allDay ? ` à ce moment-là (${hours})` : ""}`;
     case "unknown":
@@ -517,6 +520,7 @@ export function formatLieu(l: Lieu, query: PlaceQuery, now: Now): string {
     [l.terrasse && "terrasse", l.wifi && "Wi-Fi", l.acces_fauteuil && "accès fauteuil"].filter(Boolean).join(", "),
     l.guides.length > 0 && `Cité par : ${l.guides.map((g) => g.nom).join(", ")}`,
     `Horaires : ${hoursText(l, query, now)}`,
+    l.fermeture_signalee && `FERMETURE SIGNALÉE par le registre des entreprises le ${l.fermeture_signalee.date}, non confirmée`,
     l.visite?.pourquoi.fr ?? l.description?.slice(0, 200),
   ].filter(Boolean);
   return `• [id:${l.id}] **${l.nom}** | ${parts.join(" | ")}`;

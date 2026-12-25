@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { getGuide } from "@/lib/data/guide";
+import { parseConversation } from "@/lib/rag/query";
+import { formatLieu } from "@/lib/rag/retriever";
 import { describeWhen, mergeWhen, readWhen, stateOf, stateOn, type Now } from "@/lib/rag/when";
 import { normalizeText } from "@/lib/search/keywords";
 import type { Lieu } from "@/types/guide";
@@ -172,6 +174,20 @@ describe("state of a place", () => {
     expect(state(place({ ouvertures: everyDay, horaires_osm: "Mo-Su 10:00-18:00; PH off" }), "le 25 décembre", now)).toBe("closed");
     const museum = getGuide().find((l) => /25 décembre/.test(l.visite?.fermetures ?? "") && l.ouvertures)!;
     expect(stateOn(museum, {}, "2026-12-25", now)).toBe("closed");
+  });
+
+  it("asks to check when the hours are disputed, whether a day is named or not, and says why", () => {
+    const site = { url: "https://ex.fr", lu_le: "2026-12-25" };
+    const doubtful = { ...table, horaires_a_verifier: true, horaires_site: site };
+    for (const text of ["mardi midi", "le mardi midi", "tard"]) expect([text, state({ ...table, ouvertures: [[0, 7 * D]] }, text)]).toEqual([text, "open"]);
+    for (const text of ["mardi midi", "le mardi midi", "tard"]) expect([text, state({ ...doubtful, ouvertures: [[0, 7 * D]] }, text)]).toEqual([text, "check"]);
+    expect(state(doubtful, "lundi midi")).toBe("closed");
+
+    const line = (lieu: Lieu, text: string) => formatLieu(lieu, parseConversation([text], NOW), NOW);
+    expect(line(doubtful, "mardi midi")).toContain("À VÉRIFIER mardi 19 janvier 2027 (le site du lieu donne d'autres horaires)");
+    expect(line({ ...doubtful, horaires_site: undefined }, "tard")).toContain("À VÉRIFIER (sources qui se contredisent), semaine ordinaire");
+    expect(line({ ...table, fermeture_signalee: { date: "2026-10-01", url: site.url } }, "mardi midi")).toContain("FERMETURE SIGNALÉE par le registre des entreprises le 2026-10-01, non confirmée");
+    expect(line(table, "mardi midi")).not.toMatch(/VÉRIFIER|FERMETURE/);
   });
 
   it("says closed for the days its own hours leave out: holidays, season, works", () => {

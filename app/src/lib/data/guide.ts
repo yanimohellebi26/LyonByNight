@@ -2,6 +2,7 @@ import { readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
 import { implausible } from "@/lib/guide/hours";
 import { photoForList } from "./photos";
+import { visible } from "./visible";
 import type { Lieu, Tarif } from "@/types/guide";
 
 type Raw = Partial<Lieu> &
@@ -24,7 +25,8 @@ function tarifDe(slug: string): Tarif | undefined {
 }
 
 /** The two files say the same things in slightly different ways; the site sees one kind of place. */
-function toLieu(raw: Raw): Lieu {
+function toLieu(stored: Raw): Lieu {
+  const raw = visible(stored);
   const evening = raw.univers === undefined;
   // "Vegetarian options" says something of a restaurant, it is not a kind of restaurant: it comes after the kind.
   const genres = raw.genres ?? [...(raw.genre ? [raw.genre] : []), ...(raw.vegetarien ? ["vegetarien"] : [])];
@@ -51,6 +53,8 @@ function toLieu(raw: Raw): Lieu {
     horaires_texte: raw.horaires_texte ?? null,
     horaires_source: raw.horaires_source ?? null,
     horaires_a_verifier: wrong || (raw.horaires_a_verifier ?? false),
+    ...(raw.horaires_site && { horaires_site: raw.horaires_site }),
+    ...(raw.fermeture_signalee && { fermeture_signalee: raw.fermeture_signalee }),
     site_web: raw.site_web ?? null,
     instagram: raw.instagram ?? null,
     telephone: raw.telephone ?? null,

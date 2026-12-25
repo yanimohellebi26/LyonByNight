@@ -50,6 +50,7 @@ describe("opening hours", () => {
     expect(isOpen(days(4), undated, 660, 720).state).toBe("closed");
   });
   it("says when the hours are unknown instead of guessing", () => {
+    expect(scheduleDay([place("x", { disputed: true })], dayContext(choices, 0))[0].issues).toEqual(["disputed"]);
     const [stop] = scheduleDay([place("x", { hours: null })], dayContext(choices, 0));
     expect(stop.issues).toEqual(["unknown"]);
   });

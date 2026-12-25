@@ -23,6 +23,12 @@ it("sends an engine to the page of the language it reads", () => {
   expect(data.sameAs).toBe(event.url);
 });
 
+it("does not tell engines hours that are in doubt", () => {
+  const lieu = { ...getLieu("le-sucre-club")!, ouvertures: [[1200, 1380]] as const, horaires_a_verifier: false };
+  expect(lieuJsonLd(lieu).openingHoursSpecification).toHaveLength(1);
+  expect(lieuJsonLd({ ...lieu, horaires_a_verifier: true }).openingHoursSpecification).toBeUndefined();
+});
+
 it("ends an evening the day after, at the time of Paris", () => {
   expect(eventJsonLd(event, null)).toMatchObject({
     startDate: "2027-07-02T22:00:00+02:00",

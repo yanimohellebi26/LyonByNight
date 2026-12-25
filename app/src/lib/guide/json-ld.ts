@@ -64,7 +64,8 @@ export function lieuJsonLd(lieu: Lieu, locale = "fr"): Record<string, unknown> {
     hasMap: lieu.google_maps,
     ...(lieu.gratuit && { isAccessibleForFree: true }),
     // Longer openings (a park never closed) have no simple form: left out.
-    ...(lieu.ouvertures?.every(([a, b]) => b - a <= DAY) && {
+    // Nor are hours in doubt given as sure.
+    ...(!lieu.horaires_a_verifier && lieu.ouvertures?.every(([a, b]) => b - a <= DAY) && {
       openingHoursSpecification: lieu.ouvertures.map(([a, b]) => ({
         "@type": "OpeningHoursSpecification",
         dayOfWeek: DAYS[Math.floor(a / DAY) % 7],
