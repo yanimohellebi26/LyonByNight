@@ -1,8 +1,11 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it, vi } from "vitest";
 import { creerClient } from "../agenda/client";
 import { decider, TITRE } from "../surveillance";
 import type { EtatSource } from "../../app/src/types/agenda";
 import { APIDAE_UNIVERS, UNIVERS_OSM, dateSource, estBar, genresNuit, vegetarien } from "../guide/classer.mjs";
+import { cle } from "../guide/commun.mjs";
+import { MEME_LIEU, memeLieu } from "../guide/doublons.mjs";
 import { semaineOrdinaire } from "../guide/ouvertures.mjs";
 import { champs } from "./deriver";
 import { choisir, normaliserOsm, semaine } from "./horaires";
@@ -366,4 +369,16 @@ describe("surveillance", () => {
     const { corps } = decider(etat(2, "@quelquun `x` | <script>"), null, null) as { corps: string };
     expect(corps).not.toMatch(/@quelquun|<script>/);
   });
+});
+
+// The weekly collection (COLLECTE=1) must not be stopped by a new pair: it is for the next person who edits the code.
+it.skipIf(process.env.COLLECTE)("the guide holds one record for each place", () => {
+  const lire = (nom: string) => JSON.parse(readFileSync(new URL(`../../data/${nom}.json`, import.meta.url), "utf-8")) as Fiche[];
+  const fiches = [...lire("lieux"), ...lire("adresses")];
+  const ids = new Set(fiches.map((f) => f.id));
+  expect(MEME_LIEU.filter((groupe: string[]) => groupe.filter((id) => ids.has(id)).length > 1)).toEqual([]);
+
+  const parNom = Map.groupBy(fiches, (f) => cle(f.nom).replace(/ /g, ""));
+  const doubles = [...parNom.values()].flatMap((l) => l.flatMap((a, i) => l.slice(i + 1).filter((b) => memeLieu(a, b)).map((b) => [a.slug, b.slug])));
+  expect(doubles).toEqual([]);
 });

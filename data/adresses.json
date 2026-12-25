@@ -13764,7 +13764,27 @@
    }
   },
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "ambiance": [
+   "halle à manger",
+   "DJ"
+  ],
+  "guides": [
+   {
+    "nom": "ONLYLYON / visiterlyon.com",
+    "url": "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/lyon-ville-lgbtq/nos-adresses-festives-lgbtq-coups-de-coeur2",
+    "date": "2026-04"
+   },
+   {
+    "nom": "Lyon Secret",
+    "url": "https://lyonsecret.com/terrasses-lyon/",
+    "date": "2026-08"
+   }
+  ],
+  "prix": {
+   "pinte": null,
+   "cocktail": null
+  }
  },
  {
   "id": "apidae-sitraPCU117348",
@@ -20438,11 +20458,26 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2026-11-04"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/1777530526",
+    "date": "2026-12-13"
+   },
+   {
+    "nom": "Répertoire SIRENE",
+    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38212949200015",
+    "date": "2026-12-24"
    }
   ],
-  "date_maj": "2026-11-04",
+  "date_maj": "2026-12-24",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "prix": {
+   "pinte": null,
+   "cocktail": null
+  },
+  "guides": []
  },
  {
   "id": "apidae-SITRA2_ACT_6202226",
@@ -26217,6 +26252,11 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2026-12-03"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/2304470769",
+    "date": null
    }
   ],
   "date_maj": "2026-12-03",
@@ -26248,7 +26288,12 @@
    }
   },
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "prix": {
+   "pinte": null,
+   "cocktail": null
+  },
+  "guides": []
  },
  {
   "id": "apidae-SITRA2_LOI_7715024",
@@ -26348,11 +26393,26 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2026-11-04"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/5775388853",
+    "date": null
+   },
+   {
+    "nom": "Répertoire SIRENE",
+    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80388543300018",
+    "date": "2026-12-24"
    }
   ],
-  "date_maj": "2026-11-04",
+  "date_maj": "2026-12-24",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "prix": {
+   "pinte": null,
+   "cocktail": null
+  },
+  "guides": []
  },
  {
   "id": "apidae-SITRA2_RES_5431529",
@@ -28634,73 +28694,6 @@
   }
  },
  {
-  "id": "apidae-sitraPCU743047",
-  "nom": "Lugdunum - Musée et Théâtres romains",
-  "slug": "lugdunum-musee-et-theatres-romains",
-  "univers": "culture",
-  "genre": "musee",
-  "adresse": "17 rue Cléberg, 69005 Lyon",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.758841,
-   "lng": 4.820488
-  },
-  "horaires_osm": "Tu-Fr 11:00-18:00; Sa,Su 10:00-18:00",
-  "horaires_texte": "Toute l'année le mardi, mercredi, jeudi et vendredi de 11h à 18h. Les week-ends de 10h à 18h. Fermetures exceptionnelles les 1er janvier, 1er mai et 25 décembre. Musée : du mardi au vendredi de 11h à 18h, samedi et dimanche de 10h à 18h. En période de canicule, le musée est ouvert de 9h à 18h, du mardi au vendredi. De 10h à 18h samedi et dimanche. Théâtres : tous les jours du 1er mai au 30 sept. de 7h à 21h / du 1er oct. au 30 avr. de 7h à 19h.",
-  "site_web": "https://lugdunum.grandlyon.com/fr/",
-  "instagram": "https://www.instagram.com/lugdunummtr/",
-  "telephone": "04 72 38 49 30",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Lugdunum+-+Mus%C3%A9e+et+Th%C3%A9%C3%A2tres+romains+17+rue+Cl%C3%A9berg%2C+69005+Lyon",
-  "acces_fauteuil": null,
-  "description": "La Métropole de Lyon, héritière du riche patrimoine gallo-romain de Lugdunum, offre un rendez-vous historique incontournable sur la colline de Fourvière.",
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-11-06"
-   }
-  ],
-  "date_maj": "2026-11-06",
-  "ouvertures": [
-   [
-    2100,
-    2520
-   ],
-   [
-    3540,
-    3960
-   ],
-   [
-    4980,
-    5400
-   ],
-   [
-    6420,
-    6840
-   ],
-   [
-    7800,
-    8280
-   ],
-   [
-    9240,
-    9720
-   ]
-  ],
-  "horaires_source": {
-   "nom": "lugdunum.grandlyon.com",
-   "url": "https://lugdunum.grandlyon.com/fr/",
-   "date": null,
-   "lu_le": "2026-12-24"
-  }
- },
- {
   "id": "apidae-sitraPCU117162",
   "nom": "Maison de Lorette",
   "slug": "maison-de-lorette",
@@ -29112,74 +29105,6 @@
   "horaires_source": {
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/26131828",
-   "date": null,
-   "lu_le": "2026-12-24"
-  }
- },
- {
-  "id": "node-6126712437",
-  "nom": "L'Antiquaille - Espace Culturel du Christianisme à Lyon",
-  "slug": "l-antiquaille-espace-culturel-du-christianisme-a-lyon",
-  "univers": "culture",
-  "genre": "musee",
-  "adresse": "49 montée Saint-Barthélémy, 69005 Lyon",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.760036,
-   "lng": 4.823111
-  },
-  "horaires_osm": "We-Sa 10:00-18:00; Su 14:00-18:00",
-  "horaires_texte": null,
-  "site_web": "https://antiquaille.fr",
-  "instagram": null,
-  "telephone": "04 72 54 13 49",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Antiquaille+-+Espace+Culturel+du+Christianisme+%C3%A0+Lyon+49+mont%C3%A9e+Saint-Barth%C3%A9l%C3%A9my%2C+69005+Lyon",
-  "acces_fauteuil": null,
-  "description": "L'Antiquaille a permis la sauvegarde de la crypte des mosaïques, exemple de l’art du 19ème siècle à Lyon réalisé à la mémoire des martyrs chrétiens de l’an 177 après JC à Lyon, et abrite le supposé « cachot de saint…",
-  "gratuit": null,
-  "tarif_min": 8,
-  "tarif_max": 8,
-  "cuisine": [],
-  "wikidata": "Q65154186",
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/6126712437",
-    "date": null
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-11-04"
-   }
-  ],
-  "date_maj": "2026-11-04",
-  "ouvertures": [
-   [
-    3480,
-    3960
-   ],
-   [
-    4920,
-    5400
-   ],
-   [
-    6360,
-    6840
-   ],
-   [
-    7800,
-    8280
-   ],
-   [
-    9480,
-    9720
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/6126712437",
    "date": null,
    "lu_le": "2026-12-24"
   }
@@ -132624,17 +132549,17 @@
   "arrondissement": "5e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.760294,
-   "lng": 4.820484
+   "lat": 45.758841,
+   "lng": 4.820488
   },
   "horaires_osm": "Tu-Fr 11:00-18:00; Sa-Su 10:00-18:00; Jan 01,May 01,Dec 25 off",
   "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
+  "site_web": "https://lugdunum.grandlyon.com/fr/",
+  "instagram": "https://www.instagram.com/lugdunummtr/",
+  "telephone": "04 72 38 49 30",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Lugdunum%2C+mus%C3%A9e+17+rue+Cl%C3%A9berg%2C+69005+Lyon",
   "acces_fauteuil": null,
-  "description": null,
+  "description": "La Métropole de Lyon, héritière du riche patrimoine gallo-romain de Lugdunum, offre un rendez-vous historique incontournable sur la colline de Fourvière.",
   "gratuit": false,
   "tarif_min": null,
   "tarif_max": null,
@@ -132650,6 +132575,11 @@
     "nom": "visiterlyon.com",
     "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-11-06"
    }
   ],
   "date_maj": "2026-12-24",
@@ -132712,7 +132642,8 @@
    "url": "https://lugdunum.grandlyon.com/fr/venir-a-lugdunum/horaires-reservations-tarifs",
    "date": "2026-12-24",
    "lu_le": "2026-12-24"
-  }
+  },
+  "guides": []
  },
  {
   "id": "apidae-la-longue-traboule-54-rue-saint-jean-27-rue-du-b-uf",
@@ -132939,17 +132870,17 @@
   },
   "horaires_osm": "We-Sa 10:00-18:00; Su 14:00-18:00",
   "horaires_texte": null,
-  "site_web": null,
+  "site_web": "https://antiquaille.fr",
   "instagram": null,
-  "telephone": null,
+  "telephone": "04 72 54 13 49",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Antiquaille+%E2%80%93+ECCLY+49+mont%C3%A9e+Saint-Barth%C3%A9lemy%2C+69005+Lyon",
   "acces_fauteuil": null,
-  "description": null,
+  "description": "L'Antiquaille a permis la sauvegarde de la crypte des mosaïques, exemple de l’art du 19ème siècle à Lyon réalisé à la mémoire des martyrs chrétiens de l’an 177 après JC à Lyon, et abrite le supposé « cachot de saint…",
   "gratuit": false,
-  "tarif_min": null,
-  "tarif_max": null,
+  "tarif_min": 8,
+  "tarif_max": 8,
   "cuisine": [],
-  "wikidata": null,
+  "wikidata": "Q65154186",
   "sources": [
    {
     "nom": "visiterlyon.com",
@@ -132960,6 +132891,16 @@
     "nom": "visiterlyon.com",
     "url": "https://www.visiterlyon.com/sejourner/venir-et-se-deplacer-a-lyon/circuler-avec-les-tcl-transports-en-commun-lyonnais",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/6126712437",
+    "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-11-04"
    }
   ],
   "date_maj": "2026-12-24",
@@ -133018,7 +132959,8 @@
    "url": "https://www.visiterlyon.com/sortir/culture-et-loisirs/culture-et-musees/les-musees-de-lyon/l-antiquaille-espace-culturel-du-christianisme-a-lyon",
    "date": "2026-12-24",
    "lu_le": "2026-12-24"
-  }
+  },
+  "guides": []
  },
  {
   "id": "apidae-jardin-des-curiosites-jardin-de-montreal",

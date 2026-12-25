@@ -7614,8 +7614,8 @@
    "lat": 45.765641,
    "lng": 4.831986
   },
-  "horaires_osm": null,
-  "horaires_texte": "Toute l'année. Fermetures exceptionnelles les 1er janvier et 25 décembre.",
+  "horaires_osm": "Tu-Sa 20:00-01:00",
+  "horaires_texte": null,
   "site_web": "http://www.hotclubjazzlyon.com",
   "instagram": "https://www.instagram.com/hotclubdelyon/",
   "telephone": "04 78 39 54 74",
@@ -7663,9 +7663,14 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2025-03-18"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/4426476928",
+    "date": "2024-08-04"
    }
   ],
-  "date_maj": "2025-03-18",
+  "date_maj": "2026-11-25",
   "visite": {
    "priorite": 2,
    "duree_min": 120,
@@ -7694,8 +7699,34 @@
    }
   },
   "gratuit": false,
-  "ouvertures": null,
-  "horaires_source": null
+  "ouvertures": [
+   [
+    2640,
+    2940
+   ],
+   [
+    4080,
+    4380
+   ],
+   [
+    5520,
+    5820
+   ],
+   [
+    6960,
+    7260
+   ],
+   [
+    8400,
+    8700
+   ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/node/4426476928",
+   "date": "2024-08-04",
+   "lu_le": "2026-12-24"
+  }
  },
  {
   "id": "l1-bigeasy",
@@ -11597,62 +11628,6 @@
   }
  },
  {
-  "id": "l4-582",
-  "nom": "Improvidence",
-  "slug": "l-improvidence",
-  "type": "bar",
-  "genres": [],
-  "adresse": "6 rue Chaponnay, 69003 Lyon",
-  "arrondissement": "3e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.757792,
-   "lng": 4.842005
-  },
-  "horaires_osm": null,
-  "horaires_texte": "Toute l'année tous les jours. Fermetures exceptionnelles les 1er janvier et 25 décembre.",
-  "site_web": "https://improvidence.fr/",
-  "instagram": "https://www.instagram.com/l_improvidence/",
-  "telephone": "+33 9 53 36 70 72",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Improvidence+6+rue+Chaponnay%2C+69003+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Le premier théâtre en France entièrement dédié à l’improvisation, propose une programmation éclectique pour vous faire vivre chaque soir une expérience unique et interactive.",
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/5775388853",
-    "date": null
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-11-04"
-   },
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/80388543300018",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
   "id": "l4-585",
   "nom": "Le Périscope",
   "slug": "le-periscope",
@@ -11721,113 +11696,6 @@
    }
   ],
   "date_maj": "2026-10-04",
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
-  "id": "l4-589",
-  "nom": "Espace Gerson",
-  "slug": "espace-gerson",
-  "type": "bar",
-  "genres": [],
-  "adresse": "1 place Gerson, 69005 Lyon",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.766733,
-   "lng": 4.826496
-  },
-  "horaires_osm": null,
-  "horaires_texte": "Du 01/01 au 31/12 tous les jours. Fermetures exceptionnelles les 1er janvier et 25 décembre. Spectacles à 20h30. Ouverture des portes à 19h30. Accueil téléphonique dès 14h du lun. au sam.",
-  "site_web": "https://www.espacegerson.com/",
-  "instagram": null,
-  "telephone": "+33 4 78 27 96 99",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Espace+Gerson+1+place+Gerson%2C+69005+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Implanté au cœur du Vieux-Lyon depuis 1987, l’Espace Gerson Café-Théâtre propose des spectacles d’humour toute l’année dans une ambiance conviviale. Sur place, grand choix de boissons et d’assiettes à picorer.",
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/1777530526",
-    "date": "2026-12-13"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-11-04"
-   },
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/38212949200015",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
-  "id": "l4-590",
-  "nom": "La Maison de Guignol",
-  "slug": "theatre-la-maison-de-guignol",
-  "type": "bar",
-  "genres": [],
-  "adresse": "2 Montée du Gourguillon, 69005 Lyon",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.759428,
-   "lng": 4.825344
-  },
-  "horaires_osm": null,
-  "horaires_texte": "Toute l'année, le mardi et mercredi de 9h30 à 17h30. Le jeudi de 9h30 à 21h30. Le vendredi et samedi de 9h30 à 23h30. Le dimanche de 9h30 à 17h30. Fermeture exceptionnelle le 25 décembre. Pendant les vacances scolaires : Mardi/ Mercredi/ Dimanche et Lundi (9h30-19h), Jeudi (9h30-21h30) Vendredi et Samedi (9h30-23h30).",
-  "site_web": "https://www.lamaisondeguignol.fr/",
-  "instagram": "https://www.instagram.com/maisondeguignol/",
-  "telephone": "04 72 40 26 61",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Maison+de+Guignol+2+Mont%C3%A9e+du+Gourguillon%2C+69005+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "La Maison de Guignol, théâtre emblématique du Vieux-Lyon, propose en journée des spectacles de marionnettes et devient le soir un café-théâtre. Une programmation variée, entre tradition lyonnaise et scène contemporaine.",
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/2304470769",
-    "date": null
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-12-03"
-   }
-  ],
-  "date_maj": "2026-12-03",
   "ouvertures": null,
   "horaires_source": null
  },
@@ -27522,80 +27390,6 @@
   "date_maj": "2024-04-16",
   "ouvertures": null,
   "horaires_source": null
- },
- {
-  "id": "osm-node-4426476928",
-  "nom": "Jazz Hot Club de Lyon",
-  "slug": "jazz-hot-club-de-lyon",
-  "type": "bar",
-  "genres": [
-   "concert"
-  ],
-  "adresse": "26 Rue Lanterne, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.765659,
-   "lng": 4.831964
-  },
-  "horaires_osm": "Tu-Sa 20:00-01:00",
-  "horaires_texte": null,
-  "site_web": "https://www.hotclubjazzlyon.com",
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Jazz+Hot+Club+de+Lyon+26+Rue+Lanterne%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/4426476928",
-    "date": "2024-08-04"
-   }
-  ],
-  "date_maj": "2026-11-25",
-  "ouvertures": [
-   [
-    2640,
-    2940
-   ],
-   [
-    4080,
-    4380
-   ],
-   [
-    5520,
-    5820
-   ],
-   [
-    6960,
-    7260
-   ],
-   [
-    8400,
-    8700
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/4426476928",
-   "date": "2024-08-04",
-   "lu_le": "2026-12-24"
-  }
  },
  {
   "id": "osm-node-4518436633",
@@ -44083,60 +43877,6 @@
    "date": "2025-07-01",
    "lu_le": "2026-12-24"
   }
- },
- {
-  "id": "osm-heat",
-  "nom": "HEAT",
-  "slug": "heat",
-  "type": "bar",
-  "genres": [],
-  "adresse": "70 Quai Perrache, 69002 Lyon",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.736912,
-   "lng": 4.820208
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=HEAT+70+Quai+Perrache%2C+69002+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "halle à manger",
-   "DJ"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "ONLYLYON / visiterlyon.com",
-    "url": "https://www.visiterlyon.com/decouvrir/lyon-comme-vous-l-aimez/lyon-ville-lgbtq/nos-adresses-festives-lgbtq-coups-de-coeur2",
-    "date": "2026-04"
-   },
-   {
-    "nom": "Lyon Secret",
-    "url": "https://lyonsecret.com/terrasses-lyon/",
-    "date": "2026-08"
-   }
-  ],
-  "sources": [],
-  "date_maj": null,
-  "ouvertures": null,
-  "horaires_source": null
  },
  {
   "id": "osm-la-pharmacie",

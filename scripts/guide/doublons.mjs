@@ -3,7 +3,7 @@
 import { cle, memeAdresse, metres } from "./commun.mjs";
 
 /** Même lieu sous des noms ou des positions trop différents pour la règle. */
-const MEME_LIEU = [
+export const MEME_LIEU = [
   ["l3-56", "osm-way-372660775"], // Péniche Loupika
   ["l1-lamaisonm", "osm-la-maison-mere-mm"], // La Maison Mère (MM), ex-Maison M
   ["l4-113", "osm-node-2092753900"], // Les Berthom Lyon Opéra
@@ -47,6 +47,13 @@ const MEME_LIEU = [
   ["apidae-sitraPCU117178", "way-4077207"], // Parc de la Tête d'Or
   ["apidae-SITRA2_PCU_519996", "apidae-berges-du-rhone"], // Berges du Rhône
   ["apidae-SITRA2_ACT_7537446", "node-12193144369"], // Science Expériences
+  ["l1-hotclubdelyon", "osm-node-4426476928"], // Hot Club de Lyon
+  ["l4-582", "apidae-SITRA2_LOI_607025"], // Improvidence
+  ["l4-590", "apidae-sitraLOI761853"], // La Maison de Guignol
+  ["l4-589", "apidae-SITRA2_LOI_776730"], // Espace Gerson
+  ["osm-heat", "apidae-SITRA2_RES_5616231"], // HEAT
+  ["node-6126712437", "apidae-l-antiquaille-eccly"], // L'Antiquaille
+  ["apidae-sitraPCU743047", "apidae-lugdunum-musee"], // Lugdunum, le musée (les théâtres ont leur fiche)
 ];
 
 /** Deux lieux voisins que la règle confondrait. */
