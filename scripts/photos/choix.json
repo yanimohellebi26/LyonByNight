@@ -1497,11 +1497,6 @@
    "alt_fr": "Platanes du square Bataillon-Carmagnole-Liberté",
    "alt_en": "Plane trees in the Square Bataillon-Carmagnole-Liberté"
   },
-  "ninkasi-kao": {
-   "commons": "Ninkasi kao Lyon7 fr.JPG",
-   "alt_fr": "Ninkasi Kao, à Lyon",
-   "alt_en": "Ninkasi Kao, Lyon"
-  },
   "le-lavoir-public": {
    "commons": "Lyon 1er - Impasse Flesselles - Bains-douches et lavoir municipal de Lyon.jpeg",
    "alt_fr": "Le Lavoir Public, à Lyon",
@@ -2468,24 +2463,6 @@
    },
    "alt_fr": "Entrée du Big Easy dans une façade en pierre, décorée pour Noël",
    "alt_en": "Entrance of the Big Easy in a stone front decorated for Christmas"
-  },
-  "casa-jaguar": {
-   "panoramax": {
-    "id": "d095eac3-3e55-43a6-b13e-44cc1d28ac66",
-    "date": "2020-01-01",
-    "auteur": "grand lyon",
-    "licence": "Licence Ouverte 2.0",
-    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
-    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/d0/95/ea/c3/3e55-43a6-b13e-44cc1d28ac66.jpg",
-    "source": "https://api.panoramax.xyz/?pic=d095eac3-3e55-43a6-b13e-44cc1d28ac66&focus=pic",
-    "azimut": 260,
-    "cible": 318.3,
-    "champ": 66.0,
-    "haut": 3.0,
-    "roulis": 0.0
-   },
-   "alt_fr": "Façade turquoise de Casa Jaguar, plantes devant les vitres",
-   "alt_en": "The turquoise front of Casa Jaguar, with plants outside the windows"
   },
   "chenavard": {
    "panoramax": {

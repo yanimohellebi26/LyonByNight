@@ -122,69 +122,6 @@
   }
  },
  {
-  "id": "l3-3",
-  "nom": "L'Orangerie",
-  "slug": "l-orangerie",
-  "type": "bar",
-  "genres": [
-   "cocktails"
-  ],
-  "adresse": "4 Rue du Jardin des Plantes, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.769572,
-   "lng": 4.82968
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=L%27Orangerie+4+Rue+du+Jardin+des+Plantes%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": "Presqu'île Nord",
-  "description": null,
-  "ambiance": [
-   "Art nouveau",
-   "cocktails",
-   "vintage"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": 12
-  },
-  "musique": [
-   "jazz",
-   "lounge"
-  ],
-  "non_verifie": [
-   "musique",
-   "prix"
-  ],
-  "guides": [
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
-   },
-   {
-    "nom": "This is Lyon",
-    "url": "https://thisislyon.fr/food-and-drink/drink/aperos-and-terraces-in-lyon/",
-    "date": "2021-07"
-   }
-  ],
-  "sources": [],
-  "date_maj": null,
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
   "id": "l3-4",
   "nom": "The Monkey Club",
   "slug": "the-monkey-club",
@@ -4399,63 +4336,6 @@
    "date": null,
    "lu_le": "2026-12-24"
   }
- },
- {
-  "id": "l3-77",
-  "nom": "Ninkasi Kao",
-  "slug": "ninkasi-kao",
-  "type": "club",
-  "genres": [
-   "club"
-  ],
-  "adresse": "267 Rue Marcel Mérieux, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.728138,
-   "lng": 4.830534
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Ninkasi+Kao+267+Rue+Marcel+M%C3%A9rieux%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": "Gerland",
-  "description": null,
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": 6,
-   "cocktail": 9
-  },
-  "musique": [
-   "concerts live",
-   "variée",
-   "rock",
-   "electro",
-   "hip-hop"
-  ],
-  "non_verifie": [
-   "musique",
-   "prix"
-  ],
-  "guides": [],
-  "sources": [
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/52494586200018",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null,
-  "horaires_source": null
  },
  {
   "id": "l3-78",
@@ -12002,61 +11882,6 @@
   }
  },
  {
-  "id": "l4-96",
-  "nom": "Casa Jaguar",
-  "slug": "casa-jaguar",
-  "type": "bar",
-  "genres": [],
-  "adresse": "157 Rue Cuvier, 69006 Lyon",
-  "arrondissement": "6e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.767822,
-   "lng": 4.855162
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Casa+Jaguar+157+Rue+Cuvier%2C+69006+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "végétal",
-   "dansant"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
-   }
-  ],
-  "sources": [
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82263975300018",
-    "date": "2026-12-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
   "id": "l4-106",
   "nom": "Le Florian",
   "slug": "le-florian",
@@ -13965,100 +13790,6 @@
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/7580971615",
    "date": "2026-10-18",
-   "lu_le": "2026-12-24"
-  }
- },
- {
-  "id": "l4-389",
-  "nom": "Ninkasi Gerland",
-  "slug": "ninkasi-gerland",
-  "type": "bar",
-  "genres": [
-   "concert",
-   "salle"
-  ],
-  "adresse": "267 Rue Marcel Mérieux, 69007 Lyon",
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.728138,
-   "lng": 4.830534
-  },
-  "horaires_osm": "Mo-Th 10:45-01:00; Fr,Sa 10:45-04:00; Su 10:45-24:00",
-  "horaires_texte": "Toute l'année. Fermeture exceptionnelle le 1er mai. Toute l'année Ouverture le lundi, mardi, mercredi et jeudi de 10h45 à 1h. Le vendredi et samedi de 10h45 à 4h. Le dimanche de 10h45 à 0h. Fermeture exceptionnelle le 1er mai. Happy Hours de 17h à 20h.",
-  "site_web": "http://www.ninkasi.fr",
-  "instagram": null,
-  "telephone": "04 72 76 89 00",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Ninkasi+Gerland+267+Rue+Marcel+M%C3%A9rieux%2C+69007+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": "Ce qui fait l'originalité du Ninkasi Gerland ? C'est son esprit d'ouverture bien sûr qui s'illustre notamment par la diversité de ses espaces largement pensés pour satisfaire toutes les envies de détente ou de…",
-  "ambiance": [],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Vanupied",
-    "url": "https://www.vanupied.com/lyon/sortir-lyon/",
-    "date": null
-   }
-  ],
-  "sources": [
-   {
-    "nom": "Répertoire SIRENE",
-    "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/41091384200010",
-    "date": "2026-12-24"
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2024-09-24"
-   }
-  ],
-  "date_maj": "2026-12-24",
-  "ouvertures": [
-   [
-    645,
-    1500
-   ],
-   [
-    2085,
-    2940
-   ],
-   [
-    3525,
-    4380
-   ],
-   [
-    4965,
-    5760
-   ],
-   [
-    6405,
-    7440
-   ],
-   [
-    7845,
-    8640
-   ],
-   [
-    9285,
-    10080
-   ]
-  ],
-  "horaires_source": {
-   "nom": "ONLYLYON Tourisme",
-   "url": "https://data.grandlyon.com",
-   "date": "2024-09-24",
    "lu_le": "2026-12-24"
   }
  },
@@ -44105,57 +43836,6 @@
   "horaires_source": null
  },
  {
-  "id": "osm-accasbel",
-  "nom": "Accasbel",
-  "slug": "accasbel",
-  "type": "bar",
-  "genres": [
-   "bieres",
-   "pub"
-  ],
-  "adresse": "20 Place Carnot, 69002 Lyon",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.750653,
-   "lng": 4.826483
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Accasbel+20+Place+Carnot%2C+69002+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "bières artisanales"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "This is Lyon",
-    "url": "https://thisislyon.fr/food-and-drink/editors-choice-food-and-drink/the-top-irish-pubs-in-lyon/",
-    "date": "2024-03"
-   }
-  ],
-  "sources": [],
-  "date_maj": null,
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
   "id": "osm-le-plouf",
   "nom": "Le Plouf",
   "slug": "le-plouf",
@@ -44201,62 +43881,6 @@
     "nom": "INSEEC (guide étudiant)",
     "url": "https://www.inseec.com/guides/guide-etudiant/ou-sortir-quand-on-est-etudiant-a-lyon-bars-culture-gastronomie-sport-et-nature-au-fil-du-rhone/",
     "date": "2025-12"
-   }
-  ],
-  "sources": [],
-  "date_maj": null,
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
-  "id": "osm-le-terrier-du-lapin-blanc",
-  "nom": "Le Terrier du Lapin Blanc",
-  "slug": "le-terrier-du-lapin-blanc",
-  "type": "bar",
-  "genres": [
-   "lgbt"
-  ],
-  "adresse": "37 Rue Imbert Colomès, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.771622,
-   "lng": 4.835392
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Terrier+du+Lapin+Blanc+37+Rue+Imbert+Colom%C3%A8s%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "tapas",
-   "taverne"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Génération Voyage",
-    "url": "https://generationvoyage.fr/guide-gay-lyon/",
-    "date": "2025-12"
-   },
-   {
-    "nom": "Voyageurs Intrépides",
-    "url": "https://voyageursintrepides.com/meilleurs-bars-lyon",
-    "date": null
    }
   ],
   "sources": [],

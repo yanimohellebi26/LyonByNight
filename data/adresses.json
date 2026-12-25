@@ -48580,73 +48580,6 @@
   "vegetarien": true
  },
  {
-  "id": "node-5825288708",
-  "nom": "Wake Up",
-  "slug": "wake-up",
-  "univers": "loisirs",
-  "genre": "escape-game",
-  "adresse": "80 Rue Delandine, 69002 Lyon",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.741859,
-   "lng": 4.822959
-  },
-  "horaires_osm": "Tu,Su 11:00-23:00; We-Sa 10:00-24:00; Fr 11:00-23:15",
-  "horaires_texte": null,
-  "site_web": "https://wakeup-lyon.com/",
-  "instagram": null,
-  "telephone": "+33 426 224 999",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Wake+Up+80+Rue+Delandine%2C+69002+Lyon",
-  "acces_fauteuil": null,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/5825288708",
-    "date": "2025-09-25"
-   }
-  ],
-  "date_maj": "2025-10-05",
-  "ouvertures": [
-   [
-    2100,
-    2820
-   ],
-   [
-    3480,
-    4320
-   ],
-   [
-    4920,
-    5760
-   ],
-   [
-    6420,
-    7155
-   ],
-   [
-    7800,
-    8640
-   ],
-   [
-    9300,
-    10020
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/5825288708",
-   "date": "2025-09-25",
-   "lu_le": "2026-12-24"
-  }
- },
- {
   "id": "node-5825523169",
   "nom": "Starbucks",
   "slug": "starbucks-3",
@@ -51976,80 +51909,6 @@
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/6687114808",
    "date": "2026-07-29",
-   "lu_le": "2026-12-24"
-  },
-  "vegetarien": true
- },
- {
-  "id": "node-6710231399",
-  "nom": "Planet Sushi",
-  "slug": "planet-sushi",
-  "univers": "manger",
-  "genre": "restaurant",
-  "adresse": "40 Rue Mercière, 69002 Lyon",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.763198,
-   "lng": 4.832572
-  },
-  "horaires_osm": "Mo-Su 10:30-23:00; Tu 10:30-15:00",
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": "+33 4 72 04 04 72",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Planet+Sushi+40+Rue+Merci%C3%A8re%2C+69002+Lyon",
-  "acces_fauteuil": null,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [
-   "sushi"
-  ],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/6710231399",
-    "date": "2025-09-20"
-   }
-  ],
-  "date_maj": "2025-09-29",
-  "ouvertures": [
-   [
-    630,
-    1380
-   ],
-   [
-    2070,
-    2340
-   ],
-   [
-    3510,
-    4260
-   ],
-   [
-    4950,
-    5700
-   ],
-   [
-    6390,
-    7140
-   ],
-   [
-    7830,
-    8580
-   ],
-   [
-    9270,
-    10020
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/6710231399",
-   "date": "2025-09-20",
    "lu_le": "2026-12-24"
   },
   "vegetarien": true
@@ -64446,66 +64305,6 @@
   "date_maj": "2024-08-25",
   "ouvertures": null,
   "horaires_source": null
- },
- {
-  "id": "node-10784649640",
-  "nom": "Wassaï",
-  "slug": "wassai",
-  "univers": "manger",
-  "genre": "cafe",
-  "adresse": "19 Rue Sergent Blandan, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.768811,
-   "lng": 4.829618
-  },
-  "horaires_osm": "We-Sa 12:00-19:00",
-  "horaires_texte": null,
-  "site_web": "https://wassai.fr",
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Wassa%C3%AF+19+Rue+Sergent+Blandan%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/10784649640",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-07-18",
-  "ouvertures": [
-   [
-    3600,
-    4020
-   ],
-   [
-    5040,
-    5460
-   ],
-   [
-    6480,
-    6900
-   ],
-   [
-    7920,
-    8340
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/10784649640",
-   "date": null,
-   "lu_le": "2026-12-24"
-  },
-  "vegetarien": true
  },
  {
   "id": "node-10789769586",
@@ -78291,43 +78090,6 @@
    {
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/8465340895",
-    "date": null
-   }
-  ],
-  "date_maj": "2021-03-02",
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
-  "id": "node-8465413763",
-  "nom": "Galerie Nörka",
-  "slug": "galerie-norka",
-  "univers": "culture",
-  "genre": "galerie",
-  "adresse": "35 Rue Burdeau, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.770612,
-   "lng": 4.834655
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Galerie+N%C3%B6rka+35+Rue+Burdeau%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "description": null,
-  "gratuit": true,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/8465413763",
     "date": null
    }
   ],

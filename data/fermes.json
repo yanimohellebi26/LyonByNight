@@ -11,5 +11,115 @@
    "apidae-SITRA2_PCU_4873460"
   ],
   "date": "2026-12-24"
+ },
+ {
+  "id": "node-5825288708",
+  "slug": "wake-up",
+  "nom": "Wake Up",
+  "raison": "fermeture définitive le 31 juillet 2026, annoncée sur son site",
+  "source": "wakeup-lyon.com",
+  "url": "https://wakeup-lyon.com/",
+  "refs": [
+   "node/5825288708"
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "node-10784649640",
+  "slug": "wassai",
+  "nom": "Wassaï",
+  "raison": "fermeture définitive le 6 septembre 2026, annoncée sur son site",
+  "source": "wassai.fr",
+  "url": "https://wassai.fr",
+  "refs": [
+   "node/10784649640"
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "l4-96",
+  "slug": "casa-jaguar",
+  "nom": "Casa Jaguar",
+  "raison": "fermeture définitive annoncée dans la presse le 10 mai 2026",
+  "source": "Le Bonbon",
+  "url": "https://www.lebonbon.fr/lyon/actu/casa-jaguar-lyon-restaurant-fermeture-definitive/",
+  "refs": [],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "node-6710231399",
+  "slug": "planet-sushi",
+  "nom": "Planet Sushi",
+  "raison": "liquidation judiciaire, fermeture définitive annoncée dans la presse le 5 février 2026",
+  "source": "Le Bonbon",
+  "url": "https://www.lebonbon.fr/lyon/actu/planet-sushi-lyon-rue-merciere-fermeture/",
+  "refs": [
+   "node/6710231399"
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "l4-389",
+  "slug": "ninkasi-gerland",
+  "nom": "Ninkasi Gerland",
+  "raison": "fermé en novembre 2023, bâtiment démoli en 2024, reconstruction annoncée pour 2028",
+  "source": "Lyon Capitale",
+  "url": "https://www.lyoncapitale.fr/actualite/au-ninkasi-kao-de-lyon-derniere-soiree-avant-fermeture",
+  "refs": [
+   "apidae-sitraLOI565257"
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "l3-77",
+  "slug": "ninkasi-kao",
+  "nom": "Ninkasi Kao",
+  "raison": "fermé en novembre 2023, bâtiment démoli en 2024, reconstruction annoncée pour 2028",
+  "source": "Lyon Capitale",
+  "url": "https://www.lyoncapitale.fr/actualite/au-ninkasi-kao-de-lyon-derniere-soiree-avant-fermeture",
+  "refs": [],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "osm-le-terrier-du-lapin-blanc",
+  "slug": "le-terrier-du-lapin-blanc",
+  "nom": "Le Terrier du Lapin Blanc",
+  "raison": "fermé au registre des entreprises depuis le 2021-09-06",
+  "source": "Répertoire SIRENE",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82065205500014",
+  "refs": [],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "node-8465413763",
+  "slug": "galerie-norka",
+  "nom": "Galerie Nörka",
+  "raison": "fermé au registre des entreprises depuis le 2024-02-29",
+  "source": "Répertoire SIRENE",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/89409784900018",
+  "refs": [
+   "node/8465413763"
+  ],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "osm-accasbel",
+  "slug": "accasbel",
+  "nom": "Accasbel",
+  "raison": "fermé au registre des entreprises depuis le 2021-11-22, un autre bistrot tient l'adresse",
+  "source": "Répertoire SIRENE",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82446970400012",
+  "refs": [],
+  "date": "2026-12-25"
+ },
+ {
+  "id": "l3-3",
+  "slug": "l-orangerie",
+  "nom": "L'Orangerie",
+  "raison": "l'adresse est tenue par La Serre depuis le 2024-04-02",
+  "source": "Répertoire SIRENE",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/98738779200029",
+  "refs": [],
+  "date": "2026-12-25"
  }
 ]

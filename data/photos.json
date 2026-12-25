@@ -1637,19 +1637,6 @@
   "alt_en": "Plane trees in the Square Bataillon-Carmagnole-Liberté",
   "origine": "commons"
  },
- "ninkasi-kao": {
-  "fichier": "/images/lieux/ninkasi-kao.webp",
-  "largeur": 1200,
-  "hauteur": 800,
-  "titre": "Ninkasi kao Lyon7 fr",
-  "auteur": "Alorange",
-  "licence": "Public domain",
-  "licence_url": "https://creativecommons.org/publicdomain/mark/1.0/",
-  "source": "https://commons.wikimedia.org/wiki/File:Ninkasi_kao_Lyon7_fr.JPG",
-  "alt_fr": "Ninkasi Kao, à Lyon",
-  "alt_en": "Ninkasi Kao, Lyon",
-  "origine": "commons"
- },
  "le-lavoir-public": {
   "fichier": "/images/lieux/le-lavoir-public.webp",
   "largeur": 1200,
@@ -3442,19 +3429,6 @@
   "source": "https://api.panoramax.xyz/?pic=a45d3f96-ddfe-4f36-a883-3191d0611f76&focus=pic",
   "alt_fr": "Entrée du Big Easy dans une façade en pierre, décorée pour Noël",
   "alt_en": "Entrance of the Big Easy in a stone front decorated for Christmas",
-  "origine": "panoramax"
- },
- "casa-jaguar": {
-  "fichier": "/images/lieux/casa-jaguar.webp",
-  "largeur": 1200,
-  "hauteur": 800,
-  "titre": "Vue de rue du 2020-01-01, redressée",
-  "auteur": "grand lyon",
-  "licence": "Licence Ouverte 2.0",
-  "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
-  "source": "https://api.panoramax.xyz/?pic=d095eac3-3e55-43a6-b13e-44cc1d28ac66&focus=pic",
-  "alt_fr": "Façade turquoise de Casa Jaguar, plantes devant les vitres",
-  "alt_en": "The turquoise front of Casa Jaguar, with plants outside the windows",
   "origine": "panoramax"
  },
  "chenavard": {
