@@ -243,6 +243,7 @@
     "also": "Aussi le {dates}",
     "also_more": "Aussi le {dates} et {count, plural, one {# autre date} other {# autres dates}}",
     "read_short": "(lu le {date})",
+    "read_gone": "(lu le {date}, page retirée depuis)",
     "read_on": "lu le {date}",
     "subscribe": "Suivre cette sélection dans mon calendrier",
     "subscribe_short": "Suivre dans mon calendrier",
@@ -259,6 +260,7 @@
     "updated": "Dernière mise à jour :",
     "source_count": "{count, plural, =0 {aucun événement} one {# événement} other {# événements}}",
     "source_down": "N'a pas répondu à la dernière lecture : ses événements datent de la précédente.",
+    "source_gone": "Sa page n'existe plus : ses événements datent de cette lecture et seront retirés au bout d'un mois. Vérifiez auprès de l'organisateur.",
     "languages_groups": "Ces associations accueillent les étudiants étrangers toute l'année :",
     "languages_all": "Voir tous les groupes internationaux"
   },

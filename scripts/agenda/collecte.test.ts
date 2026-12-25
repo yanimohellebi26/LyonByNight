@@ -6,7 +6,7 @@ import type { Client } from "./client";
 import { collecter, compteRendu, tropDePannes } from "./collecter";
 import { fusionner } from "./fusion";
 import { rattacher, zoneDe, type LieuGuide } from "./lieux";
-import { normaliser, type Candidat } from "./normaliser";
+import { normaliser, titreRefuse, type Candidat } from "./normaliser";
 import { lirePrix } from "./prix";
 import { visiterLyon } from "./sources/visiter-lyon";
 import type { Evenement, Lu, Source } from "./types";
@@ -113,6 +113,15 @@ describe("what is kept of an event", () => {
     expect(rien(lu("Lien douteux", "2027-01-02", { url: "javascript:alert(1)" }))).toBeNull();
   });
 
+  it("refuses the title of an error page, of an event called off, and one without words", () => {
+    for (const titre of [
+      "Page introuvable - Ville de Lyon", "La page n’existe pas : page non trouvée", "404 Not Found", "Erreur 500", "« »", "[théâtre, musique]", "...",
+      "L’inégalité sociale à l’école [cycle UTA Lyon 2] - REPORTÉ", "ANNULÉ : Concert de Noël", "Concert annulé", "Bal du port (reportée)", "[Reporté] Kyo",
+    ]) expect([titre, titreRefuse(titre)]).not.toEqual([titre, null]);
+    for (const titre of ["LAC", "L2B", "P.L.L", "! Soirée Panique !!", "Le mariage annulé de Lucie", "[théâtre] Médée", "Erreurs et merveilles", "Les Reporters", "Comédie des erreurs", "1984"])
+      expect([titre, titreRefuse(titre)]).toEqual([titre, null]);
+  });
+
   it("shows a period by its first day, then by its last once begun", () => {
     const date = (du: string, au: string) => candidat("a", { titre: "Exposition", du, au }).date;
     expect(date("2027-01-05", "2027-02-01")).toBe("2027-01-05");
@@ -176,6 +185,53 @@ describe("a run", () => {
     const { etat, evenements: apres } = await lancer([source("a", [])], evenements);
     expect(etat.sources[0]).toMatchObject({ statut: "panne", erreur: "aucun événement lu" });
     expect(apres.map((e) => e.id)).toEqual(evenements.map((e) => e.id));
+  });
+
+  const vingt = Array.from({ length: 24 }, (_, i) => lu(`Concert numéro ${i}`, "2027-03-01", { lieu_nom: `Salle ${i}`, adresse: `${i} rue du Lac` }));
+
+  it("takes a source that loses a third of its events for a broken one, until it has said so three times", async () => {
+    const moitie = [source("a", vingt.slice(0, 12))];
+    let avant = await lancer([source("a", vingt)]);
+    for (const statut of ["panne", "panne", "panne", "ok"]) {
+      avant = await lancer(moitie, avant.evenements, { etatPrecedent: avant.etat });
+      expect([avant.etat.sources[0].statut, avant.evenements.length]).toEqual([statut, statut === "ok" ? 12 : 24]);
+    }
+    const peu = await lancer([source("a", vingt.slice(0, 20))], (await lancer([source("a", vingt)])).evenements);
+    expect(peu.etat.sources[0]).toMatchObject({ statut: "ok", nombre: 20 });
+  });
+
+  it("does not take the title of the site for that of its events", async () => {
+    const { evenements } = await lancer([source("a", vingt)]);
+    const pareils = vingt.map((l, i) => ({ ...l, titre: "Agenda de la salle", url: `https://ex.fr/${i}` }));
+    const { etat, evenements: apres } = await lancer([source("a", pareils)], evenements);
+    expect(etat.sources[0].erreur).toMatch(/même titre pour 24 pages/);
+    expect(apres).toHaveLength(24);
+    const vides = Array.from({ length: 6 }, (_, i) => lu("Mon événement", "2027-03-02", { url: `https://ex.fr/vide-${i}` }));
+    expect((await lancer([source("a", [...vingt, ...vides])])).evenements).toHaveLength(24);
+  });
+
+  it("keeps a month the events of a source whose pages are gone, without their dead links", async () => {
+    const demandes: string[] = [];
+    const parti = {
+      texte: async (url: string) => {
+        demandes.push(url);
+        if (url.endsWith("Alma")) return "<html>";
+        throw new Error("réponse 404");
+      },
+    } as unknown as Client;
+    const panne = [source("a", () => { throw new Error("réponse 404"); })];
+    let r = await lancer([source("a", cinq)]);
+    for (let i = 0; i < 2; i++) r = await lancer(panne, r.evenements, { etatPrecedent: r.etat, client: parti });
+    expect([demandes.length, r.evenements.some((e) => e.liens![0].disparu)]).toEqual([0, false]);
+    for (let i = 0; i < 2; i++) r = await lancer(panne, r.evenements, { etatPrecedent: r.etat, client: parti });
+    expect(r.etat.sources[0]).toMatchObject({ statut: "panne", disparue: true, nombre: 5, lu_le: JOUR });
+    expect(r.evenements.filter((e) => e.liens![0].disparu)).toHaveLength(4);
+    expect(demandes).toHaveLength(6);
+
+    const loin = [...cinq, lu("Bal de mars", "2027-03-01")];
+    const tard = { etatPrecedent: r.etat, client: parti, aujourdhui: "2027-01-25" };
+    const { evenements } = await lancer([source("a", loin)]);
+    expect((await lancer([...panne, source("b", [lu("Bal", "2027-03-03")])], evenements, tard)).evenements.map((e) => e.titre)).toEqual(["Bal"]);
   });
 
   it("lets go of the events of a source that was removed", async () => {

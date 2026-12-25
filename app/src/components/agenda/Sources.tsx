@@ -39,6 +39,8 @@ export function Sources({ etat }: { readonly etat: EtatAgenda }) {
                 <Link href="/vie-etudiante" className={NOM}>
                   {s.nom}
                 </Link>
+              ) : s.disparue ? (
+                <span className="font-semibold">{s.nom}</span>
               ) : (
                 <a href={s.page} target="_blank" rel="noopener noreferrer" className={NOM}>
                   {s.nom}
@@ -49,7 +51,7 @@ export function Sources({ etat }: { readonly etat: EtatAgenda }) {
                 {s.lu_le && (
                   <>, {t("read_on", { date: formatDay(s.lu_le, locale, { day: "numeric", month: "long" }) })}</>
                 )}
-                {s.statut === "panne" && <>. {t("source_down")}</>}
+                {s.statut === "panne" && <>. {t(s.disparue ? "source_gone" : "source_down")}</>}
               </span>
             </li>
           ))}

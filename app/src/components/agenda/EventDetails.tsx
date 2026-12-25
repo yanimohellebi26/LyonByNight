@@ -30,15 +30,20 @@ export function EventDetails({ event }: { readonly event: Evenement }) {
       {liens.map((lien, i) => (
         <span key={lien.source}>
           {i > 0 && ", "}
-          <a
-            href={lien.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-2 hover:text-foreground"
-          >
-            {lien.nom ?? lien.source}
-          </a>
-          {lien.lu_le && ` ${t("read_short", { date: formatDay(lien.lu_le, locale, { day: "2-digit", month: "2-digit" }) })}`}
+          {lien.disparu ? (
+            (lien.nom ?? lien.source)
+          ) : (
+            <a
+              href={lien.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 hover:text-foreground"
+            >
+              {lien.nom ?? lien.source}
+            </a>
+          )}
+          {lien.lu_le &&
+            ` ${t(lien.disparu ? "read_gone" : "read_short", { date: formatDay(lien.lu_le, locale, { day: "2-digit", month: "2-digit" }) })}`}
         </span>
       ))}
     </p>

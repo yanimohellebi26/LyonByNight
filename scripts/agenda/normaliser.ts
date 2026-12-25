@@ -18,6 +18,24 @@ const HORIZON_JOURS = 365;
 const NAVIGATION =
   /^(accueil|agenda|contact|recherche|billetterie|reserver|en savoir (plus|\+)|voir (plus|tout|la fiche|le detail|l'agenda)|lire la suite|test\b.*)$/;
 
+const PAGE_ERREUR =
+  /\b(page|contenu|evenement) (introuvable|non trouvee?|not found|inexistante?)\b|^\W*(erreur|error)\b|^\W*(404|403|50\d)\b(?=\W*$|.*\b(erreur|error|found|forbidden|introuvable)\b)|^(not found|access denied|forbidden|just a moment|site en maintenance)\b/;
+/** "Concert annulé", "REPORTÉ : ...", "... - REPORTÉ". A word inside a title says nothing: "Le mariage reporté de Lucie". */
+const ETAT = "(?:annul|report)ee?s?";
+const SANS_SUITE = new RegExp(
+  String.raw`^\W*${ETAT}(?=\W*$|\s*[-–—:!\])*|]| au )|[-–—:([|*!]\s*${ETAT}\b(?=\W*$|\s*[-–—:!\])*|]| au )|^(?:concert|spectacle|evenement|seance|soiree|match|conference) ${ETAT}\b|\b(?:cancelled|postponed)\W*$`
+);
+
+/** Why a title cannot be shown: the page of an error, an event that will not take place, or no words at all. */
+export function titreRefuse(titre: string): string | null {
+  const lu = simple(titre);
+  if (PAGE_ERREUR.test(lu)) return "page d'erreur";
+  if (SANS_SUITE.test(lu)) return "annulé ou reporté";
+  // "[théâtre, musique]" is a label without its title, "« »" a title without its words.
+  if (!/[\p{L}\p{N}]/u.test(lu.replace(/\[[^\]]*\]/g, ""))) return "titre illisible";
+  return titre.length < 3 || NAVIGATION.test(lu) ? "sans titre" : null;
+}
+
 /** The day to show for an event: its next session, or the start of its period, or its last day once begun. */
 export function prochaine(
   e: { readonly seances?: readonly SeanceEvenement[]; readonly du?: string; readonly au?: string },
@@ -41,7 +59,7 @@ export function normaliser(
 ): Candidat | null {
   const titre = propre(lu.titre);
   const url = lu.url || source.page;
-  if (titre.length < 3 || NAVIGATION.test(simple(titre)) || !/^https?:\/\//.test(url)) return null;
+  if (titreRefuse(titre) || !/^https?:\/\//.test(url)) return null;
 
   const periode = lu.du && lu.au && lu.du !== lu.au ? { du: lu.du, au: lu.au } : null;
   if (periode && daysBetween(periode.du, periode.au) >= TOUTE_ANNEE_JOURS) return null;

@@ -43,6 +43,8 @@ export interface LienEvenement {
   readonly url: string;
   /** Day the page itself was read, when the collector opened it */
   readonly lu_le?: string;
+  /** The page no longer exists: what it said stays for a while, without the link */
+  readonly disparu?: boolean;
 }
 
 /** Coordonnées géographiques */

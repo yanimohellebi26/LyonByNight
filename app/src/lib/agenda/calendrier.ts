@@ -40,7 +40,7 @@ export function entrees(
       description: [
         e.prix_entree === "Gratuit" ? t.gratuit : e.prix_entree,
         e.au && `${t.jusquau} ${e.au.split("-").reverse().join("/")}`,
-        ...(e.liens ?? []).map((l) => `${t.source}${locale === "en" ? "" : " "}: ${l.nom ?? l.source}, ${l.url}`),
+        ...(e.liens ?? []).map((l) => `${t.source}${locale === "en" ? "" : " "}: ${l.nom ?? l.source}${l.disparu ? "" : `, ${l.url}`}`),
       ]
         .filter(Boolean)
         .join("\n"),

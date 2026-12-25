@@ -243,6 +243,7 @@
     "also": "Also on {dates}",
     "also_more": "Also on {dates} and {count, plural, one {# other date} other {# other dates}}",
     "read_short": "(read {date})",
+    "read_gone": "(read {date}, page since removed)",
     "read_on": "read on {date}",
     "subscribe": "Follow this selection in my calendar",
     "subscribe_short": "Follow in my calendar",
@@ -259,6 +260,7 @@
     "updated": "Last update:",
     "source_count": "{count, plural, =0 {no events} one {# event} other {# events}}",
     "source_down": "Did not answer last time: its events date from the reading before.",
+    "source_gone": "Its page no longer exists: its events date from that reading and will be removed after a month. Check with the organiser.",
     "languages_groups": "These groups welcome international students all year round:",
     "languages_all": "See all international groups"
   },

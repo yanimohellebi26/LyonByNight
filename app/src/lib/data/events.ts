@@ -22,6 +22,7 @@ function loadEventsFromJson(): Evenement[] {
   const sources = new Map(getEtatAgenda().sources.map((s) => [s.id, s]));
   eventsCache = (JSON.parse(readFileSync(getDataFilePath("events.json"), "utf-8")) as Evenement[]).map((e) => ({
     ...e,
+    ...(e.liens?.[0]?.disparu && { url: e.liens.find((l) => !l.disparu)?.url }),
     // The conditions of the Crous ask for the name of the source and the day it was read.
     liens: e.liens?.map((l) => ({
       ...l,

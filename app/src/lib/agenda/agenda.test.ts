@@ -121,6 +121,8 @@ describe("calendar feed", () => {
     expect(new Set(sport.map((e) => e.uid)).size).toBe(2);
     expect(sport[0].description).toBe("gratuit\nSource : Source A, https://ex.fr");
     expect(entrees(liste, filtres(), JEUDI, options).some((e) => e.uid.includes("conte"))).toBe(false);
+    const [parti] = entrees([evenement({ url: undefined, liens: [{ source: "a", nom: "Source A", url: "https://ex.fr", disparu: true }] })], filtres(), JEUDI, options);
+    expect([parti.description, parti.url]).toEqual(["Source : Source A", null]);
     expect(toIcs(sport).match(/BEGIN:VEVENT/g)).toHaveLength(2);
   });
 });
