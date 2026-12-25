@@ -62,6 +62,10 @@ export const MEME_LIEU = [
   ["apidae-la-longue-traboule-54-rue-saint-jean-27-rue-du-b-uf", "relation-7850835"], // La Longue Traboule
   ["l2-flanruinpub", "osm-le-flan"], // Le Flan'
   ["apidae-sitraPCU117118", "apidae-sitraPCU892970"], // Le Musée Lumière est dans la villa
+  ["node-6921025446", "osm-node-6920874554"], // Zucca, l'ancien Barum
+  ["apidae-SITRA2_COS_6378534", "node-8136996119"], // Le Moulin Valmy
+  ["apidae-sitraPCU117348", "apidae-SITRA2_ACT_7125945"], // Saint-Bruno, l'église et sa visite
+  ["apidae-sitraPCU535994", "way-291674801"], // Le jardin du palais Saint-Pierre est celui du musée
 ];
 
 /** Deux lieux voisins que la règle confondrait. */

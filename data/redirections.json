@@ -193,5 +193,13 @@
  "osm-le-flan": "flan-ruin-pub",
  "le-flan": "flan-ruin-pub",
  "apidae-sitraPCU892970": "musee-lumiere",
- "villa-lumiere": "musee-lumiere"
+ "villa-lumiere": "musee-lumiere",
+ "osm-node-6920874554": "zucca",
+ "barum": "zucca",
+ "node-8136996119": "le-moulin-boutique-livraison-traiteur-2",
+ "le-moulin-valmy": "le-moulin-boutique-livraison-traiteur-2",
+ "apidae-SITRA2_ACT_7125945": "eglise-saint-bruno-les-chartreux",
+ "visite-de-l-eglise-saint-bruno-les-chartreux": "eglise-saint-bruno-les-chartreux",
+ "way-291674801": "jardin-du-musee-des-beaux-arts",
+ "jardin-du-palais-saint-pierre": "jardin-du-musee-des-beaux-arts"
 }
