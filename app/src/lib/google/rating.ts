@@ -24,6 +24,9 @@ interface Answer {
   }[];
 }
 
+/** The quota set on the key is used up: Google answers again later, and asking before then is useless. */
+export class QuotaReached extends Error {}
+
 const COMMON = /^(le|la|les|de|du|des|et|the|bar|pub|club|cafe|restaurant|musee|theatre|parc|lyon)$/;
 const words = (name: string) =>
   normalizeText(name)
@@ -63,6 +66,7 @@ export async function fetchGoogleRating(
       locationBias: { circle: { center: { latitude: lat, longitude: lng }, radius: REACH_M } },
     }),
   });
+  if (response.status === 429) throw new QuotaReached("Places API answered 429");
   if (!response.ok) throw new Error(`Places API answered ${response.status}`);
 
   const place = ((await response.json()) as Answer).places?.[0];

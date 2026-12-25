@@ -19,6 +19,7 @@ const ask = (ip: string) =>
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("the rating of Google Maps", () => {
@@ -55,7 +56,7 @@ describe("GET /api/avis-google", () => {
     expect(request).not.toHaveBeenCalled();
   });
 
-  it("is never kept on the way, and refuses the sixth call of a minute", async () => {
+  it("is never kept on the way, and does not pass on the sixth call of a minute", async () => {
     vi.stubEnv("GOOGLE_PLACES_API_KEY", "key\r");
     const request = google(place);
     vi.stubGlobal("fetch", request);
@@ -64,7 +65,26 @@ describe("GET /api/avis-google", () => {
     expect((await first.json()).data.note).toBe(4.2);
     expect(new Headers(request.mock.calls[0][1]?.headers).get("X-Goog-Api-Key")).toBe("key");
     for (let i = 0; i < 4; i++) expect((await ask("2")).status).toBe(200);
-    expect((await ask("2")).status).toBe(429);
-    expect((await ask("3")).status).toBe(200);
+    const sixth = await ask("2");
+    expect([sixth.status, await sixth.json()]).toEqual([200, { success: true, data: null }]);
+    expect(request).toHaveBeenCalledTimes(5);
+    expect((await (await ask("3")).json()).data.note).toBe(4.2);
+  });
+
+  it("shows no rating when the quota of the key is reached, and leaves Google alone for an hour", async () => {
+    vi.useFakeTimers({ now: new Date("2027-02-01T10:00:00Z"), toFake: ["Date"] });
+    vi.stubEnv("GOOGLE_PLACES_API_KEY", "key");
+    vi.spyOn(console, "warn").mockImplementation(() => {});
+    const full = vi.fn<typeof fetch>(async () => Response.json({ error: { status: "RESOURCE_EXHAUSTED" } }, { status: 429 }));
+    vi.stubGlobal("fetch", full);
+    for (const ip of ["4", "5"]) {
+      const response = await ask(ip);
+      expect([response.status, await response.json()]).toEqual([200, { success: true, data: null }]);
+    }
+    expect(full).toHaveBeenCalledTimes(1);
+
+    vi.stubGlobal("fetch", google(place));
+    vi.setSystemTime(new Date("2027-02-01T11:00:01Z"));
+    expect((await (await ask("6")).json()).data.note).toBe(4.2);
   });
 });
