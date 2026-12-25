@@ -69,6 +69,7 @@
     "phone": "Téléphone",
     "see_on_map": "Voir sur la carte",
     "plan_around": "Plan autour de {name}, avec {count} autres lieux à proximité",
+    "around_list": "{count, plural, one {# adresse autour, en liste} other {# adresses autour, en liste}}",
     "plan_unknown": "Plan de Lyon. L'emplacement exact de ce lieu n'est pas connu.",
     "nearby_note": "À moins de 800 m, à vol d'oiseau",
     "position_unknown": "Adresse exacte non connue : le plan montre l'arrondissement.",

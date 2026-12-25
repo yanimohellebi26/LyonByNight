@@ -69,6 +69,7 @@
     "phone": "Phone",
     "see_on_map": "See on the map",
     "plan_around": "Map around {name}, with {count} other venues nearby",
+    "around_list": "{count, plural, one {# place nearby, as a list} other {# places nearby, as a list}}",
     "plan_unknown": "Map of Lyon. The exact position of this venue is not known.",
     "nearby_note": "Within 800 m, as the crow flies",
     "position_unknown": "Exact address not known: the map shows the district.",
