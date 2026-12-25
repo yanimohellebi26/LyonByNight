@@ -78,6 +78,8 @@ describe("la lecture d'un lien", () => {
     expect(suivre(u, premier, { motif: "disparu" }, "2027-01-05").masque).toBeUndefined();
     const second = suivre(u, premier, { motif: "disparu" }, "2027-01-11");
     expect(second).toMatchObject({ masque: true, depuis: "2027-01-04" });
+    // A hidden link is read every week too: a site that comes back is shown again without waiting a month.
+    expect([aRelire(u, second, "2027-01-14"), aRelire(u, second, "2027-01-18")]).toEqual([false, true]);
     // An outage of the day after neither hides nor shows.
     expect(suivre(u, second, null, "2027-02-08").masque).toBe(true);
     expect(suivre(u, premier, null, "2027-01-11").masque).toBeUndefined();

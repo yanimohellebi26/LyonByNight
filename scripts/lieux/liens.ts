@@ -220,7 +220,7 @@ export async function lireLien(
 /** Whether the link of a record is due for a reading. */
 export function aRelire(site: string, avant: LectureLien | undefined, aujourdhui: string): boolean {
   if (!avant || avant.url !== site) return true;
-  const attente = avant.motif && !avant.masque ? CONFIRMER_JOURS : RELIRE_JOURS;
+  const attente = avant.motif ? CONFIRMER_JOURS : RELIRE_JOURS;
   return joursEntre(avant.lu_le, aujourdhui) >= attente;
 }
 

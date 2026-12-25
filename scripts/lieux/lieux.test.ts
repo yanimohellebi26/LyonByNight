@@ -290,6 +290,11 @@ describe("ce que le guide met en doute", () => {
     expect(mettreAJour(accepte, lectures(osm), JOUR).soir[0].site_masque).toBeUndefined();
     const fini = new Map([["osm-node-1", { url: SITE, lu_le: JOUR, doute: FERMETURE }]]);
     expect(mettreAJour(avecSite(), lectures(osm, { liens: fini }), JOUR).aRelire[0]).toMatchObject({ genre: "carte", motif: FERMETURE });
+    // A domain accepted by a person counts at the next run, before the link is read again.
+    const demenage = mettreAJour(avecSite(), lectures(osm, { liens: new Map([["osm-node-1", { url: SITE, lu_le: JOUR, motif: "ailleurs" as const, detail: "www.nouveau.fr", depuis: JOUR, masque: true as const }]]) }), JOUR);
+    expect(demenage.soir[0].site_masque).toBe("ailleurs");
+    const connu = mettreAJour({ ...demenage, decisions: { ...SANS_DECISION, domaines: { "nouveau.fr": "vu" } } }, lectures(osm), JOUR);
+    expect([connu.soir[0].site_masque, connu.aRelire]).toEqual([undefined, []]);
     const ailleurs = [element(1, { ...BAR, website: "https://zinc-lyon.fr/" })];
     expect(mettreAJour(r, lectures(ailleurs), JOUR).soir[0]).toMatchObject({ site_web: "https://zinc-lyon.fr/" });
     expect(mettreAJour(r, lectures(ailleurs), JOUR).soir[0].site_masque).toBeUndefined();

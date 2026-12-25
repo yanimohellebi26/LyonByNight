@@ -11,7 +11,7 @@ import { champs, garderOsm, garderTourisme, horaires } from "./deriver";
 import { joursEntre } from "./dates";
 import { signalRegistre, verdict } from "./fermetures";
 import { ECART_MIN, ecart, joursSpeciaux, normaliserOsm, semaine } from "./horaires";
-import { FERMETURE, MOTIFS } from "./liens";
+import { FERMETURE, MOTIFS, domaine } from "./liens";
 import { plusMontrees } from "./montrees";
 import { creer, dejaLa, nomDe, rangNouveau, rangTourisme } from "./nouveaux";
 import type { Polygones } from "./sources";
@@ -112,7 +112,8 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
   const jour = structuredClone(guide.jour) as Fiche[];
   const suivis: Record<string, Suivi> = structuredClone(guide.suivi.fiches);
   const vus = new Set(guide.suivi.vus);
-  const { liens, horaires: lusParErreur, ouverts } = guide.decisions ?? SANS_DECISION;
+  const { liens, domaines, horaires: lusParErreur, ouverts } = guide.decisions ?? SANS_DECISION;
+  const acceptes = new Set(Object.keys(domaines).map((d) => domaine(`https://${d}`)));
   const redirections = { ...guide.redirections };
   const fermes = [...guide.fermes];
   const relire = new Map<string, ARelire>();
@@ -214,7 +215,8 @@ export function mettreAJour(guide: Guide, lu: Lectures, aujourdhui: string): Omi
 
     if (lu.liens?.has(f.id)) s.lien = lu.liens.get(f.id);
     if (s.lien && s.lien.url !== f.site_web) delete s.lien;
-    const lien = s.lien && liens[f.slug] !== s.lien.url ? s.lien : undefined;
+    const accepte = s.lien && (liens[f.slug] === s.lien.url || (s.lien.motif === "ailleurs" && acceptes.has(domaine(`https://${s.lien.detail}`))));
+    const lien = accepte ? undefined : s.lien;
     const masque = lien?.masque && lien.motif;
     if (f.site_masque !== masque) changes.push("lien");
     if (masque) f.site_masque = masque;
