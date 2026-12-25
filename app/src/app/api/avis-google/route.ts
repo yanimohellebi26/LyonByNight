@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { clientIp, createRateLimiter } from "@/lib/chat/rate-limit";
+import { underDailyCap } from "@/lib/chat/daily-cap";
+import { clientIp, createRateLimiter, perDay } from "@/lib/chat/rate-limit";
 import { getLieu } from "@/lib/data/guide";
 import { QuotaReached, fetchGoogleRating } from "@/lib/google/rating";
 
@@ -7,13 +8,14 @@ const MINUTE = 60_000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-/** Google bills a rating beyond a thousand a month: thirty a day stay under it, on one instance. */
+/** Google bills a rating beyond a thousand a month: thirty a day stay under it. */
+const MAX_A_DAY = 30;
 const limiter = createRateLimiter(
   [
     { max: 5, windowMs: MINUTE },
     { max: 15, windowMs: DAY },
   ],
-  [{ max: 30, windowMs: DAY }]
+  perDay(MAX_A_DAY)
 );
 
 /** After a refusal for the quota, nobody asks Google again before that time, on one instance. */
@@ -36,6 +38,7 @@ export async function GET(request: NextRequest) {
   if (!lieu) return answer(null, 404);
 
   if (Date.now() < pausedUntil || limiter.hit(clientIp(request.headers)) > 0) return answer(null);
+  if (!(await underDailyCap("avis", MAX_A_DAY))) return answer(null);
 
   try {
     return answer(await fetchGoogleRating(lieu, key));
