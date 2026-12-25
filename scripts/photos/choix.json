@@ -2081,6 +2081,1064 @@
    "commons": "Crypte des martyrs de 177.jpg",
    "alt_fr": "Mosaïques de la crypte des martyrs, à l'Antiquaille",
    "alt_en": "Mosaics in the crypt of the martyrs at the Antiquaille"
+  },
+  "it-pub-bar": {
+   "panoramax": {
+    "id": "dea9c304-511e-4369-b6c5-918a20c65fd4",
+    "date": "2026-01-14",
+    "auteur": "bpeel",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/de/a9/c3/04/511e-4369-b6c5-918a20c65fd4.jpg",
+    "source": "https://api.panoramax.xyz/?pic=dea9c304-511e-4369-b6c5-918a20c65fd4&focus=pic",
+    "azimut": 3,
+    "cible": 327.8,
+    "champ": 56.0,
+    "haut": 8.0,
+    "roulis": -6.0
+   },
+   "alt_fr": "Façade bleue de l'It Bar, dans la montée Saint-Sébastien",
+   "alt_en": "The blue front of It Bar on the Montée Saint-Sébastien"
+  },
+  "cafe-des-antiquaires": {
+   "panoramax": {
+    "id": "be537c9d-9fa2-4be1-9e90-f20d6fe7b7c2",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/be/53/7c/9d/9fa2-4be1-9e90-f20d6fe7b7c2.jpg",
+    "source": "https://api.panoramax.xyz/?pic=be537c9d-9fa2-4be1-9e90-f20d6fe7b7c2&focus=pic",
+    "azimut": 20,
+    "cible": 342.3,
+    "champ": 52.0,
+    "haut": 8.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Portes rouges et enseigne dorée du Café des Antiquaires",
+   "alt_en": "Red doors and gilt sign of the Café des Antiquaires"
+  },
+  "cigale": {
+   "panoramax": {
+    "id": "ff708f70-ead0-4c45-be2e-d9a2114153d0",
+    "date": "2025-07-20",
+    "auteur": "benoitdd",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/ff/70/8f/70/ead0-4c45-be2e-d9a2114153d0.jpg",
+    "source": "https://api.panoramax.xyz/?pic=ff708f70-ead0-4c45-be2e-d9a2114153d0&focus=pic",
+    "azimut": 180,
+    "cible": 43.1,
+    "champ": 45.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Portes vitrées bleu nuit du bar Cigale, dans un mur de pierre",
+   "alt_en": "Midnight-blue glazed doors of the Cigale bar in a stone wall"
+  },
+  "le-periscope": {
+   "panoramax": {
+    "id": "ffa90db8-cc10-47d8-8e22-0a280c6b6bf3",
+    "date": "2026-03-04",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/ff/a9/0d/b8/cc10-47d8-8e22-0a280c6b6bf3.jpg",
+    "source": "https://api.panoramax.xyz/?pic=ffa90db8-cc10-47d8-8e22-0a280c6b6bf3&focus=pic",
+    "azimut": 39,
+    "cible": 73.4,
+    "champ": 52.0,
+    "haut": 0.0,
+    "roulis": -10.0
+   },
+   "alt_fr": "Longue façade beige du Périscope, avec son affiche jaune près de l'entrée",
+   "alt_en": "The long beige front of Le Périscope, with its yellow poster by the door"
+  },
+  "micro-sillon": {
+   "panoramax": {
+    "id": "ac9423ec-8bfc-4fcd-a041-8c5586e798e9",
+    "date": "2025-09-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/ac/94/23/ec/8bfc-4fcd-a041-8c5586e798e9.jpg",
+    "source": "https://api.panoramax.xyz/?pic=ac9423ec-8bfc-4fcd-a041-8c5586e798e9&focus=pic",
+    "azimut": 214,
+    "cible": 166.4,
+    "champ": 50.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture vert sombre de Micro Sillon, à l'angle de la rue",
+   "alt_en": "Dark green corner front of Micro Sillon"
+  },
+  "pelican": {
+   "panoramax": {
+    "id": "8ab16e4a-aa3d-4e18-81f6-81e2d823cf84",
+    "date": "2026-07-17",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/8a/b1/6e/4a/aa3d-4e18-81f6-81e2d823cf84.jpg",
+    "source": "https://api.panoramax.xyz/?pic=8ab16e4a-aa3d-4e18-81f6-81e2d823cf84&focus=pic",
+    "azimut": 55,
+    "cible": 70.0,
+    "champ": 70.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Grandes vitres du Pélican, tables en terrasse et fresque colorée sur la façade voisine",
+   "alt_en": "Tall windows and pavement tables at Pélican, next to a colourful mural"
+  },
+  "soda-bar": {
+   "panoramax": {
+    "id": "386671eb-fd80-403e-911c-a365a3e6e059",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/38/66/71/eb/fd80-403e-911c-a365a3e6e059.jpg",
+    "source": "https://api.panoramax.xyz/?pic=386671eb-fd80-403e-911c-a365a3e6e059&focus=pic",
+    "azimut": 88,
+    "cible": 29.2,
+    "champ": 55.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade claire du Soda Bar, avec un rosier blanc au-dessus de la vitre",
+   "alt_en": "Pale front of the Soda Bar, with white roses above the window"
+  },
+  "l-bar": {
+   "panoramax": {
+    "id": "07d9749d-86cb-431d-bc3e-35bab0bab015",
+    "date": "2023-08-22",
+    "auteur": "olimago",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/07/d9/74/9d/86cb-431d-bc3e-35bab0bab015.jpg",
+    "source": "https://api.panoramax.xyz/?pic=07d9749d-86cb-431d-bc3e-35bab0bab015&focus=pic",
+    "azimut": 357,
+    "cible": 142.1,
+    "champ": 56.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Terrasse et stores jaunes du L Bar, rue du Garet",
+   "alt_en": "Terrace and yellow awnings of L Bar on Rue du Garet"
+  },
+  "le-405": {
+   "panoramax": {
+    "id": "91e7874b-dec1-4220-b8f8-cb99877eb7a5",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/91/e7/87/4b/dec1-4220-b8f8-cb99877eb7a5.jpg",
+    "source": "https://api.panoramax.xyz/?pic=91e7874b-dec1-4220-b8f8-cb99877eb7a5&focus=pic",
+    "azimut": 76,
+    "cible": 350.1,
+    "champ": 62.0,
+    "haut": 12.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade du 405, bar à bières, avec son enseigne et ses grandes vitres",
+   "alt_en": "Front of the 405 beer bar, with its sign and large windows"
+  },
+  "le-passage": {
+   "panoramax": {
+    "id": "5e3804a0-c9f3-4c23-98f8-086e7270598b",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/5e/38/04/a0/c9f3-4c23-98f8-086e7270598b.jpg",
+    "source": "https://api.panoramax.xyz/?pic=5e3804a0-c9f3-4c23-98f8-086e7270598b&focus=pic",
+    "azimut": 259,
+    "cible": 149.8,
+    "champ": 50.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Lanterne et porte en bois à l'entrée du Passage, au numéro 8",
+   "alt_en": "Lantern sign and wooden door at number 8, the entrance to Le Passage"
+  },
+  "les-assembleurs": {
+   "panoramax": {
+    "id": "2462439d-013b-46c3-9b8f-271cdd512829",
+    "date": "2026-08-15",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/24/62/43/9d/013b-46c3-9b8f-271cdd512829.jpg",
+    "source": "https://api.panoramax.xyz/?pic=2462439d-013b-46c3-9b8f-271cdd512829&focus=pic",
+    "azimut": 176,
+    "cible": 128.5,
+    "champ": 55.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Vitrines sous store noir des Assembleurs, à côté d'une porte en bois",
+   "alt_en": "Black-awninged windows of Les Assembleurs beside a wooden door"
+  },
+  "l-artchimiste": {
+   "panoramax": {
+    "id": "c207ff27-6a46-4f83-86a6-00efb5fd0135",
+    "date": "2023-12-05",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/c207ff27-6a46-4f83-86a6-00efb5fd0135/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=c207ff27-6a46-4f83-86a6-00efb5fd0135&focus=pic",
+    "azimut": 351,
+    "cible": 223.9,
+    "champ": 70.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade grise de L'Artchimiste, à l'angle, avec son enseigne ronde",
+   "alt_en": "The grey corner front of L'Artchimiste, with its hanging sign"
+  },
+  "mimo": {
+   "panoramax": {
+    "id": "41ad1065-5084-47e7-a33d-cffc5950b7f2",
+    "date": "2021-04-15",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/41/ad/10/65/5084-47e7-a33d-cffc5950b7f2.jpg",
+    "source": "https://api.panoramax.xyz/?pic=41ad1065-5084-47e7-a33d-cffc5950b7f2&focus=pic",
+    "azimut": 122,
+    "cible": 233.4,
+    "champ": 68.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Store bleu marqué « mimo » au-dessus des portes en bois",
+   "alt_en": "Blue awning reading \"mimo\" above wooden-framed doors"
+  },
+  "odessa-comptoir": {
+   "panoramax": {
+    "id": "6341d707-9810-4eda-a2b8-9bd8a495fe06",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/63/41/d7/07/9810-4eda-a2b8-9bd8a495fe06.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6341d707-9810-4eda-a2b8-9bd8a495fe06&focus=pic",
+    "azimut": 83,
+    "cible": 212.4,
+    "champ": 65.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade bleue d'Odessa, son nom peint en grandes lettres blanches",
+   "alt_en": "The blue front of Odessa, its name painted in large white letters"
+  },
+  "the-star-ferry": {
+   "panoramax": {
+    "id": "58447d91-d43e-4f85-b60b-4bf2a32a19a6",
+    "date": "2023-04-13",
+    "auteur": "grand-lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/58/44/7d/91/d43e-4f85-b60b-4bf2a32a19a6.jpg",
+    "source": "https://api.panoramax.xyz/?pic=58447d91-d43e-4f85-b60b-4bf2a32a19a6&focus=pic",
+    "azimut": 4,
+    "cible": 295.6,
+    "champ": 66.0,
+    "haut": -1.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Stores rouges du Star Ferry sur le quai, face au Rhône",
+   "alt_en": "Red awnings of the Star Ferry on the quay, by the Rhône"
+  },
+  "alma-bar": {
+   "panoramax": {
+    "id": "451912dc-6c89-47ec-a1e1-1f37621b10a2",
+    "date": "2025-02-13",
+    "auteur": "ign_ddc_dtce_fa",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/451912dc-6c89-47ec-a1e1-1f37621b10a2/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=451912dc-6c89-47ec-a1e1-1f37621b10a2&focus=pic",
+    "azimut": 114,
+    "cible": 204.6,
+    "champ": 65.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture noire du bar Alma, enseigne blanche au-dessus des vitres",
+   "alt_en": "Black front of the Alma bar, white sign above the windows"
+  },
+  "aromo": {
+   "panoramax": {
+    "id": "a8df2199-cfac-4753-ac47-33642d1e25cc",
+    "date": "2021-04-15",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/a8/df/21/99/cfac-4753-ac47-33642d1e25cc.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a8df2199-cfac-4753-ac47-33642d1e25cc&focus=pic",
+    "azimut": 202,
+    "cible": 88.0,
+    "champ": 60.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Aromo à l'angle de la rue Pasteur, enseigne bleue au verre de vin",
+   "alt_en": "Aromo on the corner of Rue Pasteur, its blue sign showing a wine glass"
+  },
+  "au-fut-et-a-mesure": {
+   "panoramax": {
+    "id": "1c54ba02-c34b-4e87-957a-84188a825ae4",
+    "date": "2026-07-02",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/1c/54/ba/02/c34b-4e87-957a-84188a825ae4.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1c54ba02-c34b-4e87-957a-84188a825ae4&focus=pic",
+    "azimut": 173,
+    "cible": 217.3,
+    "champ": 58.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Terrasse d'Au Fût et à Mesure, au pied des immeubles",
+   "alt_en": "Terrace of Au Fût et à Mesure below the apartment buildings"
+  },
+  "au-pot-de-vin": {
+   "panoramax": {
+    "id": "364c49b0-da8e-41c0-b128-5d09b0f80696",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/36/4c/49/b0/da8e-41c0-b128-5d09b0f80696.jpg",
+    "source": "https://api.panoramax.xyz/?pic=364c49b0-da8e-41c0-b128-5d09b0f80696&focus=pic",
+    "azimut": 199,
+    "cible": 88.3,
+    "champ": 60.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture sombre d'Au Pot de Vin, au numéro 51",
+   "alt_en": "The dark front of Au Pot de Vin at number 51"
+  },
+  "barabaar-croix-rousse": {
+   "commons": "Barabaar Croix-Rousse en janvier 2022.JPG",
+   "cadre": [
+    0.5,
+    0.28
+   ],
+   "alt_fr": "Le Barabaar de la Croix-Rousse le soir, terrasse éclairée sous le store bleu",
+   "alt_en": "The Croix-Rousse Barabaar in the evening, its terrace lit under a blue awning"
+  },
+  "queen-club": {
+   "panoramax": {
+    "id": "87250527-6f58-42e8-8e62-05cff02a6b74",
+    "date": "2026-07-17",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/87/25/05/27/6f58-42e8-8e62-05cff02a6b74.jpg",
+    "source": "https://api.panoramax.xyz/?pic=87250527-6f58-42e8-8e62-05cff02a6b74&focus=pic",
+    "azimut": 52,
+    "cible": 71.0,
+    "champ": 62.0,
+    "haut": 6.0,
+    "roulis": -5.0
+   },
+   "alt_fr": "Façade grise du Queen Club, enseigne rouge et blanche, rue Terme",
+   "alt_en": "Grey front of the Queen Club with its red and white sign on Rue Terme"
+  },
+  "big-easy": {
+   "panoramax": {
+    "id": "a45d3f96-ddfe-4f36-a883-3191d0611f76",
+    "date": "2026-11-24",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/a4/5d/3f/96/ddfe-4f36-a883-3191d0611f76.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a45d3f96-ddfe-4f36-a883-3191d0611f76&focus=pic",
+    "azimut": 282,
+    "cible": 244.5,
+    "champ": 55.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée du Big Easy dans une façade en pierre, décorée pour Noël",
+   "alt_en": "Entrance of the Big Easy in a stone front decorated for Christmas"
+  },
+  "casa-jaguar": {
+   "panoramax": {
+    "id": "d095eac3-3e55-43a6-b13e-44cc1d28ac66",
+    "date": "2020-01-01",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/d0/95/ea/c3/3e55-43a6-b13e-44cc1d28ac66.jpg",
+    "source": "https://api.panoramax.xyz/?pic=d095eac3-3e55-43a6-b13e-44cc1d28ac66&focus=pic",
+    "azimut": 260,
+    "cible": 318.3,
+    "champ": 66.0,
+    "haut": 3.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade turquoise de Casa Jaguar, plantes devant les vitres",
+   "alt_en": "The turquoise front of Casa Jaguar, with plants outside the windows"
+  },
+  "chenavard": {
+   "panoramax": {
+    "id": "a6de128a-aa00-4e37-bae8-c0ad5e4fdd3d",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/a6/de/12/8a/aa00-4e37-bae8-c0ad5e4fdd3d.jpg",
+    "source": "https://api.panoramax.xyz/?pic=a6de128a-aa00-4e37-bae8-c0ad5e4fdd3d&focus=pic",
+    "azimut": 69,
+    "cible": 10.0,
+    "champ": 75.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Boiseries grises et balcon fleuri du Chenavard",
+   "alt_en": "Grey woodwork and flower-filled balcony at the Chenavard"
+  },
+  "esperanto": {
+   "panoramax": {
+    "id": "60f4375a-b0a2-49c1-9eac-ac4f0b4242cf",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/60/f4/37/5a/b0a2-49c1-9eac-ac4f0b4242cf.jpg",
+    "source": "https://api.panoramax.xyz/?pic=60f4375a-b0a2-49c1-9eac-ac4f0b4242cf&focus=pic",
+    "azimut": 86,
+    "cible": 186.2,
+    "champ": 66.0,
+    "haut": 17.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Esperanto, store rouge et plantes aux fenêtres, rue Ferrandière",
+   "alt_en": "Esperanto on Rue Ferrandière, with a red awning and plants at the windows"
+  },
+  "f-k-bistroclub": {
+   "panoramax": {
+    "id": "5bf16351-c35f-4a14-a290-577d30ab631e",
+    "date": "2023-07-25",
+    "auteur": "olimago",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/5b/f1/63/51/c35f-4a14-a290-577d30ab631e.jpg",
+    "source": "https://api.panoramax.xyz/?pic=5bf16351-c35f-4a14-a290-577d30ab631e&focus=pic",
+    "azimut": 176,
+    "cible": 72.6,
+    "champ": 62.0,
+    "haut": 4.0,
+    "roulis": 14.0
+   },
+   "alt_fr": "Entrée du F&K Bistroclub sous la marquise de l'ancienne gare des Brotteaux",
+   "alt_en": "Entrance of the F&K Bistroclub under the canopy of the former Brotteaux station"
+  },
+  "hell-s-kitchen": {
+   "panoramax": {
+    "id": "52f6b010-913d-4119-8f71-f66e12cd6bf4",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/52/f6/b0/10/913d-4119-8f71-f66e12cd6bf4.jpg",
+    "source": "https://api.panoramax.xyz/?pic=52f6b010-913d-4119-8f71-f66e12cd6bf4&focus=pic",
+    "azimut": 94,
+    "cible": 149.2,
+    "champ": 60.0,
+    "haut": 6.0,
+    "roulis": -14.0
+   },
+   "alt_fr": "Rideau de fer peint et enseigne rouge du Hell's Kitchen",
+   "alt_en": "Painted metal shutter and red sign of Hell's Kitchen"
+  },
+  "hopstore": {
+   "panoramax": {
+    "id": "da211001-f9e2-4019-b8c2-12b9bce07147",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/da/21/10/01/f9e2-4019-b8c2-12b9bce07147.jpg",
+    "source": "https://api.panoramax.xyz/?pic=da211001-f9e2-4019-b8c2-12b9bce07147&focus=pic",
+    "azimut": 92,
+    "cible": 359.4,
+    "champ": 62.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le Hopstore à l'angle de la rue, vitres vertes et terrasse",
+   "alt_en": "The Hopstore on its corner, with green-framed windows and a terrace"
+  },
+  "jaja-power": {
+   "panoramax": {
+    "id": "1bfc5deb-96eb-4cb5-98a4-d3d15cc5fc69",
+    "date": "2025-05-08",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/1b/fc/5d/eb/96eb-4cb5-98a4-d3d15cc5fc69.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1bfc5deb-96eb-4cb5-98a4-d3d15cc5fc69&focus=pic",
+    "azimut": 113,
+    "cible": 121.6,
+    "champ": 50.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture blanche de Jaja, entre une façade rouge et une façade violette",
+   "alt_en": "The white front of Jaja, between a red shopfront and a purple one"
+  },
+  "cafe-juliette": {
+   "panoramax": {
+    "id": "fa981020-0d86-431d-bf17-8c9fcdc84529",
+    "date": "2020-05-19",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/fa/98/10/20/0d86-431d-bf17-8c9fcdc84529.jpg",
+    "source": "https://api.panoramax.xyz/?pic=fa981020-0d86-431d-bf17-8c9fcdc84529&focus=pic",
+    "azimut": 223,
+    "cible": 300.4,
+    "champ": 50.0,
+    "haut": 8.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Entrée du Juliette à l'angle de la rue Juliette-Récamier",
+   "alt_en": "Entrance of the Juliette on the corner of Rue Juliette-Récamier"
+  },
+  "kaffee-berlin": {
+   "panoramax": {
+    "id": "9461d342-8b90-43cb-880e-6feeffc6b9c5",
+    "date": "2022-03-14",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/94/61/d3/42/8b90-43cb-880e-6feeffc6b9c5.jpg",
+    "source": "https://api.panoramax.xyz/?pic=9461d342-8b90-43cb-880e-6feeffc6b9c5&focus=pic",
+    "azimut": 114,
+    "cible": 205.5,
+    "champ": 50.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade noire du Kaffee Berlin et tables rouges en terrasse",
+   "alt_en": "Black front of the Kaffee Berlin, with red tables outside"
+  },
+  "kaffee-berlin-2": {
+   "panoramax": {
+    "id": "9de7f396-4dbb-42a6-9d9e-14470a289375",
+    "date": "2026-08-15",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/9d/e7/f3/96/4dbb-42a6-9d9e-14470a289375.jpg",
+    "source": "https://api.panoramax.xyz/?pic=9de7f396-4dbb-42a6-9d9e-14470a289375&focus=pic",
+    "azimut": 128,
+    "cible": 159.0,
+    "champ": 52.0,
+    "haut": 8.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le Kaffee Berlin occupe le rez-de-chaussée d'un immeuble d'angle",
+   "alt_en": "The Kaffee Berlin takes up the ground floor of a corner building"
+  },
+  "kraspek-myzik": {
+   "panoramax": {
+    "id": "6867e522-008d-4321-a550-9e8fa202b5bd",
+    "date": "2026-01-14",
+    "auteur": "bpeel",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/68/67/e5/22/008d-4321-a550-9e8fa202b5bd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=6867e522-008d-4321-a550-9e8fa202b5bd&focus=pic",
+    "azimut": 354,
+    "cible": 285.1,
+    "champ": 62.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade noire du Kraspek Myzik, dans une rue en pente",
+   "alt_en": "The black front of the Kraspek Myzik on a steep street"
+  },
+  "la-cave-cafe-terroir": {
+   "panoramax": {
+    "id": "3afe4612-7aad-489f-934f-bcddbe8348a9",
+    "date": "2026-03-03",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/3a/fe/46/12/7aad-489f-934f-bcddbe8348a9.jpg",
+    "source": "https://api.panoramax.xyz/?pic=3afe4612-7aad-489f-934f-bcddbe8348a9&focus=pic",
+    "azimut": 259,
+    "cible": 127.6,
+    "champ": 70.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Portes vitrées en bois brun de la Cave Café Terroir, au numéro 5",
+   "alt_en": "Brown wooden glazed doors of the Cave Café Terroir at number 5"
+  },
+  "la-limonade-de-marinette": {
+   "panoramax": {
+    "id": "d01f1e9e-deac-4ca1-a010-77de47748822",
+    "date": "2025-05-06",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/d0/1f/1e/9e/deac-4ca1-a010-77de47748822.jpg",
+    "source": "https://api.panoramax.xyz/?pic=d01f1e9e-deac-4ca1-a010-77de47748822&focus=pic",
+    "azimut": 219,
+    "cible": 277.7,
+    "champ": 62.0,
+    "haut": 4.0,
+    "roulis": -14.0
+   },
+   "alt_fr": "Façade jaune et vitres en arc de la Limonade de Marinette",
+   "alt_en": "Yellow front and arched windows of La Limonade de Marinette"
+  },
+  "la-madone": {
+   "panoramax": {
+    "id": "2329b4ce-b139-4bec-98b1-81650f41dfc3",
+    "date": "2026-01-03",
+    "auteur": "bpeel",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/23/29/b4/ce/b139-4bec-98b1-81650f41dfc3.jpg",
+    "source": "https://api.panoramax.xyz/?pic=2329b4ce-b139-4bec-98b1-81650f41dfc3&focus=pic",
+    "azimut": 355,
+    "cible": 122.1,
+    "champ": 60.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "La Madone, façade bleu nuit à l'angle d'une place pavée",
+   "alt_en": "La Madone, a midnight-blue front on the corner of a paved square"
+  },
+  "le-g5": {
+   "panoramax": {
+    "id": "3b23bec1-b6be-48b1-9a49-816cccdeff27",
+    "date": "2026-03-04",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/3b/23/be/c1/b6be-48b1-9a49-816cccdeff27.jpg",
+    "source": "https://api.panoramax.xyz/?pic=3b23bec1-b6be-48b1-9a49-816cccdeff27&focus=pic",
+    "azimut": 206,
+    "cible": 288.4,
+    "champ": 75.0,
+    "haut": 6.0,
+    "roulis": -14.0
+   },
+   "alt_fr": "Rideaux peints du G5, sous une marquise noire",
+   "alt_en": "Painted shutters of Le G5 under a black canopy"
+  },
+  "le-limonadier": {
+   "panoramax": {
+    "id": "51f8ecfe-4e79-4f3d-ab6b-0f0df675373d",
+    "date": "2026-06-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/51/f8/ec/fe/4e79-4f3d-ab6b-0f0df675373d.jpg",
+    "source": "https://api.panoramax.xyz/?pic=51f8ecfe-4e79-4f3d-ab6b-0f0df675373d&focus=pic",
+    "azimut": 270,
+    "cible": 1.1,
+    "champ": 62.0,
+    "haut": 2.0,
+    "roulis": -16.0
+   },
+   "alt_fr": "Le Limonadier, murs verts, volets jaunes et store bleu",
+   "alt_en": "Le Limonadier, with green walls, yellow shutters and a blue awning"
+  },
+  "le-traquenard": {
+   "panoramax": {
+    "id": "f23a78c4-1a96-4977-8788-c916351e83a2",
+    "date": "2026-08-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/f2/3a/78/c4/1a96-4977-8788-c916351e83a2.jpg",
+    "source": "https://api.panoramax.xyz/?pic=f23a78c4-1a96-4977-8788-c916351e83a2&focus=pic",
+    "azimut": 87,
+    "cible": 10.3,
+    "champ": 45.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade bleue et store rouge du Traquenard, à l'angle du cours",
+   "alt_en": "Blue front and red awning of Le Traquenard on its corner"
+  },
+  "le-republique": {
+   "panoramax": {
+    "id": "feabd8f7-2ff4-4636-bd2b-c90dce81ffca",
+    "date": "2026-03-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/fe/ab/d8/f7/2ff4-4636-bd2b-c90dce81ffca.jpg",
+    "source": "https://api.panoramax.xyz/?pic=feabd8f7-2ff4-4636-bd2b-c90dce81ffca&focus=pic",
+    "azimut": 315,
+    "cible": 19.5,
+    "champ": 60.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade grise et longue terrasse du République",
+   "alt_en": "Grey front and long terrace of Le République"
+  },
+  "le-troquet-des-sens": {
+   "panoramax": {
+    "id": "125693b7-a4b1-446a-bd61-46d5b229c214",
+    "date": "2022-12-01",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/12/56/93/b7/a4b1-446a-bd61-46d5b229c214.jpg",
+    "source": "https://api.panoramax.xyz/?pic=125693b7-a4b1-446a-bd61-46d5b229c214&focus=pic",
+    "azimut": 292,
+    "cible": 165.8,
+    "champ": 55.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Murs de pierre et grande vitre du Troquet des Sens",
+   "alt_en": "Stone walls and large window of Le Troquet des Sens"
+  },
+  "les-canailles-de-raphael": {
+   "panoramax": {
+    "id": "0549ecfb-fabc-4189-a34c-5063a596440c",
+    "date": "2023-11-26",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/0549ecfb-fabc-4189-a34c-5063a596440c/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=0549ecfb-fabc-4189-a34c-5063a596440c&focus=pic",
+    "azimut": 338,
+    "cible": 262.4,
+    "champ": 55.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Vitres en arc des Canailles, à l'angle de la rue Tête d'Or",
+   "alt_en": "Arched windows of Les Canailles on the corner of Rue Tête d'Or"
+  },
+  "les-arpenteurs": {
+   "panoramax": {
+    "id": "06d0ab35-3e80-4b95-ba6a-cb56e3a0bb85",
+    "date": "2025-09-17",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/06/d0/ab/35/3e80-4b95-ba6a-cb56e3a0bb85.jpg",
+    "source": "https://api.panoramax.xyz/?pic=06d0ab35-3e80-4b95-ba6a-cb56e3a0bb85&focus=pic",
+    "azimut": 259,
+    "cible": 290.1,
+    "champ": 62.0,
+    "haut": 4.0,
+    "roulis": -16.0
+   },
+   "alt_fr": "Les Arpenteurs, enseigne et vitres au rez-de-chaussée d'une façade rose",
+   "alt_en": "Les Arpenteurs, its sign and windows at the foot of a pink building"
+  },
+  "moi-j-m-en-fous-je-triche": {
+   "panoramax": {
+    "id": "23098d36-18f6-4559-99bb-293ed54cdc87",
+    "date": "2023-04-13",
+    "auteur": "grand-lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/23/09/8d/36/18f6-4559-99bb-293ed54cdc87.jpg",
+    "source": "https://api.panoramax.xyz/?pic=23098d36-18f6-4559-99bb-293ed54cdc87&focus=pic",
+    "azimut": 259,
+    "cible": 202.4,
+    "champ": 60.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Vitrines à cadre rouge couvertes de dessins de jeux",
+   "alt_en": "Red-framed windows covered with drawings of games"
+  },
+  "le-mos-maker-of-stories": {
+   "panoramax": {
+    "id": "f038934e-acb5-4fc5-a73f-3463c2267eb5",
+    "date": "2023-04-13",
+    "auteur": "grand-lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/f0/38/93/4e/acb5-4fc5-a73f-3463c2267eb5.jpg",
+    "source": "https://api.panoramax.xyz/?pic=f038934e-acb5-4fc5-a73f-3463c2267eb5&focus=pic",
+    "azimut": 110,
+    "cible": 194.1,
+    "champ": 52.0,
+    "haut": 7.0,
+    "roulis": -3.0
+   },
+   "alt_fr": "Le MOS, store bleu et balcons en fer, rue de la Barre",
+   "alt_en": "The MOS on Rue de la Barre, with a blue awning and iron balconies"
+  },
+  "milord-circus": {
+   "panoramax": {
+    "id": "53918996-b39d-43e3-bd0b-9c158d92308b",
+    "date": "2021-02-18",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/53/91/89/96/b39d-43e3-bd0b-9c158d92308b.jpg",
+    "source": "https://api.panoramax.xyz/?pic=53918996-b39d-43e3-bd0b-9c158d92308b&focus=pic",
+    "azimut": 176,
+    "cible": 282.5,
+    "champ": 62.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Le Milord Circus, à l'angle de deux rues, sous un store brun",
+   "alt_en": "The Milord Circus on a street corner under a brown awning"
+  },
+  "muraato": {
+   "panoramax": {
+    "id": "e3e7d4ae-6a31-4bf6-928e-3e0ad006c078",
+    "date": "2025-06-01",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/e3/e7/d4/ae/6a31-4bf6-928e-3e0ad006c078.jpg",
+    "source": "https://api.panoramax.xyz/?pic=e3e7d4ae-6a31-4bf6-928e-3e0ad006c078&focus=pic",
+    "azimut": 298,
+    "cible": 89.4,
+    "champ": 55.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Devanture noire et vitrine de bouteilles de Muraato",
+   "alt_en": "Black front and bottle-filled window of Muraato"
+  },
+  "nosch-le-restaurant": {
+   "panoramax": {
+    "id": "1be10901-a41a-43fc-9b0f-33ddbe70bb10",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/1b/e1/09/01/a41a-43fc-9b0f-33ddbe70bb10.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1be10901-a41a-43fc-9b0f-33ddbe70bb10&focus=pic",
+    "azimut": 351,
+    "cible": 278.5,
+    "champ": 54.0,
+    "haut": 7.0,
+    "roulis": -3.0
+   },
+   "alt_fr": "Portes brunes et store noir de Nosch, au numéro 24",
+   "alt_en": "Brown doors and black awning of Nosch at number 24"
+  },
+  "oai-resto-bar": {
+   "panoramax": {
+    "id": "eb565e1d-bccb-4826-8299-e40fa9248cbc",
+    "date": "2025-05-06",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/eb/56/5e/1d/bccb-4826-8299-e40fa9248cbc.jpg",
+    "source": "https://api.panoramax.xyz/?pic=eb565e1d-bccb-4826-8299-e40fa9248cbc&focus=pic",
+    "azimut": 224,
+    "cible": 147.7,
+    "champ": 80.0,
+    "haut": 4.0,
+    "roulis": 12.0
+   },
+   "alt_fr": "Vitre en arc de l'Oaï, rue Tramassac, dans une façade orange",
+   "alt_en": "Arched window of the Oaï on Rue Tramassac, in an orange front"
+  },
+  "orgao-beer-house": {
+   "panoramax": {
+    "id": "9c3d0432-de9e-4243-b9ca-501838fb88d0",
+    "date": "2026-04-15",
+    "auteur": "ign_ddc_dtce_np",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/9c3d0432-de9e-4243-b9ca-501838fb88d0/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=9c3d0432-de9e-4243-b9ca-501838fb88d0&focus=pic",
+    "azimut": 50,
+    "cible": 87.6,
+    "champ": 38.0,
+    "haut": 5.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "L'Orgao à l'angle de la rue, mur de pierre et affiches des bières",
+   "alt_en": "The Orgao on its corner, with a stone wall and beer lists outside"
+  },
+  "plein-sud": {
+   "panoramax": {
+    "id": "5478d37d-abe9-4ee5-8611-ebf196bba782",
+    "date": "2025-05-04",
+    "auteur": "nuxper_np",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/54/78/d3/7d/abe9-4ee5-8611-ebf196bba782.jpg",
+    "source": "https://api.panoramax.xyz/?pic=5478d37d-abe9-4ee5-8611-ebf196bba782&focus=pic",
+    "azimut": 268,
+    "cible": 309.1,
+    "champ": 50.0,
+    "haut": 3.0,
+    "roulis": 5.0
+   },
+   "alt_fr": "Devanture noire de Plein Sud, au numéro 3",
+   "alt_en": "The black front of Plein Sud at number 3"
+  },
+  "sauf-imprevu": {
+   "panoramax": {
+    "id": "41a9b31f-142e-4daf-89f1-88bc290e72f5",
+    "date": "2023-11-26",
+    "auteur": "mike en gyroroue",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/41a9b31f-142e-4daf-89f1-88bc290e72f5/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=41a9b31f-142e-4daf-89f1-88bc290e72f5&focus=pic",
+    "azimut": 354,
+    "cible": 283.9,
+    "champ": 62.0,
+    "haut": 8.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Cave et bar à vins Sauf Imprévu, store sombre sur une façade claire",
+   "alt_en": "The Sauf Imprévu wine bar and shop, a dark awning on a pale building"
+  },
+  "selva": {
+   "panoramax": {
+    "id": "56f42920-6a23-4f6a-aa81-57dc8406468c",
+    "date": "2026-03-05",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/56/f4/29/20/6a23-4f6a-aa81-57dc8406468c.jpg",
+    "source": "https://api.panoramax.xyz/?pic=56f42920-6a23-4f6a-aa81-57dc8406468c&focus=pic",
+    "azimut": 82,
+    "cible": 349.1,
+    "champ": 62.0,
+    "haut": 2.0,
+    "roulis": 14.0
+   },
+   "alt_fr": "Store vert et terrasse du Selva",
+   "alt_en": "Green awning and pavement tables at Selva"
+  },
+  "skull": {
+   "panoramax": {
+    "id": "22d216c6-7b27-421b-99f8-7598d2fae5d0",
+    "date": "2021-04-15",
+    "auteur": "grand lyon",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/22/d2/16/c6/7b27-421b-99f8-7598d2fae5d0.jpg",
+    "source": "https://api.panoramax.xyz/?pic=22d216c6-7b27-421b-99f8-7598d2fae5d0&focus=pic",
+    "azimut": 296,
+    "cible": 42.9,
+    "champ": 58.0,
+    "haut": 6.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Façade noire du Skull, rideaux rouges derrière les vitres",
+   "alt_en": "The black front of the Skull, red curtains behind the glass"
+  },
+  "soif": {
+   "panoramax": {
+    "id": "4fca65bf-8d98-403d-b9b4-33384cea6c20",
+    "date": "2026-11-24",
+    "auteur": "luppano",
+    "licence": "CC BY-SA 4.0",
+    "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "hd": "https://panoramax.openstreetmap.fr/images/4f/ca/65/bf/8d98-403d-b9b4-33384cea6c20.jpg",
+    "source": "https://api.panoramax.xyz/?pic=4fca65bf-8d98-403d-b9b4-33384cea6c20&focus=pic",
+    "azimut": 242,
+    "cible": 230.8,
+    "champ": 72.0,
+    "haut": 4.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Soif, grandes vitres vertes dans une façade en pierre",
+   "alt_en": "Soif, with tall green-framed windows in a stone building"
+  },
+  "tic-tac-bar": {
+   "panoramax": {
+    "id": "89530a95-87f0-47a8-826f-47c36c18fe12",
+    "date": "2026-04-15",
+    "auteur": "ign_ddc_dtce_np",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax.ign.fr/api/pictures/89530a95-87f0-47a8-826f-47c36c18fe12/hd.jpg",
+    "source": "https://api.panoramax.xyz/?pic=89530a95-87f0-47a8-826f-47c36c18fe12&focus=pic",
+    "azimut": 50,
+    "cible": 191.5,
+    "champ": 55.0,
+    "haut": 0.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Store noir et enseigne orange du Tic & Tac",
+   "alt_en": "Black awning and orange sign of the Tic & Tac"
+  },
+  "yakapiocher": {
+   "panoramax": {
+    "id": "1469dd6c-d923-4f7c-b892-3c1307643dc6",
+    "date": "2025-09-16",
+    "auteur": "ecartip",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/14/69/dd/6c/d923-4f7c-b892-3c1307643dc6.jpg",
+    "source": "https://api.panoramax.xyz/?pic=1469dd6c-d923-4f7c-b892-3c1307643dc6&focus=pic",
+    "azimut": 260,
+    "cible": 216.3,
+    "champ": 60.0,
+    "haut": 2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "Yakapiocher, dans un immeuble ocre à l'angle de deux rues",
+   "alt_en": "Yakapiocher in an ochre building on a street corner"
+  },
+  "le-petit-salon": {
+   "commons": "Lyon 7e - Entrée Le Petit Salon (mai 2026).jpg",
+   "alt_fr": "Entrée du club Le Petit Salon, dans un bâtiment en tôle noire",
+   "alt_en": "Entrance of the Petit Salon club in a black metal-clad building"
+  },
+  "peniche-loupika": {
+   "commons": "Lyon - Péniche Loupika (P13202F).jpg",
+   "alt_fr": "La péniche Loupika amarrée sur la Saône, devant la Sucrière",
+   "alt_en": "The Loupika barge moored on the Saône in front of La Sucrière",
+   "cadre": [
+    0.05,
+    1.0
+   ]
+  },
+  "le-dome": {
+   "commons": "Lyon 2e - Hôtel-Dieu - Bar Le Dôme - Depuis l'entrée.jpg",
+   "cadre": [
+    0.5,
+    0.55
+   ],
+   "alt_fr": "Le bar Le Dôme, sous les hauts murs de pierre de l'Hôtel-Dieu",
+   "alt_en": "Le Dôme bar beneath the high stone walls of the Hôtel-Dieu"
+  },
+  "la-barge": {
+   "panoramax": {
+    "id": "478f7e69-974a-4ac3-bfee-c0fa517b88f8",
+    "date": "2018-08-12",
+    "auteur": "geovelo",
+    "licence": "Licence Ouverte 2.0",
+    "licence_url": "https://www.etalab.gouv.fr/licence-ouverte-open-licence/",
+    "hd": "https://panoramax-storage-public-fast.s3.gra.perf.cloud.ovh.net/main-pictures/47/8f/7e/69/974a-4ac3-bfee-c0fa517b88f8.jpg",
+    "source": "https://api.panoramax.xyz/?pic=478f7e69-974a-4ac3-bfee-c0fa517b88f8&focus=pic",
+    "azimut": 183,
+    "cible": 270.4,
+    "champ": 55.0,
+    "haut": -2.0,
+    "roulis": 0.0
+   },
+   "alt_fr": "La passerelle de la Barge, panneau rouillé au bord du Rhône",
+   "alt_en": "The gangway of La Barge, with its rusted sign beside the Rhône"
   }
  },
  "ambiance": {
