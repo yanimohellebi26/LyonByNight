@@ -198,7 +198,13 @@ export default async function LieuPage({ params }: LieuPageProps) {
           {lieu.horaires_texte}
         </span>
       ) : (
-        !lieu.ouvertures && <span className="font-normal text-muted-foreground">{t("hours_unknown")}</span>
+        !lieu.ouvertures && (
+          <span className="font-normal text-muted-foreground">
+            {lieu.horaires_a_verifier && lieu.horaires_source
+              ? t("hours_wrong", { source: lieu.horaires_source.nom })
+              : t("hours_unknown")}
+          </span>
+        )
       ),
     ],
     [

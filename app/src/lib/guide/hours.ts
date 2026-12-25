@@ -1,4 +1,4 @@
-import type { Ouverture } from "@/types/guide";
+import type { Ouverture, Univers } from "@/types/guide";
 
 export const DAY = 1440;
 export const WEEK = 7 * DAY;
@@ -9,6 +9,22 @@ const LATE = 30;
 const SOON = 45;
 
 type Hours = readonly Ouverture[] | null;
+
+/** Nobody eats, drinks or sees a show twenty hours in a row; a gym or a square can be open day and night. */
+const SHIFT_MAX = 20 * 60;
+const SHIFTS: readonly Univers[] = ["manger", "sortir", "culture"];
+
+/**
+ * Hours a source must have written wrong: "00:00-24:00" for a restaurant, or an
+ * evening that ends in the middle of the morning ("19:00-10:30" for 22:30).
+ */
+export const implausible = (univers: Univers, hours: Hours): boolean =>
+  SHIFTS.includes(univers) &&
+  (hours ?? []).some(
+    ([start, end]) =>
+      end - start >= SHIFT_MAX ||
+      (start % DAY >= 16 * 60 && end - start > 6 * 60 && end % DAY > 7 * 60 && end % DAY < 12 * 60),
+  );
 
 /** Minutes since Monday 00:00 in Lyon, whatever the clock of the machine. */
 export function weekMinute(date: Date = new Date()): number {

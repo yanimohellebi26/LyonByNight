@@ -87,7 +87,13 @@ export function HoursBar({
 }
 
 /** "Ouvert jusqu'à 2 h", "ferme à 19 h", "ouvre jeudi à 18 h". */
-export function OpenState({ lieu, className = "" }: { readonly lieu: Place; readonly className?: string }) {
+export function OpenState({
+  lieu,
+  className = "",
+}: {
+  readonly lieu: Place & Partial<Pick<Lieu, "horaires_a_verifier">>;
+  readonly className?: string;
+}) {
   const t = useTranslations("guide");
   const locale = useLocale();
   const now = useWeekMinute();
@@ -99,7 +105,7 @@ export function OpenState({ lieu, className = "" }: { readonly lieu: Place; read
     now.eve && status.state !== "unknown" && (status.state !== "closed" || Math.floor(status.from / DAY) === today);
 
   let text: string;
-  if (status.state === "unknown") text = t("state_unknown");
+  if (status.state === "unknown") text = t(lieu.horaires_a_verifier ? "state_check" : "state_unknown");
   else if (now.holiday) text = t("state_holiday");
   else if (status.state === "closed") {
     const sameDay = Math.floor(status.from / DAY) === Math.floor(now.minute / DAY) && status.from > now.minute;

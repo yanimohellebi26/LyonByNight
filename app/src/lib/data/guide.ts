@@ -1,5 +1,6 @@
 import { readFileSync } from "fs";
 import { getDataFilePath } from "@/lib/utils/data-path";
+import { implausible } from "@/lib/guide/hours";
 import { photoForList } from "./photos";
 import type { Lieu, Tarif } from "@/types/guide";
 
@@ -30,23 +31,26 @@ function toLieu(raw: Raw): Lieu {
   const plainBar = evening && !genres.some((g) => /^(pub|club|strip-club)$/.test(g));
   const photo = photoForList(raw.slug);
   const tarif = tarifDe(raw.slug);
+  const univers = raw.univers ?? "sortir";
+  // Better no hours than wrong ones: the page says they are to be checked.
+  const wrong = implausible(univers, raw.ouvertures ?? null);
   return {
     id: raw.id,
     nom: raw.nom,
     slug: raw.slug,
     ...(photo && { photo }),
-    univers: raw.univers ?? "sortir",
+    univers,
     genres: plainBar ? ["bar", ...genres] : genres,
     adresse: raw.adresse ?? null,
     arrondissement: raw.arrondissement ?? null,
     commune: raw.commune ?? null,
     quartier: raw.quartier ?? null,
     coordonnees: raw.coordonnees,
-    ouvertures: raw.ouvertures ?? null,
+    ouvertures: wrong ? null : (raw.ouvertures ?? null),
     horaires_osm: raw.horaires_osm ?? null,
     horaires_texte: raw.horaires_texte ?? null,
     horaires_source: raw.horaires_source ?? null,
-    horaires_a_verifier: raw.horaires_a_verifier ?? false,
+    horaires_a_verifier: wrong || (raw.horaires_a_verifier ?? false),
     site_web: raw.site_web ?? null,
     instagram: raw.instagram ?? null,
     telephone: raw.telephone ?? null,

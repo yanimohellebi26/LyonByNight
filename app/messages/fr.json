@@ -109,7 +109,8 @@
     "organise": "Organiser une sortie ici",
     "photo_credit": "Photo : {author}, {licence}",
     "latest_source": "Source la plus récente : {date}.",
-    "latest_source_unknown": "Date des sources inconnue."
+    "latest_source_unknown": "Date des sources inconnue.",
+    "hours_wrong": "à vérifier : ceux que donne {source} ne sont pas vraisemblables"
   },
   "compare": {
     "title": "Comparer des adresses",
@@ -687,7 +688,8 @@
     "eve": "Veille de fête : beaucoup de lieux changent leurs horaires aujourd'hui. Vérifiez avant de partir.",
     "state_eve": "{state} (veille de fête, à vérifier)",
     "corrected": "Rien pour « {typed} ». Voici les adresses pour « {used} ».",
-    "near_kinds": "Ou voyez toutes les adresses de ce type :"
+    "near_kinds": "Ou voyez toutes les adresses de ce type :",
+    "state_check": "horaires à vérifier"
   },
   "visiter": {
     "title": "Visiter Lyon",

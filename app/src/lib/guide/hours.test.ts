@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import type { Ouverture } from "@/types/guide";
 import {
   holidayAt,
+  implausible,
   isEve,
   isHoliday,
   isOpenAt,
@@ -112,5 +113,20 @@ describe("tonight", () => {
 
   it("knows the two eves", () => {
     expect(["2026-12-24", "2026-12-31", "2026-12-25", "2027-01-15"].map(isEve)).toEqual([true, true, false, false]);
+  });
+});
+
+describe("hours a source must have written wrong", () => {
+  it("are a table open round the clock, or an evening that ends in the morning", () => {
+    expect(implausible("manger", [[at(0, 0), at(5, 0)]])).toBe(true);
+    expect(implausible("manger", [[at(0, 12), at(0, 14)], [at(0, 19), at(1, 10, 30)]])).toBe(true);
+    expect(implausible("sortir", [[at(0, 0), at(2, 0)]])).toBe(true);
+  });
+
+  it("are not those of a long day, a club or a gym", () => {
+    expect(implausible("manger", [[at(0, 6, 30), at(1, 0)]])).toBe(false);
+    expect(implausible("sortir", [[at(4, 23), at(5, 7)]])).toBe(false);
+    expect(implausible("sport", [[at(0, 0), at(7, 0)]])).toBe(false);
+    expect(implausible("manger", null)).toBe(false);
   });
 });
