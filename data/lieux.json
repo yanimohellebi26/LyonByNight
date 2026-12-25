@@ -1655,7 +1655,7 @@
   },
   "horaires_osm": "Mo-Sa 19:00-01:00, Fr,Sa 12:00-15:00, Su 11:00-16:00",
   "horaires_texte": null,
-  "site_web": "https://esperantolyon.fr",
+  "site_web": null,
   "instagram": null,
   "telephone": "+33 4 78 59 13 65",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Esperanto+6+Rue+Ferrandi%C3%A8re%2C+69002+Lyon",
@@ -3092,7 +3092,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "https://brocbar.shop",
+  "site_web": null,
   "instagram": null,
   "telephone": "+33478308261",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Broc%27Bar+20+Rue+Lanterne%2C+Lyon",
@@ -13297,7 +13297,7 @@
   },
   "horaires_osm": "Mo-Sa 11:00-14:30, Su 11:00-17:00, Mo-We 17:30-01:00, Th 17:30-02:00, Fr,Sa 17:30-04:00",
   "horaires_texte": null,
-  "site_web": "http://www.selcius.fr",
+  "site_web": null,
   "instagram": null,
   "telephone": "+33 4 78 92 87 87",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Selcius+43+Quai+Rambaud%2C+69002+Lyon",
@@ -14360,7 +14360,7 @@
   },
   "horaires_osm": "Tu-Th 18:30-00:00; Fr, Sa 18:30-01:00",
   "horaires_texte": null,
-  "site_web": "https://www.legrandrefectoire.com/officine",
+  "site_web": null,
   "instagram": "https://www.instagram.com/lofficinebar/",
   "telephone": "+33 4 72 41 84 96",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=L%E2%80%99Officine+3+Cour+Saint-Henri%2C+69002+Lyon",
@@ -26641,7 +26641,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "https://www.bistrotorcia.fr",
+  "site_web": null,
   "instagram": null,
   "telephone": "+33 9 82 33 33 02",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Ap%C3%A9rousse+15bis+Rue+d%27Austerlitz%2C+69004+Lyon",
@@ -31090,7 +31090,7 @@
  },
  {
   "id": "osm-node-6920874554",
-  "nom": "Barum",
+  "nom": "Brasserie Zucca (ex-Barum)",
   "slug": "barum",
   "type": "bar",
   "genres": [],
@@ -31101,12 +31101,12 @@
    "lat": 45.784837,
    "lng": 4.852816
   },
-  "horaires_osm": null,
+  "horaires_osm": "Mo-Su 06:30-22:30",
   "horaires_texte": null,
-  "site_web": "https://www.barum-lyon.fr/",
+  "site_web": "https://www.zucca.fr/fr",
   "instagram": null,
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Barum+70+Quai+Charles+de+Gaulle%2C+69006+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Brasserie+Zucca+(ex-Barum)+70+Quai+Charles+de+Gaulle%2C+69006+Lyon",
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
@@ -31128,11 +31128,50 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/6920874554",
     "date": null
+   },
+   {
+    "nom": "zucca.fr",
+    "url": "https://www.zucca.fr/fr",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2023-11-07",
-  "ouvertures": null,
-  "horaires_source": null
+  "date_maj": "2026-12-25",
+  "ouvertures": [
+   [
+    390,
+    1350
+   ],
+   [
+    1830,
+    2790
+   ],
+   [
+    3270,
+    4230
+   ],
+   [
+    4710,
+    5670
+   ],
+   [
+    6150,
+    7110
+   ],
+   [
+    7590,
+    8550
+   ],
+   [
+    9030,
+    9990
+   ]
+  ],
+  "horaires_source": {
+   "nom": "zucca.fr",
+   "url": "https://www.zucca.fr/fr",
+   "date": "2026-12-25",
+   "lu_le": "2026-12-25"
+  }
  },
  {
   "id": "osm-node-6939926699",
