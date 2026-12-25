@@ -54,6 +54,7 @@ export const MEME_LIEU = [
   ["osm-heat", "apidae-SITRA2_RES_5616231"], // HEAT
   ["node-6126712437", "apidae-l-antiquaille-eccly"], // L'Antiquaille
   ["apidae-sitraPCU743047", "apidae-lugdunum-musee"], // Lugdunum, le musée (les théâtres ont leur fiche)
+  ["node-3139833299", "apidae-SITRA2_LOI_586455"], // Megazone Lyon 6
 ];
 
 /** Deux lieux voisins que la règle confondrait. */

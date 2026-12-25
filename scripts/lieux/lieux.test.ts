@@ -378,7 +378,11 @@ it.skipIf(process.env.COLLECTE)("the guide holds one record for each place", () 
   const ids = new Set(fiches.map((f) => f.id));
   expect(MEME_LIEU.filter((groupe: string[]) => groupe.filter((id) => ids.has(id)).length > 1)).toEqual([]);
 
-  const parNom = Map.groupBy(fiches, (f) => cle(f.nom).replace(/ /g, ""));
+  const parNom = new Map<string, Fiche[]>();
+  for (const f of fiches) {
+    const nom = cle(f.nom).replace(/ /g, "");
+    parNom.set(nom, [...(parNom.get(nom) ?? []), f]);
+  }
   const doubles = [...parNom.values()].flatMap((l) => l.flatMap((a, i) => l.slice(i + 1).filter((b) => memeLieu(a, b)).map((b) => [a.slug, b.slug])));
   expect(doubles).toEqual([]);
 });

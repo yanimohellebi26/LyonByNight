@@ -809,7 +809,7 @@
    "lng": 4.834358
   },
   "horaires_osm": null,
-  "horaires_texte": "Ouvert du mer. au sam.de 21h à 1h et le dim. de 17h à 20h. Fermé du 1er juil. au 31 août.",
+  "horaires_texte": "De septembre à juin, du mercredi au lundi à partir de 19h30, concerts dès 20h30. Fermé le mardi. Fermé en juillet et en août.",
   "site_web": "http://www.laclefdevoute.fr",
   "instagram": null,
   "telephone": "04 78 28 51 95",
@@ -855,9 +855,14 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2024-09-16"
+   },
+   {
+    "nom": "laclefdevoute.fr",
+    "url": "https://www.laclefdevoute.fr/",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2024-09-16",
+  "date_maj": "2026-12-25",
   "tarif_max": 10,
   "ouvertures": null,
   "horaires_source": null
@@ -1232,7 +1237,7 @@
    "lat": 45.767838,
    "lng": 4.836319
   },
-  "horaires_osm": "Mo-Sa 18:30-23:30",
+  "horaires_osm": "We-Sa 18:00-23:30; 2026 Dec 31-2027 Jan 02 off",
   "horaires_texte": null,
   "site_web": "https://www.opera-lyon.com/fr/informations-pratiques/les-muses",
   "instagram": null,
@@ -1300,9 +1305,14 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/node/6685453837",
     "date": null
+   },
+   {
+    "nom": "opera-lyon.com",
+    "url": "https://www.opera-lyon.com/fr/informations-pratiques/les-muses",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2025-11-24",
+  "date_maj": "2026-12-25",
   "visite": {
    "priorite": 3,
    "duree_min": 60,
@@ -1332,35 +1342,27 @@
   "gratuit": false,
   "ouvertures": [
    [
-    1110,
-    1410
-   ],
-   [
-    2550,
-    2850
-   ],
-   [
-    3990,
+    3960,
     4290
    ],
    [
-    5430,
+    5400,
     5730
    ],
    [
-    6870,
+    6840,
     7170
    ],
    [
-    8310,
+    8280,
     8610
    ]
   ],
   "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/6685453837",
-   "date": null,
-   "lu_le": "2026-12-24"
+   "nom": "opera-lyon.com",
+   "url": "https://www.opera-lyon.com/fr/informations-pratiques/les-muses",
+   "date": "2026-12-25",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -11817,7 +11819,7 @@
    "lat": 45.750807,
    "lng": 4.84399
   },
-  "horaires_osm": "Mo-Sa 11:00-01:00, Su 11:00-24:00",
+  "horaires_osm": "Su,Mo 11:30-23:00; Tu,We 11:30-23:30; Th-Sa 11:30-24:00",
   "horaires_texte": null,
   "site_web": "https://mimolyon.com/",
   "instagram": null,
@@ -11867,44 +11869,49 @@
     "nom": "Répertoire SIRENE",
     "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/88768140100022",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "mimolyon.com",
+    "url": "https://mimolyon.com/",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2026-12-24",
+  "date_maj": "2026-12-25",
   "ouvertures": [
    [
-    660,
-    1500
+    690,
+    1380
    ],
    [
-    2100,
-    2940
+    2130,
+    2850
    ],
    [
-    3540,
-    4380
+    3570,
+    4290
    ],
    [
-    4980,
-    5820
+    5010,
+    5760
    ],
    [
-    6420,
-    7260
+    6450,
+    7200
    ],
    [
-    7860,
-    8700
+    7890,
+    8640
    ],
    [
-    9300,
-    10080
+    9330,
+    10020
    ]
   ],
   "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/2205019195",
-   "date": null,
-   "lu_le": "2026-12-24"
+   "nom": "mimolyon.com",
+   "url": "https://mimolyon.com/",
+   "date": "2026-12-25",
+   "lu_le": "2026-12-25"
   },
   "vegetarien": true
  },
