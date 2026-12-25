@@ -98,7 +98,7 @@ Les 44 demandes gardées de côté ont été écrites avant le travail sur la re
 
 La recherche se vérifie à chaque envoi, sans clé. Le texte se vérifie sur des réponses enregistrées, sans second modèle pour juger : identifiant inventé, mauvaise langue, plus de trois adresses, étape oubliée, lieu fermé dit ouvert, critère inconnu passé sous silence, note donnée, allusion à la consigne (`app/src/lib/chat/eval/`).
 
-Sur les 9 réponses du site relevées le 25 décembre 2026, une contenait trois lieux inventés ; aucune n'en montre plus après le filtre. Deux parlaient de leur consigne, et l'une d'elles mélangeait les langues : la consigne a changé depuis, mais **aucune réponse n'a encore été enregistrée avec la nouvelle**. Le test correspondant est marqué comme sauté jusque-là.
+Sur les 9 réponses du site relevées le 25 décembre 2026, une contenait trois lieux inventés ; aucune n'en montre plus après le filtre. Deux parlaient de leur consigne, et l'une d'elles mélangeait les langues : la consigne a changé depuis. Avec la nouvelle, 15 réponses du modèle du site (`gemini-3.5-flash`) ont été enregistrées le même jour : aucune faute relevée par ces contrôles. Trois consignes ou données ont été reprises après une première série où une réponse sur la sécurité d'un quartier parlait de parcs ; ces 15 demandes servent donc de mise au point, pas de test.
 
 ```bash
 cd app
