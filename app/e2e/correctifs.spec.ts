@@ -178,3 +178,23 @@ test("the contact asks for no account", async ({ page }) => {
   await expect(links.first()).toHaveAttribute("href", "https://www.yanimohellebi.tech/contact");
   await expect(page.getByText(/GitHub/)).toHaveCount(0);
 });
+
+test("the legal notice is in the language of the page, and names who answers for the data", async ({ page }) => {
+  for (const [path, title, controller] of [
+    ["/fr/mentions-legales", "Mentions légales", "Le responsable du traitement est Yani Mohellebi"],
+    ["/en/mentions-legales", "Legal notice", "The data controller is Yani Mohellebi"],
+  ]) {
+    await page.goto(path);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(title);
+    await expect(page.getByText(controller)).toBeVisible();
+    await expect(page.locator("h2").filter({ hasText: /^\d\./ })).toHaveCount(7);
+  }
+});
+
+test("robots.txt names the sitemap and leaves the API out", async ({ request }) => {
+  const response = await request.get("/robots.txt");
+  expect(response.status()).toBe(200);
+  const text = await response.text();
+  expect(text).toContain("Disallow: /api/");
+  expect(text).toMatch(/^Sitemap: https:\/\/.+\/sitemap\.xml$/m);
+});

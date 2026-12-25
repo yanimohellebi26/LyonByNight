@@ -1,8 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getGuide } from "@/lib/data/guide";
 import { latestSource } from "@/lib/guide/line";
-
-const SITE = "https://lyon-inky.vercel.app";
+import { SITE } from "@/lib/site";
 
 /** The pages that say something to a search engine, with the weight of each. */
 const PAGES = [
