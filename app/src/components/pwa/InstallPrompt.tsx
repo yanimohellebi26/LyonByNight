@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useTranslations } from "next-intl";
 import { X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { MAIN_BUTTON } from "@/components/ui/main-button";
 import { usePWA } from "@/hooks/usePWA";
 
 /** Offers to install the site, once, 15 s after opening and only where it can be installed. */
@@ -39,9 +39,9 @@ export function InstallPrompt() {
       <p className="pr-8 font-semibold">{t("install_title")}</p>
       <p className="mt-1 text-[0.95rem]">{isIOS ? t("ios_instructions") : t("install_description")}</p>
       {!isIOS && (
-        <Button className="mt-3" onClick={promptInstall}>
+        <button type="button" className={`mt-3 ${MAIN_BUTTON}`} onClick={promptInstall}>
           {t("install_button")}
-        </Button>
+        </button>
       )}
     </div>
   );

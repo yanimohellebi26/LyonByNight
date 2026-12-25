@@ -163,8 +163,12 @@ test("the pages of accounts and groups lead elsewhere, and nothing links to them
     ["/fr/profil", "/fr"],
     ["/auth/visiteur", "/fr"],
   ]) {
+    // The language of the page before is kept in a cookie, which "/auth" would follow.
+    await page.context().clearCookies();
     await page.goto(from);
     expect(new URL(page.url()).pathname, from).toBe(to);
+    // Nothing the page still asks for may write that cookie again.
+    await page.goto("about:blank");
   }
   for (const path of ["/api/groups", "/api/user-events"]) expect((await request.get(path)).status(), path).toBe(404);
   for (const path of ["/fr", "/fr/sortie", "/fr/mes-sorties", "/fr/evenements", "/sitemap.xml"]) {

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CalendarPlus } from "lucide-react";
-import { Button, buttonVariants } from "@/components/ui/button";
 import { googleUrl, outlookUrl, type CalendarEntry } from "@/lib/calendar/ics";
 import { eventEntry, isCityName } from "@/lib/sorties/calendrier";
 import type { SortieLieu } from "@/lib/sorties/types";
@@ -13,11 +12,11 @@ interface CalendarLinksProps {
   readonly entry: CalendarEntry;
   /** Address of the .ics file */
   readonly file: string;
-  readonly className?: string;
+  readonly className: string;
 }
 
 /** The three ways into a calendar: Google and Outlook by a link, Apple and the others by a file. */
-export function CalendarLinks({ entry, file, className = "" }: CalendarLinksProps) {
+export function CalendarLinks({ entry, file, className }: CalendarLinksProps) {
   const t = useTranslations("calendar");
   const links = [
     { label: "Google Agenda", href: googleUrl(entry), away: true },
@@ -31,7 +30,7 @@ export function CalendarLinks({ entry, file, className = "" }: CalendarLinksProp
           key={label}
           href={href}
           {...(away && { target: "_blank", rel: "noopener noreferrer" })}
-          className={className || buttonVariants({ variant: "outline", size: "lg" })}
+          className={className}
         >
           {label}
         </a>
@@ -95,10 +94,15 @@ export function AddToCalendar({ event, lieu, compact = false }: AddToCalendarPro
           <CalendarPlus className="size-5" aria-hidden="true" />
         </button>
       ) : (
-        <Button size="lg" aria-expanded={open} onClick={() => setOpen(!open)} className="w-full">
-          <CalendarPlus aria-hidden="true" />
+        <button
+          type="button"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-sm bg-primary px-6 text-lg font-semibold text-primary-foreground"
+        >
+          <CalendarPlus className="size-4" aria-hidden="true" />
           {t("add")}
-        </Button>
+        </button>
       )}
       {open && (
         <div

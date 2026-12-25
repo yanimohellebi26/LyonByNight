@@ -10,6 +10,7 @@ import { AskBox } from "@/components/home/AskBox";
 import { DistrictPhotos } from "@/components/home/DistrictPhotos";
 import { LyonPlan } from "@/components/home/LyonPlan";
 import { JsonLd } from "@/components/shared/JsonLd";
+import { PageMessages } from "@/i18n/PageMessages";
 import { Link } from "@/i18n/navigation";
 import { addDays, longDay, parisToday } from "@/lib/calendar/paris";
 import { getEvents } from "@/lib/data/events";
@@ -242,7 +243,9 @@ export default async function HomePage() {
                 : longDay(date, locale, today)}
           </h2>
           {events.length > 0 ? (
-            <Agenda events={events} today={today} showDates={false} />
+            <PageMessages names={["events", "agenda", "calendar"]}>
+              <Agenda events={events} today={today} showDates={false} />
+            </PageMessages>
           ) : (
             <p className="border-t py-4">{t("no_event_today")}</p>
           )}

@@ -6,7 +6,8 @@ import { streamAnswer } from "@/lib/chat/answer";
 import { fallbackFor, refsOf } from "@/lib/chat/fallback";
 import { getChatModels } from "@/lib/chat/models";
 import { languageOf, systemPrompt } from "@/lib/chat/prompt";
-import { clientIp, createRateLimiter, dailyMax, isDaily } from "@/lib/chat/rate-limit";
+import { underDailyCap } from "@/lib/chat/daily-cap";
+import { clientIp, createRateLimiter, dailyMax, isDaily, perDay } from "@/lib/chat/rate-limit";
 
 export const maxDuration = 30;
 
@@ -16,8 +17,9 @@ const HISTORY_SENT = 10;
 const MAX_USER_CHARS = 500;
 const MAX_ASSISTANT_CHARS = 2000;
 
-/** Questions a day on one instance, all visitors together: CHAT_MAX_PAR_JOUR changes it */
-const limiter = createRateLimiter(undefined, dailyMax(process.env.CHAT_MAX_PAR_JOUR, 150));
+/** Questions a day, all visitors together: CHAT_MAX_PAR_JOUR changes it */
+const MAX_A_DAY = dailyMax(process.env.CHAT_MAX_PAR_JOUR, 150);
+const limiter = createRateLimiter(undefined, perDay(MAX_A_DAY));
 
 /** Text of a message, cut to a maximum length; empty for anything malformed */
 function textOf(msg: UIMessage, maxChars: number): string {
@@ -76,6 +78,7 @@ export async function POST(req: Request) {
 
   const wait = limiter.hit(clientIp(req.headers));
   if (wait > 0) return fail(isDaily(wait) ? "daily_limit" : "rate_limited", 429, { "Retry-After": String(wait) });
+  if (!(await underDailyCap("chat", MAX_A_DAY))) return fail("daily_limit", 429, { "Retry-After": "7200" });
 
   try {
     // All the user's messages: "et dans le 7e ?" only makes sense with the previous ones

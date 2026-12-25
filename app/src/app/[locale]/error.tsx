@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
-import { Button } from "@/components/ui/button";
+import { MAIN_BUTTON } from "@/components/ui/main-button";
 
 interface ErrorPageProps {
   readonly error: Error & { digest?: string };
@@ -24,7 +24,9 @@ export default function ErrorPage({ error, reset }: ErrorPageProps) {
           {t("description")}
         </p>
       </div>
-      <Button onClick={reset}>{t("retry")}</Button>
+      <button type="button" onClick={reset} className={MAIN_BUTTON}>
+        {t("retry")}
+      </button>
     </div>
   );
 }

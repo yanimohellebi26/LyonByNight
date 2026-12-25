@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
-import { NuqsAdapter } from "nuqs/adapters/next/app";
+import { EVERYWHERE, pick } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -42,8 +42,7 @@ export default async function LocaleLayout({
     notFound();
   }
 
-  // The names of the lists by kind are only read on the server.
-  const messages = { ...(await import(`../../../messages/${locale}.json`)).default, listing: undefined };
+  const messages = pick(await getMessages(), EVERYWHERE);
   const t = await getTranslations("common");
 
   return (
@@ -62,7 +61,6 @@ export default async function LocaleLayout({
         className="font-sans antialiased bg-background text-foreground"
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <NuqsAdapter>
           <ChatProvider>
             <ThemeSync />
             <a
@@ -80,7 +78,6 @@ export default async function LocaleLayout({
             <KeepFavorites />
             <InstallPrompt />
           </ChatProvider>
-          </NuqsAdapter>
         </NextIntlClientProvider>
       </body>
     </html>

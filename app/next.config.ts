@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 import createNextIntlPlugin from "next-intl/plugin";
 
-const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+const withNextIntl = createNextIntlPlugin({
+  requestConfig: "./src/i18n/request.ts",
+  // The texts are parsed by the build: the browser does not receive the parser.
+  experimental: { messages: { path: "./messages", format: "json", locales: ["fr", "en"], precompile: true } },
+});
 
 const nextConfig: NextConfig = {
   // The repository has a second lockfile, for the scripts: the site is this folder only.
@@ -44,6 +48,13 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "s-maxage=60, stale-while-revalidate=300" },
         ],
       },
+      // Pages alike for everyone, kept a few minutes by Vercel's network, so that few visitors wait for a server
+      // to start. What is open at this minute is worked out in the browser. Left out: /ce-soir, the agenda, the
+      // map and the explorer, which depend on the hour, and the outings, which are private.
+      ...["", "/visiter", "/rencontrer", "/photos", "/mentions-legales", "/guide/:path*", "/lieu/:slug"].map((page) => ({
+        source: `/:locale(fr|en)${page}`,
+        headers: [{ key: "Vercel-CDN-Cache-Control", value: "s-maxage=300, stale-while-revalidate=1800" }],
+      })),
       // Outings are private to whoever holds the link: never in a shared cache.
       {
         source: "/api/sorties/:path*",

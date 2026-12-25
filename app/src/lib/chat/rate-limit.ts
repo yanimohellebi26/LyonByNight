@@ -3,8 +3,8 @@
  *
  * Counters live in the memory of one server instance: they reset on a new
  * deployment and are not shared between instances. That stops one visitor or
- * a simple script from running up the bill; it is not a hard budget. That one
- * is set outside: a rule of the Vercel firewall and a quota of the provider.
+ * a simple script from running up the bill. The cap that all the instances
+ * share is in daily-cap.ts.
  */
 interface Rule {
   readonly max: number;
@@ -19,11 +19,12 @@ const PER_IP: readonly Rule[] = [
   { max: 60, windowMs: DAY },
 ];
 
-/** All visitors together, a day, on one instance: an environment variable can change the default, 0 closes. */
-export function dailyMax(value: string | undefined, byDefault: number): readonly Rule[] {
-  const max = /^\d+$/.test(value?.trim() ?? "") ? Number(value) : byDefault;
-  return [{ max, windowMs: DAY }];
-}
+/** Calls a day, all visitors together: an environment variable can change the default, 0 closes. */
+export const dailyMax = (value: string | undefined, byDefault: number): number =>
+  /^\d+$/.test(value?.trim() ?? "") ? Number(value) : byDefault;
+
+/** That number on one instance. */
+export const perDay = (max: number): readonly Rule[] => [{ max, windowMs: DAY }];
 
 /** A wait of hours comes from a limit of the day, not from questions asked too fast. */
 export const isDaily = (wait: number): boolean => wait > 3600;

@@ -106,7 +106,7 @@ npm ci
 npm run dev                  # http://localhost:3000
 ```
 
-Pour l'assistant, copier `app/.env.example` vers `app/.env.local` et y mettre une clé Vertex AI ou OpenAI. Chaque variable y est expliquée. `SORTIES_STOCKAGE=memoire` permet d'essayer les sorties sans base ; en ligne, elles demandent Supabase et les migrations de `supabase/migrations/`, lancées dans l'ordre. Lire l'en-tête de `013_fin_des_comptes.sql` avant de la lancer : elle supprime les anciens comptes.
+Pour l'assistant, copier `app/.env.example` vers `app/.env.local` et y mettre une clé Vertex AI ou OpenAI. Chaque variable y est expliquée. `SORTIES_STOCKAGE=memoire` permet d'essayer les sorties sans base ; en ligne, elles demandent Supabase et les migrations de `supabase/migrations/`, lancées dans l'ordre. Lire l'en-tête de `013_fin_des_comptes.sql` avant de la lancer : elle supprime les anciens comptes. `014_plafond_appels.sql`, qui compte les appels payants de tous les serveurs ensemble, peut être lancée sans elle.
 
 ```bash
 npm ci --prefix ..           # une fois : les tests des scripts de collecte
