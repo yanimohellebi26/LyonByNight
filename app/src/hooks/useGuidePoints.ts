@@ -8,11 +8,14 @@ import type { LieuPoint } from "@/types/guide";
 export function useGuidePoints(query: string | null): {
   readonly points: readonly LieuPoint[];
   readonly failed: boolean;
+  /** An answer has come, possibly empty. */
+  readonly loaded: boolean;
 } {
-  const [state, setState] = useState<{ readonly points: readonly LieuPoint[]; readonly failed: boolean }>({
-    points: [],
-    failed: false,
-  });
+  const [state, setState] = useState<{
+    readonly points: readonly LieuPoint[];
+    readonly failed: boolean;
+    readonly loaded: boolean;
+  }>({ points: [], failed: false, loaded: false });
 
   useEffect(() => {
     if (query === null) return;
@@ -21,10 +24,10 @@ export function useGuidePoints(query: string | null): {
       .then((r) => r.json())
       .then((json) => {
         if (!json.success) throw new Error("api");
-        setState({ points: (json.data as PackedPoint[]).map(unpackPoint), failed: false });
+        setState({ points: (json.data as PackedPoint[]).map(unpackPoint), failed: false, loaded: true });
       })
       .catch(() => {
-        if (!controller.signal.aborted) setState({ points: [], failed: true });
+        if (!controller.signal.aborted) setState({ points: [], failed: true, loaded: false });
       });
     return () => controller.abort();
   }, [query]);

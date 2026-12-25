@@ -20,6 +20,8 @@ interface PlaceTileProps {
   readonly active?: boolean;
   readonly onActive?: (id: string | null) => void;
   readonly sizes?: string;
+  /** The first picture of the page: asked for at once. */
+  readonly priority?: boolean;
   /** Said in place of the opening state, on nights when ordinary hours may not hold. */
   readonly state?: React.ReactNode;
 }
@@ -36,6 +38,7 @@ export function PlaceTile({
   active,
   onActive,
   sizes = "(min-width: 1280px) 22rem, (min-width: 640px) 45vw, 92vw",
+  priority,
   state,
 }: PlaceTileProps) {
   const t = useTranslations("guide");
@@ -60,7 +63,7 @@ export function PlaceTile({
         active ? "ring-2 ring-primary" : "ring-border"
       }`}
     >
-      <PlacePicture photo={lieu.photo} univers={lieu.univers} sizes={sizes} className={`w-full ${lieu.photo ? "aspect-[3/2]" : "h-28"}`} />
+      <PlacePicture photo={lieu.photo} univers={lieu.univers} sizes={sizes} priority={priority} className={`w-full ${lieu.photo ? "aspect-[3/2]" : "h-28"}`} />
       {(onToggleFavorite || onCompare) && (
         <span className="absolute right-2.5 top-2.5 z-10 flex gap-2">
           {onCompare && (

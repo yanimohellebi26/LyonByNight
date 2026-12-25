@@ -8,7 +8,7 @@ import { useTranslations } from "next-intl";
 import { PlaceSymbol } from "@/components/guide/PlaceSymbol";
 import { useStreetStyle } from "@/hooks/useStreetStyle";
 import { circle, clusterIndex, type Around, type Bounds } from "@/lib/map/clusters";
-import { quarterMarks } from "@/lib/map/quarters";
+import { countQuarters, quarterMarks, type QuarterCounts } from "@/lib/map/quarters";
 import { still } from "@/lib/map/streets";
 import type { LieuPoint } from "@/types/guide";
 import { DrawnMap } from "./DrawnMap";
@@ -24,6 +24,8 @@ const SIGNAL = { light: "#C4124A", dark: "#FF7FA3" } as const;
 
 interface MapViewProps {
   readonly places: readonly LieuPoint[];
+  /** The places of each quarter, given until `places` are there. */
+  readonly quarters?: QuarterCounts;
   /** Picked for a route, in order. */
   readonly chosen: readonly LieuPoint[];
   readonly selected: LieuPoint | null;
@@ -37,7 +39,7 @@ interface MapViewProps {
 
 /** Every place on the streets of Lyon, grouped where they would overlap. */
 export function MapView(props: MapViewProps) {
-  const { places, chosen, selected, onSelect, activeId, around, district, className = "" } = props;
+  const { places, quarters: given, chosen, selected, onSelect, activeId, around, district, className = "" } = props;
   const t = useTranslations("map");
   const { style, theme, failed, fail } = useStreetStyle();
   const mapRef = useRef<MapRef>(null);
@@ -47,7 +49,8 @@ export function MapView(props: MapViewProps) {
   const index = useMemo(() => clusterIndex(places), [places]);
   const wide = view !== null && view.zoom < QUARTER_ZOOM;
   const marks = useMemo(() => (view && !wide ? index.marks(view.zoom, view.bounds) : []), [index, view, wide]);
-  const quarters = useMemo(() => (view && wide ? quarterMarks(places, view.zoom) : []), [places, view, wide]);
+  const counts = useMemo(() => given ?? countQuarters(places), [given, places]);
+  const quarters = useMemo(() => (view && wide ? quarterMarks(counts, view.zoom) : []), [counts, view, wide]);
   const named = view !== null && view.zoom >= NAME_ZOOM;
   const pointed = places.find((p) => p.id === activeId) ?? null;
   // Shown even when the map has it inside a group

@@ -1,5 +1,4 @@
 import type { Coordonnees } from "@/types";
-import type { LieuPoint } from "@/types/guide";
 
 export interface Quarter extends Coordonnees {
   readonly id: string;
@@ -65,18 +64,26 @@ function pixel({ lat, lng }: Coordonnees, zoom: number) {
 const LABEL_HEIGHT = 34;
 const labelWidth = (nom: string) => nom.length * 7.2 + 58;
 
+/** Places by id of quarter. */
+export type QuarterCounts = Readonly<Record<string, number>>;
+
+export function countQuarters(places: readonly { readonly coordonnees: Coordonnees }[]): QuarterCounts {
+  const counts: Record<string, number> = {};
+  for (const { coordonnees } of places) {
+    const { id } = quarterOf(coordonnees);
+    counts[id] = (counts[id] ?? 0) + 1;
+  }
+  return counts;
+}
+
 /**
  * One label per quarter with its number of places. Where two labels would
  * overlap, the smaller quarter is counted with its bigger neighbour: no place is lost.
  */
-export function quarterMarks(places: readonly LieuPoint[], zoom: number): QuarterMark[] {
-  const counts = new Map<Quarter, number>();
-  for (const { coordonnees } of places) {
-    const q = quarterOf(coordonnees);
-    counts.set(q, (counts.get(q) ?? 0) + 1);
-  }
+export function quarterMarks(counts: QuarterCounts, zoom: number): QuarterMark[] {
   const shown: { quarter: Quarter; count: number; x: number; y: number }[] = [];
-  for (const [quarter, count] of [...counts].sort((a, b) => b[1] - a[1])) {
+  const filled = QUARTERS.flatMap((quarter) => (counts[quarter.id] ? [{ quarter, count: counts[quarter.id] }] : []));
+  for (const { quarter, count } of filled.sort((a, b) => b.count - a.count)) {
     const at = pixel(quarter, zoom);
     const near = shown.find(
       (s) =>

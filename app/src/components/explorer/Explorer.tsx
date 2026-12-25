@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Heart, Map as MapIcon, Search } from "lucide-react";
 import { Link } from "@/i18n/navigation";
@@ -12,25 +12,21 @@ import { useCompare } from "@/hooks/useCompare";
 import { useDebounce } from "@/hooks/useDebounce";
 import { useFavorites } from "@/hooks/useFavorites";
 import { useGuideFilters } from "@/hooks/useGuideFilters";
-import type { GuideResults, Sort } from "@/lib/guide/filters";
-import type { LieuListe } from "@/types/guide";
+import type { GuideAnswer } from "@/lib/guide/answer";
+import type { Sort } from "@/lib/guide/filters";
+import { PAGE_SIZE } from "@/lib/guide/page-size";
 
-const PAGE_SIZE = 24;
-
-interface Answer {
-  readonly data: readonly LieuListe[];
-  readonly meta: Omit<GuideResults, "lieux"> & {
-    readonly total: number;
-    readonly pages: number;
-    readonly ferie: boolean;
-    readonly veille: boolean;
-    readonly guides: boolean;
-  };
+interface ExplorerProps {
+  /** The list for the address as it was asked for; null when only the browser knows it (the favourites). */
+  readonly first: GuideAnswer | null;
+  /** Below the list */
+  readonly children?: React.ReactNode;
 }
 
+const PAGE_LINK = "flex min-h-11 items-center rounded-full border border-input px-4 font-semibold";
 const FIELD = "h-11 rounded-full border border-input bg-card px-4 text-base";
 
-export default function ExplorerPage() {
+export function Explorer({ first, children }: ExplorerProps) {
   const t = useTranslations("guide");
   const tNav = useTranslations("nav");
   const tCommon = useTranslations("common");
@@ -40,8 +36,8 @@ export default function ExplorerPage() {
   const { compareIds, addToCompare, removeFromCompare, isInCompare, clearCompare } = useCompare();
   const { toggleFavorite, isFavorite, favoriteIds, isHydrated } = useFavorites();
 
-  const [answer, setAnswer] = useState<Answer | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [answer, setAnswer] = useState<GuideAnswer | null>(first);
+  const [loading, setLoading] = useState(first === null);
   const [error, setError] = useState(false);
   const [retries, setRetries] = useState(0);
   const [searchInput, setSearchInput] = useState(params.q ?? "");
@@ -66,7 +62,12 @@ export default function ExplorerPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [debouncedSearch]);
 
+  const drawn = useRef(first ? listQuery : null);
   useEffect(() => {
+    // The first list came with the page.
+    const known = drawn.current === listQuery && !onlyFavorites;
+    drawn.current = null;
+    if (known) return;
     if (onlyFavorites && ids === null) return;
     const controller = new AbortController();
 
@@ -79,7 +80,7 @@ export default function ExplorerPage() {
       try {
         const json = await (await fetch(`/api/guide?${search}`, { signal: controller.signal })).json();
         if (!json.success) throw new Error("api");
-        setAnswer(json as Answer);
+        setAnswer(json as GuideAnswer);
         setLoading(false);
       } catch {
         if (controller.signal.aborted) return;
@@ -101,6 +102,12 @@ export default function ExplorerPage() {
   const goTo = (next: number) => {
     set({ page: next > 1 ? String(next) : null });
     window.scrollTo({ top: 0 });
+  };
+  const pageHref = (target: number) => {
+    const search = new URLSearchParams(query(["page"]));
+    if (onlyFavorites) search.set("favoris", "1");
+    if (target > 1) search.set("page", String(target));
+    return `/explorer${search.size > 0 ? `?${search}` : ""}`;
   };
   const reset = () => {
     clear();
@@ -233,6 +240,7 @@ export default function ExplorerPage() {
                     isFavorite={isHydrated && isFavorite(lieu.id)}
                     active={activeId === lieu.id}
                     onActive={setActiveId}
+                    priority={i === 0}
                   />
                 </Fragment>
               ))}
@@ -245,17 +253,27 @@ export default function ExplorerPage() {
                     ["previous", page - 1, page <= 1],
                     ["next", page + 1, page >= meta.pages],
                   ] as const
-                ).map(([key, target, disabled]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    disabled={disabled}
-                    onClick={() => goTo(target)}
-                    className="min-h-11 rounded-full border border-input px-4 font-semibold hover:bg-secondary disabled:opacity-40"
-                  >
-                    {t(key)}
-                  </button>
-                ))}
+                ).map(([key, target, disabled]) =>
+                  disabled ? (
+                    <span key={key} aria-hidden="true" className={`${PAGE_LINK} opacity-40`}>
+                      {t(key)}
+                    </span>
+                  ) : (
+                    <Link
+                      key={key}
+                      href={pageHref(target)}
+                      prefetch={false}
+                      onClick={(e) => {
+                        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+                        e.preventDefault();
+                        goTo(target);
+                      }}
+                      className={`${PAGE_LINK} hover:bg-secondary`}
+                    >
+                      {t(key)}
+                    </Link>
+                  ),
+                )}
                 <p className="text-muted-foreground">
                   {t("showing_range", {
                     from: (page - 1) * PAGE_SIZE + 1,
@@ -267,6 +285,7 @@ export default function ExplorerPage() {
             )}
           </>
         )}
+        {children}
       </div>
 
       <NightPanel
