@@ -1689,19 +1689,6 @@
   "alt_en": "Villa Berliet, Lyon",
   "origine": "commons"
  },
- "villa-lumiere": {
-  "fichier": "/images/lieux/villa-lumiere.webp",
-  "largeur": 1200,
-  "hauteur": 800,
-  "titre": "Villa des Frères Lumière",
-  "auteur": "Mirej",
-  "licence": "CC BY-SA 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "source": "https://commons.wikimedia.org/wiki/File:Villa_des_Fr%C3%A8res_Lumi%C3%A8re.jpg",
-  "alt_fr": "Villa Lumière, à Lyon",
-  "alt_en": "Villa Lumière, Lyon",
-  "origine": "commons"
- },
  "musee-d-art-religieux-de-fourviere": {
   "fichier": "/images/lieux/musee-d-art-religieux-de-fourviere.webp",
   "largeur": 1200,

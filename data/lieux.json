@@ -8247,7 +8247,8 @@
   "type": "club",
   "genres": [
    "club",
-   "pub"
+   "pub",
+   "concert"
   ],
   "adresse": "12 Rue Du Griffon, 69001 Lyon 1er Arrondissement",
   "arrondissement": "1er",
@@ -8265,7 +8266,11 @@
   "acces_fauteuil": null,
   "quartier": null,
   "description": null,
-  "ambiance": [],
+  "ambiance": [
+   "ruin pub",
+   "DJ sets",
+   "concerts"
+  ],
   "terrasse": false,
   "wifi": null,
   "manger": null,
@@ -8283,7 +8288,13 @@
    "musique",
    "prix"
   ],
-  "guides": [],
+  "guides": [
+   {
+    "nom": "Paris Zigzag",
+    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
+    "date": "2026-05"
+   }
+  ],
   "sources": [
    {
     "nom": "OpenStreetMap",
@@ -43190,59 +43201,6 @@
     "nom": "Le Bonbon Lyon",
     "url": "https://www.lebonbon.fr/lyon/bars-a-vins/bibliotheque-lyon-nouveau-bar-a-vin-cache-2500-livres/",
     "date": "2026-07"
-   }
-  ],
-  "sources": [],
-  "date_maj": null,
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
-  "id": "osm-le-flan",
-  "nom": "Le Flan'",
-  "slug": "le-flan",
-  "type": "bar",
-  "genres": [
-   "pub",
-   "concert"
-  ],
-  "adresse": "12 Rue du Griffon, 69001 Lyon",
-  "arrondissement": "1er",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.768667,
-   "lng": 4.836236
-  },
-  "horaires_osm": null,
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Flan%27+12+Rue+du+Griffon%2C+69001+Lyon",
-  "acces_fauteuil": null,
-  "quartier": null,
-  "description": null,
-  "ambiance": [
-   "ruin pub",
-   "DJ sets",
-   "concerts"
-  ],
-  "terrasse": null,
-  "wifi": null,
-  "manger": null,
-  "cuisine": [],
-  "happy_hours_osm": null,
-  "prix": {
-   "pinte": null,
-   "cocktail": null
-  },
-  "musique": [],
-  "non_verifie": [],
-  "guides": [
-   {
-    "nom": "Paris Zigzag",
-    "url": "https://www.pariszigzag.fr/top-redac/top-meilleurs-bars-lyon/",
-    "date": "2026-05"
    }
   ],
   "sources": [],

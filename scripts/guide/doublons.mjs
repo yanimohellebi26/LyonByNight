@@ -55,6 +55,13 @@ export const MEME_LIEU = [
   ["node-6126712437", "apidae-l-antiquaille-eccly"], // L'Antiquaille
   ["apidae-sitraPCU743047", "apidae-lugdunum-musee"], // Lugdunum, le musée (les théâtres ont leur fiche)
   ["node-3139833299", "apidae-SITRA2_LOI_586455"], // Megazone Lyon 6
+  ["node-14011479693", "node-1722048772"], // UGC Confluence
+  ["apidae-sitraLOI116224", "node-4428037589", "way-1072616291"], // UGC Part-Dieu
+  ["way-444795112", "apidae-sitraPCU117226"], // Jardin botanique
+  ["apidae-parc-blandan", "way-293179334"], // Parc Blandan
+  ["apidae-la-longue-traboule-54-rue-saint-jean-27-rue-du-b-uf", "relation-7850835"], // La Longue Traboule
+  ["l2-flanruinpub", "osm-le-flan"], // Le Flan'
+  ["apidae-sitraPCU117118", "apidae-sitraPCU892970"], // Le Musée Lumière est dans la villa
 ];
 
 /** Deux lieux voisins que la règle confondrait. */

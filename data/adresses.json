@@ -387,82 +387,6 @@
   "horaires_source": null
  },
  {
-  "id": "relation-7850835",
-  "nom": "Traboule \"La longue traboule\"",
-  "slug": "traboule-la-longue-traboule",
-  "univers": "patrimoine",
-  "genre": "traboule",
-  "adresse": "56 Rue Saint Jean, 69005 Lyon",
-  "arrondissement": "5e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.76216,
-   "lng": 4.826972
-  },
-  "horaires_osm": "Mo-Su 07:00-19:00",
-  "horaires_texte": "Ouvert toute l'année, tous les jours, de 7h à 19h (20h l'été)",
-  "site_web": null,
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Traboule+%22La+longue+traboule%22+56+Rue+Saint+Jean%2C+69005+Lyon",
-  "acces_fauteuil": null,
-  "description": "Cette traboule est la plus longue du Vieux Lyon, d'où son nom.",
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": "Q3259169",
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/relation/7850835",
-    "date": null
-   },
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-11-09"
-   }
-  ],
-  "date_maj": "2026-11-09",
-  "ouvertures": [
-   [
-    420,
-    1140
-   ],
-   [
-    1860,
-    2580
-   ],
-   [
-    3300,
-    4020
-   ],
-   [
-    4740,
-    5460
-   ],
-   [
-    6180,
-    6900
-   ],
-   [
-    7620,
-    8340
-   ],
-   [
-    9060,
-    9780
-   ]
-  ],
-  "horaires_source": {
-   "nom": "ONLYLYON Tourisme",
-   "url": "https://data.grandlyon.com",
-   "date": "2026-11-09",
-   "lu_le": "2026-12-24"
-  }
- },
- {
   "id": "way-125783215",
   "nom": "Le Palais de Bondy",
   "slug": "le-palais-de-bondy",
@@ -1258,7 +1182,7 @@
  },
  {
   "id": "apidae-sitraPCU117118",
-  "nom": "Musée Lumière",
+  "nom": "Musée Lumière (Villa Lumière)",
   "slug": "musee-lumiere",
   "univers": "culture",
   "genre": "musee",
@@ -1274,7 +1198,7 @@
   "site_web": "http://www.institut-lumiere.org",
   "instagram": "https://www.instagram.com/institut.lumiere/",
   "telephone": "04 78 78 18 95",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+Lumi%C3%A8re+25+rue+du+Premier-Film%2C+69008+Lyon",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Mus%C3%A9e+Lumi%C3%A8re+(Villa+Lumi%C3%A8re)+25+rue+du+Premier-Film%2C+69008+Lyon",
   "acces_fauteuil": null,
   "description": "Dédié au Cinématographe et à l’histoire de la famille Lumière, le Musée Lumière revient sur les différentes créations techniques de Louis et Auguste Lumière.",
   "gratuit": false,
@@ -4933,73 +4857,6 @@
   "date_maj": "2026-11-06",
   "ouvertures": null,
   "horaires_source": null
- },
- {
-  "id": "apidae-sitraPCU892970",
-  "nom": "Villa Lumière",
-  "slug": "villa-lumiere",
-  "univers": "patrimoine",
-  "genre": "monument",
-  "adresse": "25 rue du 1er Film, 69008 Lyon",
-  "arrondissement": "8e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.744945,
-   "lng": 4.870533
-  },
-  "horaires_osm": "Tu-Su 10:00-18:30",
-  "horaires_texte": "Toute l'année : ouvert tous les jours de 10h à 18h30 sauf les lundis.",
-  "site_web": "http://www.institut-lumiere.org",
-  "instagram": null,
-  "telephone": "04 78 78 18 95",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Villa+Lumi%C3%A8re+25+rue+du+1er+Film%2C+69008+Lyon",
-  "acces_fauteuil": null,
-  "description": "Maison de la famille Lumière construite entre 1899 et 1902 dans le style Art nouveau. Cette maison abrite aujourd'hui le Musée Lumière dédié à l'invention du cinéma.",
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-11-10"
-   }
-  ],
-  "date_maj": "2026-11-10",
-  "ouvertures": [
-   [
-    2040,
-    2550
-   ],
-   [
-    3480,
-    3990
-   ],
-   [
-    4920,
-    5430
-   ],
-   [
-    6360,
-    6870
-   ],
-   [
-    7800,
-    8310
-   ],
-   [
-    9240,
-    9750
-   ]
-  ],
-  "horaires_source": {
-   "nom": "ONLYLYON Tourisme",
-   "url": "https://data.grandlyon.com",
-   "date": "2026-11-10",
-   "lu_le": "2026-12-24"
-  }
  },
  {
   "id": "apidae-SITRA2_PCU_5320691",
@@ -8879,7 +8736,7 @@
  },
  {
   "id": "node-14011479693",
-  "nom": "UGC Confluence",
+  "nom": "UGC Ciné Cité Confluence",
   "slug": "ugc-confluence",
   "univers": "culture",
   "genre": "cinema",
@@ -8887,37 +8744,40 @@
   "arrondissement": "2e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.74115,
-   "lng": 4.817274
+   "lat": 45.740459,
+   "lng": 4.818178
   },
   "horaires_osm": "Mo-Su 10:30-00:30",
   "horaires_texte": null,
-  "site_web": "https://www.lunicco.fr/point-de-vente/confluence",
+  "site_web": "https://www.ugc.fr/cinema.html?id=36",
   "instagram": "https://www.instagram.com/ugc_lyon/",
-  "telephone": "+33689796951",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+Confluence+112+cours+Charlemagne%2C+69002+Lyon",
-  "acces_fauteuil": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+Cin%C3%A9+Cit%C3%A9+Confluence+112+cours+Charlemagne%2C+69002+Lyon",
+  "acces_fauteuil": true,
   "description": "Amateur(s) de films sur grand écran ? Nous vous proposons les derniers films à l'affiche, en VOST ou en français, dans 14 salles associant technologie et confort.",
   "gratuit": null,
   "tarif_min": 9.9,
   "tarif_max": 9.9,
-  "cuisine": [
-   "italian"
-  ],
-  "wikidata": null,
+  "cuisine": [],
+  "wikidata": "Q42295028",
   "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/14011479693",
-    "date": null
-   },
    {
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2026-12-09"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/1722048772",
+    "date": "2024-09-20"
+   },
+   {
+    "nom": "ugc.fr",
+    "url": "https://www.ugc.fr/cinema.html?id=36",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2026-12-09",
+  "date_maj": "2026-12-25",
   "ouvertures": [
    [
     0,
@@ -8953,10 +8813,10 @@
    ]
   ],
   "horaires_source": {
-   "nom": "ONLYLYON Tourisme",
-   "url": "https://data.grandlyon.com",
-   "date": "2026-12-09",
-   "lu_le": "2026-12-24"
+   "nom": "ugc.fr",
+   "url": "https://www.ugc.fr/cinema.html?id=36",
+   "date": "2026-12-25",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -9123,77 +8983,92 @@
  },
  {
   "id": "apidae-sitraLOI116224",
-  "nom": "UGC Part-Dieu",
+  "nom": "UGC Ciné Cité Part-Dieu",
   "slug": "ugc-part-dieu",
   "univers": "culture",
   "genre": "cinema",
-  "adresse": "Centre Commercial Part-Dieu, niveaux 2 et 4, 69003 Lyon",
+  "adresse": "Centre commercial Westfield La Part-Dieu, niveau 3, 17 rue du Docteur Bouchut, 69003 Lyon",
   "arrondissement": "3e",
   "commune": "Lyon",
   "coordonnees": {
-   "lat": 45.760098,
-   "lng": 4.8563
+   "lat": 45.762009,
+   "lng": 4.854615
   },
-  "horaires_osm": "Mo,Th-Su 10:45-00:30; Tu 10:45-24:00; We 00:00-00:30,10:45-00:30",
-  "horaires_texte": "Du 01/01/2026 au 31/12/2027, le lundi, jeudi, vendredi et les week-ends de 10h45 à 0h30. Le mardi de 10h45 à 23h59. Le mercredi de 0h à 0h30 et de 10h45 à 0h30.",
-  "site_web": "https://www.ugc.fr/cinema.html?id=36",
+  "horaires_osm": "Mo-Su 10:30-00:30",
+  "horaires_texte": null,
+  "site_web": "https://www.ugc.fr/cinema.html?id=58",
   "instagram": "https://www.instagram.com/ugc_lyon/",
   "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+Part-Dieu+Centre+Commercial+Part-Dieu%2C+niveaux+2+et+4%2C+69003+Lyon",
-  "acces_fauteuil": null,
-  "description": "Dans le Centre Commercial de la Part-Dieu. Niveau 2 : 6 salles, niveau 4 : 18 salles. Retransmet en direct des opéras et ballets ayant lieu dans de grandes salles internationales",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+Cin%C3%A9+Cit%C3%A9+Part-Dieu+Centre+commercial+Westfield+La+Part-Dieu%2C+niveau+3%2C+17+rue+du+Docteur+Bouchut%2C+69003+Lyon",
+  "acces_fauteuil": true,
+  "description": null,
   "gratuit": null,
   "tarif_min": 9.9,
   "tarif_max": 9.9,
   "cuisine": [],
-  "wikidata": null,
+  "wikidata": "Q97290685",
   "sources": [
    {
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2026-12-09"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/4428037589",
+    "date": null
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/1072616291",
+    "date": null
+   },
+   {
+    "nom": "ugc.fr",
+    "url": "https://www.ugc.fr/cinema.html?id=58",
+    "date": "2026-12-25"
    }
   ],
-  "date_maj": "2026-12-09",
+  "date_maj": "2026-12-25",
   "ouvertures": [
    [
     0,
     30
    ],
    [
-    645,
-    1440
+    630,
+    1470
    ],
    [
-    2085,
+    2070,
     2910
    ],
    [
-    3525,
+    3510,
     4350
    ],
    [
-    4965,
+    4950,
     5790
    ],
    [
-    6405,
+    6390,
     7230
    ],
    [
-    7845,
+    7830,
     8670
    ],
    [
-    9285,
+    9270,
     10080
    ]
   ],
   "horaires_source": {
-   "nom": "ONLYLYON Tourisme",
-   "url": "https://data.grandlyon.com",
-   "date": "2026-12-09",
-   "lu_le": "2026-12-24"
+   "nom": "ugc.fr",
+   "url": "https://www.ugc.fr/cinema.html?id=58",
+   "date": "2026-12-25",
+   "lu_le": "2026-12-25"
   }
  },
  {
@@ -12784,43 +12659,6 @@
    }
   ],
   "date_maj": "2026-11-10",
-  "ouvertures": null,
-  "horaires_source": null
- },
- {
-  "id": "apidae-sitraPCU117226",
-  "nom": "Le Jardin botanique du Parc de la Tête d'Or",
-  "slug": "le-jardin-botanique-du-parc-de-la-tete-d-or",
-  "univers": "nature",
-  "genre": "parc",
-  "adresse": "Parc de la tête d'or, 69006 Lyon",
-  "arrondissement": "6e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.772962,
-   "lng": 4.856504
-  },
-  "horaires_osm": null,
-  "horaires_texte": "Ouvert toute l'année, tous les jours. D'oct. à mars : 9h-17h (les serres jusqu'à 16h30) D'avril à sept. : 9h-18h (les serres jusqu'à 17h30, fermeture dim. à 17h.). Le jardin alpin : de mars à oct. : 9h-11h30.",
-  "site_web": "http://www.jardin-botanique-lyon.com",
-  "instagram": null,
-  "telephone": "04 72 69 47 78",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Jardin+botanique+du+Parc+de+la+T%C3%AAte+d%27Or+Parc+de+la+t%C3%AAte+d%27or%2C+69006+Lyon",
-  "acces_fauteuil": null,
-  "description": "Le jardin botanique, musée vivant de la plante, sur 8 ha, enferme une des plus riches collections d'Europe, 15 000 espèces végétales.",
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "ONLYLYON Tourisme",
-    "url": "https://data.grandlyon.com",
-    "date": "2026-04-25"
-   }
-  ],
-  "date_maj": "2026-04-25",
   "ouvertures": null,
   "horaires_source": null
  },
@@ -71423,81 +71261,6 @@
   "horaires_source": null
  },
  {
-  "id": "node-1722048772",
-  "nom": "UGC",
-  "slug": "ugc-2",
-  "univers": "culture",
-  "genre": "cinema",
-  "adresse": "112 Cours Charlemagne, 69002 Lyon 2eme Arrondissement",
-  "arrondissement": "2e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.740459,
-   "lng": 4.818178
-  },
-  "horaires_osm": "Mo 00:00-00:30,10:30-00:30; Tu-Sa 10:30-00:30; Su 10:30-24:00",
-  "horaires_texte": null,
-  "site_web": "https://www.ugc.fr/cinema.html?id=36",
-  "instagram": null,
-  "telephone": "+33 1 46 40 44 26",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+112+Cours+Charlemagne%2C+69002+Lyon+2eme+Arrondissement",
-  "acces_fauteuil": true,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": "Q42295028",
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/1722048772",
-    "date": "2024-09-20"
-   }
-  ],
-  "date_maj": "2026-10-29",
-  "ouvertures": [
-   [
-    0,
-    30
-   ],
-   [
-    630,
-    1440
-   ],
-   [
-    2070,
-    2910
-   ],
-   [
-    3510,
-    4350
-   ],
-   [
-    4950,
-    5790
-   ],
-   [
-    6390,
-    7230
-   ],
-   [
-    7830,
-    8640
-   ],
-   [
-    9270,
-    10080
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/1722048772",
-   "date": "2024-09-20",
-   "lu_le": "2026-12-24"
-  }
- },
- {
   "id": "node-1728047684",
   "nom": "Marché place Jean Macé",
   "slug": "marche-place-jean-mace",
@@ -72796,81 +72559,6 @@
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/4426442197",
    "date": "2026-09-01",
-   "lu_le": "2026-12-24"
-  }
- },
- {
-  "id": "node-4428037589",
-  "nom": "UGC",
-  "slug": "ugc-3",
-  "univers": "culture",
-  "genre": "cinema",
-  "adresse": "17 Rue du Dr Bouchut, 69003 Lyon 3eme Arrondissement",
-  "arrondissement": "3e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.760451,
-   "lng": 4.856273
-  },
-  "horaires_osm": "Mo 00:00-00:30,10:45-00:30; Tu-Sa 10:45-00:30; Su 10:45-24:00",
-  "horaires_texte": null,
-  "site_web": "https://www.ugc.fr/cinema.html?id=58",
-  "instagram": null,
-  "telephone": "+33 1 46 40 44 26",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=UGC+17+Rue+du+Dr+Bouchut%2C+69003+Lyon+3eme+Arrondissement",
-  "acces_fauteuil": true,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": "Q97290685",
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/4428037589",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-10-29",
-  "ouvertures": [
-   [
-    0,
-    30
-   ],
-   [
-    645,
-    1440
-   ],
-   [
-    2085,
-    2910
-   ],
-   [
-    3525,
-    4350
-   ],
-   [
-    4965,
-    5790
-   ],
-   [
-    6405,
-    7230
-   ],
-   [
-    7845,
-    8640
-   ],
-   [
-    9285,
-    10080
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/4428037589",
-   "date": null,
    "lu_le": "2026-12-24"
   }
  },
@@ -92174,77 +91862,6 @@
   "horaires_source": null
  },
  {
-  "id": "way-293179334",
-  "nom": "Parc Sergent Blandan",
-  "slug": "parc-sergent-blandan",
-  "univers": "nature",
-  "genre": "parc",
-  "adresse": null,
-  "arrondissement": "7e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.745211,
-   "lng": 4.854657
-  },
-  "horaires_osm": "Mo-Su 06:30-22:30",
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": "+33 4 72 10 30 30",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Parc+Sergent+Blandan+Lyon",
-  "acces_fauteuil": true,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": "Q16668902",
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/way/293179334",
-    "date": "2026-05-25"
-   }
-  ],
-  "date_maj": "2026-12-22",
-  "ouvertures": [
-   [
-    390,
-    1350
-   ],
-   [
-    1830,
-    2790
-   ],
-   [
-    3270,
-    4230
-   ],
-   [
-    4710,
-    5670
-   ],
-   [
-    6150,
-    7110
-   ],
-   [
-    7590,
-    8550
-   ],
-   [
-    9030,
-    9990
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/way/293179334",
-   "date": "2026-05-25",
-   "lu_le": "2026-12-24"
-  }
- },
- {
   "id": "way-295494926",
   "nom": "Jardin Quicrée",
   "slug": "jardin-quicree",
@@ -94415,11 +94032,11 @@
  },
  {
   "id": "way-444795112",
-  "nom": "Jardin Botanique",
+  "nom": "Jardin botanique du parc de la Tête d'Or",
   "slug": "jardin-botanique",
   "univers": "nature",
   "genre": "parc",
-  "adresse": null,
+  "adresse": "Parc de la tête d'or, 69006 Lyon",
   "arrondissement": "6e",
   "commune": "Lyon",
   "coordonnees": {
@@ -94427,13 +94044,13 @@
    "lng": 4.85674
   },
   "horaires_osm": "Oct-Mar 09:00-17:00; Apr-Sep 09:00-18:00",
-  "horaires_texte": null,
-  "site_web": null,
+  "horaires_texte": "Ouvert toute l'année, tous les jours. D'oct. à mars : 9h-17h (les serres jusqu'à 16h30) D'avril à sept. : 9h-18h (les serres jusqu'à 17h30, fermeture dim. à 17h.). Le jardin alpin : de mars à oct. : 9h-11h30.",
+  "site_web": "http://www.jardin-botanique-lyon.com",
   "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+Botanique+Lyon",
+  "telephone": "04 72 69 47 78",
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+botanique+du+parc+de+la+T%C3%AAte+d'Or+Parc+de+la+t%C3%AAte+d'or%2C+69006+Lyon",
   "acces_fauteuil": true,
-  "description": null,
+  "description": "Le jardin botanique, musée vivant de la plante, sur 8 ha, enferme une des plus riches collections d'Europe, 15 000 espèces végétales.",
   "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
@@ -94444,6 +94061,11 @@
     "nom": "OpenStreetMap",
     "url": "https://www.openstreetmap.org/way/444795112",
     "date": "2020-11-01"
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-04-25"
    }
   ],
   "date_maj": "2025-07-14",
@@ -97210,81 +96832,6 @@
   "horaires_source": {
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/1070010667",
-   "date": null,
-   "lu_le": "2026-12-24"
-  }
- },
- {
-  "id": "way-1072616291",
-  "nom": "UCG Ciné Cité Part-Dieu",
-  "slug": "ucg-cine-cite-part-dieu",
-  "univers": "culture",
-  "genre": "cinema",
-  "adresse": null,
-  "arrondissement": "3e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.762009,
-   "lng": 4.854615
-  },
-  "horaires_osm": "Mo-Su,PH 10:30-00:30",
-  "horaires_texte": null,
-  "site_web": "https://www.ugc.fr/cinema-ugc-cine-cite-part-dieu.html",
-  "instagram": null,
-  "telephone": null,
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=UCG+Cin%C3%A9+Cit%C3%A9+Part-Dieu+Lyon",
-  "acces_fauteuil": null,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/way/1072616291",
-    "date": null
-   }
-  ],
-  "date_maj": "2026-10-29",
-  "ouvertures": [
-   [
-    0,
-    30
-   ],
-   [
-    630,
-    1470
-   ],
-   [
-    2070,
-    2910
-   ],
-   [
-    3510,
-    4350
-   ],
-   [
-    4950,
-    5790
-   ],
-   [
-    6390,
-    7230
-   ],
-   [
-    7830,
-    8670
-   ],
-   [
-    9270,
-    10080
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/way/1072616291",
    "date": null,
    "lu_le": "2026-12-24"
   }
@@ -132570,18 +132117,18 @@
    "lng": 4.827396
   },
   "horaires_osm": "Mo-Su 07:00-19:00",
-  "horaires_texte": null,
+  "horaires_texte": "Ouvert toute l'année, tous les jours, de 7h à 19h (20h l'été)",
   "site_web": null,
   "instagram": null,
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=La+Longue+Traboule+%2854+rue+Saint-Jean+%E2%80%93+27+rue+du+B%C5%93uf%29+54+rue+Saint-Jean%2C+69005+Lyon",
   "acces_fauteuil": null,
-  "description": null,
+  "description": "Cette traboule est la plus longue du Vieux Lyon, d'où son nom.",
   "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
-  "wikidata": null,
+  "wikidata": "Q3259169",
   "sources": [
    {
     "nom": "visiterlyon.com",
@@ -132592,6 +132139,16 @@
     "nom": "visiterlyon.com",
     "url": "https://www.visiterlyon.com/decouvrir/les-incontournables-de-lyon/les-traboules-et-cours-de-lyon",
     "date": "2026-12-24"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/relation/7850835",
+    "date": null
+   },
+   {
+    "nom": "ONLYLYON Tourisme",
+    "url": "https://data.grandlyon.com",
+    "date": "2026-11-09"
    }
   ],
   "date_maj": "2026-12-24",
@@ -132654,9 +132211,9 @@
    ]
   ],
   "horaires_source": {
-   "nom": "visiterlyon.com",
-   "url": "https://www.visiterlyon.com/decouvrir/sites-et-monuments/renaissance/cours-et-traboules-du-vieux-lyon",
-   "date": "2026-12-24",
+   "nom": "ONLYLYON Tourisme",
+   "url": "https://data.grandlyon.com",
+   "date": "2026-11-09",
    "lu_le": "2026-12-24"
   }
  },
@@ -134690,13 +134247,13 @@
   "instagram": null,
   "telephone": "04 72 77 69 69",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Parc+Blandan+37+rue+du+Repos%2C+69007+Lyon",
-  "acces_fauteuil": null,
+  "acces_fauteuil": true,
   "description": "Le parc Blandan a ouvert ses portes en septembre 2014 après une première phase d'aménagement.",
   "gratuit": true,
   "tarif_min": null,
   "tarif_max": null,
   "cuisine": [],
-  "wikidata": null,
+  "wikidata": "Q16668902",
   "sources": [
    {
     "nom": "visiterlyon.com",
@@ -134712,6 +134269,11 @@
     "nom": "ONLYLYON Tourisme",
     "url": "https://data.grandlyon.com",
     "date": "2026-04-28"
+   },
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/293179334",
+    "date": "2026-05-25"
    }
   ],
   "date_maj": "2026-12-24",
