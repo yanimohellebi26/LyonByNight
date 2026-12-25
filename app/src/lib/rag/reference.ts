@@ -36,7 +36,7 @@ const THIS = new RegExp(
 );
 /** A question with no subject but "it": only about the places when nothing else is asked for. */
 const IT =
-  /^(?:(?:et|mais|and|but|ok|merci|d'accord|super|thanks)[ ,!.]*)*(?:(?:est.ce qu'|qu'est.ce qu')?(?:il|elle)s?\b(?! (?:y a|pleut|fait|faut que))|(?:c'est|ca)\b(?! (?:quoi|parti|va|marche)\b)|(?:is|does|do|are|can|has) (?:it|they)\b(?! (?:possible|safe|rain|true))|it\b|they\b|(?:il )?faut.(?:il )?(?:reserver|payer)|(?:y a|il y a)(?:.t.il)? (?:une? |des |du )?(?:terrasse|wi-?fi|parking|musique)|combien|a quelle heure|quels? horaires?|(?:les |quels sont les |leurs? )?(?:horaires|prix|tarifs|adresses?)\b|how (?:much|far)|what time|do i need to (?:book|reserve)|on peut (?:reserver|payer|y ))/;
+  /^(?:(?:et|mais|and|but|ok|merci|d'accord|super|thanks)[ ,!.]*)*(?:(?:est.ce qu'|qu'est.ce qu')?(?:il|elle)s?\b(?! (?:y (?:en )?a|pleut|fait|faut que))|(?:c'est|ca)\b(?! (?:quoi|parti|va|marche)\b)|(?:is|does|do|are|can|has) (?:it|they)\b(?! (?:possible|safe|rain|true))|it\b|they\b|(?:il )?faut.(?:il )?(?:reserver|payer)|(?:y a|il y a)(?:.t.il)? (?:une? |des |du )?(?:terrasse|wi-?fi|parking|musique)|combien|a quelle heure|quels? horaires?|(?:les |quels sont les |leurs? )?(?:horaires|prix|tarifs|adresses?)\b|how (?:much|far)|what time|do i need to (?:book|reserve)|on peut (?:reserver|payer|y ))/;
 
 const OTHER =
   /\b(?:autre chose|(?:une?|d')? ?autres? (?:idees?|propositions?|adresses?|options?|choix|endroits?|lieux?|bars?|restos?|restaurants?|clubs?|musees?|cafes?)|d'autres|(?:un|une) autre|(?:something|anything|somewhere|what|who) else|another(?: one)?|other (?:ones?|places?|options?|ideas?|bars?|restaurants?)|(?:plus|more) (?:d'(?:idees|options|adresses)|options|ideas|places)|pas (?:ceux|celui|celle)|aucun(?:e)? (?:ne|des))\b/;
@@ -51,6 +51,7 @@ export function readReference(text: string, count: number): Reference | null {
   const ranks = new Set<number>();
   for (const pattern of [BY_WORD, BY_FIGURE, BY_NUMBER]) for (const m of text.matchAll(pattern)) ranks.add(RANKS[m[1]]);
   if (ranks.size === 0 && LAST.test(text)) ranks.add(count - 1);
+  if (ranks.size === 0 && count === 3 && /\b(?:(?:celui|celle) du milieu|the (?:middle one|one in the middle))\b/.test(text)) ranks.add(1);
   const few = FIRST_FEW.exec(text);
   if (ranks.size === 0 && few) {
     const n = (RANKS[few[1] ?? few[2] ?? few[3] ?? "deux"] ?? 1) + 1;

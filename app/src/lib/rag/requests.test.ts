@@ -127,6 +127,7 @@ describe("places of the previous answer", () => {
     ["le dernier a une terrasse ?", [2]],
     ["celui-là est accessible ?", [0, 1, 2]],
     ["lequel est le plus calme ?", [0, 1, 2]],
+    ["et celui du milieu ?", [1]],
   ])("%s", async (text, ranks) => {
     expect(await found(text)).toEqual(ranks.map((r) => cited[r]));
   });
@@ -145,6 +146,12 @@ describe("places of the previous answer", () => {
     const others = await found("autre chose ?");
     expect(others.length).toBeGreaterThan(0);
     expect(others.some((id) => cited.includes(id))).toBe(false);
+  });
+
+  it("searches again when the question is about others of the kind", async () => {
+    const { about, query } = await after("il y en a un gratuit ?");
+    expect(about).toBeUndefined();
+    expect(query.criteria.free).toBe(true);
   });
 
   it("ignores an id that is not in the guide", async () => {

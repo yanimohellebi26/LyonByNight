@@ -33,7 +33,7 @@ export interface Retrieval {
   readonly unread: readonly string[];
   /** The places are those the message speaks of, not the result of a search */
   readonly about?: "nommé" | "cité";
-  /** Nothing precise was asked: places of different kinds */
+  /** Nothing precise was asked: ideas, of different kinds */
   readonly vague?: boolean;
 }
 
@@ -279,7 +279,7 @@ function rank(query: PlaceQuery, near: Near | undefined, isMeant: (lieu: Lieu) =
 }
 type Ranked = ReturnType<typeof rank>[number];
 
-const isSure = (s: Pick<RetrievedLieu, "misses" | "unknown" | "state">) => s.misses.length === 0 && s.unknown.length === 0 && s.state !== "unknown";
+export const isSure = (s: Pick<RetrievedLieu, "misses" | "unknown" | "state">) => s.misses.length === 0 && s.unknown.length === 0 && s.state !== "unknown";
 
 const toResult = ({ lieu, misses, unknown, state }: Ranked): RetrievedLieu => ({ lieu, misses, unknown, ...(state && { state }) });
 
@@ -361,8 +361,8 @@ export async function retrieveLieux(messages: readonly (string | Turn)[], { limi
     query.type || query.genres || query.univers || query.cuisine || query.arrondissements || query.near || query.themes.length ||
       criteria.max || criteria.cheap || criteria.free || criteria.access || criteria.happyHour || criteria.indoor || criteria.wishes.length
   );
-  // "Is it safe to walk in Guillotière?": no address answers that.
-  if (criteria.wishes.includes("sécurité") && !heard.type && !heard.genres && !heard.univers?.includes("manger") && meant.length === 0) {
+  // "Is it safe to walk in Guillotière?", "météo demain": no address answers that.
+  if (criteria.wishes.some((w) => w === "sécurité" || w === "météo") && !heard.type && !heard.genres && !heard.univers?.includes("manger") && meant.length === 0) {
     return { ...answer([]), query };
   }
   const asked = constrained ? widen(query, said) : query;
@@ -498,7 +498,8 @@ function dayText(lieu: Lieu, when: When, date: string, now: Now): string {
   }
 }
 
-function formatLieu(l: Lieu, query: PlaceQuery, now: Now): string {
+/** One place for the model: what the guide knows, on one line */
+export function formatLieu(l: Lieu, query: PlaceQuery, now: Now): string {
   const price = priceText(l);
   const parts = [
     [...genreNames(l), ...cuisineNames(l)].join(", "),
@@ -521,7 +522,7 @@ function formatLieu(l: Lieu, query: PlaceQuery, now: Now): string {
 const FAR_DAYS = 30;
 
 /** What the model must own up to: words not understood, wishes no record answers. */
-function doubtsOf({ query, unread, about }: Retrieval): string[] {
+export function doubtsOf({ query, unread, about }: Retrieval): string[] {
   const never = neverKnown(query.criteria);
   return [
     never.length > 0 && `⚠ Le guide ne dit rien de ceci, pour aucun lieu : ${never.join(", ")}. Dis-le en une phrase, sans rien supposer.`,

@@ -98,6 +98,8 @@ export const WISHES: readonly Wish[] = [
     ask: /\b(?:safe(?:ty|r)?|securite|secure|dangereu(?:x|ses?)|dangerous|craint|(?:pour une|une) (?:fille|femme) seule|seule la nuit)\b/g,
     match: null,
   },
+  { name: "météo", ask: /\b(?:meteo|weather|quel temps (?:fait|fera)|forecast)\b/g, match: null },
+  { name: "étoile Michelin", ask: /\b(?:etoiles? (?:au )?(?:guide )?michelin|michelin(?:.starr?(?:ed)?)?|(?<=\brest\w{0,8} )etoiles?)\b/g, match: null },
   { name: "chiens acceptés", ask: /\b(?:(?:avec |with )?(?:mon |my |les |a )?(?:chiens?|dogs?)(?: (?:acceptes?|friendly))?)\b/g, match: null },
   { name: "parking", ask: /\b(?:parkings?|se garer|to park)\b/g, match: null },
   { name: "affluence", ask: /\b(?:(?:du|de) monde|pas (?:trop )?(?:bonde|blinde)\w*|crowded|busy)\b/g, match: null },

@@ -246,7 +246,7 @@ const STOP_WORDS = new Set(
   bonjour salut hello hi merci svp stp please oui non no yes plutot sinon instead mais aussi and or but also
   lequel laquelle lesquels mieux note notee comment what's who's ouvert ouverte ouverts ouvertes ouvre sont heure heures loin pres proche proches proximite cote vers autour face pas-loin nearby close next far there around coin
   entre amis ambiance sympa cool rendez-vous verre fete style genre type avoir etre c'est qu'il l'on
-  music musique sortie sorties teuf teufs fiesta out music's langue langues
+  beaucoup thank much many celui celle ceux celles milieu middle music musique sortie sorties teuf teufs fiesta out music's langue langues
   it its i'm we're you your one ones this that these those be been do does did how when why have has had will would could should like get got go going
   there's let's us we our they them he she if so not all any more most very just only even really around between
   possible fait fais font faut suis sommes sera serait ai as ait eu ete etre allons allez vais vas va vont viens venir
@@ -405,8 +405,17 @@ export interface Heard {
   readonly words: readonly string[];
 }
 
+const namesKind = (text: string): boolean =>
+  readType(text) !== undefined || [...SPOKEN_KINDS, ...PARTS, ...CUISINES].some(([ask]) => new RegExp(ask.source).test(text));
+
+/** "Un resto avant d'aller en boîte", "a bar after dinner": only the first is asked for. */
+function withoutOuting(text: string): string {
+  const [, head, tail] = /^(.+?)\b(?:avant|before|apres|after) (?=(?:d'|de|le|la|l'|un|une|the|a|an|going|we|on|dinner|diner|manger)\b)(.+)$/.exec(text) ?? [];
+  return head && namesKind(head) && namesKind(tail) ? head : text;
+}
+
 export function readMessage(message: string, now: Now, eating = false): Heard {
-  const { when, rest: untimed } = readWhen(normalizeText(message).replace(/\s+/g, " "), now);
+  const { when, rest: untimed } = readWhen(withoutOuting(normalizeText(message).replace(/\s+/g, " ")), now);
   const { excluded, rest: text } = readExcluded(untimed);
   const { near, rest: placed } = readNear(text, readArea(text) !== undefined);
   const { criteria: asks, rest: plain } = readCriteria(placed);
