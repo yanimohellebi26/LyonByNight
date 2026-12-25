@@ -85,7 +85,10 @@ jobs:
           npm run scrape-lieux -- $ACCEPTER $rattraper
 
       # Nothing leaves this job unless the tests on the data and the whole site pass with it.
+      # The figures of the README are left to the CI of the code: the places of the week move them by a point.
       - name: Tests
+        env:
+          COLLECTE: "1"
         run: npm test
 
       - name: Build
