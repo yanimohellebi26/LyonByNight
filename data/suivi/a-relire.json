@@ -1,5 +1,22 @@
 [
  {
+  "slug": "shootbar",
+  "nom": "Shootbar",
+  "genre": "fermeture",
+  "motif": "fermé au registre des entreprises depuis le 2025-08-01, toujours présent dans OpenStreetMap",
+  "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93009503900010",
+  "depuis": "2026-12-28"
+ },
+ {
+  "slug": "visite-du-groupama-stadium",
+  "nom": "Visite du Groupama Stadium",
+  "genre": "lien",
+  "motif": "son site renvoie vers www.ol.fr",
+  "url": "http://www.olweb.fr",
+  "depuis": "2026-12-28",
+  "montree": true
+ },
+ {
   "slug": "alebrije",
   "nom": "Alebrije",
   "genre": "lien",

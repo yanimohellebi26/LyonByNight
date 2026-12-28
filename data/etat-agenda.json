@@ -1,18 +1,17 @@
 {
- "genere_le": "2026-12-25T10:13:44.494Z",
- "total": 876,
+ "genere_le": "2026-12-28T14:14:40.568Z",
+ "total": 870,
  "sources": [
   {
    "id": "crous",
    "nom": "Crous de Lyon",
    "page": "https://www.crous-lyon.fr/evenements/",
    "condition": "Reproduction non lucrative autorisée, images exclues, avec la source et la date de relevé (mentions légales).",
-   "statut": "panne",
-   "nombre": 45,
-   "lu_le": "2026-12-24",
-   "erreur": "réponse 404",
-   "pannes_de_suite": 4,
-   "disparue": true
+   "statut": "ok",
+   "nombre": 46,
+   "lu_le": "2026-12-28",
+   "erreur": null,
+   "pannes_de_suite": 0
   },
   {
    "id": "associations",
@@ -21,7 +20,7 @@
    "condition": "Dates et rendez-vous réguliers vérifiés à la main sur le site de chaque association.",
    "statut": "ok",
    "nombre": 38,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -32,7 +31,7 @@
    "condition": "Calendrier public proposé à l'abonnement, sans restriction trouvée.",
    "statut": "ok",
    "nombre": 11,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -41,11 +40,11 @@
    "nom": "LDLC ASVEL",
    "page": "https://ldlcasvel.com/calendrier/",
    "condition": "Calendrier public proposé à l'abonnement : affiche, date et salle seulement, source citée.",
-   "statut": "ok",
-   "nombre": 18,
+   "statut": "panne",
+   "nombre": 17,
    "lu_le": "2026-12-25",
-   "erreur": null,
-   "pannes_de_suite": 0
+   "erreur": "réponse 403",
+   "pannes_de_suite": 1
   },
   {
    "id": "aaa_lyon",
@@ -54,7 +53,7 @@
    "condition": "Calendrier public proposé à l'abonnement, sans restriction trouvée.",
    "statut": "ok",
    "nombre": 1,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -64,8 +63,8 @@
    "page": "https://www.lpslyon.fr/programmation/",
    "condition": "Programme publié par le club en données schema.org, robots.txt ouvert, aucune clause d'extraction dans les mentions légales.",
    "statut": "ok",
-   "nombre": 15,
-   "lu_le": "2026-12-25",
+   "nombre": 14,
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -76,7 +75,7 @@
    "condition": "Reprise autorisée hors usage commercial ou publicitaire, avec le nom, la source et le lien (mentions légales).",
    "statut": "ok",
    "nombre": 43,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -86,8 +85,8 @@
    "page": "https://www.laclefdevoute.fr/concerts-de-jazz-a-lyon/",
    "condition": "Calendrier public du club de jazz, en schema.org et à l'abonnement, aucune restriction trouvée.",
    "statut": "ok",
-   "nombre": 19,
-   "lu_le": "2026-12-25",
+   "nombre": 17,
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -97,8 +96,8 @@
    "page": "https://paddyscorner.com/fr/events",
    "condition": "Programme publié par le pub en données schema.org, robots.txt ouvert, aucune clause trouvée.",
    "statut": "ok",
-   "nombre": 3,
-   "lu_le": "2026-12-25",
+   "nombre": 5,
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -109,7 +108,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 209,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -120,7 +119,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 106,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -131,7 +130,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 46,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -142,7 +141,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 37,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -153,7 +152,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 26,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -164,7 +163,7 @@
    "condition": "Calendrier commun public, proposé à l'abonnement.",
    "statut": "ok",
    "nombre": 24,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -175,7 +174,7 @@
    "condition": "robots.txt ouvert, aucune clause d'extraction dans les mentions légales.",
    "statut": "ok",
    "nombre": 66,
-   "lu_le": "2026-12-25",
+   "lu_le": "2026-12-28",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -184,11 +183,11 @@
    "nom": "ONLYLYON Tourisme",
    "page": "https://www.visiterlyon.com/sortir/l-agenda/tous-les-evenements",
    "condition": "robots.txt ouvert, aucune clause d'extraction dans les conditions d'utilisation.",
-   "statut": "ok",
-   "nombre": 421,
+   "statut": "panne",
+   "nombre": 416,
    "lu_le": "2026-12-25",
-   "erreur": null,
-   "pannes_de_suite": 0
+   "erreur": "réponse 403",
+   "pannes_de_suite": 1
   }
  ]
 }

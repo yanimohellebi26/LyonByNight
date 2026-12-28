@@ -131,5 +131,17 @@
   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/82489815900036",
   "refs": [],
   "date": "2026-12-25"
+ },
+ {
+  "id": "node-8742939219",
+  "slug": "aquabiking",
+  "nom": "Aquabiking",
+  "raison": "signalé fermé dans OpenStreetMap",
+  "source": "OpenStreetMap",
+  "url": "https://www.openstreetmap.org/node/8742939219",
+  "refs": [
+   "node/8742939219"
+  ],
+  "date": "2026-12-28"
  }
 ]

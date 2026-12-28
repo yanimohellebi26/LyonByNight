@@ -14270,7 +14270,7 @@
     "date": null
    }
   ],
-  "date_maj": "2025-07-08",
+  "date_maj": "2026-12-26",
   "ouvertures": null,
   "horaires_source": null
  },
@@ -34887,7 +34887,11 @@
   ],
   "date_maj": "2025-04-06",
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "fermeture_signalee": {
+   "date": "2025-08-01",
+   "url": "https://annuaire-entreprises.data.gouv.fr/etablissement/93009503900010"
+  }
  },
  {
   "id": "osm-node-8151049719",
@@ -43317,7 +43321,7 @@
   },
   "horaires_osm": "Mo-We 06:30-24:00; Th,Fr 06:30-01:30; Sa 07:00-01:30; Su 07:00-24:00",
   "horaires_texte": null,
-  "site_web": "https://fr.mamashelter.com/lyon/",
+  "site_web": "https://all.accor.com/hotel/9920/index.fr.shtml",
   "instagram": "https://www.instagram.com/mamashelterlyon/",
   "telephone": "04 78 02 58 00",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Mama+Shelter+13+rue+Domer%2C+69007+Lyon",
@@ -43373,7 +43377,7 @@
     "date": null
    }
   ],
-  "date_maj": "2026-11-23",
+  "date_maj": "2026-12-28",
   "tarif_min": null,
   "tarif_max": null,
   "ouvertures": [
@@ -43776,6 +43780,52 @@
   ],
   "sources": [],
   "date_maj": null,
+  "ouvertures": null,
+  "horaires_source": null
+ },
+ {
+  "id": "osm-node-14528239130",
+  "nom": "Le Joker",
+  "slug": "le-joker",
+  "type": "bar",
+  "genres": [],
+  "adresse": "237 Route de Genas, 69100 Villeurbanne",
+  "arrondissement": null,
+  "commune": "Villeurbanne",
+  "coordonnees": {
+   "lat": 45.752176,
+   "lng": 4.902402
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Joker+Villeurbanne",
+  "acces_fauteuil": null,
+  "quartier": null,
+  "description": null,
+  "ambiance": [],
+  "terrasse": null,
+  "wifi": null,
+  "manger": null,
+  "cuisine": [],
+  "happy_hours_osm": null,
+  "prix": {
+   "pinte": null,
+   "cocktail": null
+  },
+  "musique": [],
+  "non_verifie": [],
+  "guides": [],
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/node/14528239130",
+    "date": null
+   }
+  ],
+  "date_maj": "2026-12-28",
   "ouvertures": null,
   "horaires_source": null
  }

@@ -6542,7 +6542,7 @@
   },
   "horaires_osm": "2026 Dec 02-2027 Feb 28 We-Sa 10:00-20:00; 2026 Dec 02-2027 Feb 28 Su 10:00-18:00",
   "horaires_texte": "Du 02/12/2026 au 28/02/2027, le mercredi, jeudi, vendredi et samedi de 10h à 20h. Le dimanche de 10h à 18h. Ouvert tous les jours durant les vacances.",
-  "site_web": "https://www.facebook.com/people/Napol%C3%A9on-VR/61570568914395/",
+  "site_web": "https://napoleonvr.com/villes/lyon/",
   "instagram": "https://www.instagram.com/napoleon.experience/",
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Napol%C3%A9on+-+L%27%C3%A9pop%C3%A9e+immersive+42+quai+Rambaud%2C+69002+Lyon",
@@ -13848,7 +13848,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "http://egliseinfo.catholique.fr",
+  "site_web": "http://eglisesaintgeorges.com/",
   "instagram": null,
   "telephone": "04 72 77 07 90",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Eglise+Saint+Georges+50+Rue+Saint+Georges%2C+69005+Lyon",
@@ -18538,7 +18538,7 @@
   "horaires_texte": null,
   "site_web": "https://www.comhic.com/",
   "instagram": "https://www.instagram.com/comhic_segwaytour_lyon/",
-  "telephone": "04 72 65 43 86",
+  "telephone": "06 70 14 26 20",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=ComhiC+Segway+Tour+7+Quai+Romain+Rolland%2C+69005+Lyon",
   "acces_fauteuil": null,
   "description": "Vous avez envie de (re)découvrir Lyon, mais d’une manière original et en extérieur ? L'équipe ComhiC vous fait visiter Lyon grâce au gyropode Segway.",
@@ -19236,7 +19236,7 @@
   "horaires_texte": "Toute l'année tous les jours. sauf les 1er janvier et 25 décembre.",
   "site_web": "https://www.insidersexperience.com/",
   "instagram": "https://www.instagram.com/france_insiders/",
-  "telephone": "06 98 78 29 28",
+  "telephone": "07 82 52 32 19",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Insiders+Experience+42+quai+Saint+Vincent%2C+69001+Lyon",
   "acces_fauteuil": null,
   "description": "Insiders Experience propose des visites privées sur mesure pour découvrir Lyon et ses vignobles autrement.",
@@ -23592,7 +23592,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "https://3paroisses-lyon5-tassin.eu/",
+  "site_web": "http://egliseinfo.catholique.fr",
   "instagram": null,
   "telephone": "04 78 25 15 26",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Eglise+Sainte+Anne+de+M%C3%A9nival+43+avenue+de+M%C3%A9nival%2C+69005+Lyon",
@@ -26075,7 +26075,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": null,
-  "site_web": "http://egliseinfo.catholique.fr",
+  "site_web": "https://lyon.catholique.fr/parish/paroisse-notre-dame-du-point-du-jour/",
   "instagram": null,
   "telephone": "04 78 25 27 03",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Eglise+Notre+Dame+du+Point+du+Jour+20+rue+des+Aqueducs%2C+69005+Lyon",
@@ -31389,7 +31389,7 @@
     "date": "2024-12-07"
    }
   ],
-  "date_maj": "2025-11-29",
+  "date_maj": "2026-12-25",
   "ouvertures": null,
   "horaires_source": null,
   "vegetarien": true
@@ -32860,7 +32860,7 @@
   },
   "horaires_osm": "Mo-Th 11:45-22:00; Fr 11:45-22:30; Sa,Su 12:00-22:30",
   "horaires_texte": null,
-  "site_web": "https://bigfernand.com/",
+  "site_web": "https://restaurants.bigfernand.com/lyon-9e",
   "instagram": null,
   "telephone": null,
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Big+Fernand+28+Rue+Sergent+Michel+Berthet%2C+69009+Lyon",
@@ -32880,7 +32880,7 @@
     "date": null
    }
   ],
-  "date_maj": "2026-03-16",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
     705,
@@ -52504,7 +52504,7 @@
    "lat": 45.769593,
    "lng": 4.854417
   },
-  "horaires_osm": "Mo-Th 10:00-22:00; Fr 10:00-22:30; Sa-Su 10:30-22:30",
+  "horaires_osm": "Mo 10:00-21:45; Tu-Th 10:00-22:00; Fr 10:00-22:30; Sa-Su 10:30-22:30",
   "horaires_texte": null,
   "site_web": "https://restaurants.subwayfrance.fr/fr/auvergne-rhone-alpes/rhone/lyon/subway-lyon-cours-vitton-114",
   "instagram": null,
@@ -52526,11 +52526,11 @@
     "date": "2026-09-05"
    }
   ],
-  "date_maj": "2026-09-05",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
     600,
-    1320
+    1305
    ],
    [
     2040,
@@ -52561,7 +52561,7 @@
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/6862859970",
    "date": "2026-09-05",
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   },
   "vegetarien": true
  },
@@ -63949,7 +63949,7 @@
   },
   "horaires_osm": "Mo-Su 11:00-04:00",
   "horaires_texte": null,
-  "site_web": "https://chamas-tacos.com/",
+  "site_web": "https://chamastacos.dishop.co/ct-lyon5",
   "instagram": null,
   "telephone": "+33 4 78 20 62 44",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Chamas+Tacos+39+Rue+de+Trion%2C+69005+Lyon",
@@ -63969,7 +63969,7 @@
     "date": null
    }
   ],
-  "date_maj": "2026-09-21",
+  "date_maj": "2026-12-27",
   "ouvertures": [
    [
     0,
@@ -66079,7 +66079,7 @@
    "lat": 45.739404,
    "lng": 4.860576
   },
-  "horaires_osm": "Tu-Th 12:00-15:00,18:30-01:00 Fri 18:30-01:00 Sa-Su 12:00-15:00,18:30-01:00",
+  "horaires_osm": "Tu-Th 12:00-15:00,18:30-01:00, Fr 18:30-01:00, Sa-Su 12:00-15:00,18:30-01:00",
   "horaires_texte": null,
   "site_web": "https://indianbrothers.fr/fr",
   "instagram": null,
@@ -66101,7 +66101,7 @@
     "date": "2025-01-07"
    }
   ],
-  "date_maj": "2026-12-22",
+  "date_maj": "2026-12-27",
   "ouvertures": [
    [
     0,
@@ -66132,10 +66132,6 @@
     5820
    ],
    [
-    6480,
-    6660
-   ],
-   [
     6870,
     7260
    ],
@@ -66160,7 +66156,7 @@
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/12480820603",
    "date": "2025-01-07",
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   },
   "vegetarien": true
  },
@@ -66673,7 +66669,7 @@
     "date": null
    }
   ],
-  "date_maj": "2026-12-20",
+  "date_maj": "2026-12-28",
   "ouvertures": [
    [
     8100,
@@ -78527,73 +78523,6 @@
   }
  },
  {
-  "id": "node-8742939219",
-  "nom": "Aquabiking",
-  "slug": "aquabiking",
-  "univers": "sport",
-  "genre": "salle-de-sport",
-  "adresse": null,
-  "arrondissement": "9e",
-  "commune": "Lyon",
-  "coordonnees": {
-   "lat": 45.775267,
-   "lng": 4.806188
-  },
-  "horaires_osm": "Mo-Fr 10:00-19:30; Sa 10:00-17:30",
-  "horaires_texte": null,
-  "site_web": null,
-  "instagram": null,
-  "telephone": "+33472099436",
-  "google_maps": "https://www.google.com/maps/search/?api=1&query=Aquabiking+Lyon",
-  "acces_fauteuil": null,
-  "description": null,
-  "gratuit": null,
-  "tarif_min": null,
-  "tarif_max": null,
-  "cuisine": [],
-  "wikidata": null,
-  "sources": [
-   {
-    "nom": "OpenStreetMap",
-    "url": "https://www.openstreetmap.org/node/8742939219",
-    "date": "2024-12-07"
-   }
-  ],
-  "date_maj": "2025-07-27",
-  "ouvertures": [
-   [
-    600,
-    1170
-   ],
-   [
-    2040,
-    2610
-   ],
-   [
-    3480,
-    4050
-   ],
-   [
-    4920,
-    5490
-   ],
-   [
-    6360,
-    6930
-   ],
-   [
-    7800,
-    8250
-   ]
-  ],
-  "horaires_source": {
-   "nom": "OpenStreetMap",
-   "url": "https://www.openstreetmap.org/node/8742939219",
-   "date": "2024-12-07",
-   "lu_le": "2026-12-24"
-  }
- },
- {
   "id": "node-8743017791",
   "nom": "Pachamama",
   "slug": "pachamama",
@@ -78926,7 +78855,7 @@
     "date": "2024-07-11"
    }
   ],
-  "date_maj": "2024-07-11",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
     510,
@@ -88454,7 +88383,7 @@
     "date": "2022-04-12"
    }
   ],
-  "date_maj": "2026-06-27",
+  "date_maj": "2026-12-25",
   "ouvertures": [
    [
     0,
@@ -92631,7 +92560,7 @@
    "lat": 45.740946,
    "lng": 4.868454
   },
-  "horaires_osm": null,
+  "horaires_osm": "24/7",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -92651,9 +92580,19 @@
     "date": null
    }
   ],
-  "date_maj": "2026-09-20",
-  "ouvertures": null,
-  "horaires_source": null
+  "date_maj": "2026-12-26",
+  "ouvertures": [
+   [
+    0,
+    10080
+   ]
+  ],
+  "horaires_source": {
+   "nom": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org/way/359874865",
+   "date": null,
+   "lu_le": "2026-12-28"
+  }
  },
  {
   "id": "way-362405543",
@@ -103380,7 +103319,7 @@
    "lat": 45.757363,
    "lng": 4.842488
   },
-  "horaires_osm": "Tu-Sa 09:00-12:30,14:30-19:00",
+  "horaires_osm": "Mo 14:00-19:00; Tu-Sa 09:30-13:00,14:30-19:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": "https://www.instagram.com/chocolatsvoisin/",
@@ -103400,43 +103339,47 @@
     "date": "2025-10-19"
    }
   ],
-  "date_maj": "2025-10-22",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
-    1980,
-    2190
+    840,
+    1140
+   ],
+   [
+    2010,
+    2220
    ],
    [
     2310,
     2580
    ],
    [
-    3420,
-    3630
+    3450,
+    3660
    ],
    [
     3750,
     4020
    ],
    [
-    4860,
-    5070
+    4890,
+    5100
    ],
    [
     5190,
     5460
    ],
    [
-    6300,
-    6510
+    6330,
+    6540
    ],
    [
     6630,
     6900
    ],
    [
-    7740,
-    7950
+    7770,
+    7980
    ],
    [
     8070,
@@ -103447,7 +103390,7 @@
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/2077197531",
    "date": "2025-10-19",
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   }
  },
  {
@@ -110714,7 +110657,7 @@
    "lat": 45.774017,
    "lng": 4.807942
   },
-  "horaires_osm": "Mo 14:00-19:00; Tu-Sa 09:00-13:00,14:00-19:00",
+  "horaires_osm": "Mo-Sa 09:00-19:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": "https://www.instagram.com/chocolatsvoisin/",
@@ -110734,50 +110677,30 @@
     "date": null
    }
   ],
-  "date_maj": "2025-09-22",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
-    840,
+    540,
     1140
    ],
    [
     1980,
-    2220
-   ],
-   [
-    2280,
     2580
    ],
    [
     3420,
-    3660
-   ],
-   [
-    3720,
     4020
    ],
    [
     4860,
-    5100
-   ],
-   [
-    5160,
     5460
    ],
    [
     6300,
-    6540
-   ],
-   [
-    6600,
     6900
    ],
    [
     7740,
-    7980
-   ],
-   [
-    8040,
     8340
    ]
   ],
@@ -110785,7 +110708,7 @@
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/5849790129",
    "date": null,
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   }
  },
  {
@@ -113783,11 +113706,11 @@
    "lat": 45.758182,
    "lng": 4.83354
   },
-  "horaires_osm": "Mo 11:00-19:00; Tu-Sa 09:00-19:30",
+  "horaires_osm": "Mo 10:00-19:00; Tu-Sa 09:00-19:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": "https://www.instagram.com/chocolatsvoisin/",
-  "telephone": "+33 4 78 42 46 24",
+  "telephone": "+33 4 78 37 79 41",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Voisin+11+Place+Bellecour%2C+69002+Lyon",
   "acces_fauteuil": null,
   "description": null,
@@ -113803,38 +113726,38 @@
     "date": "2025-03-24"
    }
   ],
-  "date_maj": "2025-09-05",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
-    660,
+    600,
     1140
    ],
    [
     1980,
-    2610
+    2580
    ],
    [
     3420,
-    4050
+    4020
    ],
    [
     4860,
-    5490
+    5460
    ],
    [
     6300,
-    6930
+    6900
    ],
    [
     7740,
-    8370
+    8340
    ]
   ],
   "horaires_source": {
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/6952660873",
    "date": "2025-03-24",
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   }
  },
  {
@@ -115559,7 +115482,7 @@
    "lat": 45.744659,
    "lng": 4.867579
   },
-  "horaires_osm": "Mo-Fr 14:00-19:00; Tu-Fr 09:00-13:00; Sa 09:00-19:00; Su 09:30-13:00",
+  "horaires_osm": "Mo-Sa 09:00-19:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": "https://www.instagram.com/chocolatsvoisin/",
@@ -115579,58 +115502,38 @@
     "date": null
    }
   ],
-  "date_maj": "2025-09-22",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
-    840,
+    540,
     1140
    ],
    [
     1980,
-    2220
-   ],
-   [
-    2280,
     2580
    ],
    [
     3420,
-    3660
-   ],
-   [
-    3720,
     4020
    ],
    [
     4860,
-    5100
-   ],
-   [
-    5160,
     5460
    ],
    [
     6300,
-    6540
-   ],
-   [
-    6600,
     6900
    ],
    [
     7740,
     8340
-   ],
-   [
-    9210,
-    9420
    ]
   ],
   "horaires_source": {
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/7142417105",
    "date": null,
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   }
  },
  {
@@ -115827,7 +115730,7 @@
   },
   "horaires_osm": "Mo 12:00-18:00; Tu-Fr 10:00-14:00,15:00-19:00; Sa 10:00-19:00; Su 10:00-18:00",
   "horaires_texte": null,
-  "site_web": "https://yvesthuries.com/chocolatier/lyon-boutique-101",
+  "site_web": "https://yvesthuries.com/chocolatier/lyon-101",
   "instagram": null,
   "telephone": "+33 4 78 41 71 94",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Yves+Thuri%C3%A8s+62+Cours+Vitton%2C+69006+Lyon",
@@ -115845,7 +115748,7 @@
     "date": "2026-06-21"
    }
   ],
-  "date_maj": "2026-12-06",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
     720,
@@ -116172,11 +116075,11 @@
    "lat": 45.761709,
    "lng": 4.856361
   },
-  "horaires_osm": "Mo-Sa 09:30-19:30",
+  "horaires_osm": "Tu-Sa 09:00-12:30,14:30-19:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": "https://www.instagram.com/chocolatsvoisin/",
-  "telephone": "+33 4 78 60 10 56",
+  "telephone": "+33 4 72 84 86 86",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Voisin+Part+Dieu+Lyon",
   "acces_fauteuil": null,
   "description": null,
@@ -116192,38 +116095,54 @@
     "date": null
    }
   ],
-  "date_maj": "2025-08-30",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
-    570,
-    1170
+    1980,
+    2190
    ],
    [
-    2010,
-    2610
+    2310,
+    2580
    ],
    [
-    3450,
-    4050
+    3420,
+    3630
    ],
    [
-    4890,
-    5490
+    3750,
+    4020
    ],
    [
-    6330,
-    6930
+    4860,
+    5070
    ],
    [
-    7770,
-    8370
+    5190,
+    5460
+   ],
+   [
+    6300,
+    6510
+   ],
+   [
+    6630,
+    6900
+   ],
+   [
+    7740,
+    7950
+   ],
+   [
+    8070,
+    8340
    ]
   ],
   "horaires_source": {
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/node/7256171686",
    "date": null,
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   }
  },
  {
@@ -131273,7 +131192,7 @@
    "lat": 45.760145,
    "lng": 4.859357
   },
-  "horaires_osm": "Mo-Sa 08:00-19:00; Su 10:00-19:00",
+  "horaires_osm": "Mo-Sa 08:00-19:00",
   "horaires_texte": null,
   "site_web": null,
   "instagram": null,
@@ -131293,7 +131212,7 @@
     "date": null
    }
   ],
-  "date_maj": "2026-12-22",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
     480,
@@ -131318,17 +131237,13 @@
    [
     7680,
     8340
-   ],
-   [
-    9240,
-    9780
    ]
   ],
   "horaires_source": {
    "nom": "OpenStreetMap",
    "url": "https://www.openstreetmap.org/way/1324402635",
    "date": null,
-   "lu_le": "2026-12-24"
+   "lu_le": "2026-12-28"
   }
  },
  {
@@ -134481,7 +134396,7 @@
   },
   "horaires_osm": null,
   "horaires_texte": "Ouvert toute l'année hors événements spéciaux.",
-  "site_web": "http://www.groupama-stadium.com",
+  "site_web": "http://www.olweb.fr",
   "instagram": null,
   "telephone": "0 892 69 69 69",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Visite+du+Groupama+Stadium+10+avenue+Simone-Veil%2C+69150+D%C3%A9cines-Charpieu",
@@ -134546,7 +134461,8 @@
    }
   },
   "ouvertures": null,
-  "horaires_source": null
+  "horaires_source": null,
+  "site_masque": "ailleurs"
  },
  {
   "id": "apidae-mini-world-lyon",
@@ -139774,7 +139690,7 @@
     "date": "2026-10-04"
    }
   ],
-  "date_maj": "2026-10-25",
+  "date_maj": "2026-12-26",
   "ouvertures": [
    [
     510,
@@ -142150,7 +142066,7 @@
   "horaires_texte": "Toute l'année du mar. au sam. de 12h à 19h, sauf le jeudi de 17h à 21h . Fermé dim., lun. et jours fériés. Horaires des archives municipales : du mar. au sam. de 14h à 18h et le jeu. de 17h à 21h Fermeture annuelle du 26 décembre à 17h au lundi 2 janvier inclus.",
   "site_web": "https://lerize.villeurbanne.fr/",
   "instagram": null,
-  "telephone": "04 37 57 17 17",
+  "telephone": "04 37 57 17 19",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Le+Rize+23+Rue+Valentin+Ha%C3%BCy%2C+69100+Villeurbanne",
   "acces_fauteuil": true,
   "description": "Le Rize est un espace de culture et d'échange qui regroupe une médiathèque, les archives municipales, un pôle de recherche et des espaces culturels et pédagogiques.",
@@ -156779,7 +156695,7 @@
   "horaires_texte": "Billetterie ouverte du mar. au ven. de 14h00 à 19h, sam. de 15h00 à 19h (uniquement lorsqu'il y a spectacle) Fermé les jours fériés.",
   "site_web": "http://www.tnp-villeurbanne.com",
   "instagram": "https://www.instagram.com/tnp_villeurbanne/",
-  "telephone": "04 78 03 30 00",
+  "telephone": "04 78 03 30 30",
   "google_maps": "https://www.google.com/maps/search/?api=1&query=Th%C3%A9%C3%A2tre+National+Populaire+%28TNP%29+8+place+Lazare-Goujon%2C+69100+Villeurbanne",
   "acces_fauteuil": null,
   "description": "Entrez dans un théâtre de création placé sous le signe de la transmission et de l’éducation. Un théâtre poétique profondément ancré dans son territoire.",
@@ -156796,6 +156712,43 @@
    }
   ],
   "date_maj": "2026-11-04",
+  "ouvertures": null,
+  "horaires_source": null
+ },
+ {
+  "id": "way-963159159",
+  "nom": "Jardin fluvial des rives de Saône",
+  "slug": "jardin-fluvial-des-rives-de-saone",
+  "univers": "nature",
+  "genre": "parc",
+  "adresse": null,
+  "arrondissement": "2e",
+  "commune": "Lyon",
+  "coordonnees": {
+   "lat": 45.76325,
+   "lng": 4.83132
+  },
+  "horaires_osm": null,
+  "horaires_texte": null,
+  "site_web": null,
+  "instagram": null,
+  "telephone": null,
+  "google_maps": "https://www.google.com/maps/search/?api=1&query=Jardin+fluvial+des+rives+de+Sa%C3%B4ne+Lyon",
+  "acces_fauteuil": null,
+  "description": null,
+  "gratuit": null,
+  "tarif_min": null,
+  "tarif_max": null,
+  "cuisine": [],
+  "wikidata": null,
+  "sources": [
+   {
+    "nom": "OpenStreetMap",
+    "url": "https://www.openstreetmap.org/way/963159159",
+    "date": null
+   }
+  ],
+  "date_maj": "2026-12-28",
   "ouvertures": null,
   "horaires_source": null
  }
