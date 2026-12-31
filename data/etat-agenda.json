@@ -1,6 +1,6 @@
 {
- "genere_le": "2026-12-28T14:14:40.568Z",
- "total": 870,
+ "genere_le": "2026-12-31T13:04:57.666Z",
+ "total": 866,
  "sources": [
   {
    "id": "crous",
@@ -9,7 +9,7 @@
    "condition": "Reproduction non lucrative autorisée, images exclues, avec la source et la date de relevé (mentions légales).",
    "statut": "ok",
    "nombre": 46,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -20,7 +20,7 @@
    "condition": "Dates et rendez-vous réguliers vérifiés à la main sur le site de chaque association.",
    "statut": "ok",
    "nombre": 38,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -31,7 +31,7 @@
    "condition": "Calendrier public proposé à l'abonnement, sans restriction trouvée.",
    "statut": "ok",
    "nombre": 11,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -41,10 +41,10 @@
    "page": "https://ldlcasvel.com/calendrier/",
    "condition": "Calendrier public proposé à l'abonnement : affiche, date et salle seulement, source citée.",
    "statut": "panne",
-   "nombre": 17,
+   "nombre": 16,
    "lu_le": "2026-12-25",
    "erreur": "réponse 403",
-   "pannes_de_suite": 1
+   "pannes_de_suite": 2
   },
   {
    "id": "aaa_lyon",
@@ -53,7 +53,7 @@
    "condition": "Calendrier public proposé à l'abonnement, sans restriction trouvée.",
    "statut": "ok",
    "nombre": 1,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -64,7 +64,7 @@
    "condition": "Programme publié par le club en données schema.org, robots.txt ouvert, aucune clause d'extraction dans les mentions légales.",
    "statut": "ok",
    "nombre": 14,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -75,7 +75,7 @@
    "condition": "Reprise autorisée hors usage commercial ou publicitaire, avec le nom, la source et le lien (mentions légales).",
    "statut": "ok",
    "nombre": 43,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -85,8 +85,8 @@
    "page": "https://www.laclefdevoute.fr/concerts-de-jazz-a-lyon/",
    "condition": "Calendrier public du club de jazz, en schema.org et à l'abonnement, aucune restriction trouvée.",
    "statut": "ok",
-   "nombre": 17,
-   "lu_le": "2026-12-28",
+   "nombre": 16,
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -97,7 +97,7 @@
    "condition": "Programme publié par le pub en données schema.org, robots.txt ouvert, aucune clause trouvée.",
    "statut": "ok",
    "nombre": 5,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -107,8 +107,8 @@
    "page": "https://openagenda.com/villeurbanne",
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
-   "nombre": 209,
-   "lu_le": "2026-12-28",
+   "nombre": 211,
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -118,8 +118,8 @@
    "page": "https://openagenda.com/agendas/81756682",
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
-   "nombre": 106,
-   "lu_le": "2026-12-28",
+   "nombre": 108,
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -130,7 +130,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 46,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -141,7 +141,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 37,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -152,7 +152,7 @@
    "condition": "Licence Ouverte 2.0, source citée.",
    "statut": "ok",
    "nombre": 26,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -163,7 +163,7 @@
    "condition": "Calendrier commun public, proposé à l'abonnement.",
    "statut": "ok",
    "nombre": 24,
-   "lu_le": "2026-12-28",
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -173,8 +173,8 @@
    "page": "https://www.lyon.fr/agenda",
    "condition": "robots.txt ouvert, aucune clause d'extraction dans les mentions légales.",
    "statut": "ok",
-   "nombre": 66,
-   "lu_le": "2026-12-28",
+   "nombre": 67,
+   "lu_le": "2026-12-31",
    "erreur": null,
    "pannes_de_suite": 0
   },
@@ -184,10 +184,10 @@
    "page": "https://www.visiterlyon.com/sortir/l-agenda/tous-les-evenements",
    "condition": "robots.txt ouvert, aucune clause d'extraction dans les conditions d'utilisation.",
    "statut": "panne",
-   "nombre": 416,
+   "nombre": 411,
    "lu_le": "2026-12-25",
    "erreur": "réponse 403",
-   "pannes_de_suite": 1
+   "pannes_de_suite": 2
   }
  ]
 }

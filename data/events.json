@@ -3,7 +3,7 @@
   "id": "riquiquis-907546",
   "titre": "Riquiquis",
   "description": "",
-  "date": "2026-12-28",
+  "date": "2026-12-31",
   "heure_debut": "10:30",
   "type": "theater",
   "categories": [
@@ -32,21 +32,6 @@
   "heure_fin": "11:00",
   "seances": [
    {
-    "date": "2026-12-28",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2026-12-29",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2026-12-30",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
     "date": "2026-12-31",
     "heure_debut": "10:30",
     "heure_fin": "11:00"
@@ -57,276 +42,12 @@
     "heure_fin": "11:00"
    }
   ]
- },
- {
-  "id": "contes-d-hiver-6a8c45",
-  "titre": "Contes d’hiver",
-  "description": "",
-  "date": "2026-12-28",
-  "heure_debut": "14:30",
-  "type": "theater",
-  "categories": [
-   "famille",
-   "culture"
-  ],
-  "prix_entree": "10 à 12 €",
-  "gratuit": false,
-  "lieu_id": "node-6532474212",
-  "lieu_nom": "Au Rikiki café-théatre",
-  "adresse": "11 Rue de l’Annonciade, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.769763,
-   "lng": 4.828395
-  },
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
-    "lu_le": "2026-12-24"
-   }
-  ],
-  "heure_fin": "15:15",
-  "seances": [
-   {
-    "date": "2026-12-28",
-    "heure_debut": "14:30",
-    "heure_fin": "15:15"
-   },
-   {
-    "date": "2026-12-29",
-    "heure_debut": "14:30",
-    "heure_fin": "15:15"
-   },
-   {
-    "date": "2026-12-30",
-    "heure_debut": "14:30",
-    "heure_fin": "15:15"
-   },
-   {
-    "date": "2027-01-02",
-    "heure_debut": "14:30",
-    "heure_fin": "15:15"
-   }
-  ]
- },
- {
-  "id": "the-sounds-of-soul-gospel-music-tour-42dbb1",
-  "titre": "The Sounds of Soul & Gospel Music Tour",
-  "description": "",
-  "date": "2026-12-28",
-  "heure_debut": "19:00",
-  "type": "concert",
-  "categories": [
-   "concert"
-  ],
-  "prix_entree": "5 à 25 €",
-  "gratuit": false,
-  "lieu_id": "",
-  "lieu_nom": "Primatiale Cathédrale Saint-Jean-Baptiste",
-  "adresse": "place St Jean Cure : 8 place Saint-Jean, 69005 Lyon",
-  "zone": "5e",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/the-sounds-of-soul-gospel-music-tour",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/the-sounds-of-soul-gospel-music-tour",
-    "lu_le": "2026-12-24"
-   }
-  ],
-  "heure_fin": "20:00"
- },
- {
-  "id": "freesport-bootcamp-23ed96",
-  "titre": "Freesport Bootcamp",
-  "description": "",
-  "date": "2026-12-28",
-  "heure_debut": "19:30",
-  "type": "sport",
-  "categories": [
-   "etudiant",
-   "sport"
-  ],
-  "prix_entree": "Gratuit",
-  "gratuit": true,
-  "lieu_id": "apidae-parc-blandan",
-  "lieu_nom": "Entrée principale Parc Blandan",
-  "adresse": "37 Rue du Repos, 69007 Lyon",
-  "zone": "7e",
-  "coordonnees": {
-   "lat": 45.745211,
-   "lng": 4.854657
-  },
-  "source": "crous",
-  "url": "https://www.crous-lyon.fr/evenement/freesport-bootcamp/",
-  "liens": [
-   {
-    "source": "crous",
-    "url": "https://www.crous-lyon.fr/evenement/freesport-bootcamp/"
-   }
-  ],
-  "heure_fin": "20:30",
-  "seances": [
-   {
-    "date": "2026-12-28",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-04",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-11",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-18",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-25",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-01",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-08",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-15",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-22",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-01",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-08",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-15",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-22",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   }
-  ]
- },
- {
-  "id": "la-vie-en-vrai-avec-anne-sylvestre-fe6105",
-  "titre": "La Vie en vrai (avec Anne Sylvestre)",
-  "description": "",
-  "date": "2026-12-28",
-  "heure_debut": "19:30",
-  "type": "theater",
-  "categories": [
-   "culture"
-  ],
-  "prix_entree": "9 à 29 €",
-  "gratuit": false,
-  "lieu_id": "",
-  "lieu_nom": "Les Célestins - Théâtre de Lyon",
-  "adresse": "Place des Célestins, 69002 Lyon",
-  "zone": "2e",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
-    "lu_le": "2026-12-24"
-   }
-  ],
-  "heure_fin": "20:35",
-  "seances": [
-   {
-    "date": "2026-12-28",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-29",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-30",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "16:30",
-    "heure_fin": "17:35"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "19:30",
-    "heure_fin": "20:35"
-   }
-  ]
- },
- {
-  "id": "un-grand-cri-d-amour-28a4bc",
-  "titre": "Un grand cri d’amour",
-  "description": "",
-  "date": "2026-12-28",
-  "heure_debut": "20:30",
-  "type": "theater",
-  "categories": [
-   "culture"
-  ],
-  "prix_entree": "14 à 22 €",
-  "gratuit": false,
-  "lieu_id": "apidae-sitraLOI116446",
-  "lieu_nom": "Le Complexe",
-  "adresse": "7 rue des Capucins, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.769139,
-   "lng": 4.832865
-  },
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-grand-cri-d-amour",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-grand-cri-d-amour",
-    "lu_le": "2026-12-24"
-   }
-  ],
-  "heure_fin": "21:45"
  },
  {
   "id": "antichambre-af44b8",
   "titre": "Antichambre",
   "description": "",
-  "date": "2026-12-29",
+  "date": "2026-12-31",
   "heure_debut": "14:30",
   "type": "theater",
   "categories": [
@@ -347,632 +68,46 @@
     "lu_le": "2026-12-24"
    }
   ],
-  "heure_fin": "15:20",
-  "seances": [
-   {
-    "date": "2026-12-29",
-    "heure_debut": "14:30",
-    "heure_fin": "15:20"
-   },
-   {
-    "date": "2026-12-30",
-    "heure_debut": "14:30",
-    "heure_fin": "15:20"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "14:30",
-    "heure_fin": "15:20"
-   }
-  ]
+  "heure_fin": "15:20"
  },
  {
-  "id": "freesport-danses-urbaines-7c519b",
-  "titre": "Freesport Danses urbaines",
+  "id": "la-vie-en-vrai-avec-anne-sylvestre-fe6105",
+  "titre": "La Vie en vrai (avec Anne Sylvestre)",
   "description": "",
-  "date": "2026-12-29",
-  "heure_debut": "19:30",
-  "type": "sport",
-  "categories": [
-   "etudiant",
-   "sport"
-  ],
-  "prix_entree": "Gratuit",
-  "gratuit": true,
-  "lieu_id": "",
-  "lieu_nom": "Résidence Françoise Barré-Sinoussi",
-  "adresse": "15 rue Guillaume Paradin, 69008 Lyon",
-  "zone": "8e",
-  "source": "crous",
-  "url": "https://www.crous-lyon.fr/evenement/freesport-danses-urbaines/",
-  "liens": [
-   {
-    "source": "crous",
-    "url": "https://www.crous-lyon.fr/evenement/freesport-danses-urbaines/"
-   }
-  ],
-  "heure_fin": "20:30",
-  "seances": [
-   {
-    "date": "2026-12-29",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-05",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-12",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-19",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-26",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-02",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-09",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-16",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-23",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-02",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-09",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-16",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-23",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   }
-  ]
- },
- {
-  "id": "un-ascenseur-pour-deux-a7cf36",
-  "titre": "Un ascenseur pour deux",
-  "description": "",
-  "date": "2026-12-29",
-  "heure_debut": "20:30",
+  "date": "2026-12-31",
+  "heure_debut": "16:30",
   "type": "theater",
   "categories": [
    "culture"
   ],
-  "prix_entree": "15 à 18 €",
+  "prix_entree": "9 à 29 €",
   "gratuit": false,
-  "lieu_id": "node-6532474212",
-  "lieu_nom": "Au Rikiki Café-Théâtre",
-  "adresse": "11 rue de l'Annonciade, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.769763,
-   "lng": 4.828395
-  },
+  "lieu_id": "",
+  "lieu_nom": "Les Célestins - Théâtre de Lyon",
+  "adresse": "Place des Célestins, 69002 Lyon",
+  "zone": "2e",
   "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
   "liens": [
    {
     "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/la-vie-en-vrai-avec-anne-sylvestre",
     "lu_le": "2026-12-24"
    }
   ],
-  "heure_fin": "21:45",
+  "heure_fin": "17:35",
   "seances": [
    {
-    "date": "2026-12-29",
-    "heure_debut": "20:30",
-    "heure_fin": "21:45"
-   },
-   {
-    "date": "2026-12-30",
-    "heure_debut": "20:30",
-    "heure_fin": "21:45"
+    "date": "2026-12-31",
+    "heure_debut": "16:30",
+    "heure_fin": "17:35"
    },
    {
     "date": "2026-12-31",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "20:15",
-    "heure_fin": "21:30"
-   },
-   {
-    "date": "2026-12-31",
-    "heure_debut": "22:30",
-    "heure_fin": "23:45"
-   },
-   {
-    "date": "2027-01-09",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-01-16",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-01-23",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-01-30",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-02-06",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-02-13",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-02-20",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-02-27",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-03-06",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-03-13",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-03-20",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
-   },
-   {
-    "date": "2027-03-27",
-    "heure_debut": "18:00",
-    "heure_fin": "19:15"
+    "heure_debut": "19:30",
+    "heure_fin": "20:35"
    }
   ]
- },
- {
-  "id": "chouette-des-histoires-b2ac45",
-  "titre": "Chouette, des histoires !",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "10:30",
-  "type": "autre",
-  "categories": [
-   "famille"
-  ],
-  "lieu_id": "way-84952449",
-  "lieu_nom": "Maison du livre, de l'image et du son",
-  "adresse": "247 cours émile Zola, 69100 Villeurbanne",
-  "zone": "villeurbanne",
-  "coordonnees": {
-   "lat": 45.768033,
-   "lng": 4.887698
-  },
-  "source": "villeurbanne",
-  "url": "https://openagenda.com/villeurbanne-mediatheques/events/92134239_chouette-des-histoires-3195333",
-  "liens": [
-   {
-    "source": "villeurbanne",
-    "url": "https://openagenda.com/villeurbanne-mediatheques/events/92134239_chouette-des-histoires-3195333"
-   },
-   {
-    "source": "mediatheques_villeurbanne",
-    "url": "https://openagenda.com/villeurbanne-mediatheques/events/92134239_chouette-des-histoires-3195333"
-   }
-  ],
-  "heure_fin": "11:00",
-  "seances": [
-   {
-    "date": "2026-12-30",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-01-16",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-01-30",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-02-17",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-02-20",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-02-24",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-02-27",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-03-27",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-04-14",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-04-14",
-    "heure_debut": "16:00",
-    "heure_fin": "16:30"
-   },
-   {
-    "date": "2027-04-17",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-04-21",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   },
-   {
-    "date": "2027-04-24",
-    "heure_debut": "10:30",
-    "heure_fin": "11:00"
-   }
-  ]
- },
- {
-  "id": "freesport-boxe-55724b",
-  "titre": "Freesport Boxe",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "19:30",
-  "type": "sport",
-  "categories": [
-   "etudiant",
-   "sport"
-  ],
-  "prix_entree": "Gratuit",
-  "gratuit": true,
-  "lieu_id": "",
-  "lieu_nom": "Salle Sister’s Gym",
-  "adresse": "101 rue Garibaldi, 69006 Lyon",
-  "zone": "6e",
-  "source": "crous",
-  "url": "https://www.crous-lyon.fr/evenement/freesport-boxe/",
-  "liens": [
-   {
-    "source": "crous",
-    "url": "https://www.crous-lyon.fr/evenement/freesport-boxe/"
-   }
-  ],
-  "heure_fin": "20:30",
-  "seances": [
-   {
-    "date": "2026-12-30",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-06",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-13",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-20",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-01-27",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-03",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-10",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-17",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-02-24",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-03",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-10",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-17",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   },
-   {
-    "date": "2027-03-24",
-    "heure_debut": "19:30",
-    "heure_fin": "20:30"
-   }
-  ]
- },
- {
-  "id": "ldlc-asvel-olympiacos-piraeus-euroleague-eb02ce",
-  "titre": "LDLC ASVEL – Olympiacos Piraeus (EuroLeague)",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "20:00",
-  "type": "sport",
-  "categories": [
-   "sport"
-  ],
-  "lieu_id": "",
-  "lieu_nom": "LDLC Arena",
-  "adresse": "5 avenue Simone Veil, 69150 Décines-Charpieu",
-  "zone": "metropole",
-  "source": "ldlc_asvel",
-  "url": "https://ldlcasvel.com/calendrier/",
-  "liens": [
-   {
-    "source": "ldlc_asvel",
-    "url": "https://ldlcasvel.com/calendrier/"
-   },
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/sports-et-jeux/ldlc-asvel-olympiakos",
-    "lu_le": "2026-12-24"
-   }
-  ],
-  "heure_fin": "22:00"
- },
- {
-  "id": "jam-du-mercredi-fcb693",
-  "titre": "JAM du MERCREDI",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "20:30",
-  "type": "concert",
-  "categories": [
-   "concert",
-   "soiree"
-  ],
-  "prix_entree": "Prix libre",
-  "gratuit": true,
-  "lieu_id": "l3-11",
-  "lieu_nom": "La Clef de Voûte",
-  "adresse": "1 place Chardonnet, 69001 Lyon",
-  "zone": "1er",
-  "coordonnees": {
-   "lat": 45.770881,
-   "lng": 4.834358
-  },
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-mercredi-18/",
-  "liens": [
-   {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-mercredi-18/"
-   }
-  ],
-  "heure_fin": "23:30",
-  "seances": [
-   {
-    "date": "2026-12-30",
-    "heure_debut": "20:30",
-    "heure_fin": "23:30"
-   },
-   {
-    "date": "2027-01-06",
-    "heure_debut": "20:30",
-    "heure_fin": "23:30"
-   }
-  ]
- },
- {
-  "id": "new-orleans-stomp-94969f",
-  "titre": "NEW ORLEANS STOMP",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "20:30",
-  "type": "concert",
-  "categories": [
-   "concert",
-   "soiree"
-  ],
-  "prix_entree": "Prix libre",
-  "gratuit": true,
-  "lieu_id": "",
-  "lieu_nom": "Les Grandes Voûtes",
-  "adresse": "27 rue burdeau, 69001 LYON",
-  "zone": "1er",
-  "source": "clef_de_voute",
-  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/new-orleans-stomp/",
-  "liens": [
-   {
-    "source": "clef_de_voute",
-    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/new-orleans-stomp/"
-   }
-  ],
-  "heure_fin": "23:30"
- },
- {
-  "id": "l-ena-l-elfe-de-noel-academie-5aaba6",
-  "titre": "L’Ena L’Elfe de Noël Académie",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "",
-  "type": "theater",
-  "categories": [
-   "famille",
-   "culture"
-  ],
-  "prix_entree": "12 à 13 €",
-  "gratuit": false,
-  "lieu_id": "apidae-sitraLOI319151",
-  "lieu_nom": "Acte 2 Théâtre",
-  "adresse": "32 quai Arloing, 69009 Lyon",
-  "zone": "9e",
-  "coordonnees": {
-   "lat": 45.77104,
-   "lng": 4.811761
-  },
-  "du": "2026-12-26",
-  "au": "2026-12-30",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/l-ena-l-elfe-de-noel-academie",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/l-ena-l-elfe-de-noel-academie",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "le-bal-des-lutins-la-sorciere-et-le-magicien-db939a",
-  "titre": "Le Bal des Lutins, La Sorcière et le Magicien",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "",
-  "type": "soiree_theme",
-  "categories": [
-   "soiree",
-   "culture"
-  ],
-  "prix_entree": "12 à 13 €",
-  "gratuit": false,
-  "lieu_id": "apidae-sitraLOI319151",
-  "lieu_nom": "Acte 2 Théâtre",
-  "adresse": "32 quai Arloing, 69009 Lyon",
-  "zone": "9e",
-  "coordonnees": {
-   "lat": 45.77104,
-   "lng": 4.811761
-  },
-  "du": "2026-12-26",
-  "au": "2026-12-30",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-bal-des-lutins-la-sorciere-et-le-magicien",
-  "liens": [
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/le-bal-des-lutins-la-sorciere-et-le-magicien",
-    "lu_le": "2026-12-24"
-   }
-  ]
- },
- {
-  "id": "nouvel-an-a-prague-d5bd22",
-  "titre": "Nouvel An à Prague",
-  "description": "",
-  "date": "2026-12-30",
-  "heure_debut": "",
-  "type": "soiree_theme",
-  "categories": [
-   "soiree",
-   "concert"
-  ],
-  "prix_entree": "14 à 74 €",
-  "gratuit": false,
-  "lieu_id": "apidae-sitraPCU838537",
-  "lieu_nom": "Auditorium - Orchestre national de Lyon",
-  "adresse": "149 rue Garibaldi, 69003 Lyon",
-  "zone": "3e",
-  "coordonnees": {
-   "lat": 45.761148,
-   "lng": 4.852866
-  },
-  "source": "lyon_fr",
-  "url": "https://www.lyon.fr/evenement/concert/nouvel-prague",
-  "liens": [
-   {
-    "source": "lyon_fr",
-    "url": "https://www.lyon.fr/evenement/concert/nouvel-prague",
-    "lu_le": "2026-12-24"
-   },
-   {
-    "source": "visiter_lyon",
-    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/nouvel-an-a-prague",
-    "lu_le": "2026-12-24"
-   }
-  ],
-  "du": "2026-12-30",
-  "au": "2027-01-02"
  },
  {
   "id": "les-cabarets-utopiques-et-fantasques-du-theatrum-03d1fc",
@@ -1089,6 +224,114 @@
     "date": "2026-12-31",
     "heure_debut": "22:00",
     "heure_fin": "23:15"
+   }
+  ]
+ },
+ {
+  "id": "un-ascenseur-pour-deux-a7cf36",
+  "titre": "Un ascenseur pour deux",
+  "description": "",
+  "date": "2026-12-31",
+  "heure_debut": "18:00",
+  "type": "theater",
+  "categories": [
+   "culture"
+  ],
+  "prix_entree": "15 à 18 €",
+  "gratuit": false,
+  "lieu_id": "node-6532474212",
+  "lieu_nom": "Au Rikiki Café-Théâtre",
+  "adresse": "11 rue de l'Annonciade, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.769763,
+   "lng": 4.828395
+  },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/un-ascenseur-pour-deux",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "19:15",
+  "seances": [
+   {
+    "date": "2026-12-31",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2026-12-31",
+    "heure_debut": "20:15",
+    "heure_fin": "21:30"
+   },
+   {
+    "date": "2026-12-31",
+    "heure_debut": "22:30",
+    "heure_fin": "23:45"
+   },
+   {
+    "date": "2027-01-09",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-01-16",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-01-23",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-01-30",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-02-06",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-02-13",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-02-20",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-02-27",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-03-06",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-03-13",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-03-20",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
+   },
+   {
+    "date": "2027-03-27",
+    "heure_debut": "18:00",
+    "heure_fin": "19:15"
    }
   ]
  },
@@ -1834,6 +1077,38 @@
   ]
  },
  {
+  "id": "contes-d-hiver-6a8c45",
+  "titre": "Contes d’hiver",
+  "description": "",
+  "date": "2027-01-02",
+  "heure_debut": "14:30",
+  "type": "theater",
+  "categories": [
+   "famille",
+   "culture"
+  ],
+  "prix_entree": "10 à 12 €",
+  "gratuit": false,
+  "lieu_id": "node-6532474212",
+  "lieu_nom": "Au Rikiki café-théatre",
+  "adresse": "11 Rue de l’Annonciade, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.769763,
+   "lng": 4.828395
+  },
+  "source": "visiter_lyon",
+  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
+  "liens": [
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/contes-d-hiver",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "heure_fin": "15:15"
+ },
+ {
   "id": "petits-secrets-entre-amis-a961c2",
   "titre": "Petits Secrets Entre Amis",
   "description": "",
@@ -2138,6 +1413,44 @@
     "lu_le": "2026-12-24"
    }
   ]
+ },
+ {
+  "id": "nouvel-an-a-prague-d5bd22",
+  "titre": "Nouvel An à Prague",
+  "description": "",
+  "date": "2027-01-02",
+  "heure_debut": "",
+  "type": "soiree_theme",
+  "categories": [
+   "soiree",
+   "concert"
+  ],
+  "prix_entree": "14 à 74 €",
+  "gratuit": false,
+  "lieu_id": "apidae-sitraPCU838537",
+  "lieu_nom": "Auditorium - Orchestre national de Lyon",
+  "adresse": "149 rue Garibaldi, 69003 Lyon",
+  "zone": "3e",
+  "coordonnees": {
+   "lat": 45.761148,
+   "lng": 4.852866
+  },
+  "source": "lyon_fr",
+  "url": "https://www.lyon.fr/evenement/concert/nouvel-prague",
+  "liens": [
+   {
+    "source": "lyon_fr",
+    "url": "https://www.lyon.fr/evenement/concert/nouvel-prague",
+    "lu_le": "2026-12-24"
+   },
+   {
+    "source": "visiter_lyon",
+    "url": "https://www.visiterlyon.com/sortir/l-agenda/musique-concerts/nouvel-an-a-prague",
+    "lu_le": "2026-12-24"
+   }
+  ],
+  "du": "2026-12-30",
+  "au": "2027-01-02"
  },
  {
   "id": "cleobule-perrot-a6e53a",
@@ -2736,6 +2049,104 @@
    {
     "source": "associations",
     "url": "https://www.lyoncapitale.fr/actualite/les-principaux-clubs-et-communautes-de-running-a-lyon"
+   }
+  ]
+ },
+ {
+  "id": "freesport-bootcamp-23ed96",
+  "titre": "Freesport Bootcamp",
+  "description": "",
+  "date": "2027-01-04",
+  "heure_debut": "19:30",
+  "type": "sport",
+  "categories": [
+   "etudiant",
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "apidae-parc-blandan",
+  "lieu_nom": "Entrée principale Parc Blandan",
+  "adresse": "37 Rue du Repos, 69007 Lyon",
+  "zone": "7e",
+  "coordonnees": {
+   "lat": 45.745211,
+   "lng": 4.854657
+  },
+  "source": "crous",
+  "url": "https://www.crous-lyon.fr/evenement/freesport-bootcamp/",
+  "liens": [
+   {
+    "source": "crous",
+    "url": "https://www.crous-lyon.fr/evenement/freesport-bootcamp/"
+   }
+  ],
+  "heure_fin": "20:30",
+  "seances": [
+   {
+    "date": "2027-01-04",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-11",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-18",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-25",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-01",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-08",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-15",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-22",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-01",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-08",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-15",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-22",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-29",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
    }
   ]
  },
@@ -3566,6 +2977,100 @@
    {
     "source": "associations",
     "url": "https://www.aaalyon.fr/"
+   }
+  ]
+ },
+ {
+  "id": "freesport-danses-urbaines-7c519b",
+  "titre": "Freesport Danses urbaines",
+  "description": "",
+  "date": "2027-01-05",
+  "heure_debut": "19:30",
+  "type": "sport",
+  "categories": [
+   "etudiant",
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Résidence Françoise Barré-Sinoussi",
+  "adresse": "15 rue Guillaume Paradin, 69008 Lyon",
+  "zone": "8e",
+  "source": "crous",
+  "url": "https://www.crous-lyon.fr/evenement/freesport-danses-urbaines/",
+  "liens": [
+   {
+    "source": "crous",
+    "url": "https://www.crous-lyon.fr/evenement/freesport-danses-urbaines/"
+   }
+  ],
+  "heure_fin": "20:30",
+  "seances": [
+   {
+    "date": "2027-01-05",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-12",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-19",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-26",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-02",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-09",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-16",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-23",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-02",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-09",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-16",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-23",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-30",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
    }
   ]
  },
@@ -4424,6 +3929,100 @@
   ]
  },
  {
+  "id": "freesport-boxe-55724b",
+  "titre": "Freesport Boxe",
+  "description": "",
+  "date": "2027-01-06",
+  "heure_debut": "19:30",
+  "type": "sport",
+  "categories": [
+   "etudiant",
+   "sport"
+  ],
+  "prix_entree": "Gratuit",
+  "gratuit": true,
+  "lieu_id": "",
+  "lieu_nom": "Salle Sister’s Gym",
+  "adresse": "101 rue Garibaldi, 69006 Lyon",
+  "zone": "6e",
+  "source": "crous",
+  "url": "https://www.crous-lyon.fr/evenement/freesport-boxe/",
+  "liens": [
+   {
+    "source": "crous",
+    "url": "https://www.crous-lyon.fr/evenement/freesport-boxe/"
+   }
+  ],
+  "heure_fin": "20:30",
+  "seances": [
+   {
+    "date": "2027-01-06",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-13",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-20",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-01-27",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-03",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-10",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-17",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-02-24",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-03",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-10",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-17",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-24",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   },
+   {
+    "date": "2027-03-31",
+    "heure_debut": "19:30",
+    "heure_fin": "20:30"
+   }
+  ]
+ },
+ {
   "id": "run-social-lyon-running-crew-27b30a",
   "titre": "Run social, Lyon Running Crew",
   "description": "",
@@ -4558,6 +4157,37 @@
     "date": "2027-01-09",
     "heure_debut": "20:45",
     "heure_fin": "22:00"
+   }
+  ]
+ },
+ {
+  "id": "jam-du-mercredi-fcb693",
+  "titre": "JAM du MERCREDI",
+  "description": "",
+  "date": "2027-01-06",
+  "heure_debut": "20:30",
+  "heure_fin": "23:30",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "soiree"
+  ],
+  "prix_entree": "Prix libre",
+  "gratuit": true,
+  "lieu_id": "l3-11",
+  "lieu_nom": "La Clef de Voûte",
+  "adresse": "1 place Chardonnet, 69001 Lyon",
+  "zone": "1er",
+  "coordonnees": {
+   "lat": 45.770881,
+   "lng": 4.834358
+  },
+  "source": "clef_de_voute",
+  "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-mercredi-19/",
+  "liens": [
+   {
+    "source": "clef_de_voute",
+    "url": "https://www.laclefdevoute.fr/concert-de-jazz-a-lyon/jam-du-mercredi-19/"
    }
   ]
  },
@@ -6031,8 +5661,8 @@
   ]
  },
  {
-  "id": "musicalins-1-be5351",
-  "titre": "Musicâlins (1)",
+  "id": "musicalins-1-complet-4ebab6",
+  "titre": "Musicâlins (1) - COMPLET",
   "description": "",
   "date": "2027-01-09",
   "heure_debut": "10:15",
@@ -6061,29 +5691,7 @@
     "url": "https://openagenda.com/villeurbanne-mediatheques/events/92086622_musicalins-1-8288125"
    }
   ],
-  "heure_fin": "10:45",
-  "seances": [
-   {
-    "date": "2027-01-09",
-    "heure_debut": "10:15",
-    "heure_fin": "10:45"
-   },
-   {
-    "date": "2027-02-13",
-    "heure_debut": "10:15",
-    "heure_fin": "10:45"
-   },
-   {
-    "date": "2027-03-06",
-    "heure_debut": "10:15",
-    "heure_fin": "10:45"
-   },
-   {
-    "date": "2027-04-10",
-    "heure_debut": "10:15",
-    "heure_fin": "10:45"
-   }
-  ]
+  "heure_fin": "10:45"
  },
  {
   "id": "chouette-des-histoires-a6e0c9",
@@ -6241,8 +5849,8 @@
   ]
  },
  {
-  "id": "musicalins-2-2de28f",
-  "titre": "Musicâlins (2)",
+  "id": "musicalins-2-complet-06d2f0",
+  "titre": "Musicâlins (2) - COMPLET",
   "description": "",
   "date": "2027-01-09",
   "heure_debut": "11:00",
@@ -6271,29 +5879,7 @@
     "url": "https://openagenda.com/villeurbanne-mediatheques/events/67905728_musicalins-2-6184707"
    }
   ],
-  "heure_fin": "11:30",
-  "seances": [
-   {
-    "date": "2027-01-09",
-    "heure_debut": "11:00",
-    "heure_fin": "11:30"
-   },
-   {
-    "date": "2027-02-13",
-    "heure_debut": "11:00",
-    "heure_fin": "11:30"
-   },
-   {
-    "date": "2027-03-06",
-    "heure_debut": "11:00",
-    "heure_fin": "11:30"
-   },
-   {
-    "date": "2027-04-10",
-    "heure_debut": "11:00",
-    "heure_fin": "11:30"
-   }
-  ]
+  "heure_fin": "11:30"
  },
  {
   "id": "la-nouvelle-mediatheque-du-tonkin-visite-de-chan-56f68e",
@@ -9802,6 +9388,100 @@
     "date": "2027-01-16",
     "heure_debut": "11:15",
     "heure_fin": "13:15"
+   }
+  ]
+ },
+ {
+  "id": "chouette-des-histoires-b2ac45",
+  "titre": "Chouette, des histoires !",
+  "description": "",
+  "date": "2027-01-16",
+  "heure_debut": "10:30",
+  "type": "autre",
+  "categories": [
+   "famille"
+  ],
+  "lieu_id": "way-84952449",
+  "lieu_nom": "Maison du livre, de l'image et du son",
+  "adresse": "247 cours émile Zola, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.768033,
+   "lng": 4.887698
+  },
+  "source": "villeurbanne",
+  "url": "https://openagenda.com/villeurbanne-mediatheques/events/19017252_chouette-des-histoires-68658",
+  "liens": [
+   {
+    "source": "villeurbanne",
+    "url": "https://openagenda.com/villeurbanne-mediatheques/events/19017252_chouette-des-histoires-68658"
+   },
+   {
+    "source": "mediatheques_villeurbanne",
+    "url": "https://openagenda.com/villeurbanne-mediatheques/events/19017252_chouette-des-histoires-68658"
+   }
+  ],
+  "heure_fin": "11:00",
+  "seances": [
+   {
+    "date": "2027-01-16",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-01-30",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-02-17",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-02-20",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-02-24",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-02-27",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-03-27",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-04-14",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-04-14",
+    "heure_debut": "16:00",
+    "heure_fin": "16:30"
+   },
+   {
+    "date": "2027-04-17",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-04-21",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
+   },
+   {
+    "date": "2027-04-24",
+    "heure_debut": "10:30",
+    "heure_fin": "11:00"
    }
   ]
  },
@@ -17734,7 +17414,24 @@
     "url": "https://openagenda.com/villeurbanne-mediatheques/events/47141209_photographie-ta-bib-dialogue-en-photographie-entre-deux-chapitres"
    }
   ],
-  "heure_fin": "17:00"
+  "heure_fin": "17:00",
+  "seances": [
+   {
+    "date": "2027-02-06",
+    "heure_debut": "15:00",
+    "heure_fin": "17:00"
+   },
+   {
+    "date": "2027-05-15",
+    "heure_debut": "15:00",
+    "heure_fin": "17:00"
+   },
+   {
+    "date": "2027-09-25",
+    "heure_debut": "15:00",
+    "heure_fin": "17:00"
+   }
+  ]
  },
  {
   "id": "faut-pas-pousser-papy-et-mamy-dans-les-orties-bee85a",
@@ -19547,6 +19244,56 @@
   ]
  },
  {
+  "id": "musicalins-1-be5351",
+  "titre": "Musicâlins (1)",
+  "description": "",
+  "date": "2027-02-13",
+  "heure_debut": "10:15",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "famille"
+  ],
+  "lieu_id": "way-84952449",
+  "lieu_nom": "Maison du livre, de l'image et du son",
+  "adresse": "247 cours émile Zola, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.768033,
+   "lng": 4.887698
+  },
+  "source": "villeurbanne",
+  "url": "https://openagenda.com/villeurbanne-mediatheques/events/17862331_musicalins-1-700381",
+  "liens": [
+   {
+    "source": "villeurbanne",
+    "url": "https://openagenda.com/villeurbanne-mediatheques/events/17862331_musicalins-1-700381"
+   },
+   {
+    "source": "mediatheques_villeurbanne",
+    "url": "https://openagenda.com/villeurbanne-mediatheques/events/17862331_musicalins-1-700381"
+   }
+  ],
+  "heure_fin": "10:45",
+  "seances": [
+   {
+    "date": "2027-02-13",
+    "heure_debut": "10:15",
+    "heure_fin": "10:45"
+   },
+   {
+    "date": "2027-03-06",
+    "heure_debut": "10:15",
+    "heure_fin": "10:45"
+   },
+   {
+    "date": "2027-04-10",
+    "heure_debut": "10:15",
+    "heure_fin": "10:45"
+   }
+  ]
+ },
+ {
   "id": "baby-cirk-clown-musical-99caa3",
   "titre": "Baby Cirk - Clown musical",
   "description": "",
@@ -19717,6 +19464,56 @@
    }
   ],
   "heure_fin": "11:30"
+ },
+ {
+  "id": "musicalins-2-2de28f",
+  "titre": "Musicâlins (2)",
+  "description": "",
+  "date": "2027-02-13",
+  "heure_debut": "11:00",
+  "type": "concert",
+  "categories": [
+   "concert",
+   "famille"
+  ],
+  "lieu_id": "way-84952449",
+  "lieu_nom": "Maison du livre, de l'image et du son",
+  "adresse": "247 cours émile Zola, 69100 Villeurbanne",
+  "zone": "villeurbanne",
+  "coordonnees": {
+   "lat": 45.768033,
+   "lng": 4.887698
+  },
+  "source": "villeurbanne",
+  "url": "https://openagenda.com/villeurbanne-mediatheques/events/58581389_musicalins-2-547",
+  "liens": [
+   {
+    "source": "villeurbanne",
+    "url": "https://openagenda.com/villeurbanne-mediatheques/events/58581389_musicalins-2-547"
+   },
+   {
+    "source": "mediatheques_villeurbanne",
+    "url": "https://openagenda.com/villeurbanne-mediatheques/events/58581389_musicalins-2-547"
+   }
+  ],
+  "heure_fin": "11:30",
+  "seances": [
+   {
+    "date": "2027-02-13",
+    "heure_debut": "11:00",
+    "heure_fin": "11:30"
+   },
+   {
+    "date": "2027-03-06",
+    "heure_debut": "11:00",
+    "heure_fin": "11:30"
+   },
+   {
+    "date": "2027-04-10",
+    "heure_debut": "11:00",
+    "heure_fin": "11:30"
+   }
+  ]
  },
  {
   "id": "broderie-gravee-9d213b",
@@ -23205,8 +23002,8 @@
   ]
  },
  {
-  "id": "atelier-zootrope-fete-du-livre-jeunesse-7514ed",
-  "titre": "Atelier zootrope [Fête du livre jeunesse]",
+  "id": "zootrope-atelier-fete-du-livre-jeunesse-6bca96",
+  "titre": "Zootrope : atelier [Fête du livre jeunesse]",
   "description": "",
   "date": "2027-03-06",
   "heure_debut": "10:00",
@@ -25187,8 +24984,8 @@
   "heure_fin": "15:45"
  },
  {
-  "id": "atelier-linogravure-fete-du-livre-jeunesse-927ba9",
-  "titre": "Atelier linogravure [Fête du livre jeunesse]",
+  "id": "linogravure-atelier-fete-du-livre-jeunesse-23ce84",
+  "titre": "Linogravure : atelier [Fête du livre jeunesse]",
   "description": "",
   "date": "2027-03-17",
   "heure_debut": "15:00",
@@ -28372,8 +28169,8 @@
   "heure_fin": "20:30"
  },
  {
-  "id": "romancero-queer-virginie-despentes-79aaf6",
-  "titre": "Romancero Queer - Virginie Despentes",
+  "id": "romancero-queer-25a94d",
+  "titre": "Romancero Queer",
   "description": "",
   "date": "2027-03-31",
   "heure_debut": "20:00",
@@ -28387,9 +28184,14 @@
   "lieu_nom": "Théâtre de la Croix-Rousse",
   "adresse": "Place Joannès Ambre, 69004 Lyon",
   "zone": "4e",
-  "source": "visiter_lyon",
-  "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/romancero-queer-virginie-despentes",
+  "source": "lyon_fr",
+  "url": "https://www.lyon.fr/evenement/theatre/romancero-queer",
   "liens": [
+   {
+    "source": "lyon_fr",
+    "url": "https://www.lyon.fr/evenement/theatre/romancero-queer",
+    "lu_le": "2026-12-31"
+   },
    {
     "source": "visiter_lyon",
     "url": "https://www.visiterlyon.com/sortir/l-agenda/spectacles/romancero-queer-virginie-despentes",
